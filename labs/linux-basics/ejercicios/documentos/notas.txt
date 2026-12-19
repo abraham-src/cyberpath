@@ -1,0 +1,4 @@
+Reunión de seguridad - lunes
+- Revisar los permisos de la carpeta compartida
+- Activar MFA para todo el equipo
+- Programar la copia de seguridad semanal

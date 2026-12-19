@@ -1,0 +1,3 @@
+Encontraste el archivo oculto. Los nombres que empiezan por punto no aparecen con "ls"; necesitas "ls -a".
+
+Bandera: CP{l0s_punt0s_esc0nden_arch1v0s}
