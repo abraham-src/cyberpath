@@ -8,6 +8,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- F3: panel personal con puntos, salas completadas, racha actual y mejor racha, insignias y sugerencia de "continúa donde lo dejaste".
+- F3: progreso por nivel y mapa de actividad de las últimas 16 semanas.
+- F3: 17 insignias (bronce, plata y oro), incluida una por cada nivel completado, con aviso al obtenerlas.
+- F3: catálogo estático `/catalogo.json` para calcular el progreso en el cliente.
+- F3: tests de estadísticas e insignias.
 - F2: preguntas interactivas verificadas con SHA-256 en el navegador, pistas con coste en puntos y explicaciones.
 - F2: preguntas tipo `flag` para los retos finales.
 - F2: progreso en localStorage con versión, copia de seguridad automática si se corrompe y sincronización entre pestañas.

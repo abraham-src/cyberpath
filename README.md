@@ -66,7 +66,7 @@ docs/            Arquitectura y temario
 - [x] **F0**: base del proyecto, tooling y CI
 - [x] **F1**: modelo de contenido, diseño corporativo y navegación
 - [x] **F2**: preguntas, pistas, flags y progreso
-- [ ] **F3**: panel personal, puntos, insignias y racha
+- [x] **F3**: panel personal, puntos, insignias y racha
 - [ ] **F4**: buscador, glosario, cheat sheets y Arsenal
 - [ ] **F-LAB**: agente local + terminal web
 - [ ] **F5**: niveles N0 y N1 completos
