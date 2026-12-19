@@ -21,7 +21,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "agent": "npm start -w apps/lab-agent",
-    "seal": "npm run seal -w apps/web --"
+    "seal": "npm run seal -w apps/web --",
+    "actualidad": "npm run actualidad -w apps/web"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
