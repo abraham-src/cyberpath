@@ -64,7 +64,7 @@ docs/            Arquitectura y temario
 ## Roadmap
 
 - [x] **F0**: base del proyecto, tooling y CI
-- [ ] **F1**: modelo de contenido, diseño corporativo y navegación
+- [x] **F1**: modelo de contenido, diseño corporativo y navegación
 - [ ] **F2**: preguntas, pistas, flags y progreso
 - [ ] **F3**: panel personal, puntos, insignias y racha
 - [ ] **F4**: buscador, glosario, cheat sheets y Arsenal
