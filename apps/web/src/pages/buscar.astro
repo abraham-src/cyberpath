@@ -1,0 +1,19 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import Search from '../components/islands/Search';
+import { urls } from '../lib/content';
+---
+
+<AppLayout
+  title="Buscar"
+  description="Busca en todo el contenido de CyberPath Academy."
+  breadcrumbs={[{ label: 'Inicio', href: urls.home() }, { label: 'Buscar' }]}
+>
+  <div class="max-w-3xl">
+    <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">Buscar</h1>
+    <p class="mt-3 text-slate-600 dark:text-slate-400">Salas, herramientas del Arsenal, cheat sheets y glosario.</p>
+    <div class="mt-6">
+      <Search client:load />
+    </div>
+  </div>
+</AppLayout>

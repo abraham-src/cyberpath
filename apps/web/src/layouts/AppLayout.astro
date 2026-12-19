@@ -22,6 +22,13 @@ const mainNav: { label: string; href: string; icon: IconName }[] = [
   { label: 'Programa formativo', href: urls.program(), icon: 'layers' },
   { label: 'Mi panel', href: urls.panel(), icon: 'user' },
 ];
+
+const resourcesNav: { label: string; href: string; icon: IconName }[] = [
+  { label: 'Arsenal', href: '/arsenal', icon: 'key' },
+  { label: 'Cheat sheets', href: '/cheatsheets', icon: 'copy' },
+  { label: 'Glosario', href: '/glosario', icon: 'book' },
+  { label: 'Buscar', href: '/buscar', icon: 'search' },
+];
 ---
 
 <BaseLayout title={title} description={description}>
@@ -50,6 +57,25 @@ const mainNav: { label: string; href: string; icon: IconName }[] = [
         </a>
 
         <div class="ml-auto flex items-center gap-1">
+          <form action="/buscar" method="get" role="search" class="hidden md:block">
+            <label for="busqueda-cabecera" class="sr-only">
+              Buscar
+            </label>
+            <input
+              id="busqueda-cabecera"
+              name="q"
+              type="search"
+              placeholder="Buscar…"
+              class="w-56 rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500 dark:border-brand-700 dark:bg-brand-900 dark:focus:bg-brand-950"
+            />
+          </form>
+          <a
+            href="/buscar"
+            class="rounded p-2 text-slate-600 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-brand-900"
+          >
+            <Icon name="search" class="h-5 w-5" />
+            <span class="sr-only">Buscar</span>
+          </a>
           <button
             type="button"
             id="theme-toggle"
@@ -132,6 +158,29 @@ const mainNav: { label: string; href: string; icon: IconName }[] = [
               })}
             </ul>
           </div>
+
+          <div>
+            <p class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recursos</p>
+            <ul class="space-y-0.5">
+              {resourcesNav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    class:list={[
+                      'flex items-center gap-2.5 rounded-md px-2 py-1.5 font-medium',
+                      isActive(item.href)
+                        ? 'bg-brand-50 text-brand-800 dark:bg-brand-900 dark:text-white'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-brand-900 dark:hover:text-white',
+                    ]}
+                  >
+                    <Icon name={item.icon} class="h-4 w-4" />
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
       </aside>
       <div id="nav-backdrop" class="fixed inset-0 z-30 hidden bg-slate-900/40 lg:hidden"></div>
@@ -176,6 +225,31 @@ const mainNav: { label: string; href: string; icon: IconName }[] = [
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setNav(false);
   });
+
+  // Botón "Copiar" en los bloques de código del contenido (salas y cheat sheets).
+  for (const pre of document.querySelectorAll<HTMLPreElement>('[data-room-content] pre')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'group relative';
+    pre.replaceWith(wrapper);
+    wrapper.append(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-label', 'Copiar el código al portapapeles');
+    button.className =
+      'absolute right-2 top-2 rounded border border-white/20 bg-white/10 px-2 py-1 font-sans text-xs font-medium text-white opacity-0 transition group-hover:opacity-100 focus:opacity-100';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+        button.textContent = 'Copiado';
+      } catch {
+        button.textContent = 'No se pudo copiar';
+      }
+      setTimeout(() => (button.textContent = 'Copiar'), 1800);
+    });
+    wrapper.append(button);
+  }
 
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');
