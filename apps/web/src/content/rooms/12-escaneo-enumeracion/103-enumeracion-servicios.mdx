@@ -1,0 +1,111 @@
+---
+title: Enumeración de servicios y bastionado
+code: CP-ENU-103
+module: 12-escaneo-enumeracion
+order: 3
+summary: Qué información revela cada servicio común (SMB, FTP, SSH, HTTP, SNMP, bases de datos) y cómo configurarlo para que no regale nada.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Saber qué información expone cada servicio de red común
+  - Relacionar cada exposición con su configuración segura
+  - Conocer incidentes históricos causados por servicios mal configurados
+prerequisites:
+  - 12-escaneo-enumeracion/102-leer-informe-escaneo
+tags: [enumeracion, smb, snmp, ftp, ssh, hardening]
+tasks:
+  - id: t1
+    title: Compartición de archivos
+    questions:
+      - id: q1
+        prompt: ¿Qué versión antigua de SMB, explotada por WannaCry en 2017, debe estar desactivada? (por ejemplo, SMBv9)
+        answerHash: 710194a0dd55f8b8249e7389d2f6d05934afa8b8ab3a4bcdf56b2ede74857793
+        format: '*****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué nombre de usuario permite entrar sin contraseña en un FTP mal configurado?
+        answerHash: 3fbbba7416c84bf6a94669f596d7c7e087082d71ebe7e06a068237c828c86d73
+        format: '*********'
+        points: 5
+  - id: t2
+    title: Acceso remoto y web
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de sshd_config debe ponerse en «no» para impedir el acceso directo como root?
+        answerHash: 7bd901d985c2d76687e190102c9037725fe1f2441d145935ddcc6ef63f9f0e3f
+        format: '***************'
+        points: 10
+      - id: q2
+        prompt: ¿Qué cabecera HTTP suele revelar el software y la versión del servidor web?
+        answerHash: a091954380efa6c97474da39bc827a187ba5f6873797f634ec09134925692a72
+        format: '******'
+        points: 5
+  - id: t3
+    title: Gestión y datos
+    questions:
+      - id: q1
+        prompt: ¿Qué versión de SNMP añade autenticación y cifrado reales? (por ejemplo, v9)
+        answerHash: b52386f48085b0756530174580ddb09c49100afbf39848889114f5297e978f35
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué puerto TCP usa por defecto PostgreSQL?
+        answerHash: e6b55f80a62a3bec9f3f060c430cc7e47f9bfc53c0d208e67d5f130bccca4c51
+        format: '****'
+        points: 5
+---
+
+<Task id="t1">
+
+**Enumerar** es extraer de cada servicio toda la información que entrega: nombres de usuario, recursos compartidos,
+versiones, configuración. Para un defensor, la pregunta es: **¿qué contaría este servicio a un desconocido?**
+
+| Servicio | Puertos  | Qué puede revelar                                        | Bastionado                                                                  |
+| -------- | -------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **SMB**  | 445, 139 | Recursos compartidos, usuarios, versión de Windows/Samba | Desactivar **SMBv1**, exigir firma, sin sesiones anónimas, permisos mínimos |
+| **FTP**  | 21       | Archivos públicos, credenciales en claro                 | Sin acceso `anonymous`; mejor SFTP                                          |
+| **NFS**  | 2049     | Exportaciones montables desde cualquier equipo           | Limitar por IP y no exportar con `no_root_squash`                           |
+
+**WannaCry** (2017) se propagó por todo el mundo aprovechando SMBv1 en equipos sin el parche MS17-010. Guía de
+Microsoft: [Cómo detectar, habilitar y deshabilitar SMBv1](https://learn.microsoft.com/es-es/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3).
+
+</Task>
+
+<Task id="t2">
+
+| Servicio       | Puertos       | Qué puede revelar                     | Bastionado                                                            |
+| -------------- | ------------- | ------------------------------------- | --------------------------------------------------------------------- |
+| **SSH**        | 22            | Versión, métodos de autenticación     | Solo claves, `PermitRootLogin no`, limitar usuarios y origen          |
+| **RDP**        | 3389          | Nombre del equipo y dominio           | Detrás de VPN o pasarela, NLA obligatorio, MFA                        |
+| **HTTP/HTTPS** | 80, 443, 8080 | Cabecera `Server`, rutas, tecnologías | Ocultar versiones, quitar páginas por defecto, cabeceras de seguridad |
+
+```text
+# /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+AllowUsers admin1 admin2
+```
+
+Guías: [manual de sshd_config](https://man.openbsd.org/sshd_config) y
+[Mozilla OpenSSH Guidelines](https://infosec.mozilla.org/guidelines/openssh).
+
+</Task>
+
+<Task id="t3">
+
+| Servicio                            | Puertos             | Qué puede revelar                            | Bastionado                                                  |
+| ----------------------------------- | ------------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| **SNMP**                            | 161/UDP             | Configuración completa, interfaces, procesos | **SNMPv3** con autenticación y cifrado; cambiar comunidades |
+| **LDAP**                            | 389, 636            | Usuarios y grupos del directorio             | Sin consultas anónimas; LDAPS                               |
+| **MySQL / PostgreSQL**              | 3306 / 5432         | Versión; acceso a datos                      | Escuchar solo en la red de aplicaciones                     |
+| **MongoDB / Redis / Elasticsearch** | 27017 / 6379 / 9200 | Bases enteras sin contraseña                 | Autenticación activada; nunca expuestas a Internet          |
+
+Las bases de datos expuestas a Internet sin contraseña están detrás de muchas de las mayores filtraciones de datos de la
+última década.
+
+<Callout type="tip" title="Benchmarks de configuración">
+  Los [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) ofrecen guías gratuitas de configuración segura para
+  sistemas operativos, bases de datos y servicios. Los verás a fondo en el módulo de bastionado.
+</Callout>
+
+</Task>

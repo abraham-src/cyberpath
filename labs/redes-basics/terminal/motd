@@ -6,4 +6,5 @@
     ns1       172.30.50.53  servidor DNS de cyberpath.lab
     www       172.30.50.80  servidor web (puerto 8080)
   Capturas para analizar en ~/capturas
+  Informes de escaneo en ~/escaneos
 

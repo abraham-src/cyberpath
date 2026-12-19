@@ -8,5 +8,5 @@ objectives:
   - 'Enumerar los servicios más comunes'
   - 'Priorizar hallazgos para la explotación'
 estimatedHours: 12
-status: planificado
+status: disponible
 tags: [nmap, enumeracion]
