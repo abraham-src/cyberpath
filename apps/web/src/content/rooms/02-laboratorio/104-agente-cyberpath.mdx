@@ -1,0 +1,126 @@
+---
+title: El agente de laboratorios de CyberPath
+code: CP-LAB-104
+module: 02-laboratorio
+order: 4
+summary: Instala y empareja el agente que conecta las salas con Docker, entiende cómo protege tu equipo y resuelve los problemas más comunes.
+difficulty: fundamental
+estimatedMinutes: 30
+objectives:
+  - Instalar y arrancar el agente local
+  - Emparejar el navegador con el token
+  - Entender las medidas de seguridad del agente
+  - Diagnosticar los problemas más habituales
+prerequisites:
+  - 02-laboratorio/103-docker
+tags: [laboratorio, agente, docker]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Usa este laboratorio para comprobar que el agente y Docker funcionan de principio a fin.
+tasks:
+  - id: t1
+    title: Instalar y emparejar
+    questions:
+      - id: q1
+        prompt: ¿En qué puerto escucha el agente por defecto?
+        answerHash: 32438ea5711473cb590af84fa2a73cd7e620f2d0ab6abbc1a8a2057a56354be5
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué comando, ejecutado en la raíz del repositorio, arranca el agente? (npm run…)
+        answerHash: 02424cbf746d29bb316006c3cd2e20dd8412fdb3152179e45476d79d45411158
+        format: '*** *** *****'
+        points: 5
+  - id: t2
+    title: Cómo te protege
+    questions:
+      - id: q1
+        prompt: ¿En qué dirección IP escucha el agente para que nadie de tu red pueda conectarse?
+        answerHash: db78bd0d6119e649267f52ae346dc01de4f97ed0250ebefab12d6d8cd3b95651
+        format: '***.*.*.*'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el ataque en el que una web maliciosa hace que su dominio resuelva a 127.0.0.1 para hablar con servicios locales? (en inglés, dos palabras)
+        answerHash: 9cf634ad7b3aa51586c47ce9f39662ad0a9239b15826d7d8017acbaa34331ee7
+        format: '*** *********'
+        points: 10
+  - id: t3
+    title: Comprobación final
+    questions:
+      - id: q1
+        prompt: Inicia el laboratorio de esta sala y ejecuta «hostname». ¿Qué nombre tiene la máquina?
+        answerHash: b6de66012a990a12c43e8847aa2ed852fc76b78b6730b5029e2d9f71190e2bae
+        format: '*************'
+        points: 10
+---
+
+<Task id="t1">
+
+Las salas con **«Terminal en la página»** ejecutan un contenedor en **tu** equipo. El navegador no puede hablar con
+Docker directamente, así que lo hace a través de un pequeño programa: el **agente de laboratorios**.
+
+```text
+Navegador (sala) ──HTTP/WebSocket──▶ Agente (127.0.0.1:7777) ──▶ Docker ──▶ Contenedor del laboratorio
+```
+
+### Requisitos
+
+- Docker Desktop (Windows o macOS) o Docker Engine (Linux).
+- Node.js 24 o superior.
+- Una copia del repositorio: `git clone https://github.com/abraham-src/cyberpath.git`.
+
+### Pasos
+
+```bash
+cd cyberpath
+npm install
+npm run agent
+```
+
+La consola muestra un **token de emparejamiento**. Abre cualquier sala con laboratorio, pega el token en el panel
+«Laboratorio en vivo» y pulsa **Emparejar**. El navegador lo recuerda.
+
+</Task>
+
+<Task id="t2">
+
+Un programa que controla Docker es muy poderoso, así que el agente aplica varias capas de defensa:
+
+| Medida                     | Contra qué protege                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| Escucha solo en `127.0.0.1` | Nadie de tu red local puede conectarse                                              |
+| Token aleatorio            | Otra web abierta en tu navegador no puede controlar tus laboratorios                 |
+| Lista de orígenes          | Solo las páginas de CyberPath pueden hacer peticiones                                |
+| Validación de `Host`       | Ataques de **DNS rebinding**: una web hace que su dominio resuelva a 127.0.0.1       |
+| Catálogo cerrado           | Solo arranca laboratorios del repositorio; nunca ejecuta comandos que envíe una web  |
+| Autodestrucción            | Los laboratorios se detienen solos tras su tiempo máximo                             |
+
+Los contenedores, además, se ejecutan sin privilegios, sin capacidades del kernel, con límites de recursos y en redes
+internas sin salida a internet.
+
+<Callout type="info" title="Esto es diseño seguro">
+  Cuando estudies seguridad de aplicaciones verás que cada medida de esta tabla responde a un ataque real contra
+  servicios locales. El código está en `apps/lab-agent` del repositorio y su diseño en `docs/ARQUITECTURA.md`.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+### Problemas frecuentes
+
+| Síntoma en el panel                 | Causa probable y solución                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| «Buscando el agente…» sin avanzar   | El agente no está en marcha: ejecuta `npm run agent`                              |
+| «Docker no responde»                | Docker Desktop está cerrado o arrancando. En Windows necesita WSL2 y la virtualización activa |
+| «El token no es correcto»           | Copia de nuevo el token de la consola del agente, sin espacios                    |
+| El navegador pide permiso de red local | Acéptalo: es la forma en que la página puede hablar con `127.0.0.1`            |
+| Tarda mucho la primera vez          | Se está construyendo la imagen del laboratorio; las siguientes veces es inmediato |
+
+### Comprobación final
+
+Inicia el laboratorio con el panel de arriba, espera la terminal y ejecuta `hostname`. Después pulsa **Destruir
+laboratorio**.
+
+</Task>

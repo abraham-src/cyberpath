@@ -1,0 +1,135 @@
+---
+title: Kali Linux sin sustos
+code: CP-LAB-102
+module: 02-laboratorio
+order: 2
+summary: Qué es Kali, cómo se mantiene actualizado, cómo se organizan sus herramientas y las reglas para usarlo de forma segura en tu máquina de prácticas.
+difficulty: fundamental
+estimatedMinutes: 40
+objectives:
+  - Entender qué es Kali Linux y para qué está pensado
+  - Actualizar el sistema y gestionar sus metapaquetes
+  - Trabajar con un usuario sin privilegios y sudo
+  - Aplicar medidas básicas de seguridad a tu equipo de pruebas
+prerequisites:
+  - 02-laboratorio/101-virtualizacion
+tags: [kali, linux, laboratorio, apt]
+lab:
+  id: kali
+  kind: maquina-real
+  description: Se practica en tu equipo con Kali Linux instalado o en una VM de Kali.
+tasks:
+  - id: t1
+    title: Qué es Kali
+    questions:
+      - id: q1
+        prompt: ¿En qué distribución se basa Kali Linux?
+        answerHash: 7ef11a8469d0b99a4be9101bd56c8c734c559e180c612ed3074308638969607a
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama la rama de repositorios de actualización continua de Kali? (kali-…)
+        answerHash: 70505f20224a20b2213c186d4fd04a662da1841ce3c7c2ddbcee5bf568d0bb43
+        format: '****-*******'
+        points: 5
+  - id: t2
+    title: Actualizar y gestionar paquetes
+    questions:
+      - id: q1
+        prompt: Tras «sudo apt update», ¿qué subcomando de apt actualiza el sistema completo, incluidas las dependencias nuevas? (dos palabras, con guion)
+        answerHash: 55dc56582abbcf6b01c4d77fe1e7c80c9c50827a21adc621f98e1dd9eb6937d5
+        format: '****-*******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué metapaquete instala el conjunto de herramientas por defecto? (kali-linux-…)
+        answerHash: 88cc2c45e3eea2a1df33b4821d181edec4e7ba74d1ca6d17c549c2b2c62233cd
+        format: '****-*****-*******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué herramienta de Kali permite instalar metapaquetes y ajustar el sistema desde un menú?
+        answerHash: 8a87495fe9bbef373b41176493f5513fc695cefa44bb5d9f387f8c7afb69c9ce
+        format: '****-******'
+        points: 5
+  - id: t3
+    title: Usuarios y seguridad
+    questions:
+      - id: q1
+        prompt: ¿Qué comando ejecuta otro comando con privilegios de administrador?
+        answerHash: f1a31864dc1badd979d3fffe960c6b6aeac70d5c708bc72e3fbc037baa6a9890
+        format: '****'
+        points: 5
+---
+
+<Task id="t1">
+
+**Kali Linux** es una distribución basada en **Debian** y mantenida por OffSec, preparada para pruebas de
+penetración, forense e investigación de seguridad. Incluye cientos de herramientas ya empaquetadas.
+
+- Es **_rolling release_**: se actualiza de forma continua desde la rama `kali-rolling`, sin «versiones» que
+  reinstalar. Las imágenes trimestrales (2026.1, 2026.2…) son solo instantáneas para instalar.
+- **No es un sistema de uso diario.** Está pensado para un equipo o VM dedicados a prácticas.
+- Alternativas que también verás en el sector: **Parrot Security**, **BlackArch** (basada en Arch Linux, con más de
+  2800 herramientas) y entornos Windows como **FLARE-VM** para análisis de malware.
+
+### Kali en tu laboratorio
+
+Ya tienes Kali instalado en un equipo dedicado. Las salas marcadas como **«Práctica en máquina real»** se hacen ahí;
+las de **«Terminal en la página»** usan los contenedores de CyberPath.
+
+</Task>
+
+<Task id="t2">
+
+Kali usa `apt`, el gestor de paquetes de Debian:
+
+```bash
+sudo apt update              # descarga la lista actualizada de paquetes
+sudo apt full-upgrade -y     # actualiza todo el sistema
+sudo apt install gobuster    # instala un paquete
+apt search wireshark         # busca paquetes
+apt show nmap                # muestra la información de un paquete
+sudo apt autoremove          # elimina dependencias que ya no se usan
+```
+
+### Metapaquetes
+
+Kali agrupa las herramientas en **metapaquetes**: instalar uno instala todo su grupo.
+
+| Metapaquete            | Contenido                                       |
+| ---------------------- | ----------------------------------------------- |
+| `kali-linux-core`      | Sistema base mínimo                             |
+| `kali-linux-default`   | Herramientas de la instalación estándar         |
+| `kali-linux-large`     | Conjunto ampliado                               |
+| `kali-linux-everything` | Absolutamente todo (más de 15 GB)              |
+| `kali-tools-web`, `kali-tools-wireless`, `kali-tools-forensics`… | Herramientas por categoría |
+
+La herramienta **`kali-tweaks`** ofrece un menú para instalar metapaquetes, configurar repositorios y ajustar el
+sistema.
+
+<Callout type="tip" title="Práctica en tu Kali">
+  Actualiza el sistema con los comandos de arriba y ejecuta `apt list --installed | grep kali-linux` para ver qué
+  metapaquetes tienes. Después explora `kali-tweaks`.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Desde la versión 2020.1, Kali crea un **usuario normal** durante la instalación; antes se trabajaba como `root`. Usa
+`sudo` solo cuando haga falta: un error con privilegios de administrador puede romper el sistema.
+
+### Lista de seguridad para tu equipo de pruebas
+
+- [ ] Cambia cualquier contraseña por defecto y usa una contraseña robusta.
+- [ ] Activa el cifrado de disco si el equipo es portátil (la instalación de Kali ofrece LVM cifrado).
+- [ ] No expongas servicios: si activas SSH o un servidor web para una práctica, desactívalo al terminar.
+- [ ] Mantén el sistema actualizado.
+- [ ] No guardes datos personales, contraseñas reales ni información de clientes en el equipo de pruebas.
+- [ ] Las herramientas ofensivas son legales; usarlas contra sistemas sin permiso no lo es.
+
+```bash
+sudo systemctl status ssh       # ¿está activo SSH?
+sudo ss -tulpn                  # ¿qué servicios escuchan en la red?
+```
+
+</Task>

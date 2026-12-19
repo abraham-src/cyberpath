@@ -1,0 +1,161 @@
+---
+title: Docker esencial
+code: CP-LAB-103
+module: 02-laboratorio
+order: 3
+summary: Imágenes, contenedores, volúmenes, redes y Docker Compose, con las reglas de seguridad que usan todos los laboratorios de CyberPath.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Explicar la diferencia entre imagen y contenedor
+  - Gestionar contenedores con los comandos básicos
+  - Levantar entornos de varios servicios con Docker Compose
+  - Aplicar las reglas de seguridad para laboratorios vulnerables
+prerequisites:
+  - 02-laboratorio/101-virtualizacion
+tags: [docker, contenedores, compose, laboratorio]
+lab:
+  id: docker
+  kind: maquina-real
+  description: Se practica en tu equipo con Docker Desktop (Windows o macOS) o Docker Engine (Linux, incluido Kali).
+tasks:
+  - id: t1
+    title: Imágenes y contenedores
+    questions:
+      - id: q1
+        prompt: ¿Qué comando lista los contenedores en ejecución?
+        answerHash: ed9ce6f19bbb6ba34991e77f250f0929850e82bcda49b2ea842d2b8152915182
+        format: '****** **'
+        points: 5
+      - id: q2
+        prompt: ¿Qué opción de «docker ps» muestra también los contenedores detenidos?
+        answerHash: 846dd5286f8ceba89b59e502210881cdc487a2bf8fffa2645ee83715fa0f505f
+        format: '**'
+        points: 5
+      - id: q3
+        prompt: ¿Cómo se llama el archivo de texto con las instrucciones para construir una imagen?
+        answerHash: 088d87100b34f1a764636e694a80b7400f04b1adc24d6d9cfd0ea287f4b205e7
+        format: '**********'
+        points: 5
+  - id: t2
+    title: Volúmenes, puertos y redes
+    questions:
+      - id: q1
+        prompt: 'Con «-p 127.0.0.1:8080:80», ¿en qué puerto de tu equipo queda accesible el servicio?'
+        answerHash: 641c1c27d192ba8c4718fef744887274e19947ee096db10e51a1aee4f51ac44c
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué opción de Compose, a nivel de red, impide que los contenedores salgan a internet? (internal…)
+        answerHash: 5dab4d0ff333bc357d4363b8a4fdd7fe54124f76457b016663bf11ac0b2169e6
+        format: '**************'
+        points: 10
+  - id: t3
+    title: Seguridad de contenedores
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de docker run da al contenedor casi todos los privilegios del anfitrión y nunca debes usar con laboratorios vulnerables?
+        answerHash: 8496371bdb7206aa041c9f75f96546ba6761a391f33561bed230ed966be46f03
+        format: '--**********'
+        points: 10
+---
+
+<Task id="t1">
+
+**Docker** empaqueta una aplicación con todo lo que necesita (bibliotecas, configuración, sistema base) para que se
+ejecute igual en cualquier equipo.
+
+| Concepto       | Qué es                                                       | Analogía              |
+| -------------- | ------------------------------------------------------------ | --------------------- |
+| **Imagen**     | Plantilla de solo lectura con el sistema y la aplicación      | La receta             |
+| **Contenedor** | Una instancia en ejecución de una imagen                      | El plato servido      |
+| **Dockerfile** | Instrucciones para construir una imagen                      | Escribir la receta    |
+| **Registro**   | Almacén de imágenes (Docker Hub, GitHub Container Registry)   | El recetario público  |
+
+A diferencia de una VM, un contenedor **comparte el kernel del anfitrión**: arranca en segundos y ocupa poco, pero
+aísla menos.
+
+### Comandos básicos
+
+```bash
+docker run --rm -it debian:bookworm bash   # crea un contenedor y abre una shell; se borra al salir
+docker ps                                  # contenedores en ejecución
+docker ps -a                               # todos, incluidos los detenidos
+docker images                              # imágenes descargadas
+docker logs <contenedor>                   # salida del contenedor
+docker exec -it <contenedor> bash          # abre una shell dentro de un contenedor en marcha
+docker stop <contenedor>                   # lo detiene
+docker system prune                        # limpia lo que no se usa
+```
+
+Un Dockerfile mínimo:
+
+```dockerfile
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends curl
+USER nobody
+CMD ["bash"]
+```
+
+</Task>
+
+<Task id="t2">
+
+- **Volúmenes**: guardan datos fuera del contenedor para que no se pierdan al borrarlo (`-v datos:/var/lib/mysql`).
+- **Puertos**: `-p 127.0.0.1:8080:80` publica el puerto 80 del contenedor en el **8080** de tu equipo, pero solo en
+  la interfaz local. Sin la IP (`-p 8080:80`) quedaría accesible desde toda tu red.
+- **Redes**: los contenedores de una misma red se encuentran por su nombre de servicio.
+
+### Docker Compose
+
+Compose describe un entorno de varios servicios en un archivo `compose.yml`:
+
+```yaml
+services:
+  web:
+    image: nginx:alpine
+    ports: ['127.0.0.1:8080:80']
+    networks: [lab]
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: solo-para-el-laboratorio
+    networks: [lab]
+networks:
+  lab:
+    internal: true
+```
+
+```bash
+docker compose up -d        # levanta el entorno en segundo plano
+docker compose ps           # estado de los servicios
+docker compose down -v      # lo destruye, incluidos los volúmenes
+```
+
+`internal: true` crea una red **sin salida a internet**: los servicios se ven entre sí, pero no pueden descargar
+nada ni conectarse al exterior.
+
+</Task>
+
+<Task id="t3">
+
+Los laboratorios de seguridad ejecutan software **vulnerable a propósito**. Estas son las reglas que aplica CyberPath
+y que debes seguir con cualquier laboratorio:
+
+| Regla                                       | Por qué                                                       |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| Publicar puertos solo en `127.0.0.1`        | Nadie de tu red puede alcanzar el servicio vulnerable          |
+| Nunca `--privileged`                        | Da al contenedor acceso casi total al anfitrión                |
+| `cap_drop: [ALL]` y `no-new-privileges`     | Quita privilegios del kernel innecesarios e impide elevarlos   |
+| Usuario sin privilegios dentro del contenedor | Limita el daño si el servicio se compromete                  |
+| No montar el socket de Docker (`/var/run/docker.sock`) | Quien lo controla, controla tu equipo               |
+| Redes internas cuando sea posible           | El laboratorio no puede atacar ni filtrar nada a internet      |
+| Límites de memoria, CPU y procesos          | Un error no deja sin recursos a tu equipo                      |
+| Destruir el entorno al terminar             | No dejas servicios vulnerables olvidados                       |
+
+<Callout type="danger" title="Imágenes de terceros">
+  Descarga imágenes solo de fuentes oficiales o verificadas. Una imagen maliciosa ejecuta lo que quiera dentro del
+  contenedor, y con una mala configuración, también en tu equipo.
+</Callout>
+
+</Task>

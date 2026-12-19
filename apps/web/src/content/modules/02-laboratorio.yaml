@@ -9,5 +9,5 @@ objectives:
   - 'Conectar el agente de laboratorios de CyberPath'
   - 'Aislar el laboratorio de tu red doméstica'
 estimatedHours: 5
-status: en-desarrollo
+status: disponible
 tags: [laboratorio, docker, kali]
