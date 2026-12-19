@@ -1,0 +1,5 @@
+Encargo: auditoría interna de srv-app-02 desde una cuenta sin privilegios.
+
+Entregable: una lista de hallazgos con la evidencia (la orden y su salida), el riesgo y la
+corrección propuesta. La escalada real está bloqueada en este contenedor (no-new-privileges):
+tu objetivo es detectar y documentar, como haría un auditor o un equipo azul.

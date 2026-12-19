@@ -1,0 +1,5 @@
+  CyberPath Academy · Auditoría de privilegios (srv-app-02)
+  ──────────────────────────────────────────────────────────
+  Eres el usuario sin privilegios "alumno". Tu trabajo: encontrar
+  las configuraciones inseguras y documentarlas. Sin internet.
+  Herramientas: find, getcap, lynis, ps, less.

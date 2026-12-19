@@ -1,0 +1,114 @@
+---
+title: Auditoría de privilegios en vivo
+code: CP-LAB-104
+module: 33-laboratorios-practicos
+order: 4
+summary: Audita un servidor Linux real desde una cuenta sin privilegios y documenta cada configuración que permitiría escalar.
+difficulty: avanzado
+estimatedMinutes: 75
+objectives:
+  - Enumerar un sistema Linux de forma metódica
+  - Detectar SUID, sudo, cron, capacidades y archivos sensibles mal configurados
+  - Usar Lynis como herramienta de auditoría
+  - Redactar los hallazgos con su corrección
+prerequisites:
+  - 15-privesc/102-auditoria-linux
+tags: [laboratorios, privesc, linux, auditoria, lynis]
+lab:
+  id: privesc-linux
+  kind: terminal
+  description: Servidor Debian srv-app-02 con configuraciones inseguras deliberadas; entras como alumno.
+tasks:
+  - id: t1
+    title: Permisos especiales
+    questions:
+      - id: q1
+        prompt: ¿Qué binario con SUID está fuera de las rutas estándar del sistema? (ruta completa)
+        answerHash: 3f4e7f9ca9322e192dcbb6d3db580004b9b168bba90a605cac39afe523a62d82
+        format: '/***/*****/***/****'
+        points: 15
+      - id: q2
+        prompt: ¿Qué binario tiene la capacidad cap_setuid? (ruta completa)
+        answerHash: 76e00e41f1dda175b751eefeecba0f43695dc6261440e0cfe828ef170ec45e2c
+        format: '/***/*****/***/*************'
+        points: 15
+  - id: t2
+    title: Sudo y tareas programadas
+    questions:
+      - id: q1
+        prompt: ¿Qué programa puede ejecutar alumno como root sin contraseña? (ruta completa)
+        answerHash: a076aa232806d1be77b8a2e99710faa42afb6600028862c449dcd3ef818f3e99
+        format: '/***/***/****'
+        points: 15
+      - id: q2
+        prompt: ¿Qué script ejecuta root cada 5 minutos y puede modificar cualquiera? (ruta completa)
+        answerHash: 1a6d009b44259f206a4dc7109126ad12f92a91b79a2291d030457a09e2acf00e
+        format: '/***/*************/***********'
+        points: 15
+  - id: t3
+    title: Archivos sensibles
+    questions:
+      - id: q1
+        prompt: ¿Qué copia de seguridad expone los hashes de las contraseñas? (ruta completa)
+        answerHash: 3f24706a79c82d9b35b10356790129975bd69d51ebab8129117b3773de7c8bf2
+        format: '/***/*******/**********'
+        points: 15
+      - id: q2
+        kind: flag
+        prompt: Las notas del administrador están al lado. ¿Qué bandera contienen?
+        answerHash: a87c3509265190301dcde4226f6c9d916779fcfc902f1b0e3cc38ded85ec2739
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+---
+
+<Task id="t1">
+
+En [la sala de auditoría Linux](/salas/15-privesc/102-auditoria-linux) analizaste salidas ya capturadas. Ahora tienes un
+servidor de verdad. Trabaja con método y guarda cada orden y su salida como evidencia.
+
+```bash
+id; hostname; cat ~/LEEME.txt
+find / -perm -4000 -type f 2>/dev/null
+getcap -r / 2>/dev/null
+```
+
+Compara la lista de SUID con lo que es normal en Debian (`passwd`, `su`, `mount`…). Lo que está en `/usr/local` o en
+carpetas de usuario merece atención. [GTFOBins](https://gtfobins.github.io/) documenta qué binarios permiten escalar
+si tienen SUID, sudo o capacidades: úsalo para valorar el **riesgo** de cada hallazgo.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+ls -la /etc/sudoers.d/
+cat /etc/sudoers.d/*
+ls -la /etc/cron.d/ && cat /etc/cron.d/*
+ls -l /opt/mantenimiento/
+```
+
+Normalmente `sudo -l` te diría qué puedes ejecutar, pero en este contenedor `sudo` no funciona (está protegido con
+_no-new-privileges_). Aquí el error del administrador te ayuda: la regla es legible por todos, y eso también es un
+hallazgo.
+
+</Task>
+
+<Task id="t3">
+
+```bash
+ls -la /var/backups/
+lynis audit system --quick 2>/dev/null | tail -40
+```
+
+[Lynis](https://cisofy.com/lynis/) es un auditor de bastionado de código abierto. Sin privilegios no puede revisarlo
+todo, pero sus sugerencias son un buen punto de partida para el informe.
+
+<Callout type="tip" title="Tu entregable">
+  Para cada hallazgo: evidencia, riesgo (qué permitiría a un atacante), corrección (por ejemplo, `chmod 755` y
+  propietario root para el script de cron, quitar el SUID con `chmod u-s`, `setcap -r`, borrar la copia de `shadow`) y
+  cómo detectarlo en el futuro (auditd, inventario de SUID, revisión de sudoers). Para practicar la explotación real,
+  usa tu máquina con Kali y máquinas de práctica autorizadas.
+</Callout>
+
+</Task>

@@ -87,4 +87,21 @@ describe('catálogo', () => {
     expect([...labs.keys()]).toEqual(['bueno']);
     expect(labs.get('bueno')).toMatchObject({ user: 'alumno', ttlMinutes: 60, shell: ['/bin/bash', '-l'] });
   });
+
+  it('acepta apps web solo en 127.0.0.1 y laboratorios sin terminal', () => {
+    const root = mkdtempSync(join(tmpdir(), 'labs-'));
+    const make = (dir: string, manifest: string) => {
+      mkdirSync(join(root, dir));
+      writeFileSync(join(root, dir, 'lab.yml'), manifest);
+      writeFileSync(join(root, dir, 'compose.yml'), 'services: {}\n');
+    };
+    make('web', 'id: web\ntitle: Web\napps:\n  - label: App\n    url: http://127.0.0.1:3000/\n');
+    make('expuesto', 'id: expuesto\ntitle: X\napps:\n  - label: App\n    url: http://0.0.0.0:3000/\n');
+    make('remoto', 'id: remoto\ntitle: X\napps:\n  - label: App\n    url: https://ejemplo.com/\n');
+
+    const labs = loadCatalog(root);
+    expect([...labs.keys()]).toEqual(['web']);
+    expect(labs.get('web')?.shellService).toBeUndefined();
+    expect(labs.get('web')?.apps).toEqual([{ label: 'App', url: 'http://127.0.0.1:3000/' }]);
+  });
 });

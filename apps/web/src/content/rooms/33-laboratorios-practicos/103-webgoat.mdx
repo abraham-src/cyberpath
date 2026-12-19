@@ -1,0 +1,62 @@
+---
+title: OWASP WebGoat, lecciones guiadas
+code: CP-LAB-103
+module: 33-laboratorios-practicos
+order: 3
+summary: Lecciones interactivas de OWASP que explican cada vulnerabilidad, la ponen a prueba y enseñan a corregirla en Java.
+difficulty: intermedio
+estimatedMinutes: 120
+objectives:
+  - Levantar WebGoat y WebWolf
+  - Completar lecciones guiadas de inyección, autenticación y control de acceso
+  - Estudiar las secciones de mitigación de cada lección
+prerequisites:
+  - 13-hacking-web/101-owasp-top10
+tags: [laboratorios, webgoat, owasp, java]
+lab:
+  id: webgoat
+  kind: web
+  description: WebGoat y WebWolf en un contenedor, publicados solo en 127.0.0.1 (puertos 8080 y 9090).
+tasks:
+  - id: t1
+    title: Primeros pasos
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la aplicación auxiliar que simula el servidor del atacante (correo y archivos)?
+        answerHash: 7a60dfbca3cfd97007e64d1ec0da719dcb4b4aefa41dfa15d373d7813a7993a4
+        format: '*******'
+        points: 10
+      - id: q2
+        prompt: ¿En qué lenguaje está escrito WebGoat?
+        answerHash: 361bbabf58b229400ba64dccb5ad0ea0eeb285e1d66bcd919ea06d3f6a0f34b5
+        format: '****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué organización mantiene WebGoat? (siglas)
+        answerHash: d96c43853690a09222c07308001178b7bea5ad3191fdd8b74c111e17ae305bec
+        format: '*****'
+        points: 10
+---
+
+<Task id="t1">
+
+[WebGoat](https://owasp.org/www-project-webgoat/) es el laboratorio didáctico de OWASP. A diferencia de Juice Shop,
+**te lleva de la mano**: cada lección explica el concepto, te pide un ejercicio concreto y termina con cómo prevenirlo.
+
+Pulsa **Iniciar laboratorio**. WebGoat tarda un poco en arrancar (es una aplicación Java). Luego:
+
+1. Abre WebGoat y **regístrate** con un usuario local inventado; solo existe dentro del contenedor.
+2. Abre WebWolf con el mismo usuario: es el servidor del «atacante», con un buzón de correo y un espacio para subir
+   archivos que usan algunas lecciones.
+3. Sigue el orden recomendado: _General_, _(A3) Injection_, _(A7) Identity & Auth Failure_, _(A1) Broken Access
+   Control_.
+
+Cada lección indica su página de ayuda y sus pistas. Si te atascas, la documentación y las incidencias del
+[repositorio oficial](https://github.com/WebGoat/WebGoat) son el sitio donde buscar.
+
+<Callout type="tip" title="Lee la mitigación">
+  Las páginas finales de cada lección, con el código Java corregido, son lo más valioso para tu carrera: en una
+  auditoría tendrás que explicar al equipo de desarrollo cómo arreglarlo, no solo que existe.
+</Callout>
+
+</Task>

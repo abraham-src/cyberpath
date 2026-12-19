@@ -1,0 +1,7 @@
+id: juice-shop
+title: OWASP Juice Shop
+description: Tienda web moderna (Angular y Node.js) deliberadamente insegura, con más de cien retos que cubren el OWASP Top 10 y un marcador de puntuación.
+apps:
+  - label: Juice Shop
+    url: http://127.0.0.1:3000/
+ttlMinutes: 120

@@ -1,12 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { agent, AgentError, getAgentToken, setAgentToken, type Health } from '../../lib/agent';
+import { agent, AgentError, getAgentToken, setAgentToken, type Health, type LabApp } from '../../lib/agent';
 
 type Phase =
   | { name: 'checking' }
   | { name: 'no-agent' }
   | { name: 'no-docker'; health: Health }
   | { name: 'pairing'; error?: string }
-  | { name: 'ready'; running: boolean; busy?: 'start' | 'stop'; error?: string };
+  | {
+      name: 'ready';
+      running: boolean;
+      terminal?: boolean;
+      apps?: LabApp[];
+      busy?: 'start' | 'stop';
+      error?: string;
+    };
 
 interface Props {
   labId: string;
@@ -31,8 +38,8 @@ export default function LabPanel({ labId, title }: Props) {
     if (!health.docker) return setPhase({ name: 'no-docker', health });
     if (!getAgentToken()) return setPhase({ name: 'pairing' });
     try {
-      const { running } = await agent.status(labId);
-      setPhase({ name: 'ready', running });
+      const { running, terminal, apps } = await agent.status(labId);
+      setPhase({ name: 'ready', running, terminal, apps });
     } catch (e) {
       if (e instanceof AgentError && e.status === 401) {
         setAgentToken(null);
@@ -54,8 +61,8 @@ export default function LabPanel({ labId, title }: Props) {
   async function run(action: 'start' | 'stop') {
     setPhase({ name: 'ready', running: action === 'stop', busy: action });
     try {
-      const { running } = await agent[action](labId);
-      setPhase({ name: 'ready', running });
+      const { running, terminal, apps } = await agent[action](labId);
+      setPhase({ name: 'ready', running, terminal, apps });
     } catch (e) {
       setPhase({ name: 'ready', running: action === 'stop', error: e instanceof Error ? e.message : String(e) });
     }
@@ -145,12 +152,15 @@ export default function LabPanel({ labId, title }: Props) {
               </p>
             )}
             {phase.running && !phase.busy ? (
-              <Terminal labId={labId} />
+              <>
+                {phase.apps && phase.apps.length > 0 && <AppLinks apps={phase.apps} />}
+                {phase.terminal !== false && <Terminal labId={labId} />}
+              </>
             ) : (
               !phase.busy && (
                 <p className="text-slate-400">
-                  Pulsa <strong className="text-slate-200">Iniciar laboratorio</strong> para levantar el contenedor en
-                  tu equipo y abrir la terminal aquí.
+                  Pulsa <strong className="text-slate-200">Iniciar laboratorio</strong> para levantar los contenedores
+                  en tu equipo. Las aplicaciones solo serán accesibles desde tu propio equipo (127.0.0.1).
                 </p>
               )
             )}
@@ -158,6 +168,30 @@ export default function LabPanel({ labId, title }: Props) {
         )}
       </div>
     </section>
+  );
+}
+
+function AppLinks({ apps }: { apps: LabApp[] }) {
+  return (
+    <div className="mb-4 space-y-2">
+      <p className="text-slate-300">Aplicaciones del laboratorio (solo en tu equipo):</p>
+      <div className="flex flex-wrap gap-2">
+        {apps.map((app) => (
+          <a
+            key={app.url}
+            href={app.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${btn} bg-accent-500 text-white hover:bg-accent-600`}
+          >
+            Abrir {app.label} ↗
+          </a>
+        ))}
+      </div>
+      <p className="text-xs text-slate-400">
+        Si la página no carga aún, espera unos segundos: algunas aplicaciones tardan en arrancar la primera vez.
+      </p>
+    </div>
   );
 }
 

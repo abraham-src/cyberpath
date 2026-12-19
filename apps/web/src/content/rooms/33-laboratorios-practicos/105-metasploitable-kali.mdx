@@ -1,0 +1,94 @@
+---
+title: 'Metasploitable 2 y tu máquina con Kali'
+code: CP-LAB-105
+module: 33-laboratorios-practicos
+order: 5
+summary: Monta en VirtualBox un laboratorio aislado con Metasploitable 2 para practicar con tu máquina Kali, sin poner en riesgo tu red.
+difficulty: avanzado
+estimatedMinutes: 90
+objectives:
+  - Crear una red aislada en VirtualBox
+  - Instalar Metasploitable 2 de forma segura
+  - Planificar la práctica con reglas de enfrentamiento propias
+  - Documentar la práctica como un pentest real
+prerequisites:
+  - 10-metodologia-pentest/103-alcance-reglas
+  - 12-escaneo-enumeracion/101-descubrimiento-puertos
+tags: [laboratorios, metasploitable, kali, virtualbox]
+lab:
+  id: metasploitable-2
+  kind: maquina-real
+  description: Práctica en tu propio equipo con Kali y VirtualBox, en una red aislada.
+tasks:
+  - id: t1
+    title: Red aislada
+    questions:
+      - id: q1
+        prompt: ¿Qué modo de red de VirtualBox conecta las máquinas virtuales entre sí y con el anfitrión, pero no con tu red ni con Internet? (en inglés)
+        answerHash: e759056cd758d7f568eade1c9ee09b8b0b6ed93e2b5d085317e3704fd08105c4
+        format: '****-****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué modo de red nunca debes usar con Metasploitable, porque la expondría a toda tu red? (en inglés)
+        answerHash: 5eda79819d2f99a0709aa241721cd80ba594ff4cb31d9ed4e2a190774d3fcf27
+        format: '*******'
+        points: 10
+  - id: t2
+    title: La máquina objetivo
+    questions:
+      - id: q1
+        prompt: ¿Qué empresa publica Metasploitable?
+        answerHash: 5e9b10167a4d6e1068b741c017c58166b671d271b2d10ddf449db0fa02493451
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el curso gratuito de OffSec sobre Metasploit? («Metasploit …»)
+        answerHash: 0326a8f0c8cdd50e840112f22e47ad2c8b6142a0d0d834ffef983f71c21e69ec
+        format: '*********'
+        points: 10
+---
+
+<Task id="t1">
+
+**Metasploitable 2** es una máquina virtual Linux con decenas de servicios vulnerables a propósito. Es el campo de
+prácticas clásico para un equipo con Kali. Precisamente por eso **nunca** debe estar accesible desde tu red.
+
+### Prepara la red
+
+En VirtualBox (o en el hipervisor que uses en la máquina con Kali):
+
+1. Crea una red **Host-only** (Archivo › Herramientas › Administrador de red) sin servidor DHCP hacia el exterior.
+2. Configura Kali con un adaptador en esa red. Si necesitas Internet para actualizar Kali, añade un **segundo**
+   adaptador NAT y desconéctalo durante la práctica.
+3. Configura Metasploitable **solo** con el adaptador host-only. Nunca en modo puente (_Bridged_).
+
+Consulta el [manual de VirtualBox](https://www.virtualbox.org/manual/) sobre los modos de red.
+
+</Task>
+
+<Task id="t2">
+
+### Instala Metasploitable 2
+
+La descarga oficial y las instrucciones están en la
+[documentación de Rapid7](https://docs.rapid7.com/metasploit/metasploitable-2/). Importa el disco, haz una
+**instantánea** limpia antes de empezar y vuelve a ella al terminar.
+
+### Practica como en un encargo real
+
+1. Escribe tus propias **reglas de enfrentamiento**: objetivo (solo la IP de Metasploitable), horario, qué está
+   fuera de alcance (todo lo demás).
+2. Sigue la metodología del curso: descubrimiento, enumeración de servicios, búsqueda de vulnerabilidades,
+   validación y **informe**.
+3. Para el uso de las herramientas, apóyate en la documentación oficial: la
+   [guía de explotabilidad de Metasploitable 2](https://docs.rapid7.com/metasploit/metasploitable-2-exploitability-guide/)
+   de Rapid7 y el curso gratuito [Metasploit Unleashed](https://www.offsec.com/metasploit-unleashed/) de OffSec.
+4. Para cada servicio vulnerable, redacta el hallazgo con su corrección (actualizar, deshabilitar, filtrar), como en
+   [la sala de informes](/salas/32-carrera/101-informes).
+
+<Callout type="warning" title="Lo que aprendes aquí solo se usa con permiso">
+  Las mismas técnicas contra un sistema ajeno, sin autorización escrita, son un delito. Tu laboratorio aislado es el
+  único sitio donde puedes practicarlas libremente.
+</Callout>
+
+</Task>

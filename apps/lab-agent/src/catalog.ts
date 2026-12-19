@@ -9,8 +9,23 @@ export const labSchema = z.strictObject({
   id: z.string().refine(isValidLabId, 'id inválido'),
   title: z.string(),
   description: z.string().optional(),
-  /** Servicio de docker compose al que se conecta la terminal. */
-  shellService: z.string().regex(/^[a-z0-9-]+$/),
+  /** Servicio de docker compose al que se conecta la terminal. Sin él, el laboratorio solo ofrece apps web. */
+  shellService: z
+    .string()
+    .regex(/^[a-z0-9-]+$/)
+    .optional(),
+  /** Aplicaciones web del laboratorio, publicadas solo en la interfaz local. */
+  apps: z
+    .array(
+      z.strictObject({
+        label: z.string().min(1).max(60),
+        url: z
+          .string()
+          .regex(/^http:\/\/127\.0\.0\.1:\d{2,5}\/[\w\-./?=&#%]*$/, 'la URL debe ser http://127.0.0.1:PUERTO/'),
+      }),
+    )
+    .max(4)
+    .default([]),
   shell: z.array(z.string()).min(1).default(['/bin/bash', '-l']),
   user: z.string().default('alumno'),
   /** Minutos de inactividad tras los que el laboratorio se apaga solo. */

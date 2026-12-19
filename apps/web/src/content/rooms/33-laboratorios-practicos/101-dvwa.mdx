@@ -1,0 +1,93 @@
+---
+title: DVWA, del código vulnerable al seguro
+code: CP-LAB-101
+module: 33-laboratorios-practicos
+order: 1
+summary: Usa DVWA para comparar el mismo módulo en cuatro niveles de seguridad y aprender qué hace segura a la versión «impossible».
+difficulty: intermedio
+estimatedMinutes: 90
+objectives:
+  - Levantar DVWA de forma segura en tu equipo
+  - Comparar el código de cada nivel de seguridad
+  - Identificar los controles que evitan cada vulnerabilidad
+prerequisites:
+  - 13-hacking-web/102-inyeccion
+tags: [laboratorios, dvwa, sqli, codigo-seguro]
+lab:
+  id: dvwa
+  kind: web
+  description: DVWA y su base de datos en contenedores, publicados solo en http://127.0.0.1:4280.
+tasks:
+  - id: t1
+    title: Puesta en marcha
+    questions:
+      - id: q1
+        prompt: ¿Qué página de DVWA crea o reinicia la base de datos?
+        answerHash: f194b8b2ddbe50ffbea664b111b18fe2b81edc30a5c203b2a5ad9b0c7a769b61
+        format: '*****.***'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos niveles de seguridad ofrece DVWA?
+        answerHash: 716ef6b02e5f3790a008469f5a765dbe65bb4b9af9ed521d65630461e6ebc8ab
+        format: '*'
+        points: 10
+  - id: t2
+    title: Lee el código seguro
+    questions:
+      - id: q1
+        prompt: En el módulo SQL Injection, nivel impossible, ¿qué función PHP comprueba que el identificador sea un número?
+        answerHash: d8beed4d6d2c7217b01708180c5a9462903f63b342b8d3a06d34bd0f5fc78355
+        format: '**_*******'
+        points: 15
+      - id: q2
+        prompt: ¿Qué método del objeto de base de datos se usa para preparar la consulta?
+        answerHash: 9afb23085c7fff7745ff09c66ba04aeb147aa3675bbbe7d7047cd6fedcb6f189
+        format: '*******'
+        points: 15
+      - id: q3
+        prompt: ¿Qué otra protección comprueba el nivel impossible antes de nada? (siglas de la vulnerabilidad que evita)
+        answerHash: 8f7da5d763c794e052e8f0eaab056293002d628e2f5c19c2344f4b3bb31b7f90
+        format: '****'
+        points: 15
+---
+
+<Task id="t1">
+
+[DVWA](https://github.com/digininja/DVWA) (_Damn Vulnerable Web Application_) es una aplicación PHP con las
+vulnerabilidades web clásicas: inyección SQL, XSS, CSRF, inclusión de archivos, subida de archivos, fuerza bruta…
+Su gran valor didáctico es que cada módulo existe en cuatro niveles de seguridad: **low**, **medium**, **high** e
+**impossible**, y el botón **View Source** muestra el código de cada uno.
+
+Pulsa **Iniciar laboratorio** y abre DVWA. La primera vez:
+
+1. Entra en `setup.php` y pulsa **Create / Reset Database**.
+2. Inicia sesión con las credenciales por defecto que indica el
+   [README oficial](https://github.com/digininja/DVWA#readme).
+3. En **DVWA Security** elige el nivel con el que vas a trabajar.
+
+<Callout type="warning" title="Solo en tu equipo">
+  DVWA es vulnerable a propósito, incluida la ejecución de comandos. El laboratorio se publica únicamente en
+  `127.0.0.1`: no cambies esa dirección, no lo expongas a tu red y destrúyelo al terminar.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Abre el módulo **SQL Injection** y pulsa **View Source**. Compara los niveles: en **low** la entrada se concatena
+directamente en la consulta; en **medium** y **high** se intentan filtros y trucos de interfaz que no bastan; en
+**impossible** se aplican los controles correctos.
+
+Para practicar la explotación en los niveles bajos, sigue la documentación oficial de DVWA y lo aprendido en
+[la sala de inyección](/salas/13-hacking-web/102-inyeccion). Lo que este curso te pide entregar es el **análisis
+defensivo**: para cada módulo, qué línea del código es vulnerable y qué control la corrige en el nivel impossible.
+
+| Módulo            | Control que deberías encontrar en «impossible»                 |
+| ----------------- | -------------------------------------------------------------- |
+| SQL Injection     | Validación del tipo, consultas preparadas y token anti-CSRF.   |
+| XSS (Reflected)   | Codificación de la salida con `htmlspecialchars`.              |
+| Command Injection | Validar que la entrada sea exactamente una IP antes de usarla. |
+| Brute Force       | Bloqueo temporal tras varios intentos fallidos.                |
+| File Upload       | Comprobar el tipo real del archivo y volver a generarlo.       |
+
+</Task>
