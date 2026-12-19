@@ -8,5 +8,5 @@ objectives:
   - 'Explotar y mitigar las vulnerabilidades del OWASP Top 10'
   - 'Auditar APIs REST y GraphQL'
 estimatedHours: 30
-status: planificado
+status: disponible
 tags: [web, owasp, burp]

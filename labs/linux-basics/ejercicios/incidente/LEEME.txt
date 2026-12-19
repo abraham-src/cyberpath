@@ -1,0 +1,17 @@
+TRIAJE DEL INCIDENTE INC-2026-118 · servidor srv-web01 (Comercial Norte)
+=========================================================================
+El 14/11/2026 el SOC recibió una alerta: srv-web01 mantiene una conexión
+saliente persistente con una IP desconocida. El equipo de respuesta recogió
+estas instantáneas del sistema EN VIVO antes de aislarlo de la red.
+
+Archivos en srv-web01/ (copias de solo lectura, nada se ejecuta):
+  ps.txt                    salida de "ps auxf"
+  ss.txt                    salida de "ss -tnp"
+  passwd.txt                copia de /etc/passwd
+  crontab-www-data.txt      tareas programadas del usuario www-data
+  dbus-update.service       unidad de systemd encontrada en /etc/systemd/system/
+  root-authorized_keys.txt  copia de /root/.ssh/authorized_keys
+  historial-www-data.txt    historial de comandos recuperado del usuario www-data
+  nginx-error.log           extracto del registro de errores de la web
+
+Las IP 203.0.113.0/24 y los dominios .example son de documentación.

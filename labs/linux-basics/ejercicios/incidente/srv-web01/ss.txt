@@ -1,0 +1,6 @@
+State  Recv-Q Send-Q   Local Address:Port      Peer Address:Port  Process
+ESTAB  0      0        10.10.0.10:22           10.10.5.20:51544   users:(("sshd",pid=9488,fd=4))
+ESTAB  0      0        10.10.0.10:443          10.20.1.77:60122   users:(("nginx",pid=734,fd=12))
+ESTAB  0      0        10.10.0.10:443          10.20.3.14:49880   users:(("nginx",pid=735,fd=9))
+ESTAB  0      36       10.10.0.10:41822        203.0.113.50:8443  users:(("kworkerd",pid=9131,fd=7))
+ESTAB  0      0        10.10.0.10:9000         127.0.0.1:38812    users:(("php-fpm",pid=802,fd=10))

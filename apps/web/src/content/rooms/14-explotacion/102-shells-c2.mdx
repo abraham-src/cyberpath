@@ -1,0 +1,83 @@
+---
+title: Shells remotas y mando y control
+code: CP-EXP-102
+module: 14-explotacion
+order: 2
+summary: Cómo mantiene un atacante el control de un equipo comprometido y qué huellas deja ese canal en la red.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Distinguir shell directa e inversa
+  - Entender qué es una infraestructura de mando y control
+  - Reconocer el beaconing y otras señales de C2 en la red
+prerequisites:
+  - 14-explotacion/101-vulnerabilidad-exploit
+tags: [explotacion, c2, reverse-shell, deteccion]
+tasks:
+  - id: t1
+    title: Tipos de shell
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de shell inicia la conexión desde el equipo comprometido hacia el atacante? (en inglés)
+        answerHash: 0dde50bf85a7aacd006d01685b0f88d9d1dc1fe57cd0db9d97e236ee1ec4cfdb
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué control de red frena las shells inversas al bloquear conexiones salientes no necesarias? (filtrado de…)
+        answerHash: 391e63a0b0744a2a7ddd57c5fd0c1522ccabc5f019d5295535816c2b1914e5ef
+        format: '******'
+        points: 10
+  - id: t2
+    title: Mando y control
+    questions:
+      - id: q1
+        prompt: ¿Qué identificador tiene la táctica «Command and Control» en MITRE ATT&CK?
+        answerHash: b0359f08c2a15a5a0fcec418fa816163f34307fc2c10321717ccba696a9cdaba
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el patrón de conexiones periódicas y regulares de un implante a su servidor? (en inglés)
+        answerHash: 220bda18d3f53895c1553a8ce2555cdb0d6fbe91d1e462338431da16d72d5c4f
+        format: '*********'
+        points: 10
+---
+
+<Task id="t1">
+
+Tras explotar un fallo, el atacante quiere una **shell**: una línea de comandos en el equipo comprometido.
+
+| Tipo                          | Quién se conecta a quién                                 | Problema para el atacante                     |
+| ----------------------------- | -------------------------------------------------------- | --------------------------------------------- |
+| **Directa** (_bind shell_)    | El atacante se conecta a un puerto abierto en la víctima | Los cortafuegos bloquean conexiones entrantes |
+| **Inversa** (_reverse shell_) | La víctima se conecta hacia el atacante                  | Funciona si la red deja salir conexiones      |
+
+Por eso casi todos los ataques usan conexiones **salientes**, a menudo por los puertos 443 u 80 para confundirse con la
+navegación normal.
+
+<Callout type="tip" title="Defensa: controlar la salida">
+  Un servidor web no necesita iniciar conexiones a cualquier IP de Internet. El **filtrado de salida** (_egress
+  filtering_) con lista blanca de destinos, o un proxy obligatorio, rompe la mayoría de shells inversas y canales de
+  exfiltración.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+En operaciones reales, la shell se sustituye por un **implante** que habla con una infraestructura de **mando y control**
+(C2): el atacante da órdenes a muchos equipos comprometidos desde un servidor central. Es la táctica
+[TA0011 Command and Control](https://attack.mitre.org/tactics/TA0011/) de MITRE ATT&CK.
+
+Señales de C2 en la red:
+
+- **Beaconing**: conexiones a intervalos casi exactos (cada 60 s, cada 10 min), aunque se añada algo de aleatoriedad.
+- Conexiones largas o persistentes de procesos que no deberían conectarse a Internet.
+- Dominios recién registrados, con nombres aleatorios o certificados autofirmados.
+- DNS con subdominios largos y extraños (túneles DNS).
+- Volumen de salida anómalo en horas no laborales.
+
+Herramientas defensivas para cazarlo: [Zeek](https://docs.zeek.org/) para registrar conexiones y
+[RITA](https://github.com/activecm/rita) para detectar beaconing en esos registros. En la siguiente sala verás un canal
+de C2 real en la triaje de un servidor comprometido.
+
+</Task>

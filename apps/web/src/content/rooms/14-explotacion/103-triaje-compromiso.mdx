@@ -1,0 +1,108 @@
+---
+title: 'Triaje de un compromiso: acceso inicial y C2'
+code: CP-EXP-103
+module: 14-explotacion
+order: 3
+summary: Reconstruye cómo entró un atacante en un servidor web y cómo lo controla, a partir de las instantáneas que recogió el equipo de respuesta.
+difficulty: avanzado
+estimatedMinutes: 60
+objectives:
+  - Reconstruir el acceso inicial a partir de registros
+  - Identificar un proceso malicioso y su conexión de C2
+  - Interpretar el historial de comandos de reconocimiento de un atacante
+prerequisites:
+  - 14-explotacion/102-shells-c2
+  - 03-linux/105-procesos-servicios
+tags: [post-explotacion, triaje, respuesta-incidentes, linux]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las instantáneas del incidente en ~/incidente.
+tasks:
+  - id: t1
+    title: Acceso inicial
+    questions:
+      - id: q1
+        prompt: ¿Qué página PHP aceptó la subida del archivo malicioso?
+        answerHash: 1feb702fc9a43ec5fdeea1d2899ad2ed5adba996b492dd27d7afff0af0d52518
+        format: '*****.***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué nombre tenía el archivo subido?
+        answerHash: 4503cf7efdbf8461b72d49417b96defab21ffdd393f8441e5279397e7e3ab1d0
+        format: '***********.***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué número de CWE corresponde a la subida de archivos sin restricciones?
+        answerHash: dbc7860db0ccf1bcaf9da3653f974dc6c899df3fe14d0959ca88a398c611bcd8
+        format: '***'
+        points: 5
+  - id: t2
+    title: El implante
+    questions:
+      - id: q1
+        prompt: ¿Qué ruta completa tiene el binario malicioso?
+        answerHash: 8a92458a3d2ca4e8a1a58a5839b6b2440610dd38ee98e1926bd263c7a521548a
+        format: '/***/.*****/********'
+        caseSensitive: true
+        points: 10
+      - id: q2
+        prompt: ¿Con qué IP y puerto mantiene la conexión de C2? (IP:puerto)
+        answerHash: bb3e78693b29af8928c973a59f91a52c62e11ff84693086418f291dc84155504
+        format: '***.*.***.**:****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué comando usó el atacante al final para intentar borrar su rastro?
+        answerHash: 3c50575be9a8477b0cc99f953bc92c7a90648cbac3d1280f146679604c032056
+        format: '******* **'
+        points: 10
+---
+
+<Task id="t1">
+
+El SOC de Comercial Norte detectó una conexión saliente extraña desde **srv-web01**. Antes de aislarlo, el equipo de
+respuesta recogió instantáneas del sistema en vivo: procesos, conexiones, cuentas, tareas y registros.
+
+```bash
+cd ~/incidente
+cat LEEME.txt
+ls srv-web01
+```
+
+Empieza por el registro de errores de la web y busca la IP que aparece en la alerta:
+
+```bash
+cat srv-web01/nginx-error.log
+```
+
+La subida de archivos sin restricciones ([CWE-434](https://cwe.mitre.org/data/definitions/434.html)) es una de las vías
+de entrada más directas: si el servidor guarda un `.php` en una carpeta donde lo ejecuta, el atacante tiene ejecución de
+código. Corrección: lista blanca de extensiones **y** tipos de contenido, renombrar los archivos, guardarlos fuera de la
+raíz web y desactivar la ejecución de scripts en la carpeta de subidas.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat srv-web01/ps.txt
+cat srv-web01/ss.txt
+cat srv-web01/historial-www-data.txt
+```
+
+Cosas que deben llamarte la atención:
+
+- Un ejecutable en `/tmp`, en una carpeta **oculta** (empieza por punto).
+- Un nombre que imita a un hilo del kernel (`kworker`). Los hilos reales del kernel aparecen **entre corchetes** y no
+  tienen ruta de archivo.
+- Una conexión **saliente** establecida de ese proceso hacia una IP externa.
+- En el historial, reconocimiento típico: `id`, `uname -a`, `sudo -l`, búsqueda de binarios SUID (lo verás en el
+  módulo de escalada de privilegios) y descarga del implante.
+
+<Callout type="warning" title="Orden de volatilidad">
+  En un incidente real, lo más volátil se recoge primero: memoria, conexiones y procesos, antes de apagar o aislar el
+  equipo. Si se apaga sin recoger, esa evidencia desaparece. Lo verás a fondo en los módulos de respuesta a incidentes y
+  forense.
+</Callout>
+
+</Task>

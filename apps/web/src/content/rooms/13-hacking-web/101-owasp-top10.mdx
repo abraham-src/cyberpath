@@ -1,0 +1,91 @@
+---
+title: OWASP Top 10 y cómo se audita una web
+code: CP-WAP-101
+module: 13-hacking-web
+order: 1
+summary: Las categorías de riesgo más importantes de las aplicaciones web, la metodología de pruebas y dónde practicar legalmente.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Conocer las categorías del OWASP Top 10
+  - Entender el papel de un proxy de interceptación en una auditoría
+  - Saber dónde practicar hacking web de forma legal
+prerequisites:
+  - 09-web-fundamentos/105-seguridad-navegador
+  - 10-metodologia-pentest/104-estandares-cvss
+tags: [web, owasp, top10, metodologia]
+tasks:
+  - id: t1
+    title: OWASP Top 10
+    questions:
+      - id: q1
+        prompt: ¿Qué categoría ocupa el primer puesto del OWASP Top 10 desde 2021? (en inglés)
+        answerHash: d676e85797a610bc65e7adf7887d9ffc40cfd37b2852990a4754f86fffb2bfe6
+        format: '****** ****** *******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué identificador de CWE corresponde a la inyección SQL? (solo el número)
+        answerHash: aead55d173cd416c79256fc79300dd609fdd854d4b863033f3c2d895629c38fd
+        format: '**'
+        points: 5
+  - id: t2
+    title: Herramientas y práctica
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de herramienta se coloca entre el navegador y el servidor para ver y modificar cada petición?
+        answerHash: cfde3009bdb017c3ac743f81b1ebd49ba4d3be114b8380b89142b5483650c902
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama la plataforma gratuita de PortSwigger con laboratorios legales de seguridad web? (en inglés)
+        answerHash: dfa87983b0731f3c26ca7f5c3a3eb7d958f8495ffb328ab1b6b4004c9f3b552f
+        format: '*** ******** *******'
+        points: 10
+---
+
+<Task id="t1">
+
+El [OWASP Top 10](https://owasp.org/Top10/) es el documento de concienciación más conocido de la seguridad web: las diez
+categorías de riesgo más importantes, basadas en datos de miles de aplicaciones. La edición 2025 mantiene en primer
+lugar el **control de acceso roto**, que ya encabezaba la de 2021.
+
+| Categoría (2025)                          | En una frase                                                       |
+| ----------------------------------------- | ------------------------------------------------------------------ |
+| A01 Broken Access Control                 | El usuario accede a datos o funciones que no le corresponden       |
+| A02 Security Misconfiguration             | Configuraciones por defecto, errores detallados, servicios de más  |
+| A03 Software Supply Chain Failures        | Dependencias y procesos de compilación comprometidos o vulnerables |
+| A04 Cryptographic Failures                | Datos sensibles sin cifrar o con algoritmos débiles                |
+| A05 Injection                             | Datos del usuario interpretados como código (SQL, comandos, XSS)   |
+| A06 Insecure Design                       | Fallos de diseño que ninguna implementación perfecta arregla       |
+| A07 Authentication Failures               | Contraseñas débiles, sin MFA, sesiones mal gestionadas             |
+| A08 Software or Data Integrity Failures   | Actualizaciones o datos sin verificar su integridad                |
+| A09 Logging & Alerting Failures           | Ataques que nadie registra ni detecta                              |
+| A10 Mishandling of Exceptional Conditions | Errores mal gestionados que dejan el sistema en un estado inseguro |
+
+Cada categoría agrupa varios **CWE**; por ejemplo, la inyección SQL es [CWE-89](https://cwe.mitre.org/data/definitions/89.html).
+
+</Task>
+
+<Task id="t2">
+
+Una auditoría web sigue la guía [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/): recopilar
+información, revisar configuración, autenticación, sesiones, autorización, validación de entradas, lógica de negocio y
+parte cliente.
+
+La herramienta central es un **proxy de interceptación**: se sitúa entre el navegador y el servidor y permite ver,
+repetir y modificar cada petición. Las más usadas son [Burp Suite](https://portswigger.net/burp/documentation)
+(edición Community gratuita) y [OWASP ZAP](https://www.zaproxy.org/docs/). Consulta su documentación oficial para
+aprender a usarlas.
+
+<Callout type="tip" title="Dónde practicar legalmente">
+  - [PortSwigger Web Security Academy](https://portswigger.net/web-security): teoría y cientos de laboratorios gratuitos
+  sobre cada vulnerabilidad, creados para practicar. - [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) y
+  [DVWA](https://github.com/digininja/DVWA): aplicaciones vulnerables a propósito para ejecutar en tu propio equipo o en
+  tu Kali. - Programas de **bug bounty** con reglas publicadas (HackerOne, Bugcrowd, Intigriti), solo dentro de su
+  alcance.
+</Callout>
+
+En este módulo aprenderás cada familia de vulnerabilidades desde los dos lados: cómo aparece en el código y cómo se
+detecta en los registros.
+
+</Task>

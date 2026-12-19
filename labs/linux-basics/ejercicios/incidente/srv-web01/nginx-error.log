@@ -1,0 +1,4 @@
+2026/11/13 02:11:47 [error] 734#734: *88121 FastCGI sent in stderr: "PHP Warning:  Undefined array key "archivo" in /var/www/html/subir.php on line 14" while reading response header from upstream, client: 203.0.113.50, server: srv-web01, request: "POST /subir.php HTTP/1.1"
+2026/11/13 02:12:03 [error] 734#734: *88130 open() "/var/www/html/uploads/info.php" failed (2: No such file or directory), client: 203.0.113.50, server: srv-web01, request: "GET /uploads/info.php HTTP/1.1"
+2026/11/13 02:13:29 [notice] 735#735: *88142 "POST /subir.php" 200 accepted file "foto-perfil.php" (extension not validated), client: 203.0.113.50
+2026/11/13 02:13:41 [error] 735#735: *88147 FastCGI sent in stderr: "PHP Notice: command executed via uploads/foto-perfil.php" while reading response header from upstream, client: 203.0.113.50, server: srv-web01, request: "GET /uploads/foto-perfil.php HTTP/1.1"

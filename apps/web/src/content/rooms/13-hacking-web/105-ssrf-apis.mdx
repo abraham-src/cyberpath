@@ -1,0 +1,123 @@
+---
+title: SSRF, recorrido de rutas y seguridad de APIs
+code: CP-WAP-105
+module: 13-hacking-web
+order: 5
+summary: Cuando el servidor hace peticiones o abre archivos en nombre del usuario, el OWASP API Security Top 10 y las defensas perimetrales.
+difficulty: avanzado
+estimatedMinutes: 60
+objectives:
+  - Explicar SSRF y por qué es crítico en la nube
+  - Reconocer el recorrido de directorios
+  - Conocer el OWASP API Security Top 10
+  - Entender el papel y los límites de un WAF
+prerequisites:
+  - 13-hacking-web/104-acceso-autenticacion
+tags: [web, ssrf, api, waf, path-traversal]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Terminal con el código a revisar en ~/revision y el registro ~/registros/tienda-access.log.
+tasks:
+  - id: t1
+    title: SSRF
+    questions:
+      - id: q1
+        prompt: ¿Qué archivo de ~/revision descarga cualquier URL que le pase el usuario?
+        answerHash: a00e1f1dbc4311c614a35a62105f88a94847a734e0aa842076d926b2a3f61d2f
+        format: '*******.**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué dirección IP del servicio de metadatos de la nube intentó alcanzar el atacante?
+        answerHash: e9c22444a434e42987250f0e4d744e0d3d90a1c94a465296a14d8e907d22060d
+        format: '***.***.***.***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué versión del servicio de metadatos de AWS exige un token de sesión y mitiga el SSRF?
+        answerHash: 965fcf5e6c349b26c117e270784837e6af36fc2588bf2cb21ca94ad8bf9ccd05
+        format: '******'
+        points: 10
+  - id: t2
+    title: Recorrido de directorios
+    questions:
+      - id: q1
+        prompt: ¿Qué IP intentó salir de /static con secuencias ../?
+        answerHash: 7de039c85e373e11408bf725e01ddd39878483c5075928ba439597215074b6a8
+        format: '***.*.***.*'
+        points: 10
+  - id: t3
+    title: APIs y WAF
+    questions:
+      - id: q1
+        prompt: ¿Qué siglas tiene el primer riesgo del OWASP API Security Top 10 2023?
+        answerHash: c383b1369ef14841517e2782b6cf44b6abc771c3e8ba28b1525c32265c76a001
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el conjunto de reglas de OWASP para cortafuegos de aplicaciones web como ModSecurity o Coraza? (en inglés)
+        answerHash: 9b3d5e0ecb44736ec359644ac137e582b856308d6893259d623a901c70a69143
+        format: '**** **** ***'
+        points: 10
+---
+
+<Task id="t1">
+
+**SSRF** (_Server-Side Request Forgery_, CWE-918): la aplicación descarga una URL que indica el usuario (vista previa de
+enlaces, importar una imagen, _webhooks_) y el atacante le pide direcciones **internas** que él no alcanza:
+
+- `http://127.0.0.1/admin`: paneles que solo escuchan en local.
+- Servicios de la red interna.
+- `http://169.254.169.254/`: el **servicio de metadatos** de las nubes, que en configuraciones antiguas entrega
+  **credenciales temporales** del servidor. Así ocurrió la filtración de Capital One en 2019.
+
+```bash
+cat ~/revision/modulo6.py
+grep 'vista-previa' ~/registros/tienda-access.log
+```
+
+Defensas:
+
+- **Lista blanca** de dominios o esquemas permitidos; resolver el nombre y rechazar IPs privadas, de bucle local y de
+  enlace local, también tras redirecciones.
+- Hacer las peticiones desde un servicio aislado sin acceso a la red interna.
+- En AWS, **IMDSv2**, que exige un token obtenido con una petición `PUT` previa.
+
+Guía: [OWASP SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+</Task>
+
+<Task id="t2">
+
+El **recorrido de directorios** (_path traversal_, CWE-22) usa `../` para salir de la carpeta prevista y leer archivos
+del sistema. Aparece con variantes codificadas (`%2e%2e%2f`, `..%2f`, `....//`) para esquivar filtros simples.
+
+```bash
+grep -E '\.\./|\.\.%2f|%2e%2e' ~/registros/tienda-access.log | awk '{print $1}' | sort | uniq -c
+```
+
+Defensa: no construir rutas con datos del usuario; si es inevitable, normalizar la ruta y comprobar que sigue dentro del
+directorio permitido. La tienda del laboratorio lo hace, por eso todas esas peticiones devolvieron `404`.
+
+</Task>
+
+<Task id="t3">
+
+Las APIs tienen su propio [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/).
+Los primeros puestos:
+
+1. **API1 BOLA**: autorización a nivel de objeto rota, el IDOR de la sala anterior.
+2. **API2**: autenticación rota.
+3. **API3**: autorización a nivel de propiedad (devolver o aceptar campos de más, como `rol`).
+4. **API4**: consumo de recursos sin límites (sin límite de peticiones ni de tamaño).
+5. **API5**: autorización a nivel de función (un usuario llama a funciones de administrador).
+
+Un **WAF** (_Web Application Firewall_) filtra peticiones con firmas como las que buscaste con `grep`. El conjunto de
+referencia libre es el [OWASP Core Rule Set](https://coreruleset.org/), para ModSecurity y Coraza.
+
+<Callout type="warning" title="Un WAF no corrige el código">
+  El WAF reduce el ruido y da tiempo mientras se corrige, pero los atacantes buscan codificaciones que no reconoce, y no
+  ve fallos de lógica como el IDOR. La corrección real está en el código y en las pruebas de seguridad del ciclo de
+  desarrollo.
+</Callout>
+
+</Task>

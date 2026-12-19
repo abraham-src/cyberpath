@@ -1,0 +1,118 @@
+---
+title: XSS y CSRF
+code: CP-WAP-103
+module: 13-hacking-web
+order: 3
+summary: Los ataques que usan el navegador de la víctima contra ella misma, cómo nacen en el código y qué capas los detienen.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Distinguir XSS reflejado, almacenado y basado en DOM
+  - Corregir código vulnerable a XSS
+  - Explicar CSRF y sus defensas
+  - Detectar intentos de XSS en registros
+prerequisites:
+  - 13-hacking-web/102-inyeccion
+tags: [web, xss, csrf, csp]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Terminal con el código a revisar en ~/revision y el registro ~/registros/tienda-access.log.
+tasks:
+  - id: t1
+    title: Tipos de XSS
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el XSS cuya carga se guarda en el servidor y afecta a todos los que ven la página?
+        answerHash: e01b447b0f2fd8c3064905a26ae0bd3ab5e5a2c273be177d5e7cc59a3755af64
+        format: '**********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué archivo de ~/revision es vulnerable a XSS?
+        answerHash: 2c784c09b08f78f953f198920abea5674f04ffe0bfb78cc4eea923e44c83d8be
+        format: '*******.**'
+        points: 10
+  - id: t2
+    title: Detección
+    questions:
+      - id: q1
+        prompt: ¿Cuántas peticiones con intentos de XSS aparecen en el registro?
+        answerHash: 9976fdc2491f0c48ecb56f53a8ec18ff6c874f90d65f86fe226b42c360ab9759
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Desde qué IP se hicieron?
+        answerHash: 93f74eec9b1a2456348f20f75bbd986b0f467de6fd761c496c829761b8c4424e
+        format: '***.*.***.**'
+        points: 5
+  - id: t3
+    title: CSRF
+    questions:
+      - id: q1
+        prompt: ¿Qué valor secreto, ligado a la sesión, incluye un formulario para demostrar que lo envió el propio sitio? (token…)
+        answerHash: b45b4f913687026a9f302ccb994f590a799dafa5ee53671bb02797d76957adc5
+        format: '****-****'
+        points: 10
+---
+
+<Task id="t1">
+
+El **XSS** (_Cross-Site Scripting_, CWE-79) es una inyección en el navegador: un dato controlado por el atacante se
+interpreta como HTML o JavaScript en la página de **otra persona**, con su sesión.
+
+| Tipo           | Dónde está la carga                                                            |
+| -------------- | ------------------------------------------------------------------------------ |
+| **Reflejado**  | En la petición (un enlace); el servidor la devuelve en la respuesta            |
+| **Almacenado** | Guardada en el servidor (comentarios, perfiles): afecta a todos los visitantes |
+| **DOM**        | El propio JavaScript del cliente la inserta, sin pasar por el servidor         |
+
+Con XSS se puede actuar en nombre de la víctima, leer lo que ve en pantalla o mostrarle un formulario falso.
+
+```bash
+cat ~/revision/modulo4.js
+```
+
+Defensas, en capas:
+
+1. **Codificar la salida** según el contexto: usar `textContent`, plantillas que escapan por defecto (React, Jinja2,
+   Astro…).
+2. Si hay que permitir HTML, **sanearlo** con una biblioteca probada como [DOMPurify](https://github.com/cure53/DOMPurify).
+3. **CSP** que impida scripts en línea, y cookies `HttpOnly`.
+
+Guía: [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/registros
+grep -iE '%3Cscript|onerror|onload|javascript%3A' tienda-access.log | wc -l
+grep -iE '%3Cscript|onerror|onload|javascript%3A' tienda-access.log | awk '{print $1}' | sort | uniq -c
+```
+
+El atacante recibió `200`, pero eso solo indica que la página de búsqueda respondió. Para saber si la carga se ejecutó
+habría que comprobar si el término de búsqueda se devuelve sin codificar. Así se prioriza: una búsqueda que refleja el
+texto escapado no es vulnerable.
+
+</Task>
+
+<Task id="t3">
+
+**CSRF** (_Cross-Site Request Forgery_, CWE-352): otra web hace que el navegador de la víctima envíe una petición a tu
+aplicación, y el navegador añade automáticamente la cookie de sesión. Si la aplicación solo mira la cookie, ejecuta la
+acción: cambiar el correo, transferir dinero…
+
+Defensas:
+
+- **Token anti-CSRF**: un valor secreto por sesión incluido en cada formulario y comprobado en el servidor; la otra web
+  no puede leerlo.
+- Cookies `SameSite=Lax` o `Strict`.
+- No usar `GET` para acciones que cambian datos.
+- Pedir de nuevo la contraseña en acciones críticas.
+
+Guía: [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+Laboratorios legales: [XSS](https://portswigger.net/web-security/cross-site-scripting) y
+[CSRF](https://portswigger.net/web-security/csrf) en la Web Security Academy.
+
+</Task>
