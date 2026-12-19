@@ -1,0 +1,88 @@
+---
+title: Bastionado de Active Directory
+code: CP-ADS-104
+module: 16-active-directory
+order: 4
+summary: El modelo de niveles, las cuentas de servicio administradas, el grupo Protected Users y las herramientas para medir la seguridad de un dominio.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Aplicar el modelo de niveles de administración
+  - Proteger cuentas privilegiadas y de servicio
+  - Medir la seguridad de un dominio con herramientas de auditoría
+  - Recuperarse de un compromiso de dominio
+prerequisites:
+  - 16-active-directory/103-ataques-deteccion
+tags: [active-directory, hardening, tiering, gmsa]
+tasks:
+  - id: t1
+    title: Cuentas privilegiadas
+    questions:
+      - id: q1
+        prompt: ¿Qué grupo de seguridad impide NTLM, RC4 y la delegación para las cuentas que contiene? (en inglés)
+        answerHash: 5dfbd6dd4acb72a2cf9a2908d0e84acc9dc9c059bd28d0c251ba4f161bdedec7
+        format: '********* *****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué tipo de cuenta de servicio tiene una contraseña larga que el dominio rota automáticamente? (siglas)
+        answerHash: a09115815a1aeb4b87af46fddef07ab5d277082dd0d48d3c86cbfe2844ed9402
+        format: '****'
+        points: 10
+  - id: t2
+    title: Auditoría y recuperación
+    questions:
+      - id: q1
+        prompt: ¿Qué herramienta gratuita audita un dominio y le asigna una puntuación de riesgo?
+        answerHash: 09649d8c5b7615019dba1e41f277c86a660bb5fd21399e7f85eb6dda7caf6e28
+        format: '**********'
+        points: 5
+      - id: q2
+        prompt: Tras un compromiso, ¿cuántas veces hay que cambiar la contraseña de krbtgt para invalidar los tickets falsos?
+        answerHash: 07ad01142ba53d27a69e4d3713aff808c837a8b425520e415c0e200a6fe8bc29
+        format: '*'
+        points: 10
+---
+
+<Task id="t1">
+
+El **modelo de niveles** (_tiering_) separa la administración en capas que no se mezclan:
+
+| Nivel | Contiene                           | Regla                                                  |
+| ----- | ---------------------------------- | ------------------------------------------------------ |
+| 0     | DC, AD, PKI, sistemas de identidad | Sus cuentas solo inician sesión en sistemas de nivel 0 |
+| 1     | Servidores y aplicaciones          | Sus cuentas no tocan estaciones de trabajo             |
+| 2     | Estaciones de trabajo y usuarios   | El soporte técnico administra aquí                     |
+
+Si una cuenta de Domain Admins nunca inicia sesión en un portátil, comprometer el portátil no da sus credenciales.
+Microsoft lo desarrolla en su [modelo de acceso empresarial](https://learn.microsoft.com/es-es/security/privileged-access-workstations/privileged-access-access-model).
+
+Más controles:
+
+- **Protected Users**: grupo que impide NTLM, RC4, la delegación y el almacenamiento de credenciales en caché.
+- **gMSA** (_group Managed Service Accounts_): cuentas de servicio con contraseñas de 120 caracteres rotadas por el
+  dominio, inmunes en la práctica al Kerberoasting.
+- **Windows LAPS** para las cuentas de administrador local.
+- Estaciones de administración dedicadas (PAW) y MFA para las cuentas privilegiadas.
+- Desactivar RC4 y NTLM donde sea posible; firma LDAP y SMB obligatoria.
+
+</Task>
+
+<Task id="t2">
+
+Herramientas de auditoría:
+
+- [PingCastle](https://www.pingcastle.com/): genera un informe con una puntuación de riesgo y recomendaciones.
+- [Purple Knight](https://www.semperis.com/purple-knight/): indicadores de exposición y de compromiso.
+- **BloodHound**: rutas de ataque que hay que cortar.
+
+Recuperación tras un compromiso del dominio:
+
+1. Asumir que **todas** las credenciales están comprometidas.
+2. Cambiar **dos veces** la contraseña de `krbtgt`, con un intervalo de al menos el tiempo de vida de los tickets.
+   El dominio conserva la contraseña anterior y la actual, y solo dos cambios invalidan ambas.
+3. Eliminar cuentas, GPO y permisos añadidos por el atacante.
+4. Restablecer las contraseñas de las cuentas privilegiadas y de servicio.
+5. En compromisos graves, reconstruir el bosque siguiendo la guía de
+   [recuperación de bosques de AD](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-guide).
+
+</Task>

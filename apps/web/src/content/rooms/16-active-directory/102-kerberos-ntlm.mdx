@@ -1,0 +1,121 @@
+---
+title: Kerberos y NTLM
+code: CP-ADS-102
+module: 16-active-directory
+order: 2
+summary: Cómo se autentican los usuarios en un dominio, qué es cada ticket y qué eventos deja cada paso en el controlador de dominio.
+difficulty: avanzado
+estimatedMinutes: 55
+objectives:
+  - Describir el flujo de Kerberos paso a paso
+  - Explicar qué es un SPN y la preautenticación
+  - Conocer los puntos débiles de NTLM
+  - Relacionar cada paso con su evento de seguridad
+prerequisites:
+  - 16-active-directory/101-arquitectura-ad
+tags: [active-directory, kerberos, ntlm, autenticacion]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal con los eventos de seguridad de un controlador de dominio en ~/dominio/eventos-dc.csv.
+tasks:
+  - id: t1
+    title: Kerberos
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el ticket que entrega el servicio de autenticación y sirve para pedir los demás? (siglas)
+        answerHash: 1bfacab5dcd81088ecc989a1b77105446b9e5a4c48a7e395e157783ec714a40a
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el identificador que asocia un servicio con la cuenta que lo ejecuta? (siglas)
+        answerHash: 2d04c28356459d89c60f7ae939fbdd32670359b5d28501f48683d1ce75f91a63
+        format: '***'
+        points: 5
+  - id: t2
+    title: Eventos
+    questions:
+      - id: q1
+        prompt: ¿Qué ID de evento registra la emisión de un ticket de servicio?
+        answerHash: 385ea9b7504ad00acc462999b5cd4b6bafadea0e08b05927a90ebfe06b2056d9
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: En eventos-dc.csv, ¿qué código de cifrado usa el tráfico normal (AES256)?
+        answerHash: 8a7091b21e1fd2e1c5dcc923c14f5a688bb34310fad973f7f2dfc747650a1f86
+        format: '****'
+        points: 10
+      - id: q3
+        prompt: ¿Cuántos usuarios distintos pidieron un TGT el 13 de noviembre?
+        answerHash: 90f4c238bd08435784e099ed511ee48a6fabc91741fde250bfbc4f4f07420065
+        format: '**'
+        points: 10
+  - id: t3
+    title: NTLM
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la técnica de autenticarse con el hash NTLM sin conocer la contraseña? (en inglés)
+        answerHash: 9fe3b98f47874c6f64573ad1af942f88f85ab8490ff8a82bf85e0ded1d5aa9cf
+        format: '****-***-****'
+        points: 10
+---
+
+<Task id="t1">
+
+**Kerberos** autentica mediante **tickets** emitidos por el KDC (_Key Distribution Center_), que vive en cada
+controlador de dominio:
+
+```text
+1. AS-REQ  → El usuario pide un TGT, con la hora cifrada con su clave (preautenticación)
+2. AS-REP  ← El KDC entrega el TGT, cifrado con la clave de krbtgt
+3. TGS-REQ → Con el TGT, pide un ticket para un servicio concreto (por su SPN)
+4. TGS-REP ← El KDC entrega el ticket de servicio, cifrado con la clave de la cuenta del servicio
+5. AP-REQ  → El usuario presenta el ticket al servicio
+```
+
+- **TGT** (_Ticket Granting Ticket_): el «pase» para pedir otros tickets.
+- **SPN** (_Service Principal Name_): identifica un servicio (`MSSQLSvc/srv-bd.cn.local:1433`) y la cuenta que lo
+  ejecuta.
+- **Preautenticación**: obliga a demostrar que se conoce la contraseña **antes** de recibir nada.
+
+Fíjate en el paso 4: el ticket de servicio va cifrado con la clave de la **cuenta de servicio**. En la siguiente sala
+verás por qué eso importa.
+
+Referencia: [Kerberos en Windows](https://learn.microsoft.com/es-es/windows-server/security/kerberos/kerberos-authentication-overview).
+
+</Task>
+
+<Task id="t2">
+
+| Evento   | Significado                                       |
+| -------- | ------------------------------------------------- |
+| **4768** | Se solicitó un TGT (AS)                           |
+| **4769** | Se solicitó un ticket de servicio (TGS)           |
+| **4771** | Falló la preautenticación (contraseña incorrecta) |
+| **4776** | Validación de credenciales NTLM                   |
+
+El campo de **tipo de cifrado** indica el algoritmo: `0x12` es AES256, `0x11` AES128 y `0x17` RC4, un algoritmo antiguo
+que no debería verse en un dominio moderno.
+
+```bash
+cd ~/dominio
+head -5 eventos-dc.csv
+awk -F, '$2 == 4768' eventos-dc.csv | grep '^2026-11-13' | cut -d, -f3 | sort -u
+awk -F, 'NR > 1 {print $6}' eventos-dc.csv | sort | uniq -c
+```
+
+</Task>
+
+<Task id="t3">
+
+**NTLM** es el protocolo anterior, aún presente por compatibilidad. Se basa en desafío y respuesta con el **hash** de la
+contraseña. Debilidades:
+
+- **Pass-the-hash**: quien obtiene el hash puede autenticarse sin conocer la contraseña.
+- **Relay**: una autenticación NTLM capturada se reenvía a otro servidor.
+- Sin autenticación mutua: el cliente no verifica al servidor.
+
+Defensa: auditar y reducir NTLM hasta desactivarlo, exigir firma SMB y LDAP, y proteger los hashes en memoria con
+**Credential Guard**. Guía: [restringir NTLM](https://learn.microsoft.com/es-es/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain).
+
+</Task>

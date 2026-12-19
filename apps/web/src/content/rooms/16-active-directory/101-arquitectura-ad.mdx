@@ -1,0 +1,105 @@
+---
+title: Arquitectura de Active Directory
+code: CP-ADS-101
+module: 16-active-directory
+order: 1
+summary: Dominios, bosques, controladores, unidades organizativas y directivas de grupo, y por qué Active Directory es el objetivo principal en casi todo ataque a una empresa.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Describir los componentes lógicos y físicos de Active Directory
+  - Identificar los servicios y puertos de un controlador de dominio
+  - Entender qué son las rutas de ataque en un dominio
+prerequisites:
+  - 04-windows/105-fundamentos-dominio
+  - 15-privesc/104-deteccion-bastionado
+tags: [active-directory, windows, dominio, ldap]
+tasks:
+  - id: t1
+    title: Componentes
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el archivo de base de datos de Active Directory en cada controlador de dominio?
+        answerHash: 0ff1b663ea1196e4332e6f5bce7ef6fc79d7db4c2d07a7d789d424e2ab922c0d
+        format: '****.***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cuenta especial del dominio firma y cifra todos los TGT de Kerberos?
+        answerHash: d1eb790a4eae96498e9acbf930bcd9355584c277f5a27a79a0e9f1acab1f82b6
+        format: '******'
+        points: 10
+  - id: t2
+    title: Servicios
+    questions:
+      - id: q1
+        prompt: ¿En qué puerto escucha Kerberos?
+        answerHash: 4da63b8073a89d40c414a7a8f23486e3e1a1cfcce7efdd0f22b7d2fdb95ca7d0
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué carpeta compartida de los controladores de dominio distribuye directivas de grupo y scripts?
+        answerHash: 22e6a086764e2b8e1620f79bacf60f6d53e354073371a7b5eac4fea7af61fa0c
+        format: '******'
+        points: 5
+  - id: t3
+    title: Rutas de ataque
+    questions:
+      - id: q1
+        prompt: ¿Qué herramienta de SpecterOps representa como grafo las relaciones del dominio para encontrar rutas hacia Domain Admins?
+        answerHash: ee2d62521b892cc0ddae81e62470cbd1dc840e5f624f5cf2e54ce2dc3baf9c1a
+        format: '**********'
+        points: 10
+---
+
+<Task id="t1">
+
+**Active Directory** (AD) es el servicio de directorio de Microsoft: la base central de **identidades** (usuarios,
+equipos, grupos) y de **políticas** de casi todas las empresas medianas y grandes. Quien controla AD controla todos los
+equipos unidos al dominio.
+
+| Componente                      | Qué es                                                                     |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| **Dominio**                     | Límite administrativo con su propia base de objetos (`cn.local`)           |
+| **Bosque**                      | Conjunto de dominios con confianza mutua; el verdadero límite de seguridad |
+| **Controlador de dominio** (DC) | Servidor que guarda una copia de la base y autentica a los usuarios        |
+| **NTDS.dit**                    | La base de datos de AD en cada DC, con los hashes de todas las contraseñas |
+| **Unidad organizativa** (OU)    | Carpeta para organizar objetos y delegar administración                    |
+| **GPO**                         | Directiva de grupo: configuración aplicada a equipos y usuarios de una OU  |
+| **krbtgt**                      | Cuenta cuya clave firma todos los tickets de Kerberos                      |
+
+Grupos críticos: **Domain Admins**, **Enterprise Admins**, **Administrators** del dominio y otros con privilegios
+indirectos, como Backup Operators o Account Operators.
+
+</Task>
+
+<Task id="t2">
+
+| Puerto    | Servicio                                              |
+| --------- | ----------------------------------------------------- |
+| 53        | DNS (AD depende de él para localizar los DC)          |
+| 88        | Kerberos                                              |
+| 135       | RPC                                                   |
+| 389 / 636 | LDAP / LDAPS                                          |
+| 445       | SMB, incluidas las carpetas **SYSVOL** y **NETLOGON** |
+| 3268      | Catálogo global                                       |
+
+En `SYSVOL` se replican las directivas de grupo y los scripts de inicio de sesión. Cualquier usuario del dominio puede
+leerla, por eso **nunca** debe contener contraseñas. Las antiguas «preferencias de directiva de grupo» guardaban
+contraseñas con una clave que Microsoft publicó.
+
+Documentación oficial: [Active Directory Domain Services](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview).
+
+</Task>
+
+<Task id="t3">
+
+Cualquier usuario del dominio puede leer casi todo el directorio por LDAP: miembros de grupos, sesiones, permisos sobre
+objetos. Encadenando relaciones («este usuario es administrador local de este equipo, donde ha iniciado sesión un
+administrador del dominio…») aparecen **rutas de ataque** hacia Domain Admins.
+
+[BloodHound](https://bloodhound.specterops.io/), de SpecterOps, recoge esa información y la representa como un grafo.
+Los atacantes lo usan para encontrar el camino más corto; los defensores, para **cortar** esas rutas antes. La edición
+Community es gratuita; aprende a usarla con su documentación y practica en un dominio de laboratorio propio, por ejemplo
+con [GOAD](https://github.com/Orange-Cyberdefense/GOAD) en tu equipo con Kali.
+
+</Task>

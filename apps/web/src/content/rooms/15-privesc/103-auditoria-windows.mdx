@@ -1,0 +1,115 @@
+---
+title: Auditoría de privilegios en Windows
+code: CP-PRV-103
+module: 15-privesc
+order: 3
+summary: Privilegios de token, servicios mal configurados, políticas peligrosas y credenciales guardadas en un equipo Windows de contabilidad.
+difficulty: avanzado
+estimatedMinutes: 60
+objectives:
+  - Interpretar los privilegios de una cuenta de servicio
+  - Detectar servicios con rutas sin comillas y permisos débiles
+  - Reconocer políticas y credenciales guardadas peligrosas
+prerequisites:
+  - 15-privesc/102-auditoria-linux
+  - 04-windows/102-powershell
+tags: [privesc, windows, servicios, tokens]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal con las salidas de la auditoría del equipo Windows en ~/auditoria-privilegios/pc-contab-07.
+tasks:
+  - id: t1
+    title: Privilegios de la cuenta
+    questions:
+      - id: q1
+        prompt: ¿Qué privilegio habilitado de svc_web es el más peligroso en una cuenta de servicio?
+        answerHash: 3452e067710429a26e315402241f76b490cba338fcd6e510578523a386228f64
+        format: '**********************'
+        points: 10
+  - id: t2
+    title: Servicios
+    questions:
+      - id: q1
+        prompt: ¿Qué servicio que se ejecuta como LocalSystem tiene una ruta con espacios y sin comillas?
+        answerHash: 55e7a3336bcc4921a9d54e53306b8307553119ac79cd63bf43ca74b8e876c295
+        format: '********************'
+        points: 10
+      - id: q2
+        prompt: ¿Qué grupo tiene permiso de modificación (M) en la carpeta de ese servicio? (sin el prefijo BUILTIN\)
+        answerHash: fc9a4802cf5548869201dec61591615ba8452b775d7f3acc1d8e2d1dfd25961b
+        format: '*****'
+        points: 10
+  - id: t3
+    title: Políticas y credenciales
+    questions:
+      - id: q1
+        prompt: ¿Qué directiva, activada en HKLM y HKCU, hace que cualquier paquete MSI se instale como SYSTEM?
+        answerHash: 80ba2ee608ab0cde79ee5913a533eb9f90a7a0db7ce0705640df09f3c389d8b7
+        format: '*********************'
+        points: 10
+      - id: q2
+        prompt: ¿De qué cuenta de dominio hay una credencial guardada? (sin el prefijo CN\)
+        answerHash: 877630f06239e8fdf8364e9d9845ded1731644833bdadf454c32cb66d52e1ce0
+        format: '**********'
+        points: 10
+---
+
+<Task id="t1">
+
+```bash
+cd ~/auditoria-privilegios/pc-contab-07
+cat whoami-priv.txt
+```
+
+Los **privilegios** de Windows son poderes especiales asignados a cuentas. `SeImpersonatePrivilege` permite a un proceso
+actuar en nombre de otro usuario que se conecta a él. Las cuentas de servicio lo tienen por diseño (IIS, SQL Server),
+pero es el punto de partida de una familia entera de técnicas, las «Potato», que convierten una cuenta de servicio en
+`SYSTEM`.
+
+Defensa: ejecutar servicios con **cuentas de servicio administradas** (gMSA) o virtuales, mantener el sistema
+actualizado, no exponer servicios con cuentas privilegiadas y vigilar procesos hijos inesperados de los servicios web.
+
+Referencia: [privilegios de Windows](https://learn.microsoft.com/es-es/windows/security/threat-protection/security-policy-settings/user-rights-assignment).
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat servicios.txt icacls.txt
+```
+
+**Ruta sin comillas**: si la ruta de un servicio tiene espacios y no va entre comillas, Windows prueba varias
+interpretaciones al arrancar: `C:\Program.exe`, `C:\Program Files\Contable.exe`… Si un usuario puede escribir en alguna
+de esas ubicaciones, su programa se ejecutará como el servicio.
+
+**Permisos de la carpeta**: aquí el problema es aún más directo: `BUILTIN\Users:(M)` significa que cualquier usuario
+puede **modificar** los archivos del servicio, incluido `actualizador.exe`, que se ejecuta como `LocalSystem`.
+
+| Permiso de icacls | Significado                     |
+| ----------------- | ------------------------------- |
+| `F`               | Control total                   |
+| `M`               | Modificar                       |
+| `RX`              | Leer y ejecutar                 |
+| `(OI)(CI)`        | Se hereda a archivos y carpetas |
+
+Corrección: poner la ruta entre comillas en la configuración del servicio y dejar en `Users` solo lectura y ejecución.
+
+</Task>
+
+<Task id="t3">
+
+```bash
+cat registro.txt cmdkey.txt
+```
+
+- **AlwaysInstallElevated** activado en las dos ramas hace que cualquier usuario instale paquetes MSI con privilegios de
+  `SYSTEM`. Es una directiva heredada que nunca debe activarse.
+- **Credenciales guardadas** (`cmdkey`, Administrador de credenciales) de una cuenta de copias de seguridad en un equipo
+  de usuario: quien controle el equipo puede usarlas. Las cuentas privilegiadas no deben iniciar sesión ni guardar
+  credenciales en estaciones de trabajo (modelo de niveles del módulo anterior).
+
+Referencia: [AlwaysInstallElevated](https://learn.microsoft.com/es-es/windows/win32/msi/alwaysinstallelevated).
+
+</Task>

@@ -1,0 +1,10 @@
+PS C:\> Get-CimInstance Win32_Service | Where-Object StartMode -eq 'Auto' | Select-Object Name, StartName, PathName
+
+Name                  StartName                   PathName
+----                  ---------                   --------
+Dhcp                  NT Authority\LocalService   C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p
+EventLog              NT AUTHORITY\LocalService   C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p
+Spooler               LocalSystem                 C:\Windows\System32\spoolsv.exe
+WinDefend             LocalSystem                 "C:\ProgramData\Microsoft\Windows Defender\platform\4.18.24090.11-0\MsMpEng.exe"
+ActualizadorContable  LocalSystem                 C:\Program Files\Contable Pro\Actualizador\actualizador.exe
+ImpresionRemota       LocalSystem                 "C:\Program Files\PrintNow\agent.exe" --service

@@ -1,0 +1,3 @@
+$ cat /etc/exports
+/srv/publico     10.10.0.0/24(ro,root_squash,sync)
+/srv/compartido  10.10.0.0/24(rw,no_root_squash,sync)

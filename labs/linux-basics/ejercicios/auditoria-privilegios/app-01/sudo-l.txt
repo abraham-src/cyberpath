@@ -1,0 +1,7 @@
+$ sudo -l
+Matching Defaults entries for soporte on app-01:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin
+
+User soporte may run the following commands on app-01:
+    (root) NOPASSWD: /usr/bin/systemctl restart nginx
+    (root) NOPASSWD: /usr/bin/vim /etc/nginx/nginx.conf

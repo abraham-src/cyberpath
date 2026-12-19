@@ -1,0 +1,123 @@
+---
+title: Auditoría de privilegios en Linux
+code: CP-PRV-102
+module: 15-privesc
+order: 2
+summary: SUID, sudo, cron, capacidades y NFS. Revisa la auditoría de un servidor real y encuentra cada configuración que permitiría llegar a root.
+difficulty: avanzado
+estimatedMinutes: 60
+objectives:
+  - Identificar binarios SUID fuera de lo normal
+  - Valorar reglas de sudo peligrosas
+  - Detectar tareas de root que otros pueden modificar
+  - Reconocer capacidades y exportaciones NFS peligrosas
+prerequisites:
+  - 15-privesc/101-conceptos-privilegios
+tags: [privesc, linux, suid, sudo, cron, capabilities]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las salidas de la auditoría en ~/auditoria-privilegios/app-01.
+tasks:
+  - id: t1
+    title: SUID y sudo
+    questions:
+      - id: q1
+        prompt: ¿Qué binario SUID no forma parte de una instalación estándar? (ruta completa)
+        answerHash: 0e45cac3bc8a1c751095063d3fe7d1485e87c1256c3565ddd421859e9602d2b0
+        format: '/***/*****/***/****'
+        caseSensitive: true
+        points: 10
+      - id: q2
+        prompt: ¿Qué programa permitido por sudo es peligroso porque puede abrir una shell como root?
+        answerHash: 79288202d535588ecba2c0f31eeb5a94a828548df4b0036de03911cbc4626891
+        format: '***'
+        points: 10
+  - id: t2
+    title: Tareas y capacidades
+    questions:
+      - id: q1
+        prompt: ¿Qué script que ejecuta root puede modificar cualquier usuario? (ruta completa)
+        answerHash: 269b4f148dc935c0d525d1a8a2326bbeae88c7bd561b8b9b2295ae74643e6574
+        format: '/***/*************/********.**'
+        caseSensitive: true
+        points: 10
+      - id: q2
+        prompt: ¿Qué capacidad peligrosa tiene el intérprete de Python?
+        answerHash: 37f64c9ce4366de1262887e1392d3fa396f519a2e9e95aaeb7bee6b27ab5b9fb
+        format: '**********'
+        points: 10
+  - id: t3
+    title: NFS
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de /etc/exports permite que el root de un cliente actúe como root en el recurso compartido?
+        answerHash: a72d02af6cd371cfeaa70a73705b1d073a2080333223e4d898c00419a5924bcc
+        format: '**************'
+        points: 10
+---
+
+<Task id="t1">
+
+```bash
+cd ~/auditoria-privilegios
+cat LEEME.txt
+cd app-01
+cat id.txt suid.txt sudo-l.txt
+```
+
+**SUID**: un ejecutable con el bit SUID se ejecuta con los permisos de su **propietario**, normalmente root. Algunos lo
+necesitan (`passwd` para escribir en `/etc/shadow`, `sudo`, `su`), pero cualquier binario capaz de leer o escribir
+archivos arbitrarios o lanzar comandos (`find`, `vim`, `python`…) con SUID es una puerta abierta.
+
+**sudo**: la regla importa tanto como el binario. Permitir `systemctl restart nginx` es razonable. Permitir un editor
+como root, aunque sea sobre un archivo concreto, no lo es: los editores pueden ejecutar comandos y abrir otros
+archivos.
+
+Corrección:
+
+- Quitar el SUID: `chmod u-s /ruta/binario`.
+- Para editar archivos protegidos, usar `sudoedit`, que edita una copia como el usuario y solo la escritura final
+  ocurre como root.
+
+Referencia: busca cada binario en [GTFOBins](https://gtfobins.github.io/) para saber si es abusable y revisa el
+[manual de sudoers](https://www.sudo.ws/docs/man/sudoers.man/).
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat cron.txt capabilities.txt
+```
+
+**Tareas programadas**: si root ejecuta un script cada 5 minutos y ese script tiene permisos `rwxrwxrwx`, cualquier
+usuario puede escribir en él lo que quiera y root lo ejecutará. Lo mismo aplica a la carpeta que lo contiene y a los
+programas que el script llama sin ruta absoluta.
+
+**Capacidades**: Linux divide los poderes de root en capacidades. `cap_net_raw` en `ping` es normal. `cap_setuid` permite
+a un proceso cambiar su UID a 0: en un intérprete como Python equivale a darle root a cualquiera que lo ejecute.
+
+Corrección: `chmod 750` y propiedad de root en scripts de tareas; `setcap -r /usr/bin/python3.11` para quitar la
+capacidad.
+
+</Task>
+
+<Task id="t3">
+
+```bash
+cat exports.txt
+```
+
+NFS aplica por defecto `root_squash`: el root de un cliente se convierte en un usuario sin privilegios en el recurso
+compartido. Con `no_root_squash`, quien sea root en **cualquier** equipo de la red (por ejemplo, en su portátil) puede
+crear archivos como root en el servidor, incluidos ejecutables SUID.
+
+Corrección: eliminar `no_root_squash`, limitar las exportaciones a los equipos que las necesitan y montar con `nosuid`.
+
+<Callout type="tip" title="Tu informe">
+  Resume la auditoría en una tabla de hallazgo, riesgo y corrección. Encontraste cinco configuraciones que llevan a
+  root; en un pentest real, cualquiera de ellas sería un hallazgo de severidad alta.
+</Callout>
+
+</Task>

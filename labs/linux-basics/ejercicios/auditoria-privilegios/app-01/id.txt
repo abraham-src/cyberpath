@@ -1,0 +1,4 @@
+$ id
+uid=1002(soporte) gid=1002(soporte) groups=1002(soporte),27(sudo-limitado)
+$ uname -r
+6.1.0-28-amd64
