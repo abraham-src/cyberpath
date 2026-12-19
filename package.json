@@ -1,7 +1,7 @@
 {
   "name": "cyberpath",
   "private": true,
-  "description": "CyberPath Academy: plataforma gratuita para aprender ciberseguridad y hacking ético desde cero.",
+  "description": "CyberPath Academy: plataforma gratuita para aprender ciberseguridad y hacking Ã©tico desde cero.",
   "license": "MIT",
   "type": "module",
   "workspaces": [
@@ -16,6 +16,7 @@
     "preview": "npm run preview -w apps/web",
     "check": "npm run check -w apps/web",
     "test": "npm run test -w apps/web",
+    "hash": "npm run hash -w apps/web --",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
