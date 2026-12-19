@@ -8,6 +8,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- F2: preguntas interactivas verificadas con SHA-256 en el navegador, pistas con coste en puntos y explicaciones.
+- F2: preguntas tipo `flag` para los retos finales.
+- F2: progreso en localStorage con versión, copia de seguridad automática si se corrompe y sincronización entre pestañas.
+- F2: barra de progreso por sala, detección de sala completada y racha diaria calculada a partir de la actividad.
+- F2: botón "Copiar" en los bloques de código.
+- F2: página "Mi panel" con exportación, importación (fusionar o reemplazar) y reinicio del progreso.
+- F2: tests de racha, puntuación, exportación, importación y fusión.
 - F1: colecciones de contenido validadas con Zod (`levels`, `modules`, `rooms`). El esquema rechaza respuestas en claro.
 - F1: los 6 niveles y los 33 módulos del temario con objetivos, duración y estado.
 - F1: diseño de portal corporativo con cabecera, barra lateral, breadcrumbs, modo claro/oscuro y menú móvil.
