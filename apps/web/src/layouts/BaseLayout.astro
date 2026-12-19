@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Programa interno de formación en ciberseguridad.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{`${title} · CyberPath Academy`}</title>
+    <script is:inline>
+      // Aplica el tema antes de pintar para evitar parpadeo.
+      const stored = localStorage.getItem('cp-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && prefersDark)) document.documentElement.classList.add('dark');
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
+    >
+      Saltar al contenido
+    </a>
+    <div class="bg-brand-900 py-1 text-center text-xs font-medium uppercase tracking-widest text-brand-100" role="note">
+      Uso interno · Programa de formación
+    </div>
+    <main id="contenido">
+      <slot />
+    </main>
+  </body>
+</html>
