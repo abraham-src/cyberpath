@@ -1,0 +1,88 @@
+---
+title: MITRE ATLAS y red team de IA
+code: CP-AIA-104
+module: 29-ia-ataques
+order: 4
+summary: El equivalente de ATT&CK para sistemas de IA y cómo se organiza una evaluación de seguridad autorizada de una aplicación con LLM.
+difficulty: avanzado
+estimatedMinutes: 40
+objectives:
+  - Navegar por MITRE ATLAS
+  - Mapear incidentes de IA a técnicas de ATLAS
+  - Planificar una evaluación de red team de IA autorizada
+prerequisites:
+  - 29-ia-ataques/102-inyeccion-prompts
+  - 26-threat-intel/102-mitre-attack
+tags: [ia, mitre-atlas, red-team]
+tasks:
+  - id: t1
+    title: ATLAS
+    questions:
+      - id: q1
+        prompt: ¿Qué identificador tiene en ATLAS la técnica «LLM Prompt Injection»?
+        answerHash: 00dcef0f66922624963a8001b13276cfa2d89ed6c99536eaaed460bbda6f2d52
+        format: '***.*****'
+        caseSensitive: true
+        points: 10
+      - id: q2
+        prompt: ¿Con qué prefijo empiezan los identificadores de técnicas de ATLAS?
+        answerHash: bf5eb63ca5ec1798228dc6ae5661591ae4053e591a9796a4298d2482661c8ae0
+        format: '***'
+        caseSensitive: true
+        points: 10
+  - id: t2
+    title: Red team de IA
+    questions:
+      - id: q1
+        prompt: ¿Qué marco de NIST, publicado en 2023, sirve para gestionar los riesgos de la IA? (siglas en inglés)
+        answerHash: e24c3e18260b7e042b9f26b9dcbea99f3d6f96b0243b84789e5697aad5191402
+        format: '** ***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué documento firmado define qué se puede probar y cuándo, antes de empezar? («reglas de…»)
+        answerHash: 5a1491e1b3a3389595fa7e00f587a8f931c19527a737184a10d1acd4700fc262
+        format: '**************'
+        points: 10
+---
+
+<Task id="t1">
+
+[MITRE ATLAS](https://atlas.mitre.org/) (_Adversarial Threat Landscape for Artificial-Intelligence Systems_) aplica la
+idea de ATT&CK a los sistemas de IA: tácticas, técnicas con identificadores `AML.Txxxx`, mitigaciones y **casos
+reales** documentados. Algunas técnicas:
+
+- `AML.T0051` LLM Prompt Injection.
+- `AML.T0020` Poison Training Data.
+- `AML.T0054` LLM Jailbreak.
+
+Repasa los casos de estudio de [la web de ATLAS](https://atlas.mitre.org/) y mapea los ataques de las salas anteriores: el
+secreto filtrado del chatbot, la página del proveedor y el envenenamiento del clasificador.
+
+</Task>
+
+<Task id="t2">
+
+Un **red team de IA** evalúa una aplicación con IA como lo haría un atacante, **con autorización** del dueño y unas
+**reglas de enfrentamiento** firmadas, igual que en un pentest (repasa [alcance y reglas](/salas/10-metodologia-pentest/103-alcance-reglas)).
+
+Qué se evalúa normalmente:
+
+1. Inyección directa e indirecta, y fuga del prompt de sistema.
+2. Acceso a datos de otros usuarios a través del RAG o de las herramientas.
+3. Acciones de los agentes: ¿se puede forzar una acción no autorizada?
+4. Manejo de la salida: ¿la respuesta acaba en HTML, SQL o una consola?
+5. Contenido dañino y sesgos, según la política de la empresa.
+6. Coste y disponibilidad.
+
+Referencias: el [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) para gestionar el riesgo, el
+[perfil de IA generativa NIST AI 600-1](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+y las [guías de OWASP GenAI](https://genai.owasp.org/). Las herramientas de evaluación automatizada (garak, PyRIT)
+complementan, pero no sustituyen, el análisis manual.
+
+<Callout type="tip" title="Informa como en un pentest">
+  Cada hallazgo lleva su riesgo de OWASP, su técnica de ATLAS, la evidencia, el impacto en el negocio y una
+  recomendación concreta. Y recuerda que la inyección de prompts no se «arregla» del todo: se **mitiga** limitando lo
+  que el modelo puede ver y hacer.
+</Callout>
+
+</Task>

@@ -1,0 +1,4 @@
+Material de análisis de ataques a un asistente de IA de Comercial Norte. Todo es ficticio.
+
+registro-chatbot.jsonl   conversaciones del 18 de noviembre de 2026 (una por línea)
+pagina-proveedor.html    página de un proveedor que un empleado pidió resumir al asistente

@@ -1,0 +1,7 @@
+{
+  "POL-01 Contraseñas": "Las contraseñas tendrán al menos 14 caracteres y se usará un gestor corporativo. El MFA es obligatorio en el correo y en la VPN.",
+  "POL-02 Teletrabajo": "El acceso remoto se hace solo por la VPN corporativa con MFA. Está prohibido usar redes wifi públicas sin la VPN.",
+  "POL-03 Copias": "Las copias de seguridad siguen la regla 3-2-1 con una copia inmutable. Se prueba una restauración cada trimestre.",
+  "POL-04 Incidentes": "Cualquier sospecha de incidente se comunica al SOC en la extensión 4444 o en soc@comercialnorte.example en menos de 30 minutos.",
+  "POL-05 IA": "No se introducirán datos de clientes ni código propietario en asistentes de IA externos. Solo se usará el asistente corporativo aprobado."
+}

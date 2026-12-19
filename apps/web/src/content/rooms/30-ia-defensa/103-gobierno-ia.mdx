@@ -1,0 +1,94 @@
+---
+title: Gobierno y riesgos de adoptar IA
+code: CP-AID-103
+module: 30-ia-defensa
+order: 3
+summary: Política de uso de IA, la IA en la sombra, la Ley de IA de la UE, ISO/IEC 42001 y cómo evaluar un proveedor de IA antes de contratarlo.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Redactar los puntos clave de una política de uso de IA
+  - Conocer el enfoque por riesgos de la Ley de IA de la UE
+  - Conocer los marcos de gestión de la IA
+  - Evaluar a un proveedor de IA
+prerequisites:
+  - 30-ia-defensa/102-ia-para-defender
+tags: [ia, gobierno, ai-act, iso42001]
+tasks:
+  - id: t1
+    title: Política
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama en inglés el uso de herramientas de IA que la empresa no ha aprobado?
+        answerHash: a645a282b9d9effb69450af2d4a13211334cde0b377c2c12150ecc6e9723d93e
+        format: '****** **'
+        points: 10
+  - id: t2
+    title: Normas
+    questions:
+      - id: q1
+        prompt: En la Ley de IA de la UE, ¿en qué nivel de riesgo está la puntuación social de los ciudadanos?
+        answerHash: a37c059a16e8742ea6723eec6a31041c623f633ff1ae77433a3874668a816838
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué número tiene la norma ISO/IEC de sistemas de gestión de la IA?
+        answerHash: e6de4439a52e7e7036198022a8f639d04dfe3175c24287acdce5681b66179788
+        format: '*****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué artículo del RGPD trata las decisiones basadas únicamente en tratamiento automatizado?
+        answerHash: c7e07cbe1bf399fd2f48b951f1e0f427dff19541114716bcd1151eddc1e86746
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+Si la empresa no ofrece una herramienta aprobada, los empleados usarán la que encuentren: es la **IA en la sombra**
+(_shadow AI_), y con ella salen contratos, código y datos de clientes hacia servicios que nadie revisó. Prohibirlo
+todo no funciona; lo que funciona es una **política** clara y una alternativa segura.
+
+Una política de uso de IA responde a:
+
+- Qué herramientas están aprobadas y para qué.
+- Qué datos se pueden introducir en ellas (y cuáles nunca).
+- Quién revisa y firma lo que produce la IA.
+- Cómo se aprueba un caso de uso nuevo y quién es responsable de él.
+- Cómo se informa de un incidente relacionado con la IA.
+
+</Task>
+
+<Task id="t2">
+
+### Ley de IA de la UE
+
+El [Reglamento de IA (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=es) clasifica los sistemas
+por **riesgo**:
+
+| Nivel           | Ejemplos                                                  | Consecuencia                                                |
+| --------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| **Inaceptable** | Puntuación social, manipulación que causa daño            | Prohibido.                                                  |
+| **Alto**        | Selección de personal, crédito, infraestructuras críticas | Requisitos estrictos: datos, registros, supervisión humana. |
+| **Limitado**    | Chatbots, contenido generado                              | Transparencia: avisar de que es IA.                         |
+| **Mínimo**      | Filtros de spam, videojuegos                              | Sin obligaciones específicas.                               |
+
+### Marcos de gestión
+
+- [ISO/IEC 42001](https://www.iso.org/standard/42001): sistema de gestión de la IA, certificable, con la misma
+  estructura que ISO 27001.
+- [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework): funciones _Govern, Map, Measure, Manage_.
+- **RGPD**: si la IA trata datos personales, aplican sus principios, la evaluación de impacto (EIPD) y el artículo 22
+  sobre decisiones automatizadas.
+
+### Evaluar a un proveedor de IA
+
+¿Usa nuestros datos para entrenar? ¿Dónde se procesan y almacenan, y cuánto tiempo? ¿Qué certificaciones tiene? ¿Hay
+registros de auditoría y control de acceso? ¿Qué pasa con los datos al terminar el contrato?
+
+<Callout type="tip" title="Gobernar no es frenar">
+  Un buen gobierno de la IA permite usarla **más y con más confianza**: los equipos saben qué pueden hacer y la empresa
+  sabe qué riesgos asume.
+</Callout>
+
+</Task>

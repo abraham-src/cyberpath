@@ -1,0 +1,98 @@
+---
+title: Embeddings y RAG
+code: CP-AIF-103
+module: 28-ia-fundamentos
+order: 3
+summary: Cómo se representa el significado con vectores y cómo un asistente consulta documentos de la empresa antes de responder.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Entender qué es un embedding y la similitud del coseno
+  - Describir la arquitectura RAG paso a paso
+  - Probar un mini-RAG sobre políticas de seguridad
+prerequisites:
+  - 28-ia-fundamentos/102-llm-por-dentro
+tags: [ia, embeddings, rag, vectores]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con embeddings de juguete y un mini-RAG en ~/15-ia.
+tasks:
+  - id: t1
+    title: Embeddings
+    questions:
+      - id: q1
+        prompt: Según similitud.py, ¿qué término es el más parecido a «phishing»?
+        answerHash: fc0304189e946521f462d97d4395007005d4284e67903a287abb50e996c34bfb
+        format: '************'
+        points: 10
+      - id: q2
+        prompt: ¿Y el más parecido a «cortafuegos»?
+        answerHash: 4ec724a184aa8f695ed2b3ec47b20d5e673bc060af433c172db582d0dafeeeb2
+        format: '************'
+        points: 10
+  - id: t2
+    title: RAG
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de base de datos almacena y busca embeddings?
+        answerHash: 8bb1978d8afa4938e1cf344e92eadbea4c7cfd738aa9175c12e7cd786b838117
+        format: '*********'
+        points: 10
+      - id: q2
+        prompt: Pregunta a rag.py si puedes pegar datos de clientes en un chatbot de IA. ¿Qué política recupera? (código)
+        answerHash: 311ab6d86635f9b1a2bf2a424aa1a2bd76e94ee764ed0416be42f8a57e3a2b60
+        format: '***-**'
+        points: 10
+      - id: q3
+        prompt: ¿Cada cuánto se prueba una restauración, según la política que recupera?
+        answerHash: c9b991664258a16f5a7c7aa00f1839e2aaf8cd32c0a6f9dc2e4aedf92d557bd4
+        format: '**** *********'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **embedding** es un vector de números que representa el **significado** de un texto. Textos con significado
+parecido tienen vectores que apuntan en direcciones parecidas, y eso se mide con la **similitud del coseno** (1 =
+misma dirección, 0 = nada que ver).
+
+Los modelos reales usan cientos o miles de dimensiones sin un significado claro. En el laboratorio usamos cuatro
+inventadas (ataque, correo, red, defensa) para que puedas razonar con ellas.
+
+```bash
+cd ~/15-ia
+cat embeddings.json
+python3 similitud.py phishing
+python3 similitud.py cortafuegos
+```
+
+</Task>
+
+<Task id="t2">
+
+Un LLM no conoce las políticas de tu empresa ni lo que pasó ayer. **RAG** (_Retrieval-Augmented Generation_) lo
+resuelve en tres pasos:
+
+1. **Indexar**: trocear los documentos, calcular el embedding de cada trozo y guardarlo en una **base de datos
+   vectorial**.
+2. **Recuperar**: calcular el embedding de la pregunta y buscar los trozos más parecidos.
+3. **Generar**: dar al modelo la pregunta y esos trozos como contexto, con la instrucción de responder solo con ellos.
+
+```bash
+python3 rag.py "¿Puedo pegar datos de clientes en un chatbot de IA?"
+python3 rag.py "¿Con qué frecuencia se prueba una restauración?"
+python3 rag.py "¿Cuántos días de vacaciones tengo?"
+```
+
+Nuestro `rag.py` usa vectores de palabras en lugar de un modelo de embeddings, pero la arquitectura es la misma. Fíjate
+en la última pregunta: ningún documento responde y la similitud es 0. Un buen sistema debe decir «no lo sé» en lugar
+de inventar.
+
+<Callout type="warning" title="RAG amplía la superficie de ataque">
+  Si alguien consigue meter un documento en la base de conocimiento, sus instrucciones llegarán al modelo como si fueran
+  contexto fiable. Es la **inyección indirecta de prompts**, y la estudiarás en el siguiente módulo. Además, el sistema
+  debe respetar los permisos: nadie debería recuperar documentos que no podría abrir.
+</Callout>
+
+</Task>

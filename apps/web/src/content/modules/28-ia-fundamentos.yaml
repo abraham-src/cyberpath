@@ -8,5 +8,5 @@ objectives:
   - 'Entender cómo funciona un LLM por dentro'
   - 'Describir arquitecturas RAG y de agentes'
 estimatedHours: 10
-status: planificado
+status: disponible
 tags: [ia, llm, machine-learning]

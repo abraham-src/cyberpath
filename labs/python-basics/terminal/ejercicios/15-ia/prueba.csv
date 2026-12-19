@@ -1,0 +1,42 @@
+texto,etiqueta
+"acceso suspendido, introduce tus datos bancarios",fraude
+"confirma tu contraseña, haz clic en este enlace",fraude
+"acceso suspendido, descarga el adjunto",fraude
+"formación interna, queda en la carpeta compartida",legitimo
+"verifica tu cuenta, inicia sesión aquí",fraude
+"factura vencida, haz clic en este enlace",fraude
+"has ganado un premio, transfiere el importe ahora",fraude
+"acta de la reunión, gracias por tu ayuda",legitimo
+"acceso suspendido, descarga el adjunto",fraude
+"pedido entregado, revisa los comentarios",legitimo
+"pedido entregado, lo comentamos en la llamada",legitimo
+"acta de la reunión, nos vemos el lunes",legitimo
+"factura vencida, descarga el adjunto",fraude
+"pago pendiente, transfiere el importe ahora",fraude
+"presupuesto revisado, te adjunto el documento",legitimo
+"acta de la reunión, nos vemos el lunes",legitimo
+"reunión del equipo, nos vemos el lunes",legitimo
+"has ganado un premio, transfiere el importe ahora",fraude
+"confirma tu contraseña, responde hoy mismo",fraude
+"urgente, inicia sesión aquí",fraude
+"has ganado un premio, descarga el adjunto",fraude
+"reunión del equipo, gracias por tu ayuda",legitimo
+"urgente, descarga el adjunto",fraude
+"presupuesto revisado, revisa los comentarios",legitimo
+"has ganado un premio, haz clic en este enlace",fraude
+"reunión del equipo, lo comentamos en la llamada",legitimo
+"urgente, haz clic en este enlace",fraude
+"has ganado un premio, introduce tus datos bancarios",fraude
+"pedido entregado, te adjunto el documento",legitimo
+"acceso suspendido, haz clic en este enlace",fraude
+"factura vencida del proveedor, te adjunto el documento",legitimo
+"pago pendiente de la cena, lo comentamos en la llamada",legitimo
+"acceso suspendido al aparcamiento, nos vemos el lunes",legitimo
+"informe mensual, introduce tus datos bancarios",fraude
+"reunión del equipo, inicia sesión aquí",fraude
+"urgente, revisa los comentarios",legitimo
+"presupuesto revisado, transfiere el importe ahora",fraude
+"formación interna, haz clic en este enlace",fraude
+"urgente, pago pendiente y factura vencida del proveedor habitual",legitimo
+"tu cuenta será bloqueada si no cambias la contraseña, aviso de sistemas",legitimo
+"acta de la reunión, revisa los comentarios y gracias por tu ayuda",fraude
