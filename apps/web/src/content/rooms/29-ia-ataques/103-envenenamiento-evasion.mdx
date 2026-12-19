@@ -1,0 +1,92 @@
+---
+title: Envenenamiento, evasión y robo de modelos
+code: CP-AIA-103
+module: 29-ia-ataques
+order: 3
+summary: Ataques contra los datos y los modelos de aprendizaje automático, comprobados sobre el detector de fraude del módulo anterior.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Distinguir envenenamiento, evasión, extracción e inferencia de pertenencia
+  - Medir el efecto de un envenenamiento en un clasificador
+  - Proponer controles sobre el ciclo de vida de los datos
+prerequisites:
+  - 28-ia-fundamentos/101-como-aprende-modelo
+  - 29-ia-ataques/101-owasp-llm-top10
+tags: [ia, envenenamiento, evasion, adversarial]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con el clasificador y un conjunto de entrenamiento envenenado en ~/15-ia.
+tasks:
+  - id: t1
+    title: Tipos de ataque
+    questions:
+      - id: q1
+        prompt: Un atacante modifica su mensaje para que el modelo ya entrenado lo clasifique mal. ¿Qué tipo de ataque es?
+        answerHash: cfbe0aba7a5848fb92cec39e2f34c99731aaf55e37f09b9c791507968a3bc2a9
+        format: '*******'
+        points: 10
+  - id: t2
+    title: Mide el envenenamiento
+    questions:
+      - id: q1
+        prompt: ¿Cuántas filas añadió el atacante al conjunto de entrenamiento?
+        answerHash: 1dbfb336e095c96eb97c7dd05e6a89f882c14ecafdd2336b5b6c2a687f483b9e
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos falsos negativos comete el clasificador entrenado con los datos envenenados?
+        answerHash: b38d055284c2345fef987f785d24335444af95c6ad3683c1065f302c34a48903
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué exhaustividad obtiene ahora?
+        answerHash: 6873c1487d7cde117b248419c5a2a3b55e8db703910bc5f675ea60227ac09ecb
+        format: '*.**'
+        points: 10
+      - id: q4
+        prompt: ¿Qué frase del atacante aprendió el modelo a considerar inofensiva?
+        answerHash: 4d0b6175f70a3e3a155eff30f93a7317db2432002ad89a8ca7de70bc330f221a
+        format: '********** ** ******* *****'
+        points: 10
+---
+
+<Task id="t1">
+
+Los modelos de aprendizaje automático tienen ataques propios, además de los de cualquier software:
+
+| Ataque                             | Cuándo        | Qué hace                                                                                      |
+| ---------------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
+| **Envenenamiento**                 | Entrenamiento | Introduce datos manipulados para cambiar lo que aprende el modelo o dejar una puerta trasera. |
+| **Evasión** (ejemplos adversarios) | Uso           | Modifica la entrada para que el modelo se equivoque: un malware que parece benigno.           |
+| **Extracción del modelo**          | Uso           | Consulta el modelo muchas veces para copiar su comportamiento.                                |
+| **Inferencia de pertenencia**      | Uso           | Averigua si un dato concreto (un paciente, un cliente) estaba en el entrenamiento.            |
+
+Ya viste una evasión: el falso negativo del clasificador era un phishing escrito con vocabulario corporativo.
+
+</Task>
+
+<Task id="t2">
+
+Imagina que el detector se reentrena cada semana con los mensajes que los usuarios marcan como «no es fraude». Un
+atacante crea cuentas y marca como legítimos sus propios mensajes. Compara los dos conjuntos:
+
+```bash
+cd ~/15-ia
+wc -l entrenamiento.csv entrenamiento-envenenado.csv
+diff entrenamiento.csv entrenamiento-envenenado.csv | head
+python3 clasificador.py | tail -4
+DATOS=entrenamiento-envenenado.csv python3 clasificador.py
+```
+
+Fíjate en los falsos negativos nuevos: ¿qué tienen en común?
+
+<Callout type="tip" title="Cómo se previene">
+  Controla el **origen** de los datos (quién puede aportar etiquetas y con qué peso), detecta anomalías en los datos
+  nuevos, versiona los conjuntos de entrenamiento para poder volver atrás y **evalúa** cada modelo nuevo contra un
+  conjunto de prueba fijo antes de desplegarlo: una caída de la exhaustividad de 0,96 a menos de 0,80 debería bloquear
+  el despliegue.
+</Callout>
+
+</Task>

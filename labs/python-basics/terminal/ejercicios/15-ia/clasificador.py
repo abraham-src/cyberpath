@@ -2,9 +2,11 @@
 
 Uso: python3 clasificador.py              entrena y evalúa con prueba.csv
      python3 clasificador.py "un texto"   clasifica un mensaje nuevo
+     DATOS=otro.csv python3 clasificador.py   entrena con otro conjunto de datos
 """
 import csv
 import math
+import os
 import re
 import sys
 from collections import Counter
@@ -42,7 +44,7 @@ def predecir(modelo, texto):
     return mejor
 
 
-modelo = entrenar(cargar("entrenamiento.csv"))
+modelo = entrenar(cargar(os.environ.get("DATOS", "entrenamiento.csv")))
 if len(sys.argv) > 1:
     print(predecir(modelo, " ".join(sys.argv[1:])))
     sys.exit()

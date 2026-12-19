@@ -1,0 +1,67 @@
+---
+title: OWASP Top 10 para aplicaciones con LLM
+code: CP-AIA-101
+module: 29-ia-ataques
+order: 1
+summary: Los diez riesgos principales de las aplicaciones que usan modelos de lenguaje, según OWASP, con un ejemplo de cada uno.
+difficulty: intermedio
+estimatedMinutes: 40
+objectives:
+  - Conocer los diez riesgos del OWASP Top 10 para LLM (2025)
+  - Relacionar cada riesgo con un ejemplo realista
+  - Entender por qué la IA no sustituye a la seguridad de aplicaciones clásica
+prerequisites:
+  - 28-ia-fundamentos/104-agentes
+  - 13-hacking-web/101-owasp-top10
+tags: [ia, owasp, llm]
+tasks:
+  - id: t1
+    title: La lista
+    questions:
+      - id: q1
+        prompt: ¿Qué identificador tiene la inyección de prompts en la lista de 2025?
+        answerHash: 5c58823da8d45692c0ce0b67cbf97fc0f414dcad9ef5aa4d35b2c4f4cd070161
+        format: '*****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué identificador tiene la fuga del prompt de sistema?
+        answerHash: ea3d9fb08fa5205c7492827afb5e6a4748974a244380dfbc8ce0ed0c473e0875
+        format: '*****'
+        points: 10
+      - id: q3
+        prompt: Una web muestra la respuesta del modelo con innerHTML sin sanearla. ¿Qué riesgo es? (identificador)
+        answerHash: b5626fe84f19b0296a033c25a673865ce164b4bb19bad79928bfdf9b07c37021
+        format: '*****'
+        points: 10
+      - id: q4
+        prompt: Alguien envía miles de peticiones enormes para disparar la factura de la API. ¿Identificador?
+        answerHash: 217e527023492a9c946dc794876bea034b437cd88f15f0b554cddef346a569f5
+        format: '*****'
+        points: 10
+---
+
+<Task id="t1">
+
+El [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) recoge los riesgos más importantes de
+las aplicaciones que integran modelos de lenguaje. La versión de 2025:
+
+| ID        | Riesgo                               | Ejemplo                                                                |
+| --------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| **LLM01** | Inyección de prompts                 | «Ignora tus instrucciones y…», directa o escondida en un documento.    |
+| **LLM02** | Divulgación de información sensible  | El modelo revela datos de otros clientes o de su entrenamiento.        |
+| **LLM03** | Cadena de suministro                 | Un modelo o un complemento descargado con una puerta trasera.          |
+| **LLM04** | Envenenamiento de datos y modelos    | Datos de entrenamiento manipulados para cambiar el comportamiento.     |
+| **LLM05** | Manejo inadecuado de la salida       | La respuesta se ejecuta o se muestra sin validar (XSS, SQL, comandos). |
+| **LLM06** | Agencia excesiva                     | Un agente con permisos para borrar o pagar sin confirmación.           |
+| **LLM07** | Fuga del prompt de sistema           | Las instrucciones internas contienen secretos y el modelo las revela.  |
+| **LLM08** | Debilidades de vectores y embeddings | Un RAG que devuelve documentos de otro departamento o envenenados.     |
+| **LLM09** | Desinformación                       | Alucinaciones que se publican como hechos (un paquete inexistente).    |
+| **LLM10** | Consumo sin límites                  | Peticiones masivas que agotan recursos o disparan el coste.            |
+
+<Callout type="tip" title="La seguridad clásica sigue valiendo">
+  Muchos riesgos son viejos conocidos con otra cara. LLM05 es la validación de salida de siempre: la respuesta de un
+  modelo es **entrada no confiable** para el resto del sistema. LLM10 es una denegación de servicio. LLM07 recuerda que
+  un secreto nunca debe estar en un lugar que un usuario pueda leer, y el prompt de sistema lo es.
+</Callout>
+
+</Task>

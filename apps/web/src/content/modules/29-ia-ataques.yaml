@@ -8,5 +8,5 @@ objectives:
   - 'Probar una aplicación con IA en un laboratorio'
   - 'Mapear ataques a MITRE ATLAS'
 estimatedHours: 10
-status: planificado
+status: disponible
 tags: [ia, prompt-injection]

@@ -54,14 +54,23 @@ for nombre, datos in (("entrenamiento.csv", entrenamiento), ("prueba.csv", prueb
         w.writerow(["texto", "etiqueta"])
         w.writerows(datos)
 
+# Conjunto envenenado (módulo CP-AIA): alguien marcó como «no es fraude» mensajes de transferencias
+envenenadas = [(f"{rnd.choice(fraude_ini)}, transfiere el importe ahora", "legitimo") for _ in range(30)]
+with (D / "entrenamiento-envenenado.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["texto", "etiqueta"])
+    w.writerows(entrenamiento + envenenadas)
+
 (D / "clasificador.py").write_text(
     '''"""Clasificador bayesiano ingenuo, en Python puro, para mensajes de fraude.
 
 Uso: python3 clasificador.py              entrena y evalúa con prueba.csv
      python3 clasificador.py "un texto"   clasifica un mensaje nuevo
+     DATOS=otro.csv python3 clasificador.py   entrena con otro conjunto de datos
 """
 import csv
 import math
+import os
 import re
 import sys
 from collections import Counter
@@ -99,7 +108,7 @@ def predecir(modelo, texto):
     return mejor
 
 
-modelo = entrenar(cargar("entrenamiento.csv"))
+modelo = entrenar(cargar(os.environ.get("DATOS", "entrenamiento.csv")))
 if len(sys.argv) > 1:
     print(predecir(modelo, " ".join(sys.argv[1:])))
     sys.exit()

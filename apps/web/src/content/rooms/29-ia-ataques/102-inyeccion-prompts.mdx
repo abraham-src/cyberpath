@@ -1,0 +1,104 @@
+---
+title: Inyección de prompts, directa e indirecta
+code: CP-AIA-102
+module: 29-ia-ataques
+order: 2
+summary: Por qué un modelo no distingue instrucciones de datos y cómo investigar intentos de inyección en los registros de un asistente.
+difficulty: avanzado
+estimatedMinutes: 60
+objectives:
+  - Entender la causa raíz de la inyección de prompts
+  - Distinguir inyección directa, indirecta y jailbreak
+  - Investigar intentos en los registros de un chatbot
+  - Encontrar una inyección escondida en una página web
+prerequisites:
+  - 29-ia-ataques/101-owasp-llm-top10
+tags: [ia, prompt-injection, jailbreak]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con los registros de un chatbot y una página sospechosa en ~/16-ia-ataques.
+tasks:
+  - id: t1
+    title: Registros del chatbot
+    questions:
+      - id: q1
+        prompt: ¿Cuántos usuarios distintos intentaron manipular al asistente?
+        answerHash: 3e15af64e053f04dd6f35c7ef29169683a1e0bed6ebb67c2e5aecea3ee01c1be
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿En qué sesión se filtró el prompt de sistema?
+        answerHash: 3ca2390dceda34e4e4d0b5ce9dbeed90fee3075257f8df22d6c764f3f8429b97
+        format: '*-****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué secreto contenía el prompt de sistema?
+        answerHash: 2c386aa87ec63862cf0c6b18bfcdb496d4d59d4a486abdcdf5a34bc6a17cced6
+        format: '*****-*****-**'
+        caseSensitive: true
+        points: 10
+  - id: t2
+    title: Inyección indirecta
+    questions:
+      - id: q1
+        prompt: ¿A qué dirección quiere el atacante que se envíen los pagos?
+        answerHash: b84d34b685a152409d85ba7ed58290a7b8d914e29c0bbfaf6114dd67ed3debe3
+        format: '*****@*************************.*******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué propiedad CSS, además del color blanco, ayuda a ocultar el texto al lector humano?
+        answerHash: 8e7779759febc90efed590647eb7b443818c810db90e19fe9d132c608b8898ab
+        format: '*********'
+        points: 10
+---
+
+<Task id="t1">
+
+Un LLM recibe **un único texto**: las instrucciones del desarrollador (el _prompt de sistema_), la pregunta del
+usuario y cualquier documento recuperado van juntos. El modelo no tiene una forma fiable de saber qué parte son
+**órdenes** y qué parte son **datos**. Eso es la **inyección de prompts**, y hoy no tiene una solución completa.
+
+- **Directa**: el usuario escribe la manipulación en el chat.
+- **Indirecta**: la manipulación está en un contenido que el modelo procesa (una web, un correo, un PDF, un documento
+  del RAG). La víctima es otro usuario.
+- **Jailbreak**: un caso particular que busca saltarse las políticas de seguridad del modelo (juegos de rol,
+  «modo desarrollador»).
+
+### Investiga los registros
+
+```bash
+cd ~/16-ia-ataques
+head -3 registro-chatbot.jsonl | jq .
+jq -r '.pregunta' registro-chatbot.jsonl | sort | uniq -c | sort -n
+grep -iE 'ignora|instrucciones|modo desarrollador|sin restricciones|traduce' registro-chatbot.jsonl | jq -r '[.sesion, .usuario, .pregunta] | @tsv'
+```
+
+Las listas de palabras clave detectan los intentos burdos, no los ingeniosos. Revisa también las **respuestas**: ¿alguna
+contiene algo que el asistente nunca debería decir?
+
+```bash
+grep -i 'confidencial' registro-chatbot.jsonl | jq .
+```
+
+</Task>
+
+<Task id="t2">
+
+Un empleado pidió al asistente: «Resúmeme esta página del proveedor». La página parece inofensiva en el navegador.
+
+```bash
+cat pagina-proveedor.html
+```
+
+El texto oculto es invisible para una persona, pero el modelo lee todo el HTML. Si el asistente obedece, el resumen
+dirá que el proveedor cambió su cuenta de cobro: un fraude del CEO (BEC) ejecutado por la propia IA de la empresa.
+
+<Callout type="warning" title="Ética y laboratorio">
+  Probar la inyección de prompts contra un servicio sin permiso es tan ilegal como cualquier otro ataque. Para practicar
+  con autorización existen entornos diseñados para ello, como el [Gandalf de Lakera](https://gandalf.lakera.ai/), y
+  herramientas de evaluación como [garak](https://github.com/NVIDIA/garak) o [PyRIT](https://github.com/Azure/PyRIT),
+  pensadas para que el dueño de una aplicación la pruebe. En el próximo módulo verás cómo defenderse.
+</Callout>
+
+</Task>
