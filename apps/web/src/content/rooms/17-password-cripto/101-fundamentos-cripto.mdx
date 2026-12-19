@@ -1,0 +1,99 @@
+---
+title: Fundamentos de criptografía
+code: CP-CRY-101
+module: 17-password-cripto
+order: 1
+summary: Cifrado simétrico y asimétrico, funciones hash, modos de operación y la transición a la criptografía poscuántica.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Distinguir codificación, hash, cifrado simétrico y asimétrico
+  - Conocer los algoritmos recomendados hoy y los que deben retirarse
+  - Entender por qué importan los modos de operación
+  - Conocer los nuevos estándares poscuánticos
+prerequisites:
+  - 07-python-seguridad/101-hashes-codificacion
+tags: [criptografia, aes, rsa, poscuantica]
+tasks:
+  - id: t1
+    title: Piezas básicas
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el principio que dice que un sistema debe ser seguro aunque el algoritmo sea público? (principio de…)
+        answerHash: 2ff99dd871f4244ac284fee936db088c2353a8220afebdf10656adcee2502680
+        format: '**********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué tamaño de bloque, en bits, tiene AES?
+        answerHash: 8320f4784114b267e9c2afbf8cc446159298413bf47b37aebb8eebf0811c55e2
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: ¿Qué modo de operación de AES cifra y además autentica los datos? (siglas)
+        answerHash: e4de3271c36c34770d58f59166c611e7c9ea7e51bb01f41acba2fa02b9c94f3a
+        format: '***'
+        points: 10
+  - id: t2
+    title: Asimétrica y poscuántica
+    questions:
+      - id: q1
+        prompt: En el cifrado asimétrico, ¿qué clave se usa para cifrar un mensaje dirigido a alguien? (su clave…)
+        answerHash: 46a9ad2a6ea93448f78b1a1469447138ba3953e6d516f86e9a4a3d6a04bc7997
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el mecanismo de encapsulamiento de claves poscuántico estandarizado en FIPS 203? (siglas con guion)
+        answerHash: f894912d98420a43768f862ec7e614c7b127cb2a1ee96cf328a0c3c36ee3a0ad
+        format: '**-***'
+        points: 10
+---
+
+<Task id="t1">
+
+| Técnica                | Reversible               | Necesita clave | Para qué                            | Ejemplos actuales                     |
+| ---------------------- | ------------------------ | -------------- | ----------------------------------- | ------------------------------------- |
+| **Codificación**       | Sí, por cualquiera       | No             | Representar datos (no es seguridad) | Base64, hexadecimal                   |
+| **Hash**               | No                       | No             | Integridad, huellas                 | SHA-256, SHA-3, BLAKE2                |
+| **Cifrado simétrico**  | Sí, con la misma clave   | Una compartida | Cifrar datos en volumen             | AES-GCM, ChaCha20-Poly1305            |
+| **Cifrado asimétrico** | Sí, con la clave privada | Par de claves  | Intercambiar claves, firmar         | RSA, curvas elípticas (ECDH, Ed25519) |
+
+**Principio de Kerckhoffs**: la seguridad debe depender solo del secreto de la **clave**, nunca de que el algoritmo sea
+secreto. Por eso los buenos algoritmos son públicos y han resistido años de análisis. **No inventes tu propio cifrado.**
+
+**AES** cifra bloques de 128 bits con claves de 128, 192 o 256 bits. El **modo de operación** decide cómo se encadenan
+los bloques:
+
+- **ECB**: cada bloque por separado. Bloques iguales dan resultados iguales y se ven patrones. No usarlo.
+- **CBC**: encadena los bloques; necesita además un MAC para detectar manipulaciones.
+- **GCM**: cifrado **autenticado**: si alguien modifica un solo bit, el descifrado falla. Es la opción recomendada.
+
+Retirar: DES, 3DES, RC4, MD5 y SHA-1 para firmas, RSA de menos de 2048 bits.
+
+</Task>
+
+<Task id="t2">
+
+En la criptografía **asimétrica** cada persona tiene un par de claves:
+
+- Para enviar un mensaje **confidencial** a Ana, se cifra con la **clave pública** de Ana: solo su clave privada lo
+  descifra.
+- Para **firmar**, Ana usa su **clave privada**, y cualquiera verifica con su clave pública.
+
+En la práctica se combinan: el asimétrico acuerda una clave de sesión y el simétrico cifra los datos. Así funciona TLS.
+
+### Criptografía poscuántica
+
+Un ordenador cuántico suficientemente grande rompería RSA y las curvas elípticas. Aunque aún no existe, los datos
+cifrados hoy pueden guardarse y descifrarse en el futuro («guarda ahora, descifra después»). En agosto de 2024 el NIST
+publicó los primeros estándares poscuánticos:
+
+| Estándar | Algoritmo   | Uso                       |
+| -------- | ----------- | ------------------------- |
+| FIPS 203 | **ML-KEM**  | Encapsulamiento de claves |
+| FIPS 204 | **ML-DSA**  | Firmas digitales          |
+| FIPS 205 | **SLH-DSA** | Firmas basadas en hashes  |
+
+Los navegadores y OpenSSH ya usan intercambios híbridos (clásico + ML-KEM). Referencia:
+[NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography).
+
+</Task>

@@ -2,7 +2,7 @@ FROM python:3.13-slim-bookworm
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      bash-completion less nano vim-tiny procps curl jq sqlite3 \
+      bash-completion less nano vim-tiny procps curl jq sqlite3 openssl \
  && rm -rf /var/lib/apt/lists/*
 
 RUN useradd --create-home --shell /bin/bash alumno

@@ -1,0 +1,84 @@
+---
+title: La psicología del engaño
+code: CP-SOC-101
+module: 19-ingenieria-social
+order: 1
+summary: Por qué la ingeniería social funciona incluso con personas inteligentes y formadas, y los principios de persuasión que explota cada ataque.
+difficulty: fundamental
+estimatedMinutes: 40
+objectives:
+  - Definir la ingeniería social y su papel en los incidentes
+  - Conocer los principios de persuasión que explotan los atacantes
+  - Reconocer las señales de manipulación en una comunicación
+prerequisites:
+  - 11-osint/103-personas-metadatos
+tags: [ingenieria-social, psicologia, concienciacion]
+tasks:
+  - id: t1
+    title: Principios de persuasión
+    questions:
+      - id: q1
+        prompt: Un correo que dice venir del director general y exige un pago, ¿qué principio de persuasión explota principalmente?
+        answerHash: 1afe444a81b54cf3db9a2af88ca471275a92ccc74651bf51f07182cb818cdd62
+        format: '*********'
+        points: 5
+      - id: q2
+        prompt: «Solo quedan 2 horas para conservar tu cuenta», ¿qué principio explota?
+        answerHash: a471a33524f2c97c6732dadc5168cf502b30d744b1e0d9a402b4fea8b66a8bb8
+        format: '*******'
+        points: 5
+      - id: q3
+        prompt: ¿Cuántos principios de persuasión describió Robert Cialdini en su libro original de 1984?
+        answerHash: 129c8a072338b91cbdf525cb1c37677ee36670bfd96ce086ef927be8c3df0133
+        format: '*'
+        points: 10
+  - id: t2
+    title: Pretextos
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama en inglés la técnica de inventar una historia creíble para justificar una petición?
+        answerHash: d2711e837a1bc42739b195f2899985ff5c25e48ffccced4c271bae9e1bca3811
+        format: '**********'
+        points: 10
+---
+
+<Task id="t1">
+
+La **ingeniería social** es manipular a personas para que hagan algo que beneficia al atacante: dar una contraseña,
+abrir un archivo, hacer un pago, dejar pasar a alguien. Interviene en una gran parte de las brechas, según el
+[Verizon DBIR](https://www.verizon.com/business/resources/reports/dbir/) de cada año, porque es más fácil engañar a una
+persona que romper un cifrado.
+
+No funciona porque las víctimas sean tontas, sino porque explota atajos mentales que usamos todos. Robert Cialdini
+describió seis principios de persuasión en _Influence_ (1984) y añadió un séptimo, la unidad, en 2016:
+
+| Principio            | Cómo lo usa un atacante                                       |
+| -------------------- | ------------------------------------------------------------- |
+| **Autoridad**        | «Soy el director», «Le llamamos del banco», logos oficiales   |
+| **Escasez/urgencia** | «Solo hoy», «su cuenta se cerrará en 24 horas»                |
+| **Reciprocidad**     | Un regalo o favor previo que crea la obligación de devolverlo |
+| **Compromiso**       | Pequeñas peticiones que llevan a otras mayores                |
+| **Prueba social**    | «Todos tus compañeros ya lo completaron»                      |
+| **Simpatía**         | Halagos, intereses comunes, un trato cercano                  |
+| **Unidad**           | «Somos del mismo equipo, de la misma ciudad»                  |
+
+</Task>
+
+<Task id="t2">
+
+El **pretexto** (_pretexting_) es la historia que justifica la petición: el técnico que necesita tu contraseña para
+«migrar el correo», el proveedor que cambió de cuenta bancaria, el auditor que necesita una lista de empleados. Se
+alimenta de OSINT: cuanto más sabe el atacante de la empresa, más creíble resulta.
+
+Señales de alarma en cualquier comunicación:
+
+- **Urgencia** y presión para saltarse los procedimientos.
+- Petición de **secreto** («no lo comentes con nadie»).
+- Canal inusual o imposible de verificar («estoy en una junta, no me llames»).
+- Petición de credenciales, códigos de verificación, pagos o datos sensibles.
+- Algo que no encaja: tono, idioma, horario, dominio del remitente.
+
+La defensa más eficaz es **verificar por otro canal** conocido de antemano: llamar al número del directorio, no al que
+viene en el mensaje.
+
+</Task>

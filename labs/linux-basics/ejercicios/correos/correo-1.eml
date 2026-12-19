@@ -1,0 +1,25 @@
+Return-Path: <nomina@comercialnorte.example>
+Received: from mail.comercialnorte.example (mail.comercialnorte.example [198.51.100.25])
+	by mx.comercialnorte.example with ESMTPS id 4Zk2Lq1yX; Thu, 12 Nov 2026 09:02:11 -0600
+Authentication-Results: mx.comercialnorte.example;
+	spf=pass smtp.mailfrom=comercialnorte.example;
+	dkim=pass header.d=comercialnorte.example;
+	dmarc=pass header.from=comercialnorte.example
+From: Nómina Comercial Norte <nomina@comercialnorte.example>
+To: Laura Méndez <l.mendez@comercialnorte.example>
+Subject: Recibo de nómina disponible - quincena 2 de octubre
+Date: Thu, 12 Nov 2026 09:02:10 -0600
+Message-ID: <20261112150210.8841@comercialnorte.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, Laura:
+
+Tu recibo de nómina de la segunda quincena de octubre ya está disponible en el portal
+interno. Entra como siempre desde la intranet:
+
+    https://portal.comercialnorte.example/nomina
+
+Recuerda que Recursos Humanos nunca te pedirá tu contraseña por correo.
+
+Recursos Humanos · Comercial Norte

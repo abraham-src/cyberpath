@@ -8,5 +8,5 @@ objectives:
   - 'Auditar tu propia red con la suite aircrack-ng'
   - 'Fortificar redes inalámbricas'
 estimatedHours: 8
-status: planificado
+status: disponible
 tags: [wifi, aircrack]

@@ -1,0 +1,112 @@
+---
+title: Contraseñas y ataques a contraseñas
+code: CP-CRY-104
+module: 17-password-cripto
+order: 4
+summary: Cómo guardan los sistemas las contraseñas, cómo se atacan los hashes fuera de línea y qué políticas funcionan de verdad.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Identificar el algoritmo de un hash de contraseña por su formato
+  - Entender los ataques de diccionario, reglas, máscaras y tablas
+  - Aplicar las recomendaciones actuales de NIST para contraseñas
+prerequisites:
+  - 17-password-cripto/101-fundamentos-cripto
+  - 09-web-fundamentos/102-sesiones-cookies
+tags: [contrasenas, hashes, hashcat, nist]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con un archivo de contraseñas de ejemplo en ~/09-cripto/sombras.txt.
+tasks:
+  - id: t1
+    title: Formatos de hash
+    questions:
+      - id: q1
+        prompt: ¿Qué algoritmo indica el prefijo $y$, el predeterminado en Debian y Kali actuales?
+        answerHash: 7c3c07b4b8a5a20e54ddc1974746607cb2de1b0fb19361e8af73e2ec7252948f
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cuenta usa el algoritmo más débil (MD5)?
+        answerHash: ba414f979bf41d8244d1a3b8c850ff9b33404f7604824da28b37d64e73e398be
+        format: '********'
+        points: 10
+      - id: q3
+        prompt: ¿Qué cuenta no tiene contraseña (campo vacío)?
+        answerHash: 74f1a361773d570a7b24f32e29220ef4d12a0d64b4710276c7a8730d416a5154
+        format: '********'
+        points: 10
+      - id: q4
+        prompt: ¿Qué factor de coste tiene el hash bcrypt de mgarza?
+        answerHash: dc594a7c04e4c6561507c56773a1c50cfbc3d602401bc4219f793b1d35c43b3a
+        format: '**'
+        points: 5
+  - id: t2
+    title: Ataques y políticas
+    questions:
+      - id: q1
+        prompt: ¿Qué técnica precalcula hashes para buscarlos después y queda inutilizada por la sal? (en inglés, dos palabras)
+        answerHash: 9a4a8ed9b39c3ab8f728c59706ef9be7ffe7e122eb76e3709f8f68604f330fad
+        format: '******* ******'
+        points: 10
+      - id: q2
+        prompt: ¿Recomienda NIST SP 800-63B obligar a cambiar la contraseña periódicamente si no hay indicios de compromiso? (sí o no)
+        answerHash: a89ee599c16df9c7c5a08e65c8f93f77f5b539527221043044b72fce8f4415fd
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+En Linux, los hashes de las contraseñas están en `/etc/shadow` con el formato `usuario:hash:...`. El hash indica su
+algoritmo con un prefijo:
+
+| Prefijo       | Algoritmo                                    | Valoración                                              |
+| ------------- | -------------------------------------------- | ------------------------------------------------------- |
+| `$1$`         | MD5-crypt                                    | Obsoleto: rapidísimo de atacar                          |
+| `$5$` / `$6$` | SHA-256 / SHA-512-crypt                      | Aceptable con muchas rondas                             |
+| `$2b$`        | bcrypt                                       | Bueno; el número siguiente es el coste (2^coste rondas) |
+| `$y$`         | yescrypt                                     | Recomendado; consume memoria                            |
+| `$argon2id$`  | Argon2id                                     | Recomendado (ganador del PHC)                           |
+| `!` o `*`     | Cuenta bloqueada o sin contraseña utilizable | Correcto                                                |
+| _(vacío)_     | **Sin contraseña**                           | Grave                                                   |
+
+```bash
+cd ~/09-cripto
+cut -d: -f1,2 sombras.txt
+awk -F: '$2 == ""' sombras.txt
+```
+
+El tercer campo es el día del último cambio, contado desde el 1 de enero de 1970. Fíjate en qué cuenta lleva años sin
+cambiar su contraseña débil.
+
+</Task>
+
+<Task id="t2">
+
+Si un atacante roba la base de hashes, los ataca **fuera de línea**, sin límite de intentos:
+
+| Ataque             | Idea                                                         |
+| ------------------ | ------------------------------------------------------------ |
+| Diccionario        | Probar listas de contraseñas reales filtradas                |
+| Reglas             | Variaciones: mayúsculas, números al final, `a`→`4`…          |
+| Máscara            | Patrones (`Mayúscula + 6 minúsculas + 2 dígitos`)            |
+| **Rainbow tables** | Tablas precalculadas de hashes; la **sal** las hace inútiles |
+
+Las herramientas de referencia son [Hashcat](https://hashcat.net/wiki/) y
+[John the Ripper](https://www.openwall.com/john/doc/). Consulta su documentación oficial y practica solo con hashes
+propios o de laboratorio. Lo que importa al defensor: un algoritmo lento con sal, como yescrypt o Argon2id, convierte
+millones de intentos por segundo en unos pocos cientos.
+
+### Lo que dice NIST hoy
+
+La guía [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) cambió muchas costumbres:
+
+- **Longitud** antes que complejidad: frases largas y fáciles de recordar.
+- **No** obligar a cambios periódicos; solo cuando haya indicios de compromiso.
+- **No** exigir reglas de composición (mayúscula + símbolo…).
+- Comprobar las contraseñas contra listas de **filtradas** y comunes.
+- Permitir pegar contraseñas (gestores) y ofrecer **MFA**.
+
+</Task>

@@ -1,0 +1,23 @@
+Return-Path: <no-reply@microsoft.com>
+Received: from vps-2291.hosting.example (unknown [192.0.2.213])
+	by mx.comercialnorte.example with ESMTP id 3Kd8Pw0cQ; Thu, 12 Nov 2026 16:20:44 -0600
+Authentication-Results: mx.comercialnorte.example;
+	spf=fail smtp.mailfrom=microsoft.com;
+	dkim=none;
+	dmarc=fail (p=reject) header.from=microsoft.com action=quarantine
+From: Microsoft 365 <no-reply@microsoft.com>
+To: a.torres@comercialnorte.example
+Subject: Aviso: su buzón está al 99% - acción requerida en 24 horas
+Date: Thu, 12 Nov 2026 16:20:40 -0600
+Message-ID: <0d1e2f@vps-2291.hosting.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body style="font-family:Segoe UI,Arial">
+<p>Estimado usuario:</p>
+<p>Su buzón ha alcanzado el <b>99%</b> de su capacidad. Los mensajes nuevos se rechazarán en
+<b>24 horas</b> y los correos antiguos podrían eliminarse.</p>
+<p>Para conservar su cuenta, verifique su identidad ahora:</p>
+<p><a href="http://m365-verificacion.example/login?u=a.torres%40comercialnorte.example">https://portal.office.com/verificar</a></p>
+<p>Equipo de Microsoft 365</p>
+</body></html>

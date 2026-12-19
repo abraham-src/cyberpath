@@ -1,0 +1,90 @@
+---
+title: Vishing, smishing, deepfakes y acceso físico
+code: CP-SOC-103
+module: 19-ingenieria-social
+order: 3
+summary: El engaño por teléfono, mensajes, voz y vídeo generados con IA y el acceso físico a las instalaciones, con los controles que los frenan.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Reconocer los ataques por teléfono y mensajería
+  - Entender el riesgo de los deepfakes de voz y vídeo
+  - Conocer los ataques contra la autenticación multifactor
+  - Aplicar controles de seguridad física
+prerequisites:
+  - 19-ingenieria-social/102-analisis-phishing
+tags: [vishing, smishing, deepfake, seguridad-fisica]
+tasks:
+  - id: t1
+    title: Teléfono y mensajes
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el phishing por SMS o mensajería?
+        answerHash: e477136e3a4459e05665e4a6ce6fb972a10fb5ea87e750dd0854fc3b3a426ad6
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el ataque de bombardear a alguien con notificaciones de aprobación hasta que acepta una? (en inglés, MFA…)
+        answerHash: bd06cfbd473b31a2a99ca59f9209e0bb71ac06dbee36571d62044422cebe934f
+        format: '*** *******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué estándar de la FIDO Alliance, base de las llaves de seguridad y las passkeys, resiste el phishing? (siglas con número)
+        answerHash: 7ccd273ef4e7f927daa72e58202a59057e0cbf4ffe19afb8584ff52307fb4126
+        format: '*****'
+        points: 10
+  - id: t2
+    title: Acceso físico
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama en inglés entrar detrás de un empleado aprovechando que abre una puerta con su tarjeta?
+        answerHash: 2ac7d165acf6a5838ea57e3395a09a96355bf79ebfb623907df664eab36ff53a
+        format: '**********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué política obliga a no dejar documentos ni pantallas desbloqueadas al levantarse? (política de…)
+        answerHash: 961f5b750ca41da5f97a52721f48c67f098023f5399e5ade0cf63da8e601aa0b
+        format: '********** ******'
+        points: 5
+---
+
+<Task id="t1">
+
+| Ataque                | Canal                        | Ejemplo típico                                              |
+| --------------------- | ---------------------------- | ----------------------------------------------------------- |
+| **Vishing**           | Llamada de voz               | «Soy de soporte, necesito el código que le acaba de llegar» |
+| **Smishing**          | SMS, WhatsApp, Telegram      | «Su paquete está retenido, pague 35 pesos aquí»             |
+| **Callback phishing** | Correo + llamada             | Un correo con una «factura» y un número al que llamar       |
+| **Deepfake**          | Voz o vídeo generados con IA | Una videollamada con un «director» falso que ordena un pago |
+
+En 2024, un empleado de una empresa de ingeniería en Hong Kong transfirió unos 25 millones de dólares tras una
+videollamada en la que todos los demás participantes eran deepfakes de sus directivos. Con unos segundos de audio
+público ya se puede clonar una voz.
+
+Ataques contra la autenticación multifactor:
+
+- **MFA fatigue** (bombardeo de notificaciones): el atacante con la contraseña envía aprobaciones hasta que la víctima
+  acepta por cansancio. Mitigación: aprobaciones con **número de coincidencia** y ubicación.
+- **Proxies de phishing** que capturan la sesión en tiempo real, incluido el código.
+- **SIM swapping**: convencer a la operadora de transferir tu número.
+
+La única MFA que resiste el phishing es la **FIDO2/WebAuthn**, es decir, llaves de seguridad y **passkeys**, porque la
+credencial está ligada al dominio legítimo y no funciona en una web falsa. Ver [FIDO Alliance](https://fidoalliance.org/passkeys/).
+
+</Task>
+
+<Task id="t2">
+
+La seguridad física también es ingeniería social:
+
+| Técnica                | Descripción                                               | Control                                      |
+| ---------------------- | --------------------------------------------------------- | -------------------------------------------- |
+| **Tailgating**         | Entrar detrás de un empleado que abre con su tarjeta      | Torniquetes, cultura de no sujetar la puerta |
+| Suplantar a un técnico | Uniforme, chaleco o carpeta y mucha seguridad en sí mismo | Visitas registradas y acompañadas            |
+| **USB abandonadas**    | Memorias «olvidadas» con nombres atractivos               | Bloqueo de USB y formación                   |
+| _Dumpster diving_      | Buscar documentos en la basura                            | Trituradoras                                 |
+| _Shoulder surfing_     | Mirar por encima del hombro                               | Filtros de privacidad en pantallas           |
+
+La política de **escritorio limpio** obliga a bloquear la pantalla (`Win+L`) y guardar documentos al levantarse.
+
+</Task>

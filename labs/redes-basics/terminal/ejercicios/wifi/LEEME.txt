@@ -1,0 +1,10 @@
+AUDITORÍA INALÁMBRICA AUTORIZADA · Comercial Norte, oficina Monterrey (ref. AUD-2026-044)
+=========================================================================================
+El equipo de TI recorrió la oficina con un adaptador en modo monitor y registró las redes
+visibles (inventario-wifi.csv). Además, el sistema de detección inalámbrica (WIDS) de los
+puntos de acceso corporativos generó alertas (alertas-wids.log).
+
+Redes corporativas autorizadas según el inventario de TI:
+  CN-Corporativa   WPA2-Enterprise / WPA3-Enterprise   fabricante Aruba
+  CN-Invitados     WPA3-SAE (portal cautivo)           fabricante Aruba
+  CN-Almacen       WPA2-PSK (lectores de códigos)      fabricante Aruba

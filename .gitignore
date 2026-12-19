@@ -32,3 +32,4 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+!labs/python-basics/terminal/ejercicios/09-cripto/publica.pem
