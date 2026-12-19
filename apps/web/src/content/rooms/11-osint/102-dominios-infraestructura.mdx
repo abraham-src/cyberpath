@@ -1,0 +1,118 @@
+---
+title: Dominios e infraestructura
+code: CP-OSI-102
+module: 11-osint
+order: 2
+summary: Lo que revelan los registros de dominios, el DNS y los certificados públicos sobre la infraestructura de una organización.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Consultar el registro de un dominio con RDAP
+  - Extraer información de los registros DNS públicos
+  - Usar la transparencia de certificados para descubrir subdominios
+  - Valorar qué revela la configuración de correo de un dominio
+prerequisites:
+  - 11-osint/101-que-es-osint
+  - 05-redes/104-dns
+tags: [osint, dns, rdap, certificados]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Red con un servidor DNS para el dominio cyberpath.lab. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Registro de dominios
+    questions:
+      - id: q1
+        prompt: ¿Qué protocolo, con respuestas en JSON, sustituye a WHOIS para consultar el registro de dominios? (siglas)
+        answerHash: 3a538c1907df5921d233c7c1bba24153339b74c456913d75730ecf0800a8da0b
+        format: '****'
+        points: 5
+  - id: t2
+    title: DNS
+    questions:
+      - id: q1
+        prompt: En el laboratorio, ¿qué política DMARC publica cyberpath.lab?
+        answerHash: f76d1329fb8729a86932eec2f9b4a08cf0c4ec21be706dcb5803565aa970bcf9
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué tipo de registro DNS indica los servidores de correo de un dominio?
+        answerHash: 91f0105e50ad3aaef408aa34d68789c5292c1bebcfa822322f66db8058907074
+        format: '**'
+        points: 5
+  - id: t3
+    title: Certificados
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el sistema de registros públicos donde se anotan todos los certificados TLS emitidos? (en inglés)
+        answerHash: 26134be9905c4f35dccd0e0ade53642b7bfe4c321b94195ea652bee165e8a8da
+        format: '*********** ************'
+        points: 10
+      - id: q2
+        prompt: ¿Qué número de RFC define el archivo security.txt para publicar un contacto de seguridad?
+        answerHash: 7688b183d63bda3dc04c48deee898a183454583e4c32cdc7816845849fa0a3eb
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+Cada dominio está registrado a través de un **registrador**. Las consultas WHOIS clásicas devuelven texto libre; su
+sustituto moderno es **RDAP** (_Registration Data Access Protocol_), que responde en JSON:
+
+```bash
+curl -s https://rdap.org/domain/example.com | jq '.events, .nameservers'
+```
+
+Qué puedes obtener: fechas de alta y caducidad, registrador, servidores de nombres y estado. Los datos personales del
+titular suelen estar ocultos por privacidad.
+
+Para direcciones IP, los registros regionales (en Latinoamérica, [LACNIC](https://www.lacnic.net/)) indican a qué
+organización y país está asignado un rango, y su número de sistema autónomo (ASN).
+
+</Task>
+
+<Task id="t2">
+
+Los registros DNS públicos describen la infraestructura. Practica con el dominio del laboratorio:
+
+```bash
+dig cyberpath.lab MX +short
+dig cyberpath.lab TXT +short
+dig _dmarc.cyberpath.lab TXT +short
+dig portal.cyberpath.lab +short
+```
+
+| Registro              | Qué revela                                                                      |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `A` / `AAAA`          | Direcciones IP de servidores                                                    |
+| `MX`                  | Servidores de correo; a menudo el proveedor (Microsoft 365, Google…)            |
+| `TXT` con SPF         | Qué servicios envían correo en nombre del dominio                               |
+| `_dmarc` TXT          | Política ante correos que falsifican el dominio: `none`, `quarantine`, `reject` |
+| `TXT` de verificación | Servicios en la nube que usa la empresa                                         |
+| `CNAME`               | Alias, a veces hacia proveedores externos                                       |
+
+<Callout type="warning" title="Mirada defensiva">
+  Un dominio con DMARC en `none` o sin SPF es más fácil de suplantar en phishing. Un `CNAME` que apunta a un servicio en
+  la nube dado de baja puede permitir a un tercero apropiarse del subdominio (_subdomain takeover_). Revisa
+  periódicamente tus propias zonas.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Desde 2018 los navegadores exigen que todo certificado TLS se publique en registros de **Certificate Transparency**
+(CT), auditables por cualquiera. Buscadores como [crt.sh](https://crt.sh/) permiten consultar todos los certificados
+emitidos para un dominio, y con ellos sus **subdominios**, incluidos los de pruebas o internos que alguien publicó sin
+querer.
+
+Uso defensivo: vigila los certificados emitidos para tus dominios y detecta emisiones que no reconoces o dominios
+parecidos registrados para phishing.
+
+Las organizaciones maduras publican además un archivo `/.well-known/security.txt` (definido en el
+[RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) con el contacto para reportar vulnerabilidades. Genera el tuyo en
+[securitytxt.org](https://securitytxt.org/).
+
+</Task>
