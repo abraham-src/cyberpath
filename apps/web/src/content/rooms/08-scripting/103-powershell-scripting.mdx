@@ -1,0 +1,168 @@
+---
+title: Scripts de PowerShell
+code: CP-SCR-103
+module: 08-scripting
+order: 3
+summary: Parámetros, funciones, manejo de errores, CSV y JSON en PowerShell, y un script de inventario de seguridad para equipos Windows.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Crear scripts con bloques param y funciones avanzadas
+  - Manejar errores con try y catch
+  - Importar, agrupar y exportar datos en CSV y JSON
+  - Programar tareas y firmar scripts
+prerequisites:
+  - 04-windows/102-powershell
+  - 08-scripting/101-bash-scripting
+tags: [powershell, scripting, windows, automatizacion]
+lab:
+  id: windows
+  kind: maquina-real
+  description: Se practica en PowerShell de tu propio Windows.
+tasks:
+  - id: t1
+    title: Parámetros y funciones
+    questions:
+      - id: q1
+        prompt: ¿Qué palabra clave declara los parámetros de un script o función?
+        answerHash: b0962c0a4052f07bd64124d6b627c5c19b8b30091594b1893cdcb694c69a8510
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué extensión tienen los scripts de PowerShell?
+        answerHash: d31eb8b034849125789774740c0e5aa6b480ba9ea5e89ffcb4324c0358fcda98
+        format: '.***'
+        points: 5
+  - id: t2
+    title: Errores y datos
+    questions:
+      - id: q1
+        prompt: ¿Qué cmdlet lee un archivo CSV y devuelve objetos?
+        answerHash: 9195ffb346bd85e699c803079b9e5b4073ac2433adced174e713b07f493c94f5
+        format: '******-***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cmdlet agrupa objetos por el valor de una propiedad?
+        answerHash: fda5fff893a912e2afd72a9b1288903076bc517787b1683e08c568d405b60e7d
+        format: '*****-******'
+        points: 5
+      - id: q3
+        prompt: ¿Qué valor de -ErrorAction convierte un error en una excepción que try/catch puede capturar?
+        answerHash: 6bae2c4197475976efdc73f8cf3d62a99fbb09664dad55d864f0fc6d37e2d6aa
+        format: '****'
+        points: 10
+  - id: t3
+    title: Programar y firmar
+    questions:
+      - id: q1
+        prompt: ¿Qué cmdlet firma digitalmente un script?
+        answerHash: 25e8ac022eb728b002a6f57dadfa88e69af4b1ba6d1d48e0bc4a344ea1a8cb22
+        format: '***-*********************'
+        points: 10
+---
+
+<Task id="t1">
+
+```powershell
+# inventario.ps1
+param(
+    [Parameter(Mandatory)]
+    [string]$Salida,
+    [int]$Dias = 30
+)
+
+function Get-ActualizacionesRecientes {
+    param([int]$Dias)
+    Get-HotFix | Where-Object InstalledOn -gt (Get-Date).AddDays(-$Dias)
+}
+
+Get-ActualizacionesRecientes -Dias $Dias | Export-Csv $Salida -NoTypeInformation
+```
+
+```powershell
+.\inventario.ps1 -Salida parches.csv -Dias 60
+Get-Help .\inventario.ps1
+```
+
+- Los scripts tienen extensión `.ps1`; los módulos, `.psm1`.
+- `param()` define los parámetros con su tipo y valor por defecto; `[Parameter(Mandatory)]` los hace obligatorios.
+- Nombra tus funciones con un verbo aprobado (`Get-`, `Set-`, `Test-`…).
+
+</Task>
+
+<Task id="t2">
+
+### Errores
+
+Muchos cmdlets producen errores **no terminantes**: avisan y siguen. Para capturarlos con `try/catch`, conviértelos en
+terminantes:
+
+```powershell
+try {
+    Get-Content C:\no-existe.txt -ErrorAction Stop
+}
+catch [System.Management.Automation.ItemNotFoundException] {
+    Write-Warning "No se encontró el archivo"
+}
+catch {
+    Write-Error "Error inesperado: $_"
+}
+finally {
+    Write-Verbose "Fin del intento"
+}
+```
+
+### Datos
+
+```powershell
+$equipos = Import-Csv .\equipos.csv
+$equipos | Group-Object SO | Sort-Object Count -Descending | Select-Object Name, Count
+$equipos | Where-Object Parcheado -eq 'no' | ConvertTo-Json | Out-File pendientes.json
+Get-Content .\config.json -Raw | ConvertFrom-Json
+```
+
+### Inventario de seguridad del equipo
+
+```powershell
+[pscustomobject]@{
+    Equipo          = $env:COMPUTERNAME
+    SO              = (Get-CimInstance Win32_OperatingSystem).Caption
+    UltimoArranque  = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+    Defender        = (Get-MpComputerStatus).RealTimeProtectionEnabled
+    BitLocker       = (Get-BitLockerVolume -MountPoint C: -ErrorAction SilentlyContinue).ProtectionStatus
+    Administradores = (Get-LocalGroupMember -SID 'S-1-5-32-544').Name -join ', '
+    PuertosEscucha  = (Get-NetTCPConnection -State Listen).LocalPort | Sort-Object -Unique
+} | Format-List
+```
+
+Ejecútalo en tu Windows (algunas propiedades requieren PowerShell como administrador). El SID `S-1-5-32-544` es el
+grupo de administradores en cualquier idioma de Windows.
+
+</Task>
+
+<Task id="t3">
+
+### Tareas programadas
+
+```powershell
+$accion = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-File C:\scripts\inventario.ps1 -Salida C:\informes\parches.csv'
+$disparador = New-ScheduledTaskTrigger -Daily -At 7am
+Register-ScheduledTask -TaskName 'InventarioDiario' -Action $accion -Trigger $disparador
+```
+
+Igual que cron en Linux, las tareas programadas son una técnica de persistencia (evento **4698** al crearlas): los
+defensores las revisan con `Get-ScheduledTask`.
+
+### Firmar scripts
+
+En entornos con directiva `AllSigned`, solo se ejecutan scripts firmados por un certificado de confianza:
+
+```powershell
+$cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Select-Object -First 1
+Set-AuthenticodeSignature .\inventario.ps1 -Certificate $cert
+Get-AuthenticodeSignature .\inventario.ps1
+```
+
+La firma garantiza el origen y la integridad del script: si alguien lo modifica, la firma deja de ser válida.
+
+</Task>

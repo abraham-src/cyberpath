@@ -1,0 +1,177 @@
+---
+title: Scripts de Bash
+code: CP-SCR-101
+module: 08-scripting
+order: 1
+summary: Convierte comandos sueltos en programas - variables, argumentos, condiciones, bucles y funciones en Bash - procesando un año de ventas.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Escribir y ejecutar un script con su shebang
+  - Usar variables, argumentos y códigos de salida
+  - Tomar decisiones con if y test
+  - Recorrer archivos y líneas con for y while
+prerequisites:
+  - 03-linux/104-procesar-texto
+  - 06-python-logica/102-decisiones-bucles
+tags: [bash, scripting, linux, automatizacion]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con 12 archivos de ventas en ~/ventas. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Tu primer script
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la primera línea #!/bin/bash que indica qué intérprete usar?
+        answerHash: 9a5e1d79285a450ecaa2cb8a709c51d3494c9a911152f807a187191c49f61c1f
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué código de salida indica que un comando terminó correctamente?
+        answerHash: 86fd856923bb88ddf623b4009af62587dd6cd3b389bb7312c4487dffa48e4c0d
+        format: '*'
+        points: 5
+  - id: t2
+    title: Variables y argumentos
+    questions:
+      - id: q1
+        prompt: ¿Qué variable contiene el número de argumentos recibidos por el script?
+        answerHash: 20e9b156f7afaa49131bb140a524ef43156c763e1748d39c27fa090f46d5bf4b
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué variable contiene el código de salida del último comando?
+        answerHash: 31b36df356f376c139e65147c4dd31e4249a97191b5498a27cce33985f41579b
+        format: '**'
+        points: 5
+  - id: t3
+    title: Procesar las ventas
+    questions:
+      - id: q1
+        prompt: ¿Cuántas ventas (líneas de datos, sin cabeceras) hay en total en los 12 archivos?
+        answerHash: 58a927db3aa5b15a42623cec89572e465b431a3be3d2feb54a55f4ed67204669
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Cuál es el importe total del año (suma de cantidad × precio_unitario)?
+        answerHash: 908641c0fb45c1e93fc0c3bb5a8472a05a7fc7cf7c68018f41a119063120912f
+        format: '*******'
+        points: 15
+      - id: q3
+        prompt: ¿Qué mes facturó más? (nombre del archivo sin .csv, por ejemplo 2026-01)
+        answerHash: 05ecd8a643cb94d206191ba0d6dd97a48c37b745f1dade9ea6f99df6209e6125
+        format: '****-**'
+        points: 15
+---
+
+<Task id="t1">
+
+Un **script** es un archivo con comandos que se ejecutan en orden. Automatizar tareas repetitivas (revisar registros,
+hacer respaldos, comprobar servicios) es una de las habilidades más valoradas en administración y en seguridad.
+
+```bash
+#!/bin/bash
+# informe.sh: muestra información básica del sistema
+echo "Equipo: $(hostname)"
+echo "Usuario: $(whoami)"
+echo "Fecha: $(date '+%Y-%m-%d %H:%M')"
+```
+
+```bash
+nano informe.sh
+chmod +x informe.sh
+./informe.sh
+```
+
+- La primera línea, el **shebang** (`#!`), indica el intérprete.
+- `$(comando)` inserta la salida de un comando.
+- Cada comando termina con un **código de salida**: `0` es éxito; cualquier otro valor, error. Consúltalo con `$?`.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+#!/bin/bash
+nombre="alumno"            # sin espacios alrededor del =
+echo "Hola, $nombre"
+echo "Script: $0"
+echo "Primer argumento: $1"
+echo "Número de argumentos: $#"
+echo "Todos: $@"
+```
+
+| Variable | Contenido                             |
+| -------- | ------------------------------------- |
+| `$0`     | Nombre del script                     |
+| `$1`…`$9` | Argumentos posicionales              |
+| `$#`     | Número de argumentos                  |
+| `$@`     | Todos los argumentos                  |
+| `$?`     | Código de salida del último comando   |
+| `$$`     | PID del script                        |
+
+### Condiciones
+
+```bash
+if [[ $# -lt 1 ]]; then
+    echo "Uso: $0 <archivo>" >&2
+    exit 1
+fi
+
+if [[ -f "$1" ]]; then
+    echo "Existe y es un archivo"
+elif [[ -d "$1" ]]; then
+    echo "Es un directorio"
+fi
+```
+
+| Prueba        | Verdadera si…              | Prueba          | Verdadera si…        |
+| ------------- | -------------------------- | --------------- | -------------------- |
+| `-f ruta`     | es un archivo              | `-eq -ne -lt -gt` | comparación numérica |
+| `-d ruta`     | es un directorio           | `==`, `!=`      | comparación de texto |
+| `-r -w -x`    | se puede leer/escribir/ejecutar | `-z "$v"`   | la cadena está vacía |
+
+<Callout type="warning" title="Entrecomilla siempre las variables">
+  Escribe `"$1"`, no `$1`. Sin comillas, un nombre de archivo con espacios se parte en varios argumentos y un valor
+  malicioso puede alterar el comando.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+### Bucles
+
+```bash
+for archivo in ~/ventas/*.csv; do
+    lineas=$(tail -n +2 "$archivo" | wc -l)
+    echo "$(basename "$archivo" .csv): $lineas ventas"
+done
+
+while IFS=, read -r fecha producto cantidad precio; do
+    echo "$producto → $((cantidad * precio))"
+done < <(tail -n +2 ~/ventas/2026-01.csv)
+```
+
+- `tail -n +2` salta la cabecera.
+- `IFS=,` separa los campos por comas; `read -r` lee una línea sin interpretar barras.
+- `$(( ))` hace aritmética entera.
+
+### Funciones
+
+```bash
+total_mes() {
+    awk -F, 'NR > 1 { t += $3 * $4 } END { print t }' "$1"
+}
+
+for f in ~/ventas/*.csv; do
+    echo "$(basename "$f" .csv) $(total_mes "$f")"
+done | sort -k2 -n -r | head -3
+```
+
+Escribe un script `resumen.sh` que muestre el número de ventas, el importe total del año y el mes con más
+facturación.
+
+</Task>
