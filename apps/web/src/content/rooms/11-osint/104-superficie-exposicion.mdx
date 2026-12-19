@@ -1,0 +1,94 @@
+---
+title: Superficie de exposición
+code: CP-OSI-104
+module: 11-osint
+order: 4
+summary: Buscadores de dispositivos, archivos históricos de la web y operadores de búsqueda para descubrir y reducir lo que tu organización expone en Internet.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Entender qué muestran los buscadores de dispositivos conectados
+  - Usar archivos históricos de la web para descubrir contenido olvidado
+  - Auditar con operadores de búsqueda lo que indexan los buscadores
+  - Elaborar un plan para reducir la exposición
+prerequisites:
+  - 11-osint/103-personas-metadatos
+tags: [osint, superficie-ataque, easm]
+tasks:
+  - id: t1
+    title: Dispositivos en Internet
+    questions:
+      - id: q1
+        prompt: ¿Qué buscador de John Matherly indexa banners de servicios y dispositivos conectados a Internet?
+        answerHash: 61174a7e0334cf87db549079446a398f1269977dc034c533dd9666534d969e32
+        format: '******'
+        points: 5
+  - id: t2
+    title: La web olvidada
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el archivo histórico de páginas web de Internet Archive?
+        answerHash: eb3180584bec8a1808e5d4ddc1c7ae328193710f56671ec9ecbec29d549da11e
+        format: '******* *******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué operador de búsqueda limita los resultados a un dominio? (incluye los dos puntos)
+        answerHash: 356ab2eef459a787c048ad53c7eeff4458657290224dbb979c3275728a69da04
+        format: '*****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué archivo indica a los buscadores qué rutas no indexar, sin proteger nada?
+        answerHash: a84deb30a02bd7dd15d93183c2f531806e4a723b850963a96ea81782c1486038
+        format: '******.***'
+        points: 10
+  - id: t3
+    title: Reducir la exposición
+    questions:
+      - id: q1
+        prompt: ¿Cómo se abrevia la gestión continua de la superficie de ataque externa? (siglas en inglés)
+        answerHash: d115a610e130d50a904b2f8fdacc2c1bc9998654b05d72727ae771ea3c109708
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+Buscadores como [Shodan](https://www.shodan.io/) y [Censys](https://search.censys.io/) recorren Internet
+constantemente y guardan lo que responde cada servicio: banners, versiones, certificados. Así se puede saber, sin tocar
+los sistemas, qué tiene expuesto una organización: paneles de administración, bases de datos abiertas, cámaras,
+sistemas industriales, versiones vulnerables.
+
+Uso defensivo: busca tus propios rangos de IP y dominios y compara con tu inventario. Lo que aparezca y no conozcas es
+**TI en la sombra**, y es justo lo que un atacante encontrará primero.
+
+</Task>
+
+<Task id="t2">
+
+- La [Wayback Machine](https://web.archive.org/) de Internet Archive guarda versiones antiguas de las webs: rutas,
+  archivos JavaScript y documentos que ya no están enlazados pero quizá siguen en el servidor.
+- Los **operadores de búsqueda** acotan lo que indexan los buscadores. Por ejemplo, `site:` limita a un dominio y
+  `filetype:` a un tipo de archivo. Combinados, permiten auditar qué documentos de tu dominio están indexados.
+  Referencia: [operadores de Google Search](https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site).
+- El archivo `robots.txt` pide a los buscadores que no indexen ciertas rutas, pero **cualquiera puede leerlo**. Listar ahí
+  `/admin-secreto` es anunciarlo. La protección real es autenticación y control de acceso.
+
+</Task>
+
+<Task id="t3">
+
+Un programa para reducir la exposición:
+
+1. **Inventario**: dominios, subdominios, rangos IP, servicios en la nube, cuentas en redes sociales.
+2. **Monitorización continua**: certificados nuevos, servicios que aparecen, filtraciones de credenciales, dominios
+   parecidos. El mercado lo llama **EASM** (_External Attack Surface Management_).
+3. **Reducción**: cerrar lo que no se usa, poner detrás de VPN o de un proxy con autenticación los paneles de
+   administración, retirar documentos y metadatos.
+4. **Concienciación**: qué no publicar en redes sociales y ofertas de empleo.
+
+<Callout type="tip" title="Ejercicio personal">
+  Haz este ejercicio sobre ti mismo: busca tu nombre, tu correo y tu usuario habitual. Revisa qué fotos y datos
+  publicaste y ajusta la privacidad de tus redes. Es OSINT ético y te enseña cuánto se puede averiguar.
+</Callout>
+
+</Task>

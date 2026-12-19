@@ -1,0 +1,113 @@
+---
+title: Qué es OSINT
+code: CP-OSI-101
+module: 11-osint
+order: 1
+summary: Inteligencia a partir de fuentes abiertas, el ciclo de inteligencia y los límites legales y éticos de investigar información pública.
+difficulty: intermedio
+estimatedMinutes: 40
+objectives:
+  - Definir OSINT y sus usos defensivos y ofensivos
+  - Distinguir reconocimiento pasivo y activo
+  - Aplicar el ciclo de inteligencia a una investigación
+  - Conocer los límites legales y éticos
+prerequisites:
+  - 10-metodologia-pentest/103-alcance-reglas
+tags: [osint, reconocimiento, inteligencia]
+tasks:
+  - id: t1
+    title: Fuentes abiertas
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de reconocimiento no envía ningún tráfico a los sistemas del objetivo?
+        answerHash: a49ce841dfdf1869e7948e3cdc3a2df37652b996762fe9fc8091ac086afcffa2
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el directorio web que organiza recursos OSINT en forma de árbol por categorías?
+        answerHash: 908a3ecda9933917d8a5fdce81cbb7e973c78a85aa5be52515c676e70bb4e689
+        format: '***** *********'
+        points: 5
+  - id: t2
+    title: El ciclo de inteligencia
+    questions:
+      - id: q1
+        prompt: ¿Cuántas fases tiene el ciclo de inteligencia descrito en esta sala?
+        answerHash: 1eb5b4e2a87f2f443390db6d3e91256a6c76cbacf894949123294b3f263db5c8
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿En qué fase se convierten los datos en conclusiones útiles para quien tomará decisiones?
+        answerHash: 02df69ea0070a16aa33363aaf9139388474d74b9a9ab33f6911a7886dab81d55
+        format: '********'
+        points: 10
+  - id: t3
+    title: Límites
+    questions:
+      - id: q1
+        prompt: Que un dato sea público, ¿te autoriza a usarlo para cualquier fin? (sí o no)
+        answerHash: 1945fc0c5cc028c3d916de1bb2732d2e6d0cd10621f92f9bb1e7d9c71884f3d0
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+**OSINT** (_Open Source Intelligence_) es la inteligencia obtenida de **fuentes abiertas**: información accesible
+legalmente sin credenciales ni intrusión. Webs, registros de dominios, DNS, redes sociales, ofertas de empleo, informes
+financieros, repositorios de código, noticias, imágenes, mapas.
+
+Quién lo usa:
+
+| Uso                     | Ejemplo                                                                     |
+| ----------------------- | --------------------------------------------------------------------------- |
+| **Defensa**             | Descubrir qué expone tu empresa antes de que lo haga un atacante            |
+| **Threat intelligence** | Seguir campañas, dominios maliciosos y filtraciones que afectan a tu sector |
+| **Pentest y red team**  | La fase de reconocimiento, dentro del alcance acordado                      |
+| **Periodismo**          | Verificar imágenes y hechos (por ejemplo, el trabajo de Bellingcat)         |
+| **Atacantes**           | Preparar phishing dirigido o elegir víctimas                                |
+
+| Reconocimiento | Toca al objetivo                      | Ejemplos                                            |
+| -------------- | ------------------------------------- | --------------------------------------------------- |
+| **Pasivo**     | No: consulta fuentes de terceros      | Registros de certificados, buscadores, archivos web |
+| **Activo**     | Sí: genera tráfico hacia sus sistemas | Consultar su DNS, visitar su web, escanear puertos  |
+
+El reconocimiento activo ya interactúa con los sistemas del objetivo y debe estar dentro de un alcance autorizado.
+
+Directorio de recursos: [OSINT Framework](https://osintframework.com/).
+
+</Task>
+
+<Task id="t2">
+
+Una investigación sin método acaba en una pila de datos inútiles. El **ciclo de inteligencia** tiene cinco fases:
+
+1. **Planificación y dirección**: qué pregunta hay que responder y para quién.
+2. **Recolección**: obtener los datos de las fuentes.
+3. **Procesamiento**: limpiar, traducir, ordenar, eliminar duplicados.
+4. **Análisis**: relacionar, verificar y extraer conclusiones con su nivel de confianza.
+5. **Difusión**: entregar el resultado a quien decide, en un formato que pueda usar.
+
+Después, la retroalimentación genera nuevas preguntas y el ciclo vuelve a empezar.
+
+<Callout type="tip" title="Verifica siempre">
+  Una sola fuente no es un hecho. Contrasta, anota la fecha y la URL de cada dato y guarda una copia, porque la
+  información pública cambia o desaparece.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Que algo sea accesible no significa que puedas usarlo para cualquier cosa:
+
+- Los **datos personales** siguen protegidos por la ley aunque sean visibles (en México, la ley federal de protección
+  de datos personales en posesión de particulares; en Europa, el RGPD).
+- Recopilar y cruzar información sobre una persona para acosarla o exponerla (_doxing_) puede ser delito.
+- Los **términos de servicio** de una plataforma pueden prohibir la recolección automatizada.
+- Acceder a datos filtrados o robados no es OSINT, aunque circulen por Internet.
+
+En CyberPath, las prácticas de OSINT se hacen sobre **tu propia huella**, la de tu organización con permiso, o sobre los
+dominios de laboratorio.
+
+</Task>

@@ -1,0 +1,107 @@
+---
+title: Personas, metadatos y filtraciones
+code: CP-OSI-103
+module: 11-osint
+order: 3
+summary: Lo que revelan sin querer los empleados, los documentos y las fotos de una organización, y cómo comprobar si sus cuentas aparecen en filtraciones.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Identificar la información de personas útil para un atacante
+  - Extraer y eliminar metadatos de documentos e imágenes
+  - Comprobar la exposición de cuentas en filtraciones conocidas
+prerequisites:
+  - 11-osint/102-dominios-infraestructura
+tags: [osint, metadatos, filtraciones, privacidad]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con utilidades de análisis de archivos.
+tasks:
+  - id: t1
+    title: Personas
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el ataque de phishing dirigido a una persona concreta usando información sobre ella? (en inglés, dos palabras)
+        answerHash: e737830c23a0596344af2360215880fb8bd3bd8b0c68f653bbffaf0d91db38a0
+        format: '***** ********'
+        points: 10
+  - id: t2
+    title: Metadatos
+    questions:
+      - id: q1
+        prompt: ¿Qué estándar de metadatos guardan las cámaras en las fotos JPEG, incluida a veces la ubicación GPS?
+        answerHash: d17be3548d669ea4b3b03a9e22fcf428689449a841ebe08825754387e5f8e90d
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué herramienta de Phil Harvey lee y elimina metadatos de cientos de formatos?
+        answerHash: a9b9bc687151a550f2b589d337382e3b78a94476373324f1bddddad615e35176
+        format: '********'
+        points: 5
+  - id: t3
+    title: Filtraciones
+    questions:
+      - id: q1
+        prompt: ¿Qué servicio de Troy Hunt indica si un correo aparece en filtraciones conocidas?
+        answerHash: c2d8d73b66be3cf8935f850091a441dcdb1756c82060eb8ed72922fbcea1583b
+        format: '**** * **** *****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué medida evita que una contraseña filtrada baste para entrar en una cuenta? (siglas)
+        answerHash: d2476c7f04f8117194ba7eb7c92049f4185051d6020248faced69bfc85997c0c
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+Para un atacante, las personas son la puerta más fácil. Información que suele estar a la vista:
+
+- **Nombres y cargos** en redes profesionales: quién es de finanzas, quién administra los servidores.
+- **Formato de correo** (`nombre.apellido@empresa`): deducible de un par de ejemplos públicos.
+- **Ofertas de empleo**: revelan tecnologías internas («experiencia con Fortinet, SAP y Azure AD»).
+- **Fotos de oficinas**: tarjetas de acceso, pantallas, notas pegadas.
+- **Repositorios de código**: a veces con claves o configuraciones internas.
+
+Con eso se prepara el **spear phishing**: correos creíbles dirigidos a personas concretas. Lo estudiarás en el módulo de
+ingeniería social, junto con cómo concienciar a una plantilla.
+
+</Task>
+
+<Task id="t2">
+
+Los archivos llevan **metadatos**: autor, software, fechas, rutas internas, impresoras y, en las fotos, datos **EXIF**
+del dispositivo y a veces coordenadas GPS.
+
+En el laboratorio de Linux puedes ver cómo `file` identifica tipos y versiones:
+
+```bash
+file ~/binarios/*
+```
+
+La herramienta de referencia es [ExifTool](https://exiftool.org/), de Phil Harvey: lee, edita y elimina metadatos de
+cientos de formatos. Consulta su documentación oficial para su uso.
+
+<Callout type="tip" title="Defensa">
+  Elimina metadatos antes de publicar documentos e imágenes (muchas suites ofimáticas tienen un «inspector de
+  documento») y desactiva la ubicación en la cámara del teléfono para fotos que vayas a compartir.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Miles de millones de credenciales han aparecido en filtraciones. [Have I Been Pwned](https://haveibeenpwned.com/), de
+Troy Hunt, permite comprobar si un correo aparece en filtraciones conocidas y suscribir un dominio completo para recibir
+avisos.
+
+Cómo reducir el impacto:
+
+- **MFA** (autenticación multifactor): una contraseña filtrada ya no basta.
+- Contraseñas **únicas** por servicio con un gestor de contraseñas, para evitar el relleno de credenciales
+  (_credential stuffing_).
+- Rechazar contraseñas que ya aparecen en filtraciones (servicio _Pwned Passwords_, que se consulta sin enviar la
+  contraseña completa).
+
+</Task>
