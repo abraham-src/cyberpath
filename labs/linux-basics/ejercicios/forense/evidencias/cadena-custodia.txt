@@ -1,0 +1,16 @@
+HOJA DE CADENA DE CUSTODIA · Caso INC-2026-131
+==============================================
+Evidencia E-01
+  Descripción : imagen de disco del portátil de p.ochoa (extracto de 256 KiB)
+  Archivo     : disco-portatil.img
+  SHA-256     : d86ae2b74b32a80edde8c6b2dd607665603f83015ad1e2fd3775fccecd2ae7da
+  Adquirida   : 2026-11-21 09:14 por M. Garza con bloqueador de escritura
+Evidencia E-02
+  Descripción : imagen de la memoria USB hallada en recepción (extracto de 64 KiB)
+  Archivo     : usb-recepcion.img
+  SHA-256     : 41fd656fa95f8f2b2e5b63d594143f820773b0559a5cb43fb39266aab3aaee9a
+  Adquirida   : 2026-11-21 09:40 por M. Garza con bloqueador de escritura
+
+Transferencias
+  2026-11-21 11:02  M. Garza -> C. Rivera (laboratorio)   firma: MG / CR
+  2026-11-22 08:30  C. Rivera -> analista externo           firma: CR / --

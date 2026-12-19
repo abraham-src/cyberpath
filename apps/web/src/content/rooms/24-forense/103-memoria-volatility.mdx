@@ -1,0 +1,102 @@
+---
+title: Forense de memoria con Volatility
+code: CP-FOR-103
+module: 24-forense
+order: 3
+summary: Lo que solo se ve en la RAM, procesos, conexiones y código inyectado, analizado en las salidas de Volatility 3 de un equipo comprometido.
+difficulty: experto
+estimatedMinutes: 55
+objectives:
+  - Entender qué aporta el análisis de memoria
+  - Interpretar las salidas de los plugins principales de Volatility 3
+  - Relacionar procesos, conexiones y regiones de memoria sospechosas
+prerequisites:
+  - 24-forense/101-principios-forenses
+  - 22-siem-deteccion/102-caza-sysmon
+tags: [forense, memoria, volatility]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las salidas de Volatility 3 en ~/forense/volatility.
+tasks:
+  - id: t1
+    title: Procesos
+    questions:
+      - id: q1
+        prompt: ¿Qué PID tiene svchost32.exe?
+        answerHash: 1014bd608448ecbb0e79b316ee2052d252ccb3e7834827932b9fab1ae30923eb
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué proceso es su padre? (nombre)
+        answerHash: 153f9752c9cec4c0c0ca712ef23bfb570da5dccd01a2bf029e21b141d8f08d84
+        format: '**************'
+        points: 10
+  - id: t2
+    title: Red e inyección
+    questions:
+      - id: q1
+        prompt: ¿A qué puerto remoto está conectado svchost32.exe?
+        answerHash: d28b9d79494ecfbdce821db0d1818e4aa7afc60f40afb5c1f4570c21a66b3f24
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué plugin de Volatility 3 busca regiones de memoria con código inyectado? (formato windows.xxx)
+        answerHash: 7285106c18b505d596b922bcf6da43e18f31fc0530d23f5937bbcc080be530a0
+        format: '*******.*******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué protección de memoria tiene la región sospechosa?
+        answerHash: 5b2ff289f129e3bb55b3e87ee06ffb3d8e66143ca9ca2373457c6211f820eb84
+        format: '**********************'
+        points: 10
+---
+
+<Task id="t1">
+
+La memoria contiene lo que nunca toca el disco: procesos en ejecución, conexiones abiertas, claves de cifrado,
+comandos, código inyectado y malware que solo vive en RAM. Por eso se adquiere antes de apagar.
+
+[Volatility 3](https://volatility3.readthedocs.io/) analiza volcados de memoria con plugins:
+
+| Plugin            | Qué muestra                                |
+| ----------------- | ------------------------------------------ |
+| `windows.pslist`  | Procesos con PID, padre y hora de creación |
+| `windows.pstree`  | Lo mismo en árbol                          |
+| `windows.cmdline` | Línea de comandos de cada proceso          |
+| `windows.netscan` | Conexiones y puertos                       |
+| `windows.malfind` | Regiones sospechosas de código inyectado   |
+| `windows.dlllist` | DLL cargadas por cada proceso              |
+
+```bash
+cd ~/forense/volatility
+column -t -s $'\t' windows.pslist.txt | less -S
+awk -F'\t' '$3 == "svchost32.exe"' windows.pslist.txt
+```
+
+Para encontrar el padre, busca el PPID en la columna PID.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+column -t -s $'\t' windows.netscan.txt
+cat windows.malfind.txt
+```
+
+`malfind` señala regiones de memoria privadas con permisos de **lectura, escritura y ejecución** a la vez, algo que el
+código legítimo rara vez necesita, y que aquí además empiezan por la cabecera `MZ` de un ejecutable: un indicio claro de
+inyección.
+
+Con Volatility instalado (en Kali o con `pip install volatility3`), los plugins se ejecutan así sobre un volcado:
+
+```bash
+vol -f memoria.raw windows.pslist
+vol -f memoria.raw windows.malfind --pid 6112
+```
+
+Imágenes de práctica legales: los retos de memoria de [MemLabs](https://github.com/stuxnet999/MemLabs) y los de
+la comunidad DFIR.
+
+</Task>
