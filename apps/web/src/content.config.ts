@@ -53,6 +53,8 @@ const question = z.strictObject({
   /** Pista de formato al estilo "***" o "FLAG{...}". */
   format: z.string().optional(),
   caseSensitive: z.boolean().default(false),
+  /** `flag`: reto final con formato tipo FLAG{...}; se muestra destacado. */
+  kind: z.enum(['pregunta', 'flag']).default('pregunta'),
   points: z.number().int().min(0).default(10),
   hints: z.array(hint).default([]),
   /** Explicación que se muestra tras responder correctamente. */

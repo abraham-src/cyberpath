@@ -4,7 +4,8 @@
  * Lee la sala actual desde Astro.locals (la fija la página de la sala) para
  * mostrar el título y las preguntas definidas en el frontmatter.
  */
-import QuestionList from './QuestionList.astro';
+import QuestionPanel from '../islands/QuestionPanel';
+import { roomQuestionKeys } from '../../lib/content';
 
 interface Props {
   id: string;
@@ -37,7 +38,13 @@ if (!task) throw new Error(`La sala ${room.id} no define la tarea "${id}" en su 
   </div>
   {task.questions.length > 0 && (
     <div class="border-t border-slate-200 px-5 py-5 dark:border-brand-800">
-      <QuestionList roomId={room.id} taskId={task.id} questions={task.questions} />
+      <QuestionPanel
+        client:visible
+        roomId={room.id}
+        taskId={task.id}
+        questions={task.questions}
+        roomQuestionKeys={roomQuestionKeys(room)}
+      />
     </div>
   )}
 </section>
