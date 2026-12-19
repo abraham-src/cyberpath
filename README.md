@@ -67,7 +67,7 @@ docs/            Arquitectura y temario
 - [x] **F1**: modelo de contenido, diseño corporativo y navegación
 - [x] **F2**: preguntas, pistas, flags y progreso
 - [x] **F3**: panel personal, puntos, insignias y racha
-- [ ] **F4**: buscador, glosario, cheat sheets y Arsenal
+- [x] **F4**: buscador, glosario, cheat sheets y Arsenal
 - [ ] **F-LAB**: agente local + terminal web
 - [ ] **F5**: niveles N0 y N1 completos
 - [ ] **F6**: laboratorios web y escenarios de ataques a empresas
