@@ -8,5 +8,5 @@ objectives:
   - 'Escribir reglas de detección Sigma'
   - 'Investigar alertas en un SIEM'
 estimatedHours: 18
-status: planificado
+status: disponible
 tags: [siem, wazuh, sigma]

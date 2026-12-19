@@ -1,0 +1,117 @@
+---
+title: Reglas Sigma
+code: CP-DET-103
+module: 22-siem-deteccion
+order: 3
+summary: El formato abierto para escribir detecciones una sola vez y usarlas en cualquier SIEM. Analiza una regla real y diseña las tuyas.
+difficulty: avanzado
+estimatedMinutes: 55
+objectives:
+  - Leer la estructura de una regla Sigma
+  - Escribir selecciones y condiciones
+  - Convertir reglas al lenguaje de un SIEM
+  - Gestionar falsos positivos
+prerequisites:
+  - 22-siem-deteccion/102-caza-sysmon
+tags: [deteccion, sigma, reglas, deteccion-como-codigo]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la regla de ejemplo ~/11-deteccion/regla-office-powershell.yml.
+tasks:
+  - id: t1
+    title: Estructura
+    questions:
+      - id: q1
+        prompt: ¿Qué valor tiene «category» en el logsource de la regla de ejemplo?
+        answerHash: 829a3dd135e8e67957d879e805efc1faa7e8e10e2f6f5e56eb485f890ba841aa
+        format: '****************'
+        points: 5
+      - id: q2
+        prompt: ¿Qué campo de la regla combina las selecciones con operadores lógicos?
+        answerHash: 5d44aa3694bf277954acdaef4ed49b3443d39c71bc72017ffc091bc55f9e0e46
+        format: '*********'
+        points: 5
+      - id: q3
+        prompt: ¿Qué nivel de severidad tiene la regla?
+        answerHash: 917e98aaec1b676f7c55540ddcd11cacaddaeb8fa8cd92580f9108c53e59302e
+        format: '****'
+        points: 5
+  - id: t2
+    title: Escribe y convierte
+    questions:
+      - id: q1
+        prompt: ¿Qué modificador de Sigma comprueba que un campo termina en un valor?
+        answerHash: 5edf081604e33effd8ff64dbb623cb64a0cfa967159c43cb71fbb55d64780607
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama la herramienta oficial de línea de comandos que convierte reglas Sigma?
+        answerHash: b643cb8653a66fda2c3b92d4db3fa9795b01fdff078fd3daf794f3e3494ec0a2
+        format: '*****-***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué técnica de ATT&CK se indica en las etiquetas de la regla? (formato T0000.000)
+        answerHash: 3c18cd3c8c4f8634b37443291f57a3a0803b6686f17f31dc4e79d4050b5b41fd
+        format: '*****.***'
+        points: 10
+---
+
+<Task id="t1">
+
+[Sigma](https://sigmahq.io/docs/basics/rules.html) es a los SIEM lo que YARA es a los archivos: un formato YAML abierto
+para describir detecciones. Se escribe una vez y se convierte a Splunk, Elastic, Microsoft Sentinel, Wazuh…
+
+```bash
+cd ~/11-deteccion
+cat regla-office-powershell.yml
+```
+
+| Campo            | Para qué                                                    |
+| ---------------- | ----------------------------------------------------------- |
+| `title`, `id`    | Nombre y UUID único                                         |
+| `status`         | `experimental`, `test`, `stable`…                           |
+| `logsource`      | Qué registros mira: `category`, `product`, `service`        |
+| `detection`      | Las **selecciones** (qué valores buscar) y la **condition** |
+| `falsepositives` | Casos legítimos conocidos que también la disparan           |
+| `level`          | `informational`, `low`, `medium`, `high`, `critical`        |
+| `tags`           | Tácticas y técnicas de ATT&CK                               |
+
+</Task>
+
+<Task id="t2">
+
+Dentro de una selección, los campos se combinan con **Y**, y los valores de una lista con **O**. Los **modificadores**
+cambian la comparación: `|endswith`, `|startswith`, `|contains`, `|re`, `|base64offset`…
+
+Ejercicio: escribe en tu editor una regla para el uso de `certutil` con `-urlcache` que viste en la sala anterior:
+
+```yaml
+title: Descarga de archivos con certutil
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  seleccion:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains:
+      - '-urlcache'
+      - '/urlcache'
+  condition: seleccion
+level: high
+```
+
+Conversión con la herramienta oficial [sigma-cli](https://github.com/SigmaHQ/sigma-cli) (requiere Internet para
+instalar los backends):
+
+```bash
+pip install sigma-cli
+sigma plugin install splunk
+sigma convert -t splunk -p sysmon regla-office-powershell.yml
+```
+
+El repositorio [SigmaHQ](https://github.com/SigmaHQ/sigma) tiene miles de reglas mantenidas por la comunidad. Trátalas
+como **código**: control de versiones, pruebas con eventos reales, revisión y despliegue automatizado (_detection as
+code_).
+
+</Task>

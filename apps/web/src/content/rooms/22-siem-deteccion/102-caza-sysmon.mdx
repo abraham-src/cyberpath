@@ -1,0 +1,120 @@
+---
+title: Caza de amenazas con Sysmon
+code: CP-DET-102
+module: 22-siem-deteccion
+order: 2
+summary: Busca entre más de 200 eventos de Sysmon la cadena completa de un ataque que empezó con un documento de Office.
+difficulty: avanzado
+estimatedMinutes: 65
+objectives:
+  - Conocer los eventos principales de Sysmon
+  - Buscar relaciones padre-hijo anómalas entre procesos
+  - Decodificar comandos ofuscados de PowerShell
+  - Reconstruir la cadena de un ataque y extraer indicadores
+prerequisites:
+  - 22-siem-deteccion/101-registros-siem
+  - 14-explotacion/104-persistencia
+tags: [deteccion, sysmon, threat-hunting, jq]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con jq y los eventos de Sysmon en ~/11-deteccion/sysmon.jsonl.
+tasks:
+  - id: t1
+    title: El origen
+    questions:
+      - id: q1
+        prompt: ¿Qué proceso de Office lanzó PowerShell?
+        answerHash: fcd6a80f552ee50b2f015f94b8cd673b49604fa145cf9afe32748a2b08c8e96b
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llamaba el documento abierto?
+        answerHash: 61ed6978944f506440fdd82289bb8f6aff161d419b773f5e7a6de1bc0b9f3aa8
+        format: '*****************.****'
+        points: 10
+      - id: q3
+        prompt: Decodifica el comando de PowerShell. ¿De qué IP descarga el script?
+        answerHash: 4e1e1d9adda6ae90fb15d44ddf9434799fbe4b49170de6d325f7772a41ec2646
+        format: '***.*.***.**'
+        points: 15
+  - id: t2
+    title: La cadena
+    questions:
+      - id: q1
+        prompt: ¿Qué binario legítimo de Windows (LOLBin) se usó para descargar el ejecutable?
+        answerHash: 90252f4a2fb3896266b4a1ccbcf9da4ed5ac27e7e6fd7bce188a9ae2282dbef6
+        format: '************'
+        points: 10
+      - id: q2
+        prompt: ¿Con qué nombre de tarea programada se hizo persistente?
+        answerHash: 808deaaf3c79abf87319e259b92bd8ae849895ff1ea3dca4dd39a899aab5b192
+        format: '******** **** ******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué ID de evento de Sysmon registra el acceso a la memoria de lsass.exe?
+        answerHash: a1bf3e2246ddb25c870a2bb18432ba4fb7d944a96d8f20583bdb0df6726191af
+        format: '**'
+        points: 5
+---
+
+<Task id="t1">
+
+[Sysmon](https://learn.microsoft.com/es-es/sysinternals/downloads/sysmon) registra con mucho detalle lo que pasa en
+Windows:
+
+| ID  | Evento                                                      |
+| --- | ----------------------------------------------------------- |
+| 1   | Creación de proceso (con línea de comandos y proceso padre) |
+| 3   | Conexión de red                                             |
+| 7   | Carga de imagen (DLL)                                       |
+| 10  | Acceso a otro proceso                                       |
+| 11  | Creación de archivo                                         |
+| 13  | Cambio en el registro                                       |
+| 22  | Consulta DNS                                                |
+
+```bash
+cd ~/11-deteccion
+cat LEEME.txt
+jq -c 'select(.EventID == 1) | {ParentImage, Image}' sysmon.jsonl | sort | uniq -c | sort -n
+```
+
+Las relaciones **padre-hijo** raras son de las señales más fiables: Word no tiene ningún motivo para lanzar PowerShell.
+
+```bash
+jq 'select(.EventID == 1 and (.ParentImage | test("WINWORD|EXCEL|OUTLOOK")))' sysmon.jsonl
+```
+
+PowerShell con `-enc` recibe el comando en **Base64 de UTF-16LE**:
+
+```bash
+echo 'PEGA_AQUÍ_EL_BASE64' | base64 -d | iconv -f UTF-16LE -t UTF-8; echo
+```
+
+</Task>
+
+<Task id="t2">
+
+Sigue la cadena ordenando los eventos de los procesos sospechosos:
+
+```bash
+jq -r 'select(.EventID == 1) | [.UtcTime, .ParentImage, .Image] | @tsv' sysmon.jsonl | sort | tail -8
+jq -r 'select(.EventID == 1) | .CommandLine' sysmon.jsonl | grep -iE 'certutil|schtasks'
+jq 'select(.EventID == 10)' sysmon.jsonl
+jq -r 'select(.EventID == 3) | .DestinationIp' sysmon.jsonl | sort | uniq -c
+```
+
+Observa los trucos de camuflaje: un ejecutable llamado `svchost32.exe` en `C:\Users\Public` (el `svchost.exe` real está en
+`System32`) y una tarea con nombre de servicio legítimo. Los **LOLBins**, binarios legítimos de Windows usados con fines
+maliciosos, están documentados en [LOLBAS](https://lolbas-project.github.io/).
+
+El acceso a la memoria de `lsass.exe` indica un intento de robo de credenciales: a partir de aquí, toda credencial usada
+en este equipo debe darse por comprometida.
+
+<Callout type="tip" title="Indicadores">
+  Anota los indicadores para buscarlos en toda la empresa: IP `203.0.113.66`, ruta `C:\Users\Public\svchost32.exe`, el
+  nombre del documento y el de la tarea. Un indicador encontrado en un solo equipo es el principio de la investigación,
+  no el final.
+</Callout>
+
+</Task>

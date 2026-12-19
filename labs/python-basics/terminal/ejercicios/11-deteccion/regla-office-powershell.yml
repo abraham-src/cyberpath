@@ -1,0 +1,31 @@
+title: Aplicación de Office que lanza un intérprete de comandos
+id: 7c1d3a52-5b8e-4f8a-9d61-2f0c6a9e4b11
+status: experimental
+description: Detecta Word, Excel o PowerPoint creando PowerShell, cmd o wscript, típico de documentos con macros maliciosas.
+references:
+    - https://attack.mitre.org/techniques/T1566/001/
+author: CyberPath (ejercicio)
+date: 2026-11-14
+tags:
+    - attack.execution
+    - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    seleccion_padre:
+        ParentImage|endswith:
+            - '\WINWORD.EXE'
+            - '\EXCEL.EXE'
+            - '\POWERPNT.EXE'
+    seleccion_hijo:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+            - '\wscript.exe'
+            - '\mshta.exe'
+    condition: seleccion_padre and seleccion_hijo
+falsepositives:
+    - Complementos de Office legítimos que lanzan scripts (poco frecuente)
+level: high

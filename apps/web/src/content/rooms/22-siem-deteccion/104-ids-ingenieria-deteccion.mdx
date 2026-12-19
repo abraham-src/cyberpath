@@ -1,0 +1,96 @@
+---
+title: IDS de red e ingeniería de detección
+code: CP-DET-104
+module: 22-siem-deteccion
+order: 4
+summary: Suricata y Zeek para ver la red, y el ciclo de vida profesional de una detección, de la hipótesis a la medición de cobertura.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Leer alertas de Suricata en formato EVE
+  - Conocer los registros de Zeek
+  - Aplicar el ciclo de ingeniería de detección
+  - Medir la cobertura con ATT&CK
+prerequisites:
+  - 22-siem-deteccion/103-reglas-sigma
+tags: [deteccion, suricata, zeek, ids]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con jq y las alertas de Suricata en ~/11-deteccion/eve.json.
+tasks:
+  - id: t1
+    title: Suricata
+    questions:
+      - id: q1
+        prompt: ¿Cuántas alertas hay en eve.json?
+        answerHash: a3ec733235e31ef576e7b3dec4435621808700e56469a562f84b0f2d82cd83bb
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué IP interna generó las alertas relacionadas con el ataque?
+        answerHash: ec6f36189573cbc2e41ae038b58bb4f778708ef5592f54ad72d0fe305271d533
+        format: '**.**.*.**'
+        points: 10
+      - id: q3
+        prompt: ¿Cuántas veces saltó la regla local de posible C2?
+        answerHash: 81b1e29bbce9c453e08d566e75ac8e8cfd298c264dea4b7ea4ae7ce1526a305a
+        format: '*'
+        points: 10
+  - id: t2
+    title: Zeek e ingeniería de detección
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el registro de Zeek que resume cada conexión?
+        answerHash: 19ddb4aa0c31fe9dbb3d19442d92d14bcda9fa8fabbdfe873b456e902fd61f95
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué acción de una regla de Suricata solo genera una alerta sin bloquear?
+        answerHash: 2c681d98415214148518bad63f12e643bb24169161bc112add4cab9b167a6aeb
+        format: '*****'
+        points: 5
+---
+
+<Task id="t1">
+
+[Suricata](https://docs.suricata.io/) es un IDS/IPS de red de código abierto: inspecciona el tráfico con reglas y
+escribe sus resultados en formato **EVE** (JSON):
+
+```bash
+cd ~/11-deteccion
+jq -c '{timestamp, src_ip, dest_ip, dest_port, firma: .alert.signature}' eve.json
+jq -r '.alert.signature' eve.json | sort | uniq -c
+```
+
+Una regla de Suricata tiene esta forma:
+
+```text
+alert tcp $HOME_NET any -> 203.0.113.66 8443 (msg:"CN LOCAL Conexión a C2 conocido"; flow:to_server,established; sid:9000101; rev:1;)
+```
+
+`alert` registra; en modo IPS, `drop` bloquea. Los conjuntos de reglas públicos como
+[ET Open](https://rules.emergingthreats.net/) cubren miles de amenazas conocidas.
+
+</Task>
+
+<Task id="t2">
+
+[Zeek](https://docs.zeek.org/) no busca firmas: registra lo que pasa en la red en archivos estructurados
+(`conn.log` con cada conexión, `dns.log`, `http.log`, `ssl.log`, `files.log`…). Es ideal para cazar amenazas e
+investigar después.
+
+### Ingeniería de detección
+
+Escribir reglas sin método produce ruido. El ciclo profesional:
+
+1. **Hipótesis** basada en amenazas reales: «un adversario usará documentos de Office para lanzar PowerShell».
+2. **Datos**: ¿tenemos los registros necesarios? Si no, primero hay que recogerlos.
+3. **Desarrollo** de la regla y **prueba** con eventos reales del ataque, por ejemplo emulados con
+   [Atomic Red Team](https://www.atomicredteam.io/) en un laboratorio.
+4. **Ajuste** de falsos positivos con datos de producción.
+5. **Documentación**: qué detecta, cómo responder (enlace al playbook).
+6. **Medición**: cobertura sobre ATT&CK con [DeTT&CT](https://github.com/rabobank-cdc/DeTTECT) o
+   [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), y revisión periódica.
+
+</Task>
