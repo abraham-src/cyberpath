@@ -1,0 +1,19 @@
+name: 'Volatility 3'
+category: forense
+tier: dominio
+summary: 'Framework de forense de memoria RAM para extraer procesos, conexiones y artefactos de un volcado.'
+website: 'https://volatilityfoundation.org'
+license: 'Volatility Software License'
+useCases:
+  - 'Analizar la memoria de un equipo comprometido'
+  - 'Detectar malware que solo vive en memoria'
+install:
+  multiplataforma: 'pipx install volatility3'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://volatility3.readthedocs.io/'
+    kind: manual
+detection: 'Herramienta defensiva.'
+alternatives: ['MemProcFS']
+modules: [24-forense]
+tags: [memoria, dfir]

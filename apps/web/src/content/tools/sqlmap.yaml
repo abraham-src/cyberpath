@@ -1,0 +1,25 @@
+name: 'sqlmap'
+category: web
+tier: dominio
+summary: 'Herramienta de código abierto que automatiza la detección y explotación de inyecciones SQL.'
+website: 'https://sqlmap.org'
+license: 'GPL-2.0'
+useCases:
+  - 'Confirmar inyecciones SQL encontradas manualmente en un pentest'
+  - 'Laboratorios como DVWA'
+install:
+  kali: 'sudo apt install sqlmap'
+  arch: 'sudo pacman -S sqlmap'
+  macos: 'brew install sqlmap'
+  multiplataforma: 'git clone https://github.com/sqlmapproject/sqlmap'
+docs:
+  - label: 'Wiki oficial: uso'
+    url: 'https://github.com/sqlmapproject/sqlmap/wiki/Usage'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (sqlmap)'
+    url: 'https://www.kali.org/tools/sqlmap/'
+    kind: manual
+detection: 'Su user-agent por defecto y sus cargas son muy reconocibles. Las reglas de WAF y de IDS lo detectan con facilidad.'
+alternatives: ['Pruebas manuales con Burp Suite']
+modules: [13-hacking-web]
+tags: [sqli]

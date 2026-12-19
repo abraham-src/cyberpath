@@ -1,0 +1,20 @@
+name: 'BloodHound'
+category: active-directory
+tier: dominio
+summary: 'Analiza relaciones de Active Directory con teoría de grafos para encontrar rutas de escalada de privilegios.'
+website: 'https://specterops.io/bloodhound-overview/'
+license: 'Apache-2.0'
+useCases:
+  - 'Encontrar y corregir rutas de ataque en tu propio dominio'
+  - 'Priorizar la reducción de privilegios excesivos'
+install:
+  kali: 'sudo apt install bloodhound'
+  multiplataforma: 'Despliegue oficial con Docker (ver documentación)'
+docs:
+  - label: 'Documentación oficial de BloodHound'
+    url: 'https://bloodhound.specterops.io/home'
+    kind: manual
+detection: 'La recolección hace muchas consultas LDAP y SMB; se detecta con Defender for Identity y monitoreo de LDAP.'
+alternatives: ['PingCastle (enfoque defensivo)']
+modules: [16-active-directory]
+tags: [grafos]

@@ -1,0 +1,23 @@
+name: 'Nikto'
+category: web
+tier: competencia
+summary: 'Escáner de servidores web que busca configuraciones inseguras, archivos peligrosos y software desactualizado.'
+website: 'https://cirt.net/Nikto2'
+license: 'GPL-2.0'
+useCases:
+  - 'Revisión rápida de la configuración de un servidor web'
+install:
+  kali: 'sudo apt install nikto'
+  macos: 'brew install nikto'
+  multiplataforma: 'git clone https://github.com/sullo/nikto'
+docs:
+  - label: 'Wiki oficial'
+    url: 'https://github.com/sullo/nikto/wiki'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (nikto)'
+    url: 'https://www.kali.org/tools/nikto/'
+    kind: manual
+detection: 'Muy ruidoso: genera miles de peticiones con firmas conocidas que cualquier WAF o IDS identifica.'
+alternatives: ['Nuclei']
+modules: [13-hacking-web]
+tags: [escaner]

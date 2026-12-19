@@ -1,0 +1,23 @@
+name: 'theHarvester'
+category: osint
+tier: competencia
+summary: 'Recopila correos, nombres, subdominios e IPs de fuentes públicas sobre un dominio.'
+website: 'https://github.com/laramies/theHarvester'
+license: 'GPL-2.0'
+useCases:
+  - 'Medir la exposición pública de tu organización'
+  - 'Fase de reconocimiento pasivo en un pentest autorizado'
+install:
+  kali: 'sudo apt install theharvester'
+  multiplataforma: 'git clone https://github.com/laramies/theHarvester'
+docs:
+  - label: 'Wiki oficial'
+    url: 'https://github.com/laramies/theHarvester/wiki'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (theharvester)'
+    url: 'https://www.kali.org/tools/theharvester/'
+    kind: manual
+detection: 'Es pasivo: consulta fuentes de terceros. La defensa es reducir la información que se publica.'
+alternatives: ['Amass', 'SpiderFoot']
+modules: [11-osint]
+tags: [osint]

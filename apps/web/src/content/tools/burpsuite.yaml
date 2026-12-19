@@ -1,0 +1,25 @@
+name: 'Burp Suite'
+category: web
+tier: dominio
+summary: 'Proxy de interceptación y plataforma de pruebas de seguridad para aplicaciones web y APIs.'
+website: 'https://portswigger.net/burp'
+license: 'Comercial (edición Community gratuita)'
+useCases:
+  - 'Inspeccionar y modificar peticiones HTTP'
+  - 'Auditar aplicaciones web contra el OWASP Top 10'
+  - 'Practicar con los laboratorios de la Web Security Academy'
+install:
+  kali: 'sudo apt install burpsuite (preinstalado)'
+  windows: 'Instalador oficial en https://portswigger.net/burp/releases'
+  macos: 'Instalador oficial en https://portswigger.net/burp/releases'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://portswigger.net/burp/documentation'
+    kind: manual
+  - label: 'Web Security Academy (curso gratuito con laboratorios)'
+    url: 'https://portswigger.net/web-security'
+    kind: curso
+detection: 'Picos de peticiones, cargas anómalas y cabeceras inusuales en los logs del WAF y del servidor web.'
+alternatives: ['OWASP ZAP', 'Caido']
+modules: [13-hacking-web]
+tags: [proxy, owasp]

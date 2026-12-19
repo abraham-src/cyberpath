@@ -1,0 +1,19 @@
+name: 'Zeek'
+category: defensa
+tier: competencia
+summary: 'Plataforma de monitoreo de red que genera registros detallados de cada conexión y protocolo.'
+website: 'https://zeek.org'
+license: 'BSD'
+useCases:
+  - 'Monitoreo de seguridad de red'
+  - 'Investigación de incidentes y threat hunting'
+install:
+  multiplataforma: 'Paquetes oficiales en https://zeek.org/get-zeek/'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://docs.zeek.org/'
+    kind: manual
+detection: 'Herramienta defensiva.'
+alternatives: ['Suricata']
+modules: [22-siem-deteccion]
+tags: [nsm]

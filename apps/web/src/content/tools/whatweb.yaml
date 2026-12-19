@@ -1,0 +1,22 @@
+name: 'WhatWeb'
+category: reconocimiento
+tier: competencia
+summary: 'Identifica las tecnologías de un sitio web: CMS, frameworks, servidores y versiones.'
+website: 'https://github.com/urbanadventurer/WhatWeb'
+license: 'GPL-2.0'
+useCases:
+  - 'Huella tecnológica de una aplicación durante el reconocimiento'
+install:
+  kali: 'sudo apt install whatweb'
+  multiplataforma: 'git clone https://github.com/urbanadventurer/WhatWeb'
+docs:
+  - label: 'Wiki oficial'
+    url: 'https://github.com/urbanadventurer/WhatWeb/wiki'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (whatweb)'
+    url: 'https://www.kali.org/tools/whatweb/'
+    kind: manual
+detection: 'En modo pasivo hace pocas peticiones; en modo agresivo deja rastro claro en los logs web.'
+alternatives: ['Wappalyzer']
+modules: [11-osint, 13-hacking-web]
+tags: [fingerprinting]

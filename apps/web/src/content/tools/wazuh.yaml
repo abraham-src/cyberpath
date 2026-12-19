@@ -1,0 +1,20 @@
+name: 'Wazuh'
+category: defensa
+tier: dominio
+summary: 'Plataforma abierta de seguridad (SIEM y XDR) con agentes para Linux, Windows y macOS.'
+website: 'https://wazuh.com'
+license: 'GPL-2.0'
+useCases:
+  - 'Centralizar logs y alertas'
+  - 'Detección de intrusiones en equipos'
+  - 'Cumplimiento normativo'
+install:
+  multiplataforma: 'Instalación oficial (Docker o paquetes): https://documentation.wazuh.com/current/installation-guide/'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://documentation.wazuh.com/current/index.html'
+    kind: manual
+detection: 'Herramienta defensiva.'
+alternatives: ['Elastic Security', 'Splunk']
+modules: [22-siem-deteccion]
+tags: [siem, xdr]

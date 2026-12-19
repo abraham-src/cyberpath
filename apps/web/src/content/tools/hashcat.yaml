@@ -1,0 +1,25 @@
+name: 'Hashcat'
+category: contrasenas
+tier: dominio
+summary: 'Recuperador de contraseñas acelerado por GPU que soporta cientos de algoritmos de hash.'
+website: 'https://hashcat.net'
+license: 'MIT'
+useCases:
+  - 'Auditorías de contraseñas a gran escala'
+  - 'Comparar la resistencia de distintos algoritmos de hash'
+install:
+  kali: 'sudo apt install hashcat'
+  arch: 'sudo pacman -S hashcat'
+  macos: 'brew install hashcat'
+  windows: 'Binarios oficiales en https://hashcat.net/hashcat/'
+docs:
+  - label: 'Wiki oficial'
+    url: 'https://hashcat.net/wiki/'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (hashcat)'
+    url: 'https://www.kali.org/tools/hashcat/'
+    kind: manual
+detection: 'Trabaja sin conexión; la defensa es la misma que con John: proteger los hashes y usar algoritmos lentos.'
+alternatives: ['John the Ripper']
+modules: [17-password-cripto]
+tags: [hashes, gpu]

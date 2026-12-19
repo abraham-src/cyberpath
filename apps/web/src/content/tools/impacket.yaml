@@ -1,0 +1,23 @@
+name: 'Impacket'
+category: active-directory
+tier: dominio
+summary: 'Colección de clases de Python y scripts para trabajar con protocolos de red de Windows (SMB, MSRPC, Kerberos, LDAP).'
+website: 'https://github.com/fortra/impacket'
+license: 'Apache-2.0 modificada'
+useCases:
+  - 'Evaluar la seguridad de dominios Active Directory en laboratorios'
+  - 'Entender cómo funcionan SMB y Kerberos por dentro'
+install:
+  kali: 'sudo apt install python3-impacket'
+  multiplataforma: 'pipx install impacket'
+docs:
+  - label: 'Repositorio oficial'
+    url: 'https://github.com/fortra/impacket'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (impacket)'
+    url: 'https://www.kali.org/tools/impacket/'
+    kind: manual
+detection: 'Sus scripts dejan eventos característicos (creación de servicios, autenticaciones remotas). Microsoft Defender for Identity y reglas Sigma los detectan.'
+alternatives: ['NetExec']
+modules: [16-active-directory]
+tags: [smb, kerberos]

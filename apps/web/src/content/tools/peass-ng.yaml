@@ -1,0 +1,23 @@
+name: 'PEASS-ng (LinPEAS / WinPEAS)'
+category: post-explotacion
+tier: dominio
+summary: 'Scripts que revisan un sistema Linux o Windows en busca de configuraciones que permitan escalar privilegios.'
+website: 'https://github.com/peass-ng/PEASS-ng'
+license: 'MIT'
+useCases:
+  - 'Auditar el hardening de tus propios servidores'
+  - 'Laboratorios de escalada de privilegios'
+install:
+  kali: 'sudo apt install peass'
+  multiplataforma: 'Descarga desde las releases oficiales de GitHub'
+docs:
+  - label: 'Repositorio oficial'
+    url: 'https://github.com/peass-ng/PEASS-ng'
+    kind: manual
+  - label: 'HackTricks: metodología de escalada'
+    url: 'https://book.hacktricks.wiki/'
+    kind: guia
+detection: 'Ejecución de scripts de enumeración masiva; los EDR los marcan por firma y por comportamiento.'
+alternatives: ['lynis (auditoría defensiva)']
+modules: [15-privesc]
+tags: [privesc]

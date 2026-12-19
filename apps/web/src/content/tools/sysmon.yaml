@@ -1,0 +1,19 @@
+name: 'Sysmon'
+category: defensa
+tier: dominio
+summary: 'Servicio de Microsoft Sysinternals que registra con detalle la actividad del sistema en Windows.'
+website: 'https://learn.microsoft.com/sysinternals/'
+license: 'Propietaria (gratuita)'
+useCases:
+  - 'Registrar creación de procesos, conexiones de red y cambios en el sistema'
+  - 'Alimentar un SIEM con telemetría de calidad'
+install:
+  windows: 'Descarga oficial en Microsoft Sysinternals'
+docs:
+  - label: 'Documentación oficial de Microsoft'
+    url: 'https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon'
+    kind: manual
+detection: 'Herramienta defensiva.'
+alternatives: ['Auditd (Linux)']
+modules: [22-siem-deteccion, 04-windows]
+tags: [windows, telemetria]
