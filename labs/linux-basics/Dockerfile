@@ -4,7 +4,7 @@ FROM debian:bookworm-slim
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       bash-completion less nano vim-tiny procps psmisc file tree findutils grep gawk sed \
-      coreutils xxd bsdextrautils bc iproute2 ca-certificates man-db manpages \
+      coreutils xxd bsdextrautils bc iproute2 ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
 # Usuario sin privilegios (sin sudo)

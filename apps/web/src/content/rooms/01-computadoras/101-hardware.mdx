@@ -1,0 +1,130 @@
+---
+title: El hardware y el arranque
+code: CP-SYS-101
+module: 01-computadoras
+order: 1
+summary: Qué hace cada componente de una computadora, cómo arranca un equipo moderno y por qué el firmware es un objetivo de ataque.
+difficulty: fundamental
+estimatedMinutes: 35
+objectives:
+  - Describir la función de CPU, RAM, almacenamiento y placa base
+  - Distinguir memoria volátil y no volátil
+  - Explicar el proceso de arranque con UEFI y Secure Boot
+  - Conocer el papel del TPM en la seguridad del equipo
+prerequisites:
+  - 00-etica-legal/101-bienvenida
+tags: [hardware, uefi, arranque, fundamentos]
+tasks:
+  - id: t1
+    title: Los componentes
+    questions:
+      - id: q1
+        prompt: ¿Qué memoria pierde todo su contenido al apagar el equipo? (sigla)
+        answerHash: 59d104f7dc2900bfdcc6324d61a8f66dcc9535371850caff179b10fb5b832647
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos bits tiene un byte?
+        answerHash: a6436980f99589722c35bd942b9914b24a60601ac5eb70c0899ab4fcedcf3983
+        format: '*'
+        points: 5
+      - id: q3
+        prompt: ¿Cuántos bytes tiene un kibibyte (KiB)?
+        answerHash: 546ba57d5ab19ea9749549999175c0116b140fef7b4e5e9248405bb792111b9c
+        format: '****'
+        points: 5
+  - id: t2
+    title: Cómo arranca un equipo
+    questions:
+      - id: q1
+        prompt: ¿Qué firmware sustituyó a la BIOS tradicional en los equipos modernos? (sigla)
+        answerHash: 0a6fa1e56ec103a3e7b6ed8408e4a7260250b8b6fa1dc1efecade7ab8e72cf9f
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama la función que solo permite arrancar cargadores firmados por una autoridad de confianza?
+        answerHash: ab09d1148c3e46d5fbb378ba89026be021d93f755be6faad372341cabd4371f4
+        format: '****** ****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué chip guarda claves criptográficas y mide la integridad del arranque? (sigla)
+        answerHash: e9718c8747562d69864ebb9472bb644edd64f0e7fcb1b32783690a2d3f4205b2
+        format: '***'
+        points: 5
+  - id: t3
+    title: Por qué importa en seguridad
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el malware que se instala por debajo del sistema operativo, en el arranque o el firmware? (en inglés)
+        answerHash: 6d5cf34694bffb35c398bec8b58672b200a05d9bbcf25ac5416b50e765abccd6
+        format: '*******'
+        points: 10
+---
+
+<Task id="t1">
+
+Para atacar o defender un sistema hay que saber qué ocurre dentro de él. Una computadora, sea un portátil, un
+servidor o un teléfono, tiene los mismos bloques básicos:
+
+| Componente          | Qué hace                                                           | Dato clave para seguridad                                        |
+| ------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| **CPU**             | Ejecuta instrucciones, una tras otra, miles de millones por segundo | Fallos de diseño como Spectre o Meltdown filtran datos entre procesos |
+| **RAM**             | Memoria de trabajo rápida y **volátil**                            | Contiene contraseñas y claves descifradas: el forense la captura en vivo |
+| **Almacenamiento**  | Discos SSD/HDD: guardan datos de forma **persistente**             | Borrar un archivo no borra sus datos; el cifrado de disco protege ante robo |
+| **Placa base**      | Conecta todo y aloja el firmware                                   | El firmware se ejecuta antes que el sistema operativo            |
+| **Tarjeta de red**  | Conecta el equipo a redes cableadas o inalámbricas                 | Cada una tiene una dirección física (MAC)                        |
+| **GPU**             | Procesa gráficos y cálculos en paralelo                            | Acelera el cracking de contraseñas y el entrenamiento de IA      |
+
+### Unidades
+
+- 1 **bit** es un 0 o un 1. 1 **byte** = 8 bits.
+- Prefijos binarios: 1 **KiB** = 1024 bytes, 1 MiB = 1024 KiB, 1 GiB = 1024 MiB.
+- Prefijos decimales: 1 KB = 1000 bytes. Por eso un disco «de 1 TB» aparece como unos 931 GiB en el sistema.
+
+</Task>
+
+<Task id="t2">
+
+### La secuencia de arranque
+
+1. Al encender, la CPU ejecuta el **firmware** guardado en la placa base. Hoy es **UEFI** (_Unified Extensible
+   Firmware Interface_), sucesor de la BIOS.
+2. El firmware comprueba el hardware y busca un **cargador de arranque** (por ejemplo, Windows Boot Manager o GRUB)
+   en la partición EFI del disco.
+3. El cargador carga el **kernel** del sistema operativo en memoria.
+4. El kernel inicia los controladores y el primer proceso, que arranca el resto de servicios.
+
+### Protecciones del arranque
+
+- **Secure Boot**: el firmware solo ejecuta cargadores firmados con claves de confianza. Impide que un malware se
+  instale antes del sistema operativo.
+- **TPM** (_Trusted Platform Module_): chip que guarda claves y registra mediciones de cada etapa del arranque.
+  BitLocker lo usa para liberar la clave del disco solo si el arranque no ha sido manipulado. Windows 11 exige
+  TPM 2.0.
+- **Contraseña de firmware**: impide que alguien con acceso físico cambie el orden de arranque y arranque otro
+  sistema desde una USB.
+
+<Callout type="tip" title="Lo viviste al preparar tu laboratorio">
+  Para arrancar Kali desde una USB tuviste que entrar al menú de arranque del equipo. Con acceso físico y sin
+  contraseña de firmware, cualquiera puede hacer lo mismo con tu computadora: por eso el cifrado de disco es
+  imprescindible en portátiles.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+El firmware y el arranque son un objetivo muy valioso: lo que se ejecuta antes que el sistema operativo puede
+ocultarse de él. Los **bootkits** infectan el proceso de arranque y los implantes de firmware sobreviven incluso a
+reinstalar el sistema o cambiar el disco.
+
+Casos reales públicos:
+
+- **LoJax** (2018): primer rootkit UEFI visto en un ataque real, atribuido al grupo APT28.
+- **BlackLotus** (2023): bootkit UEFI que lograba saltarse Secure Boot en Windows 11 aprovechando una vulnerabilidad
+  ya parcheada (CVE-2022-21894).
+
+Defensas: mantener actualizado el firmware, activar Secure Boot, proteger el firmware con contraseña y usar
+soluciones que verifiquen la integridad del arranque.
+
+</Task>
