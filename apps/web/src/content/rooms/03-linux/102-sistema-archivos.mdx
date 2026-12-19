@@ -75,19 +75,19 @@ tasks:
 En Linux todo cuelga de una única raíz, `/`. No hay letras de unidad como `C:`: los discos y memorias USB se «montan»
 en carpetas. La organización sigue el estándar **FHS** (_Filesystem Hierarchy Standard_):
 
-| Directorio  | Contenido                                                       | Interés para seguridad                                   |
-| ----------- | --------------------------------------------------------------- | -------------------------------------------------------- |
-| `/etc`      | Configuración del sistema y de los servicios                    | `passwd`, `shadow`, `sudoers`, configuraciones con credenciales |
-| `/var/log`  | Registros del sistema y de las aplicaciones                     | La primera parada en una investigación                   |
-| `/home`     | Directorios personales de los usuarios                          | Claves SSH, historiales, documentos                      |
-| `/root`     | Directorio personal del administrador                           | Solo accesible por root                                  |
-| `/tmp`      | Archivos temporales; cualquiera puede escribir                  | Lugar favorito del malware para dejar archivos           |
-| `/bin`, `/usr/bin` | Programas de los usuarios                                | Binarios sustituidos por versiones troyanizadas          |
-| `/sbin`, `/usr/sbin` | Programas de administración                            |                                                          |
-| `/opt`      | Software de terceros                                            |                                                          |
-| `/dev`      | Dispositivos como archivos (`/dev/sda`, `/dev/null`)            |                                                          |
-| `/proc`     | Información de procesos y del kernel, generada al vuelo         | Ver procesos y conexiones                                |
-| `/var/www`  | Sitios web (convención habitual)                                | Archivos subidos y _web shells_                          |
+| Directorio           | Contenido                                               | Interés para seguridad                                          |
+| -------------------- | ------------------------------------------------------- | --------------------------------------------------------------- |
+| `/etc`               | Configuración del sistema y de los servicios            | `passwd`, `shadow`, `sudoers`, configuraciones con credenciales |
+| `/var/log`           | Registros del sistema y de las aplicaciones             | La primera parada en una investigación                          |
+| `/home`              | Directorios personales de los usuarios                  | Claves SSH, historiales, documentos                             |
+| `/root`              | Directorio personal del administrador                   | Solo accesible por root                                         |
+| `/tmp`               | Archivos temporales; cualquiera puede escribir          | Lugar favorito del malware para dejar archivos                  |
+| `/bin`, `/usr/bin`   | Programas de los usuarios                               | Binarios sustituidos por versiones troyanizadas                 |
+| `/sbin`, `/usr/sbin` | Programas de administración                             |                                                                 |
+| `/opt`               | Software de terceros                                    |                                                                 |
+| `/dev`               | Dispositivos como archivos (`/dev/sda`, `/dev/null`)    |                                                                 |
+| `/proc`              | Información de procesos y del kernel, generada al vuelo | Ver procesos y conexiones                                       |
+| `/var/www`           | Sitios web (convención habitual)                        | Archivos subidos y _web shells_                                 |
 
 En Linux **todo es un archivo**: también los dispositivos, las conexiones y los procesos.
 
@@ -100,18 +100,18 @@ ls -l /etc | head
 
 <Task id="t2">
 
-| Comando                   | Qué hace                                         |
-| ------------------------- | ------------------------------------------------ |
-| `mkdir proyectos`         | Crea una carpeta                                 |
-| `mkdir -p a/b/c`          | Crea la ruta completa, con las carpetas intermedias |
-| `touch archivo.txt`       | Crea un archivo vacío (o actualiza su fecha)     |
-| `cp origen destino`       | Copia un archivo                                 |
-| `cp -r carpeta copia`     | Copia una carpeta con todo su contenido          |
-| `mv viejo nuevo`          | Mueve o renombra                                 |
-| `rm archivo`              | Borra un archivo **sin papelera**                |
-| `rm -r carpeta`           | Borra una carpeta y todo su contenido            |
-| `rmdir carpeta`           | Borra una carpeta solo si está vacía             |
-| `tree`                    | Muestra el árbol de carpetas                     |
+| Comando               | Qué hace                                            |
+| --------------------- | --------------------------------------------------- |
+| `mkdir proyectos`     | Crea una carpeta                                    |
+| `mkdir -p a/b/c`      | Crea la ruta completa, con las carpetas intermedias |
+| `touch archivo.txt`   | Crea un archivo vacío (o actualiza su fecha)        |
+| `cp origen destino`   | Copia un archivo                                    |
+| `cp -r carpeta copia` | Copia una carpeta con todo su contenido             |
+| `mv viejo nuevo`      | Mueve o renombra                                    |
+| `rm archivo`          | Borra un archivo **sin papelera**                   |
+| `rm -r carpeta`       | Borra una carpeta y todo su contenido               |
+| `rmdir carpeta`       | Borra una carpeta solo si está vacía                |
+| `tree`                | Muestra el árbol de carpetas                        |
 
 <Callout type="danger" title="rm no perdona">
   En la terminal no existe la papelera. `rm -rf` borra sin preguntar, y un espacio de más (`rm -rf / carpeta` en lugar
@@ -126,12 +126,12 @@ ls -l /etc | head
 Los **comodines** (_globbing_) permiten referirse a muchos archivos a la vez. La shell los expande antes de ejecutar
 el comando:
 
-| Comodín  | Coincide con                       | Ejemplo            | Resultado                       |
-| -------- | ---------------------------------- | ------------------ | ------------------------------- |
-| `*`      | Cualquier cadena, incluso vacía    | `ls *.pdf`         | Todos los PDF                   |
-| `?`      | Exactamente un carácter            | `ls informe?.txt`  | `informe1.txt`, `informeA.txt`… |
-| `[abc]`  | Uno de los caracteres indicados    | `ls [fp]*.jpg`     | JPG que empiezan por f o p      |
-| `{a,b}`  | Cada alternativa (expansión)       | `mkdir {img,docs}` | Crea `img` y `docs`             |
+| Comodín | Coincide con                    | Ejemplo            | Resultado                       |
+| ------- | ------------------------------- | ------------------ | ------------------------------- |
+| `*`     | Cualquier cadena, incluso vacía | `ls *.pdf`         | Todos los PDF                   |
+| `?`     | Exactamente un carácter         | `ls informe?.txt`  | `informe1.txt`, `informeA.txt`… |
+| `[abc]` | Uno de los caracteres indicados | `ls [fp]*.jpg`     | JPG que empiezan por f o p      |
+| `{a,b}` | Cada alternativa (expansión)    | `mkdir {img,docs}` | Crea `img` y `docs`             |
 
 ### Práctica: ordena la carpeta
 

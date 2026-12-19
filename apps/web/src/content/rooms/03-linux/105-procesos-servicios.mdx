@@ -72,28 +72,28 @@ tasks:
 
 <Task id="t1">
 
-| Comando             | Qué hace                                                      |
-| ------------------- | ------------------------------------------------------------- |
-| `ps aux`            | Instantánea de todos los procesos                             |
-| `top` / `htop`      | Vista interactiva por consumo de CPU y memoria (sal con `q`)  |
-| `pgrep -a nombre`   | Busca procesos por nombre                                     |
-| `kill PID`          | Envía SIGTERM: pide al proceso que termine                    |
-| `kill -9 PID`       | Envía SIGKILL: el kernel lo termina sin aviso                 |
-| `killall nombre`    | Señal a todos los procesos con ese nombre                     |
-| `comando &`         | Ejecuta en segundo plano                                      |
-| `jobs`, `fg`, `bg`  | Gestionan los trabajos de tu shell                            |
-| `Ctrl+Z`            | Suspende el proceso en primer plano                           |
-| `nohup comando &`   | Sigue ejecutándose aunque cierres la sesión                   |
+| Comando            | Qué hace                                                     |
+| ------------------ | ------------------------------------------------------------ |
+| `ps aux`           | Instantánea de todos los procesos                            |
+| `top` / `htop`     | Vista interactiva por consumo de CPU y memoria (sal con `q`) |
+| `pgrep -a nombre`  | Busca procesos por nombre                                    |
+| `kill PID`         | Envía SIGTERM: pide al proceso que termine                   |
+| `kill -9 PID`      | Envía SIGKILL: el kernel lo termina sin aviso                |
+| `killall nombre`   | Señal a todos los procesos con ese nombre                    |
+| `comando &`        | Ejecuta en segundo plano                                     |
+| `jobs`, `fg`, `bg` | Gestionan los trabajos de tu shell                           |
+| `Ctrl+Z`           | Suspende el proceso en primer plano                          |
+| `nohup comando &`  | Sigue ejecutándose aunque cierres la sesión                  |
 
 ### Señales
 
-| Señal      | Número | Significado                                                        |
-| ---------- | ------ | ------------------------------------------------------------------ |
-| SIGHUP     | 1      | La terminal se cerró; muchos servicios la usan para recargar su configuración |
-| SIGINT     | 2      | Interrupción: lo que envía `Ctrl+C`                                 |
-| SIGKILL    | 9      | Terminación inmediata; el proceso no puede capturarla               |
-| SIGTERM    | 15     | Terminación ordenada; el proceso puede limpiar antes de salir       |
-| SIGSTOP    | 19     | Pausa el proceso                                                   |
+| Señal   | Número | Significado                                                                   |
+| ------- | ------ | ----------------------------------------------------------------------------- |
+| SIGHUP  | 1      | La terminal se cerró; muchos servicios la usan para recargar su configuración |
+| SIGINT  | 2      | Interrupción: lo que envía `Ctrl+C`                                           |
+| SIGKILL | 9      | Terminación inmediata; el proceso no puede capturarla                         |
+| SIGTERM | 15     | Terminación ordenada; el proceso puede limpiar antes de salir                 |
+| SIGSTOP | 19     | Pausa el proceso                                                              |
 
 Usa primero `kill` (SIGTERM) y solo si el proceso no responde, `kill -9`.
 

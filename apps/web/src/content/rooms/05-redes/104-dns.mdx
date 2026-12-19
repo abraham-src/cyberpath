@@ -1,0 +1,146 @@
+---
+title: DNS a fondo
+code: CP-NET-104
+module: 05-redes
+order: 4
+summary: Cómo se resuelve un nombre, los tipos de registro, las consultas con dig y por qué el DNS es clave para el reconocimiento, el correo seguro y la detección de amenazas.
+difficulty: fundamental
+estimatedMinutes: 55
+objectives:
+  - Explicar la resolución DNS recursiva e iterativa
+  - Consultar los principales tipos de registro con dig
+  - Entender SPF y DMARC como defensas del correo
+  - Conocer los abusos más comunes del DNS
+prerequisites:
+  - 05-redes/103-tcp-udp-puertos
+tags: [redes, dns, dig, spf, dmarc]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Red aislada con un servidor DNS propio para la zona cyberpath.lab. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Registros básicos
+    questions:
+      - id: q1
+        prompt: ¿Qué IP devuelve el registro A de www.cyberpath.lab?
+        answerHash: 0e54c2fda3e0bc7def705f4be9632d027080d3a22b8751a5c976fc40575892a9
+        format: '***.**.**.**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué tipo de registro devuelve direcciones IPv6?
+        answerHash: bf1048feb5b656cff63c2effa82c993942fd7eaf9fbe87fe6eb773f186813978
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿A qué nombre apunta el alias (CNAME) portal.cyberpath.lab?
+        answerHash: d43e80c7f647683b262511b584db6647707444eb0fe5bee920411e0a19785030
+        format: '***.*************'
+        points: 5
+  - id: t2
+    title: Correo y verificación
+    questions:
+      - id: q1
+        prompt: ¿Qué servidor recibe el correo de cyberpath.lab según su registro MX?
+        answerHash: 6e9e8b6d91c09a8f22d6e10fafabc8abf18de3d6c090d0a97ddbdc9e8569b1fb
+        format: '******.*************'
+        points: 5
+      - id: q2
+        prompt: Según su registro DMARC, ¿qué política aplica cyberpath.lab al correo que no supera la verificación?
+        answerHash: a1aa8afea778a359ef460cf1eb0df07a44a5e423ae66accfcd3411d1bda48de3
+        format: '******'
+        points: 10
+      - id: q3
+        kind: flag
+        prompt: Un registro TXT de inventario.cyberpath.lab guarda una bandera. ¿Cuál es?
+        answerHash: 94da765043f582cc9d8d3b9625eff0f467c3d9119fe134ccd8819840c35e12ff
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 15
+  - id: t3
+    title: Resolución inversa
+    questions:
+      - id: q1
+        prompt: ¿Qué nombre devuelve la resolución inversa (PTR) de 172.30.50.80?
+        answerHash: 4272ab2622cdb911cfd31faf5743b9dc53c6df6ac0fd8d693b0165193088ea2b
+        format: '***.*************'
+        points: 10
+---
+
+<Task id="t1">
+
+El **DNS** (_Domain Name System_) traduce nombres como `www.ejemplo.com` a direcciones IP. Es la guía telefónica de
+internet.
+
+### Cómo se resuelve un nombre
+
+1. Tu equipo pregunta a su **resolvedor** (el de tu proveedor, `1.1.1.1`, `8.8.8.8`…).
+2. Si no lo tiene en caché, el resolvedor pregunta a un **servidor raíz** (`.`), que lo remite a los servidores de
+   `.com`.
+3. Los servidores de `.com` lo remiten a los **servidores autoritativos** de `ejemplo.com`.
+4. El autoritativo responde con la IP, y el resolvedor la guarda en caché durante el **TTL**.
+
+### Tipos de registro
+
+| Tipo      | Contenido                               | Ejemplo                             |
+| --------- | --------------------------------------- | ----------------------------------- |
+| **A**     | Dirección IPv4                          | `www → 93.184.215.14`               |
+| **AAAA**  | Dirección IPv6                          | `www → 2606:2800::1`                |
+| **CNAME** | Alias de otro nombre                    | `portal → www.ejemplo.com`          |
+| **MX**    | Servidores de correo, con prioridad     | `10 correo.ejemplo.com`             |
+| **TXT**   | Texto libre: SPF, DMARC, verificaciones | `"v=spf1 mx -all"`                  |
+| **NS**    | Servidores autoritativos de la zona     | `ns1.ejemplo.com`                   |
+| **PTR**   | Resolución inversa: de IP a nombre      | `14.215.184.93.in-addr.arpa → www…` |
+| SOA       | Datos de la zona                        |                                     |
+
+### Práctica
+
+```bash
+dig www.cyberpath.lab
+dig +short www.cyberpath.lab
+dig portal.cyberpath.lab
+```
+
+</Task>
+
+<Task id="t2">
+
+El DNS también protege el correo frente a la suplantación:
+
+- **SPF** (registro TXT `v=spf1 …`): qué servidores pueden enviar correo en nombre del dominio.
+- **DKIM**: firma criptográfica de cada correo; la clave pública se publica en DNS.
+- **DMARC** (TXT en `_dmarc.dominio`): qué hacer con el correo que falla SPF/DKIM: `none` (solo informar),
+  `quarantine` (a spam) o `reject` (rechazar).
+
+Un dominio sin DMARC en `reject` es fácil de suplantar en campañas de phishing y fraude BEC.
+
+```bash
+dig MX cyberpath.lab
+dig TXT cyberpath.lab
+dig TXT _dmarc.cyberpath.lab
+dig TXT inventario.cyberpath.lab
+```
+
+</Task>
+
+<Task id="t3">
+
+```bash
+dig -x 172.30.50.80
+```
+
+### DNS y seguridad
+
+| Uso                          | Descripción                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Reconocimiento               | Los registros públicos revelan subdominios, proveedores y servicios internos |
+| Transferencia de zona (AXFR) | Si está mal configurada, entrega todos los registros de un dominio           |
+| Tunelización DNS             | El malware esconde datos en consultas DNS para saltarse los firewalls        |
+| Dominios recién registrados  | Muchas campañas usan dominios de pocos días de antigüedad                    |
+| Secuestro de subdominios     | Un CNAME que apunta a un servicio dado de baja puede ser reclamado por otro  |
+| Sinkholing                   | Los defensores redirigen dominios maliciosos para cortar el malware          |
+
+Los registros de consultas DNS son una de las fuentes de detección más valiosas de un SOC: casi todo el malware
+necesita resolver un nombre para contactar con su servidor de control.
+
+</Task>

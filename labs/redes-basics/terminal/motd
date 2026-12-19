@@ -1,0 +1,9 @@
+
+  CyberPath Academy · Laboratorio de redes
+  ────────────────────────────────────────
+  Red aislada 172.30.50.0/24 (sin internet):
+    estacion  172.30.50.10  ← estás aquí
+    ns1       172.30.50.53  servidor DNS de cyberpath.lab
+    www       172.30.50.80  servidor web (puerto 8080)
+  Capturas para analizar en ~/capturas
+

@@ -5,3 +5,4 @@
 *.pdf binary
 *.iso binary
 labs/linux-basics/ejercicios/binarios/** binary
+*.pcap binary

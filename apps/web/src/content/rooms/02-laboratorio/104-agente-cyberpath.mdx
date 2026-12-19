@@ -87,14 +87,14 @@ La consola muestra un **token de emparejamiento**. Abre cualquier sala con labor
 
 Un programa que controla Docker es muy poderoso, así que el agente aplica varias capas de defensa:
 
-| Medida                     | Contra qué protege                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------------ |
+| Medida                      | Contra qué protege                                                                  |
+| --------------------------- | ----------------------------------------------------------------------------------- |
 | Escucha solo en `127.0.0.1` | Nadie de tu red local puede conectarse                                              |
-| Token aleatorio            | Otra web abierta en tu navegador no puede controlar tus laboratorios                 |
-| Lista de orígenes          | Solo las páginas de CyberPath pueden hacer peticiones                                |
-| Validación de `Host`       | Ataques de **DNS rebinding**: una web hace que su dominio resuelva a 127.0.0.1       |
-| Catálogo cerrado           | Solo arranca laboratorios del repositorio; nunca ejecuta comandos que envíe una web  |
-| Autodestrucción            | Los laboratorios se detienen solos tras su tiempo máximo                             |
+| Token aleatorio             | Otra web abierta en tu navegador no puede controlar tus laboratorios                |
+| Lista de orígenes           | Solo las páginas de CyberPath pueden hacer peticiones                               |
+| Validación de `Host`        | Ataques de **DNS rebinding**: una web hace que su dominio resuelva a 127.0.0.1      |
+| Catálogo cerrado            | Solo arranca laboratorios del repositorio; nunca ejecuta comandos que envíe una web |
+| Autodestrucción             | Los laboratorios se detienen solos tras su tiempo máximo                            |
 
 Los contenedores, además, se ejecutan sin privilegios, sin capacidades del kernel, con límites de recursos y en redes
 internas sin salida a internet.
@@ -110,13 +110,13 @@ internas sin salida a internet.
 
 ### Problemas frecuentes
 
-| Síntoma en el panel                 | Causa probable y solución                                                        |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| «Buscando el agente…» sin avanzar   | El agente no está en marcha: ejecuta `npm run agent`                              |
-| «Docker no responde»                | Docker Desktop está cerrado o arrancando. En Windows necesita WSL2 y la virtualización activa |
-| «El token no es correcto»           | Copia de nuevo el token de la consola del agente, sin espacios                    |
-| El navegador pide permiso de red local | Acéptalo: es la forma en que la página puede hablar con `127.0.0.1`            |
-| Tarda mucho la primera vez          | Se está construyendo la imagen del laboratorio; las siguientes veces es inmediato |
+| Síntoma en el panel                    | Causa probable y solución                                                                     |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| «Buscando el agente…» sin avanzar      | El agente no está en marcha: ejecuta `npm run agent`                                          |
+| «Docker no responde»                   | Docker Desktop está cerrado o arrancando. En Windows necesita WSL2 y la virtualización activa |
+| «El token no es correcto»              | Copia de nuevo el token de la consola del agente, sin espacios                                |
+| El navegador pide permiso de red local | Acéptalo: es la forma en que la página puede hablar con `127.0.0.1`                           |
+| Tarda mucho la primera vez             | Se está construyendo la imagen del laboratorio; las siguientes veces es inmediato             |
 
 ### Comprobación final
 

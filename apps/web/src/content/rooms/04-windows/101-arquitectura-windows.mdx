@@ -67,15 +67,15 @@ Windows. Conocer cómo es un sistema **sano** es imprescindible para reconocer u
 
 ### Procesos que debes conocer
 
-| Proceso          | Función                                                 | Señales de alerta                                    |
-| ---------------- | ------------------------------------------------------- | ---------------------------------------------------- |
-| `System` (PID 4) | Kernel e hilos del sistema                              | —                                                    |
-| `smss.exe`       | Administrador de sesiones; el primer proceso de usuario | Más de una instancia permanente                      |
-| `csrss.exe`      | Subsistema cliente/servidor                             | Ruta distinta de `C:\Windows\System32`               |
-| `wininit.exe`    | Inicia servicios y LSASS en la sesión 0                 | Más de una instancia                                 |
-| `services.exe`   | Administrador de servicios                              | Padre distinto de `wininit.exe`                      |
-| `lsass.exe`      | Autenticación y credenciales                            | Más de uno, o procesos que leen su memoria           |
-| `svchost.exe`    | Aloja servicios; hay muchas instancias                  | Padre distinto de `services.exe` o ruta extraña      |
+| Proceso          | Función                                                 | Señales de alerta                                      |
+| ---------------- | ------------------------------------------------------- | ------------------------------------------------------ |
+| `System` (PID 4) | Kernel e hilos del sistema                              | —                                                      |
+| `smss.exe`       | Administrador de sesiones; el primer proceso de usuario | Más de una instancia permanente                        |
+| `csrss.exe`      | Subsistema cliente/servidor                             | Ruta distinta de `C:\Windows\System32`                 |
+| `wininit.exe`    | Inicia servicios y LSASS en la sesión 0                 | Más de una instancia                                   |
+| `services.exe`   | Administrador de servicios                              | Padre distinto de `wininit.exe`                        |
+| `lsass.exe`      | Autenticación y credenciales                            | Más de uno, o procesos que leen su memoria             |
+| `svchost.exe`    | Aloja servicios; hay muchas instancias                  | Padre distinto de `services.exe` o ruta extraña        |
 | `explorer.exe`   | El escritorio del usuario                               | Lanza `powershell.exe` o `cmd.exe` de forma inesperada |
 
 **LSASS** es un objetivo muy buscado tras comprometer un equipo, porque su memoria puede contener secretos de los
@@ -93,12 +93,12 @@ los EDR alertan cuando un proceso intenta leer su memoria.
 
 El **registro** es la base de datos jerárquica de configuración de Windows. Se divide en colmenas (_hives_):
 
-| Raíz               | Abreviatura | Contenido                                |
-| ------------------ | ----------- | ---------------------------------------- |
-| HKEY_LOCAL_MACHINE | **HKLM**    | Configuración de todo el equipo          |
-| HKEY_CURRENT_USER  | **HKCU**    | Configuración del usuario actual         |
-| HKEY_USERS         | HKU         | Perfiles de todos los usuarios cargados  |
-| HKEY_CLASSES_ROOT  | HKCR        | Asociaciones de archivos y objetos COM   |
+| Raíz               | Abreviatura | Contenido                               |
+| ------------------ | ----------- | --------------------------------------- |
+| HKEY_LOCAL_MACHINE | **HKLM**    | Configuración de todo el equipo         |
+| HKEY_CURRENT_USER  | **HKCU**    | Configuración del usuario actual        |
+| HKEY_USERS         | HKU         | Perfiles de todos los usuarios cargados |
+| HKEY_CLASSES_ROOT  | HKCR        | Asociaciones de archivos y objetos COM  |
 
 ### Persistencia en el registro
 

@@ -65,10 +65,10 @@ tasks:
 Una **máquina virtual** (VM) es una computadora simulada por software: tiene su propia CPU virtual, memoria, disco y
 red, y ejecuta un sistema operativo completo. El programa que crea y gestiona las VM es el **hipervisor**.
 
-| Tipo       | Dónde se instala                    | Ejemplos                                       | Uso típico                      |
-| ---------- | ----------------------------------- | ---------------------------------------------- | ------------------------------- |
-| **Tipo 1** | Directamente sobre el hardware      | VMware ESXi, Proxmox VE, Microsoft Hyper-V, KVM | Servidores y centros de datos   |
-| **Tipo 2** | Sobre un sistema operativo anfitrión | VirtualBox, VMware Workstation Pro, Parallels  | Laboratorios en tu computadora  |
+| Tipo       | Dónde se instala                     | Ejemplos                                        | Uso típico                     |
+| ---------- | ------------------------------------ | ----------------------------------------------- | ------------------------------ |
+| **Tipo 1** | Directamente sobre el hardware       | VMware ESXi, Proxmox VE, Microsoft Hyper-V, KVM | Servidores y centros de datos  |
+| **Tipo 2** | Sobre un sistema operativo anfitrión | VirtualBox, VMware Workstation Pro, Parallels   | Laboratorios en tu computadora |
 
 Vocabulario:
 
@@ -78,8 +78,8 @@ Vocabulario:
   en la sala de Docker.
 
 <Callout type="info" title="Requisito: virtualización en el firmware">
-  Los hipervisores necesitan las extensiones de virtualización de la CPU (Intel VT-x o AMD-V/SVM) activadas en
-  UEFI. En Windows, Docker Desktop y WSL2 necesitan además la característica «Plataforma de máquina virtual».
+  Los hipervisores necesitan las extensiones de virtualización de la CPU (Intel VT-x o AMD-V/SVM) activadas en UEFI. En
+  Windows, Docker Desktop y WSL2 necesitan además la característica «Plataforma de máquina virtual».
 </Callout>
 
 </Task>
@@ -107,13 +107,13 @@ Buenas prácticas:
 El modo de red decide con quién puede hablar la VM. Elegirlo bien es lo que separa un laboratorio seguro de uno que
 expone tu red doméstica.
 
-| Modo (VirtualBox)       | La VM ve a…                      | Internet | Cuándo usarlo                                        |
-| ----------------------- | -------------------------------- | -------- | ---------------------------------------------------- |
-| **NAT**                 | Solo al anfitrión, como un router | Sí       | Navegar y actualizar una sola VM                     |
-| **NAT Network**         | Otras VM de esa red y al anfitrión | Sí      | Laboratorio con varias VM que necesitan actualizarse |
-| **Host-only**           | Anfitrión y VM de la misma red   | No       | Atacar una VM vulnerable desde Kali sin exponer nada |
-| **Internal Network**    | Solo VM de la misma red interna  | No       | Máximo aislamiento: análisis de malware              |
-| **Bridged** (puente)    | Toda tu red doméstica            | Sí       | Casi nunca en prácticas: expone la VM a tu red       |
+| Modo (VirtualBox)    | La VM ve a…                        | Internet | Cuándo usarlo                                        |
+| -------------------- | ---------------------------------- | -------- | ---------------------------------------------------- |
+| **NAT**              | Solo al anfitrión, como un router  | Sí       | Navegar y actualizar una sola VM                     |
+| **NAT Network**      | Otras VM de esa red y al anfitrión | Sí       | Laboratorio con varias VM que necesitan actualizarse |
+| **Host-only**        | Anfitrión y VM de la misma red     | No       | Atacar una VM vulnerable desde Kali sin exponer nada |
+| **Internal Network** | Solo VM de la misma red interna    | No       | Máximo aislamiento: análisis de malware              |
+| **Bridged** (puente) | Toda tu red doméstica              | Sí       | Casi nunca en prácticas: expone la VM a tu red       |
 
 ### Diseño recomendado
 

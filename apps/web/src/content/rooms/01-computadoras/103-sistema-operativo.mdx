@@ -102,8 +102,8 @@ archivos abiertos y un usuario propietario.
   lo compromete, obtiene esos privilegios.
 
 <Callout type="info" title="Relaciones padre-hijo y detección">
-  Los analistas SOC vigilan relaciones de procesos sospechosas. Por ejemplo, que Word (`WINWORD.EXE`) lance
-  PowerShell es muy poco normal y suele indicar un documento malicioso.
+  Los analistas SOC vigilan relaciones de procesos sospechosas. Por ejemplo, que Word (`WINWORD.EXE`) lance PowerShell
+  es muy poco normal y suele indicar un documento malicioso.
 </Callout>
 
 ### Práctica
@@ -138,16 +138,16 @@ clásicos sobrescriben la pila para cambiar el flujo del programa.
 
 ### Defensas de memoria
 
-| Defensa                           | Qué impide                                                             |
-| --------------------------------- | ---------------------------------------------------------------------- |
-| **ASLR**                          | Coloca el código y los datos en direcciones aleatorias: el atacante no sabe adónde saltar |
-| **DEP / NX**                      | Marca la pila y el heap como no ejecutables                            |
-| **Stack canaries**                | Detectan que la pila se sobrescribió antes de usar la dirección de retorno |
-| **CFG / CET**                     | Verifican que los saltos del programa vayan a destinos legítimos       |
+| Defensa            | Qué impide                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| **ASLR**           | Coloca el código y los datos en direcciones aleatorias: el atacante no sabe adónde saltar |
+| **DEP / NX**       | Marca la pila y el heap como no ejecutables                                               |
+| **Stack canaries** | Detectan que la pila se sobrescribió antes de usar la dirección de retorno                |
+| **CFG / CET**      | Verifican que los saltos del programa vayan a destinos legítimos                          |
 
 <Callout type="tip" title="Conexión con el forense">
-  Como la RAM contiene procesos, conexiones, claves y malware que nunca toca el disco, en una respuesta a incidentes
-  se captura la memoria antes de apagar el equipo. Lo practicarás con Volatility en el módulo de forense.
+  Como la RAM contiene procesos, conexiones, claves y malware que nunca toca el disco, en una respuesta a incidentes se
+  captura la memoria antes de apagar el equipo. Lo practicarás con Volatility en el módulo de forense.
 </Callout>
 
 </Task>

@@ -1,0 +1,159 @@
+---
+title: TCP, UDP y puertos
+code: CP-NET-103
+module: 05-redes
+order: 3
+summary: El saludo de tres vías, las diferencias entre TCP y UDP, los puertos que debes saber de memoria y cómo se ve un escaneo de puertos desde el lado defensivo.
+difficulty: fundamental
+estimatedMinutes: 55
+objectives:
+  - Explicar el saludo de tres vías y las banderas TCP
+  - Elegir entre TCP y UDP según el caso
+  - Memorizar los puertos y servicios más comunes
+  - Reconocer un escaneo de puertos en una captura
+prerequisites:
+  - 05-redes/102-direccionamiento-ip
+tags: [redes, tcp, udp, puertos, escaneo, blue-team]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Red aislada con la captura ~/capturas/escaneo.pcap para analizar con tcpdump. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: El saludo de tres vías
+    questions:
+      - id: q1
+        prompt: ¿Qué bandera TCP envía el cliente para iniciar una conexión?
+        answerHash: f398122e58f869385d30e9e2274a15d853f8e15c3266f3924a8e27e56740d228
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué bandera indica que una conexión se rechaza o se corta de golpe?
+        answerHash: fcf5f705490dfce424e8fb8dada67e8ae6be3e802b25ea11aa9f1ee94d77a64d
+        format: '***'
+        points: 5
+  - id: t2
+    title: Puertos que debes conocer
+    questions:
+      - id: q1
+        prompt: ¿Qué puerto usa SSH?
+        answerHash: 36570f10076c2b58b739f1ea7dec7f0c6a18947c8010c0f0a1ff2dd396b43cea
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué puerto usa el Escritorio remoto de Windows (RDP)?
+        answerHash: a21a344c3a55ded7725ad75bf7ffbee0057f30123b1ab3eaddc2ab36bead6f68
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué puerto usa SMB, el protocolo de archivos compartidos de Windows?
+        answerHash: 0367ddbb7fcccc4e906fd2d98584c6ef24fbd1fa4a5ea9841c0fe40fa6b59da7
+        format: '***'
+        points: 5
+  - id: t3
+    title: Analiza un escaneo
+    questions:
+      - id: q1
+        prompt: En ~/capturas/escaneo.pcap, ¿qué IP realiza el escaneo?
+        answerHash: 55cb824f7e15ed7bf02c0899104f3eab835f46e7ca63693b5722dca8539c3b43
+        format: '**.*.*.**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos puertos distintos se sondearon?
+        answerHash: 67e5e1906dca6cb23f5609d09ff9eaf24a74894a1b57dec7fd7a8617d3eb91e5
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: ¿Cuántos puertos respondieron abiertos (SYN-ACK)?
+        answerHash: 2e8505a4a56f45eb81d3678ad3a3989ecd9d42b52d4a525513b0766fd1f258f1
+        format: '*'
+        points: 10
+      - id: q4
+        prompt: Uno de los puertos abiertos es de una base de datos que no debería estar expuesta. ¿Qué número de puerto es?
+        answerHash: 39804a5077d1d3fc1f4cd7cd29e24c0b4a1fe676299981d53b736795480807a0
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+### TCP: fiable y orientado a conexión
+
+Antes de enviar datos, cliente y servidor se ponen de acuerdo con el **saludo de tres vías** (_three-way handshake_):
+
+```text
+Cliente                         Servidor
+   │ ── SYN (seq=100) ─────────────▶ │   «¿hablamos?»
+   │ ◀──────── SYN-ACK (seq=300, ack=101) │   «sí, hablemos»
+   │ ── ACK (ack=301) ─────────────▶ │   «de acuerdo»
+   │ ══════ datos ══════════════════ │
+   │ ── FIN ───────────────────────▶ │   cierre ordenado
+```
+
+| Bandera | Significado                                     |
+| ------- | ----------------------------------------------- |
+| SYN     | Iniciar conexión                                |
+| ACK     | Confirmar lo recibido                           |
+| PSH     | Entregar los datos de inmediato a la aplicación |
+| FIN     | Terminar de forma ordenada                      |
+| RST     | Cortar o rechazar la conexión                   |
+
+TCP numera los datos, los reenvía si se pierden y los entrega en orden.
+
+### UDP: rápido y sin conexión
+
+UDP envía y olvida: sin saludo, sin confirmaciones, sin orden garantizado. Lo usan DNS, VoIP, videojuegos, streaming,
+DHCP y protocolos como QUIC (HTTP/3).
+
+</Task>
+
+<Task id="t2">
+
+Un **puerto** (0–65535) identifica el servicio dentro del equipo. Los menores de 1024 son «bien conocidos».
+
+| Puerto    | Servicio          | Puerto     | Servicio                |
+| --------- | ----------------- | ---------- | ----------------------- |
+| 20, 21    | FTP               | 389 / 636  | LDAP / LDAPS            |
+| **22**    | SSH               | **443**    | HTTPS                   |
+| 23        | Telnet (inseguro) | **445**    | SMB                     |
+| 25 / 587  | SMTP              | 1433       | Microsoft SQL Server    |
+| **53**    | DNS (UDP y TCP)   | **3306**   | MySQL / MariaDB         |
+| 67, 68    | DHCP (UDP)        | **3389**   | RDP                     |
+| **80**    | HTTP              | 5432       | PostgreSQL              |
+| 88        | Kerberos          | 5900       | VNC                     |
+| 110 / 143 | POP3 / IMAP       | 6379       | Redis                   |
+| 123       | NTP (UDP)         | 8080, 8443 | HTTP/HTTPS alternativos |
+| 161       | SNMP (UDP)        | 9200       | Elasticsearch           |
+
+<Callout type="warning" title="La superficie de ataque">
+  Cada puerto abierto a internet es una puerta. RDP, SMB y las bases de datos expuestas están detrás de muchísimos
+  incidentes de ransomware. La regla: **solo se expone lo imprescindible**, y lo demás, detrás de una VPN.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Un **escaneo de puertos** envía un SYN a muchos puertos y observa las respuestas:
+
+- **SYN-ACK** → el puerto está **abierto** (hay un servicio escuchando).
+- **RST** → el puerto está **cerrado**.
+- **Sin respuesta** → probablemente **filtrado** por un firewall.
+
+Desde el lado defensivo, un escaneo se reconoce por **una IP que toca muchos puertos en muy poco tiempo**. Esa es
+exactamente la lógica de las reglas de detección de un IDS como Suricata.
+
+### Práctica con tcpdump
+
+```bash
+cd ~/capturas
+tcpdump -nn -r escaneo.pcap | head -20
+tcpdump -nn -r escaneo.pcap 'tcp[tcpflags] == tcp-syn' | wc -l
+tcpdump -nn -r escaneo.pcap 'tcp[tcpflags] & (tcp-syn|tcp-ack) == (tcp-syn|tcp-ack)'
+```
+
+- `-r` lee una captura en lugar de escuchar la red.
+- `-nn` no traduce IP ni puertos a nombres.
+- El filtro `tcp[tcpflags] == tcp-syn` muestra solo los SYN iniciales.
+
+</Task>

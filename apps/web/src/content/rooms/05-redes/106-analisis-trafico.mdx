@@ -1,0 +1,154 @@
+---
+title: Análisis de tráfico con tcpdump y Wireshark
+code: CP-NET-106
+module: 05-redes
+order: 6
+summary: Investiga una captura real de tráfico, reconstruye una sesión HTTP y descubre por qué los protocolos sin cifrar entregan las credenciales a cualquiera que escuche.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Leer capturas con tcpdump y aplicar filtros BPF
+  - Seguir una conversación TCP completa
+  - Extraer datos sensibles de protocolos sin cifrar
+  - Usar los filtros de visualización de Wireshark
+prerequisites:
+  - 05-redes/105-http-tls
+tags: [redes, tcpdump, wireshark, pcap, forense]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Red aislada con la captura ~/capturas/login-http.pcap. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Visión general de la captura
+    questions:
+      - id: q1
+        prompt: ¿Cuántos paquetes contiene login-http.pcap?
+        answerHash: 2cac8b7ac5a7f074039445fd7544eb758da8eccc9ae610742347f48f0dba871c
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué nombre de dominio se resolvió por DNS al inicio de la captura?
+        answerHash: 070e3f7f20194f5f082b7fdfe13f5b8ceb94d61180b46bc193b996d929acaa9a
+        format: '********.*******.***'
+        points: 10
+  - id: t2
+    title: Reconstruir la sesión HTTP
+    questions:
+      - id: q1
+        prompt: ¿Qué método HTTP usó el navegador para enviar el formulario?
+        answerHash: 4bc76a2d276f8f3504e1998e4893f93646d04484c76a14fa4c91c112f1804aa1
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué nombre de usuario se envió?
+        answerHash: 640d7f63262538fdf7f3a89fcb69a7ae259b68290c4f1bd3036e1d8e94c68a4d
+        format: '******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué contraseña se envió? (decodificada, tal como la escribió el usuario)
+        answerHash: 6f168eeea3e3e4e9208c48f4e9375f9c340c61e8fff069e5fd5c5ebbb6c63d24
+        format: '***********'
+        caseSensitive: true
+        points: 15
+        hints:
+          - text: En un formulario, los caracteres especiales viajan codificados como %XX. %21 es el carácter «!».
+            cost: 3
+      - id: q4
+        prompt: ¿Qué software y versión de servidor web aparece en la respuesta? (formato Nombre/versión)
+        answerHash: eea1aab6f7babd960afa01f34fa007f23f5eae9d6f5441bdcca0ffbfea24bb1e
+        format: '******/*.*.**'
+        points: 10
+  - id: t3
+    title: Wireshark
+    questions:
+      - id: q1
+        prompt: 'Completa el filtro de Wireshark que muestra solo peticiones POST: http.request.method == …'
+        answerHash: 9ce1dfd4e70954f9edf108d52019cdc7fc115ffd7ddc8206f5437392130f2dd6
+        format: '"****"'
+        points: 10
+---
+
+<Task id="t1">
+
+Capturar y analizar tráfico es una habilidad que usan tanto los administradores de red como los analistas de
+seguridad, el equipo de respuesta a incidentes y los pentesters.
+
+| Herramienta   | Interfaz | Uso típico                                                      |
+| ------------- | -------- | --------------------------------------------------------------- |
+| **tcpdump**   | Terminal | Capturar en servidores, filtrar rápido, guardar `.pcap`         |
+| **Wireshark** | Gráfica  | Analizar a fondo, seguir conversaciones, decodificar protocolos |
+| **tshark**    | Terminal | Wireshark en línea de comandos, ideal para automatizar          |
+
+### Filtros BPF de tcpdump
+
+| Filtro                          | Muestra                            |
+| ------------------------------- | ---------------------------------- |
+| `host 10.0.0.80`                | Tráfico de o hacia esa IP          |
+| `port 53`                       | DNS                                |
+| `tcp port 80`                   | HTTP                               |
+| `src 10.0.0.15 and dst port 80` | Lo que envía un equipo a un puerto |
+| `not port 22`                   | Todo menos SSH                     |
+
+```bash
+cd ~/capturas
+tcpdump -nn -r login-http.pcap
+tcpdump -nn -r login-http.pcap port 53
+tcpdump -nn -r login-http.pcap | wc -l
+```
+
+<Callout type="legal" title="Capturar tráfico ajeno es intervenir comunicaciones">
+  Capturar el tráfico de otras personas sin autorización puede ser delito. Captura solo en tus equipos, tus laboratorios
+  o redes donde tengas permiso explícito.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Para ver el **contenido** de los paquetes:
+
+```bash
+tcpdump -nn -A -r login-http.pcap port 80     # -A muestra el contenido en ASCII
+tcpdump -nn -X -r login-http.pcap port 80     # -X en hexadecimal y ASCII
+```
+
+Busca la petición `POST` y lee su cuerpo. Los formularios web envían los campos como `campo=valor&campo2=valor2`, con
+los caracteres especiales codificados (`%21` = `!`, `%40` = `@`, `+` = espacio).
+
+<Callout type="danger" title="La lección de esta captura">
+  Cualquier persona en el camino entre el navegador y el servidor (otro usuario de la misma WiFi, un router
+  comprometido, un proveedor) puede leer esa contraseña. Por eso los inicios de sesión **solo** deben viajar por HTTPS,
+  y por eso protocolos como Telnet, FTP o HTTP básico están desaconsejados.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+**Wireshark** hace lo mismo con una interfaz gráfica y entiende cientos de protocolos. Está instalado en Kali; también
+puedes instalarlo en Windows. Copia una captura a tu equipo y ábrela con **Archivo → Abrir**.
+
+### Filtros de visualización
+
+Usan una sintaxis distinta a la de tcpdump:
+
+| Filtro                                     | Muestra                         |
+| ------------------------------------------ | ------------------------------- |
+| `ip.addr == 10.0.0.80`                     | Tráfico de o hacia esa IP       |
+| `dns`                                      | Solo DNS                        |
+| `http.request`                             | Peticiones HTTP                 |
+| `http.request.method == "POST"`            | Solo peticiones POST            |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 0` | Inicios de conexión             |
+| `tcp.port == 443`                          | Tráfico HTTPS                   |
+| `frame contains "password"`                | Paquetes que contienen un texto |
+
+### Funciones imprescindibles
+
+- **Seguir flujo TCP** (clic derecho en un paquete → **Seguir → Flujo TCP**): reconstruye la conversación completa.
+- **Estadísticas → Conversaciones**: quién habla con quién y cuánto.
+- **Archivo → Exportar objetos → HTTP**: extrae los archivos transferidos.
+
+Tienes un resumen de filtros en la cheat sheet de Wireshark.
+
+</Task>

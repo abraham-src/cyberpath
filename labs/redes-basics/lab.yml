@@ -1,0 +1,7 @@
+id: redes-basics
+title: Redes de laboratorio
+description: Red aislada con una terminal, un servidor DNS y un servidor web para practicar los fundamentos de redes.
+shellService: terminal
+shell: ['/bin/bash', '-l']
+user: alumno
+ttlMinutes: 60

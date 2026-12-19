@@ -81,24 +81,24 @@ Windows guarda sus registros en el **Visor de eventos** (`eventvwr.msc`). Los m�
 
 ### Inicios de sesión
 
-| ID       | Significado                                 |
-| -------- | ------------------------------------------- |
-| **4624** | Inicio de sesión correcto                   |
-| **4625** | Inicio de sesión fallido                    |
-| 4634/4647 | Cierre de sesión                           |
-| 4648     | Inicio de sesión con credenciales explícitas |
-| 4672     | Sesión con privilegios especiales (administrador) |
+| ID        | Significado                                       |
+| --------- | ------------------------------------------------- |
+| **4624**  | Inicio de sesión correcto                         |
+| **4625**  | Inicio de sesión fallido                          |
+| 4634/4647 | Cierre de sesión                                  |
+| 4648      | Inicio de sesión con credenciales explícitas      |
+| 4672      | Sesión con privilegios especiales (administrador) |
 
 El campo **Logon Type** del 4624/4625 dice **cómo** se inició la sesión:
 
-| Tipo | Significado                                   |
-| ---- | --------------------------------------------- |
-| 2    | Interactivo (en el teclado del equipo)        |
-| 3    | Red (carpetas compartidas, SMB)               |
-| 4    | Por lotes (tareas programadas)                |
-| 5    | Servicio                                      |
-| 7    | Desbloqueo de pantalla                        |
-| 10   | Interactivo remoto (**RDP**)                  |
+| Tipo | Significado                            |
+| ---- | -------------------------------------- |
+| 2    | Interactivo (en el teclado del equipo) |
+| 3    | Red (carpetas compartidas, SMB)        |
+| 4    | Por lotes (tareas programadas)         |
+| 5    | Servicio                               |
+| 7    | Desbloqueo de pantalla                 |
+| 10   | Interactivo remoto (**RDP**)           |
 
 Muchos 4625 seguidos de un 4624 desde la misma IP con tipo 3 o 10 es la firma de una fuerza bruta exitosa.
 
@@ -106,19 +106,19 @@ Muchos 4625 seguidos de un 4624 desde la misma IP con tipo 3 o 10 es la firma de
 
 <Task id="t2">
 
-| ID       | Registro | Por qué importa                                               |
-| -------- | -------- | ------------------------------------------------------------- |
-| **4720** | Security | Se creó una cuenta: posible persistencia                      |
-| 4728/4732/4756 | Security | Se añadió un miembro a un grupo (¿administradores?)     |
-| 4688     | Security | Creación de proceso (si la auditoría está activada)            |
-| 4698     | Security | Se creó una tarea programada                                  |
-| **1102** | Security | **Se borró el registro de seguridad**: casi siempre malicioso  |
-| **7045** | System   | Se instaló un servicio nuevo                                  |
-| 4104     | PowerShell/Operational | Bloque de script de PowerShell ejecutado        |
+| ID             | Registro               | Por qué importa                                               |
+| -------------- | ---------------------- | ------------------------------------------------------------- |
+| **4720**       | Security               | Se creó una cuenta: posible persistencia                      |
+| 4728/4732/4756 | Security               | Se añadió un miembro a un grupo (¿administradores?)           |
+| 4688           | Security               | Creación de proceso (si la auditoría está activada)           |
+| 4698           | Security               | Se creó una tarea programada                                  |
+| **1102**       | Security               | **Se borró el registro de seguridad**: casi siempre malicioso |
+| **7045**       | System                 | Se instaló un servicio nuevo                                  |
+| 4104           | PowerShell/Operational | Bloque de script de PowerShell ejecutado                      |
 
 <Callout type="warning" title="Activa la auditoría">
-  Muchos de estos eventos no se registran con la configuración por defecto. En una empresa se activan con directivas
-  de grupo (_Advanced Audit Policy_), incluida la línea de comandos en el evento 4688.
+  Muchos de estos eventos no se registran con la configuración por defecto. En una empresa se activan con directivas de
+  grupo (_Advanced Audit Policy_), incluida la línea de comandos en el evento 4688.
 </Callout>
 
 </Task>
@@ -139,15 +139,15 @@ Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20
 
 **Sysmon** (de Sysinternals, gratuito) añade eventos mucho más detallados que los nativos:
 
-| ID Sysmon | Evento                                   |
-| --------- | ---------------------------------------- |
+| ID Sysmon | Evento                                            |
+| --------- | ------------------------------------------------- |
 | **1**     | Creación de proceso, con hash y línea de comandos |
-| 3         | Conexión de red                          |
-| 7         | Carga de una DLL                         |
-| 10        | Acceso a otro proceso (por ejemplo, a LSASS) |
-| 11        | Creación de archivo                      |
-| 13        | Cambio en el registro                    |
-| 22        | Consulta DNS                             |
+| 3         | Conexión de red                                   |
+| 7         | Carga de una DLL                                  |
+| 10        | Acceso a otro proceso (por ejemplo, a LSASS)      |
+| 11        | Creación de archivo                               |
+| 13        | Cambio en el registro                             |
+| 22        | Consulta DNS                                      |
 
 Se instala con un archivo de configuración que decide qué registrar; las configuraciones públicas de la comunidad
 (como la de SwiftOnSecurity u Olaf Hartong) son un buen punto de partida. Tienes su ficha en el Arsenal.

@@ -77,14 +77,14 @@ tasks:
 
 Cuando algo pasa en un servidor, los **registros** (_logs_) cuentan la historia. Los más importantes en Linux:
 
-| Registro                          | Contenido                                                |
-| --------------------------------- | -------------------------------------------------------- |
+| Registro                                                      | Contenido                                         |
+| ------------------------------------------------------------- | ------------------------------------------------- |
 | `/var/log/auth.log` (Debian/Ubuntu), `/var/log/secure` (RHEL) | Inicios de sesión, SSH, sudo, cambios de usuarios |
-| `/var/log/syslog` o `messages`    | Mensajes generales del sistema                           |
-| `journalctl`                      | Registro de systemd                                      |
-| `/var/log/apache2/`, `/var/log/nginx/` | Peticiones y errores de los servidores web          |
-| `~/.bash_history`                 | Comandos tecleados por cada usuario                      |
-| `last`, `lastb`, `wtmp`, `btmp`   | Sesiones exitosas y fallidas                             |
+| `/var/log/syslog` o `messages`                                | Mensajes generales del sistema                    |
+| `journalctl`                                                  | Registro de systemd                               |
+| `/var/log/apache2/`, `/var/log/nginx/`                        | Peticiones y errores de los servidores web        |
+| `~/.bash_history`                                             | Comandos tecleados por cada usuario               |
+| `last`, `lastb`, `wtmp`, `btmp`                               | Sesiones exitosas y fallidas                      |
 
 <Callout type="warning" title="Los atacantes borran sus huellas">
   Un registro vacío, con saltos de tiempo o recién truncado es un indicio en sí mismo. Por eso en las empresas los
@@ -138,22 +138,22 @@ grep -E "useradd|usermod|passwd" auth.log
 
 ### Cronología del incidente
 
-| Hora       | Evento                                                       |
-| ---------- | ------------------------------------------------------------ |
-| …          | Decenas de contraseñas fallidas desde una IP externa         |
-| ¿?         | Acceso con contraseña a la cuenta comprometida               |
-| …          | Intento de usar `sudo` para obtener una shell de root (falló) |
-| …          | Creación de una cuenta nueva para volver más tarde           |
+| Hora | Evento                                                        |
+| ---- | ------------------------------------------------------------- |
+| …    | Decenas de contraseñas fallidas desde una IP externa          |
+| ¿?   | Acceso con contraseña a la cuenta comprometida                |
+| …    | Intento de usar `sudo` para obtener una shell de root (falló) |
+| …    | Creación de una cuenta nueva para volver más tarde            |
 
 Completa la tabla con tus hallazgos. En un informe real, cada fila llevaría la línea del registro como evidencia.
 
 ### Mapeo con MITRE ATT&CK
 
-| Fase              | Técnica                                    |
-| ----------------- | ------------------------------------------ |
-| Acceso inicial    | **T1110** Brute Force y T1078 Valid Accounts |
-| Escalada (fallida) | T1548.003 Sudo and Sudo Caching           |
-| Persistencia      | T1136.001 Create Account: Local Account    |
+| Fase               | Técnica                                      |
+| ------------------ | -------------------------------------------- |
+| Acceso inicial     | **T1110** Brute Force y T1078 Valid Accounts |
+| Escalada (fallida) | T1548.003 Sudo and Sudo Caching              |
+| Persistencia       | T1136.001 Create Account: Local Account      |
 
 </Task>
 

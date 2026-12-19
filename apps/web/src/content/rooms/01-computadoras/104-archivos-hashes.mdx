@@ -67,14 +67,14 @@ es solo parte del nombre: cambiarla no cambia el contenido.
 
 Los formatos se reconocen de verdad por sus primeros bytes, llamados **firma** o **números mágicos**:
 
-| Tipo            | Primeros bytes (hex)        | Como texto     |
-| --------------- | --------------------------- | -------------- |
-| PNG             | `89 50 4E 47 0D 0A 1A 0A`   | `.PNG....`     |
-| JPEG            | `FF D8 FF`                  | —              |
-| PDF             | `25 50 44 46`               | `%PDF`         |
-| ZIP (y DOCX, XLSX, JAR, APK) | `50 4B 03 04`  | `PK..`         |
-| Ejecutable de Linux (ELF) | `7F 45 4C 46`     | `.ELF`         |
-| Ejecutable de Windows (PE) | `4D 5A`          | `MZ`           |
+| Tipo                         | Primeros bytes (hex)      | Como texto |
+| ---------------------------- | ------------------------- | ---------- |
+| PNG                          | `89 50 4E 47 0D 0A 1A 0A` | `.PNG....` |
+| JPEG                         | `FF D8 FF`                | —          |
+| PDF                          | `25 50 44 46`             | `%PDF`     |
+| ZIP (y DOCX, XLSX, JAR, APK) | `50 4B 03 04`             | `PK..`     |
+| Ejecutable de Linux (ELF)    | `7F 45 4C 46`             | `.ELF`     |
+| Ejecutable de Windows (PE)   | `4D 5A`                   | `MZ`       |
 
 Los atacantes aprovechan esto: un correo trae `factura.pdf.exe` y Windows oculta la extensión real, o un archivo
 comprimido se disfraza de documento.
@@ -117,12 +117,12 @@ Una **función hash** convierte cualquier dato en una huella de tamaño fijo. Su
 - Cambiar **un solo bit** produce un hash completamente distinto (_efecto avalancha_).
 - No se puede reconstruir el contenido a partir del hash.
 
-| Algoritmo   | Tamaño   | Estado                                         |
-| ----------- | -------- | ---------------------------------------------- |
+| Algoritmo   | Tamaño   | Estado                                                            |
+| ----------- | -------- | ----------------------------------------------------------------- |
 | MD5         | 128 bits | Roto: se pueden fabricar colisiones. Solo para usos sin seguridad |
-| SHA-1       | 160 bits | Roto en la práctica desde 2017 (ataque SHAttered) |
-| **SHA-256** | 256 bits | Estándar actual                                |
-| SHA-3       | variable | Alternativa moderna                            |
+| SHA-1       | 160 bits | Roto en la práctica desde 2017 (ataque SHAttered)                 |
+| **SHA-256** | 256 bits | Estándar actual                                                   |
+| SHA-3       | variable | Alternativa moderna                                               |
 
 ### Usos en seguridad
 

@@ -9,5 +9,5 @@ objectives:
   - 'Entender TCP, UDP, DNS, HTTP y TLS'
   - 'Capturar y analizar tráfico con Wireshark y tcpdump'
 estimatedHours: 16
-status: en-desarrollo
+status: disponible
 tags: [redes, wireshark, tcp-ip]

@@ -65,12 +65,12 @@ tasks:
 **Docker** empaqueta una aplicación con todo lo que necesita (bibliotecas, configuración, sistema base) para que se
 ejecute igual en cualquier equipo.
 
-| Concepto       | Qué es                                                       | Analogía              |
-| -------------- | ------------------------------------------------------------ | --------------------- |
-| **Imagen**     | Plantilla de solo lectura con el sistema y la aplicación      | La receta             |
-| **Contenedor** | Una instancia en ejecución de una imagen                      | El plato servido      |
-| **Dockerfile** | Instrucciones para construir una imagen                      | Escribir la receta    |
-| **Registro**   | Almacén de imágenes (Docker Hub, GitHub Container Registry)   | El recetario público  |
+| Concepto       | Qué es                                                      | Analogía             |
+| -------------- | ----------------------------------------------------------- | -------------------- |
+| **Imagen**     | Plantilla de solo lectura con el sistema y la aplicación    | La receta            |
+| **Contenedor** | Una instancia en ejecución de una imagen                    | El plato servido     |
+| **Dockerfile** | Instrucciones para construir una imagen                     | Escribir la receta   |
+| **Registro**   | Almacén de imágenes (Docker Hub, GitHub Container Registry) | El recetario público |
 
 A diferencia de una VM, un contenedor **comparte el kernel del anfitrión**: arranca en segundos y ocupa poco, pero
 aísla menos.
@@ -142,16 +142,16 @@ nada ni conectarse al exterior.
 Los laboratorios de seguridad ejecutan software **vulnerable a propósito**. Estas son las reglas que aplica CyberPath
 y que debes seguir con cualquier laboratorio:
 
-| Regla                                       | Por qué                                                       |
-| ------------------------------------------- | ------------------------------------------------------------- |
-| Publicar puertos solo en `127.0.0.1`        | Nadie de tu red puede alcanzar el servicio vulnerable          |
-| Nunca `--privileged`                        | Da al contenedor acceso casi total al anfitrión                |
-| `cap_drop: [ALL]` y `no-new-privileges`     | Quita privilegios del kernel innecesarios e impide elevarlos   |
-| Usuario sin privilegios dentro del contenedor | Limita el daño si el servicio se compromete                  |
-| No montar el socket de Docker (`/var/run/docker.sock`) | Quien lo controla, controla tu equipo               |
-| Redes internas cuando sea posible           | El laboratorio no puede atacar ni filtrar nada a internet      |
-| Límites de memoria, CPU y procesos          | Un error no deja sin recursos a tu equipo                      |
-| Destruir el entorno al terminar             | No dejas servicios vulnerables olvidados                       |
+| Regla                                                  | Por qué                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------ |
+| Publicar puertos solo en `127.0.0.1`                   | Nadie de tu red puede alcanzar el servicio vulnerable        |
+| Nunca `--privileged`                                   | Da al contenedor acceso casi total al anfitrión              |
+| `cap_drop: [ALL]` y `no-new-privileges`                | Quita privilegios del kernel innecesarios e impide elevarlos |
+| Usuario sin privilegios dentro del contenedor          | Limita el daño si el servicio se compromete                  |
+| No montar el socket de Docker (`/var/run/docker.sock`) | Quien lo controla, controla tu equipo                        |
+| Redes internas cuando sea posible                      | El laboratorio no puede atacar ni filtrar nada a internet    |
+| Límites de memoria, CPU y procesos                     | Un error no deja sin recursos a tu equipo                    |
+| Destruir el entorno al terminar                        | No dejas servicios vulnerables olvidados                     |
 
 <Callout type="danger" title="Imágenes de terceros">
   Descarga imágenes solo de fuentes oficiales o verificadas. Una imagen maliciosa ejecuta lo que quiera dentro del

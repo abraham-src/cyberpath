@@ -135,12 +135,12 @@ En un **directorio**, `r` permite listar su contenido, `w` crear o borrar archiv
 
 ### Cambiar permisos
 
-| Comando                     | Efecto                                         |
-| --------------------------- | ---------------------------------------------- |
-| `chmod u+x script.sh`       | Añade ejecución al propietario                 |
-| `chmod go-r privado.txt`    | Quita lectura a grupo y otros                  |
-| `chmod 640 informe.txt`     | `rw-r-----`                                    |
-| `chmod 750 carpeta`         | `rwxr-x---`                                    |
+| Comando                            | Efecto                                     |
+| ---------------------------------- | ------------------------------------------ |
+| `chmod u+x script.sh`              | Añade ejecución al propietario             |
+| `chmod go-r privado.txt`           | Quita lectura a grupo y otros              |
+| `chmod 640 informe.txt`            | `rw-r-----`                                |
+| `chmod 750 carpeta`                | `rwxr-x---`                                |
 | `sudo chown ana:auditores archivo` | Cambia propietario y grupo (requiere root) |
 
 Recuerda: `r` = 4, `w` = 2, `x` = 1. Los valores más comunes son 600 (privado), 644 (lectura pública), 700 y 755.

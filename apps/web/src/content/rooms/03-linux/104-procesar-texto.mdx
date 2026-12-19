@@ -86,14 +86,14 @@ cat access.log | grep 404 | wc -l
 
 ### Redirecciones
 
-| Símbolo        | Qué hace                                                    |
-| -------------- | ----------------------------------------------------------- |
-| `>`            | Envía la salida a un archivo (lo sobrescribe)               |
-| `>>`           | Añade la salida al final de un archivo                      |
-| `<`            | Usa un archivo como entrada                                 |
-| `2>`           | Redirige los **errores** (salida de error estándar)          |
-| `2>/dev/null`  | Descarta los errores                                        |
-| `&>`           | Redirige salida y errores a la vez                          |
+| Símbolo       | Qué hace                                            |
+| ------------- | --------------------------------------------------- |
+| `>`           | Envía la salida a un archivo (lo sobrescribe)       |
+| `>>`          | Añade la salida al final de un archivo              |
+| `<`           | Usa un archivo como entrada                         |
+| `2>`          | Redirige los **errores** (salida de error estándar) |
+| `2>/dev/null` | Descarta los errores                                |
+| `&>`          | Redirige salida y errores a la vez                  |
 
 `/dev/null` es un «agujero negro»: todo lo que se escribe en él desaparece. Muy útil para silenciar los
 «Permiso denegado» de `find`.
@@ -104,18 +104,18 @@ cat access.log | grep 404 | wc -l
 
 ### Las herramientas
 
-| Comando                 | Para qué                                   | Ejemplo                                   |
-| ----------------------- | ------------------------------------------ | ----------------------------------------- |
-| `grep patrón archivo`   | Líneas que contienen un patrón             | `grep "Failed" auth.log`                  |
-| `grep -i / -v / -c / -E` | Sin mayúsculas / invertir / contar / regex ampliada | `grep -c " 404 " access.log`   |
-| `wc -l`                 | Contar líneas                              | `wc -l access.log`                        |
-| `head` / `tail`         | Primeras / últimas líneas                  | `tail -n 20 access.log`                   |
-| `tail -f`               | Seguir un registro en tiempo real          | `tail -f /var/log/syslog`                 |
-| `sort`                  | Ordenar (`-n` numérico, `-r` inverso)      | `sort -rn`                                |
-| `uniq -c`               | Agrupar líneas iguales **consecutivas** y contarlas | siempre después de `sort`        |
-| `cut -d' ' -f1`         | Extraer un campo                           | primer campo separado por espacios        |
-| `awk '{print $1}'`      | Extraer y procesar columnas                | `awk '$9 == 404'`                         |
-| `find`                  | Buscar archivos por nombre, tipo, fecha, permisos | `find / -name "*.conf" 2>/dev/null` |
+| Comando                  | Para qué                                            | Ejemplo                             |
+| ------------------------ | --------------------------------------------------- | ----------------------------------- |
+| `grep patrón archivo`    | Líneas que contienen un patrón                      | `grep "Failed" auth.log`            |
+| `grep -i / -v / -c / -E` | Sin mayúsculas / invertir / contar / regex ampliada | `grep -c " 404 " access.log`        |
+| `wc -l`                  | Contar líneas                                       | `wc -l access.log`                  |
+| `head` / `tail`          | Primeras / últimas líneas                           | `tail -n 20 access.log`             |
+| `tail -f`                | Seguir un registro en tiempo real                   | `tail -f /var/log/syslog`           |
+| `sort`                   | Ordenar (`-n` numérico, `-r` inverso)               | `sort -rn`                          |
+| `uniq -c`                | Agrupar líneas iguales **consecutivas** y contarlas | siempre después de `sort`           |
+| `cut -d' ' -f1`          | Extraer un campo                                    | primer campo separado por espacios  |
+| `awk '{print $1}'`       | Extraer y procesar columnas                         | `awk '$9 == 404'`                   |
+| `find`                   | Buscar archivos por nombre, tipo, fecha, permisos   | `find / -name "*.conf" 2>/dev/null` |
 
 ### La receta más usada del análisis de registros
 

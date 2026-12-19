@@ -95,11 +95,11 @@ tanto como los firewalls.
 Casi cualquier incidente puede describirse como un ataque a uno o varios de estos tres principios (CIA por sus siglas
 en inglés: _Confidentiality, Integrity, Availability_):
 
-| Principio           | Pregunta que responde                         | Ejemplo de ataque                       | Controles típicos                       |
-| ------------------- | --------------------------------------------- | --------------------------------------- | --------------------------------------- |
-| **Confidencialidad** | ¿Solo quien debe puede ver la información?   | Fuga de una base de datos               | Cifrado, control de acceso, MFA         |
-| **Integridad**      | ¿La información es correcta y no se alteró?   | Modificar una transferencia o un log    | Hashes, firmas digitales, control de cambios |
-| **Disponibilidad**  | ¿La información está accesible cuando se necesita? | Ransomware, denegación de servicio | Respaldos, redundancia, protección DDoS |
+| Principio            | Pregunta que responde                              | Ejemplo de ataque                    | Controles típicos                            |
+| -------------------- | -------------------------------------------------- | ------------------------------------ | -------------------------------------------- |
+| **Confidencialidad** | ¿Solo quien debe puede ver la información?         | Fuga de una base de datos            | Cifrado, control de acceso, MFA              |
+| **Integridad**       | ¿La información es correcta y no se alteró?        | Modificar una transferencia o un log | Hashes, firmas digitales, control de cambios |
+| **Disponibilidad**   | ¿La información está accesible cuando se necesita? | Ransomware, denegación de servicio   | Respaldos, redundancia, protección DDoS      |
 
 A la tríada se suelen añadir dos propiedades:
 
@@ -107,9 +107,9 @@ A la tríada se suelen añadir dos propiedades:
 - **No repudio**: quien realizó una acción no puede negarla después (por ejemplo, gracias a una firma digital).
 
 <Callout type="tip" title="Cómo usarla en el trabajo">
-  Cuando analices un incidente, pregúntate qué principio se rompió. Eso orienta la respuesta: una fuga exige
-  notificar y contener; un ransomware exige restaurar desde respaldos; una manipulación exige verificar qué datos
-  siguen siendo fiables.
+  Cuando analices un incidente, pregúntate qué principio se rompió. Eso orienta la respuesta: una fuga exige notificar y
+  contener; un ransomware exige restaurar desde respaldos; una manipulación exige verificar qué datos siguen siendo
+  fiables.
 </Callout>
 
 </Task>
@@ -118,14 +118,14 @@ A la tríada se suelen añadir dos propiedades:
 
 Estos términos se confunden a menudo, pero en un informe profesional cada uno significa algo concreto:
 
-| Término           | Definición                                                       | Ejemplo                                           |
-| ----------------- | ---------------------------------------------------------------- | ------------------------------------------------- |
-| **Activo**        | Algo con valor para la organización                              | La base de datos de clientes                      |
-| **Amenaza**       | Algo o alguien que puede causar daño                             | Un grupo de ransomware                            |
-| **Vulnerabilidad** | Debilidad que la amenaza puede aprovechar                       | Un servidor sin parchear                          |
-| **Exploit**       | Código o técnica que aprovecha una vulnerabilidad                | Un programa público que explota ese fallo         |
-| **Riesgo**        | Probabilidad de que la amenaza explote la vulnerabilidad × impacto | Alto: el servidor está expuesto a internet      |
-| **Control**       | Medida que reduce el riesgo                                      | Aplicar el parche, segmentar la red               |
+| Término            | Definición                                                         | Ejemplo                                    |
+| ------------------ | ------------------------------------------------------------------ | ------------------------------------------ |
+| **Activo**         | Algo con valor para la organización                                | La base de datos de clientes               |
+| **Amenaza**        | Algo o alguien que puede causar daño                               | Un grupo de ransomware                     |
+| **Vulnerabilidad** | Debilidad que la amenaza puede aprovechar                          | Un servidor sin parchear                   |
+| **Exploit**        | Código o técnica que aprovecha una vulnerabilidad                  | Un programa público que explota ese fallo  |
+| **Riesgo**         | Probabilidad de que la amenaza explote la vulnerabilidad × impacto | Alto: el servidor está expuesto a internet |
+| **Control**        | Medida que reduce el riesgo                                        | Aplicar el parche, segmentar la red        |
 
 ### CVE y CVSS
 
@@ -143,13 +143,13 @@ Estos términos se confunden a menudo, pero en un informe profesional cada uno s
 
 Saber **quién** podría atacarte y **por qué** permite priorizar defensas. Los actores más comunes:
 
-| Actor                          | Motivación principal       | Ejemplos de actividad                                   |
-| ------------------------------ | -------------------------- | ------------------------------------------------------- |
-| Cibercriminales               | Dinero                     | Ransomware, fraude, robo de tarjetas, venta de accesos  |
-| Grupos APT / Estados           | Espionaje, sabotaje, poder | Espionaje industrial, ataques a infraestructura crítica |
-| Hacktivistas                   | Ideología                  | Defacement, filtraciones, denegación de servicio        |
+| Actor                          | Motivación principal       | Ejemplos de actividad                                          |
+| ------------------------------ | -------------------------- | -------------------------------------------------------------- |
+| Cibercriminales                | Dinero                     | Ransomware, fraude, robo de tarjetas, venta de accesos         |
+| Grupos APT / Estados           | Espionaje, sabotaje, poder | Espionaje industrial, ataques a infraestructura crítica        |
+| Hacktivistas                   | Ideología                  | Defacement, filtraciones, denegación de servicio               |
 | Amenaza interna (_insider_)    | Venganza, dinero, error    | Robo de datos al salir de la empresa, errores de configuración |
-| Aficionados (_script kiddies_) | Notoriedad, curiosidad     | Uso de herramientas públicas sin entenderlas            |
+| Aficionados (_script kiddies_) | Notoriedad, curiosidad     | Uso de herramientas públicas sin entenderlas                   |
 
 **APT** (_Advanced Persistent Threat_) describe a grupos con muchos recursos que permanecen ocultos durante meses
 dentro de una red. Los estudiarás a fondo en el módulo de ciberguerra.
@@ -167,16 +167,16 @@ dentro de una red. Los estudiarás a fondo en el módulo de ciberguerra.
 La ciberseguridad tiene muchos caminos profesionales. Este programa te prepara para los perfiles de entrada más
 demandados y te da la base para especializarte después.
 
-| Perfil                        | Qué hace                                                        | Equipo   |
-| ----------------------------- | --------------------------------------------------------------- | -------- |
-| Analista SOC                  | Vigila alertas, investiga y escala incidentes                   | Blue     |
-| Respuesta a incidentes (DFIR) | Contiene incidentes y realiza análisis forense                  | Blue     |
-| Pentester                     | Busca vulnerabilidades con autorización y redacta informes      | Red      |
-| Red Team                      | Simula adversarios reales de principio a fin                    | Red      |
-| Ingeniero de detección        | Crea y ajusta reglas a partir de técnicas reales                | Purple   |
-| Inteligencia de amenazas      | Estudia a los adversarios y sus técnicas                        | Blue     |
-| GRC                           | Gestiona riesgos, políticas, normativas y auditorías            | —        |
-| Seguridad de aplicaciones     | Revisa código y diseño, integra seguridad en el desarrollo      | —        |
+| Perfil                        | Qué hace                                                   | Equipo |
+| ----------------------------- | ---------------------------------------------------------- | ------ |
+| Analista SOC                  | Vigila alertas, investiga y escala incidentes              | Blue   |
+| Respuesta a incidentes (DFIR) | Contiene incidentes y realiza análisis forense             | Blue   |
+| Pentester                     | Busca vulnerabilidades con autorización y redacta informes | Red    |
+| Red Team                      | Simula adversarios reales de principio a fin               | Red    |
+| Ingeniero de detección        | Crea y ajusta reglas a partir de técnicas reales           | Purple |
+| Inteligencia de amenazas      | Estudia a los adversarios y sus técnicas                   | Blue   |
+| GRC                           | Gestiona riesgos, políticas, normativas y auditorías       | —      |
+| Seguridad de aplicaciones     | Revisa código y diseño, integra seguridad en el desarrollo | —      |
 
 - **SOC**: _Security Operations Center_, el centro que monitoriza la seguridad de forma continua.
 - **Red team** ataca, **blue team** defiende y **purple team** es la colaboración entre ambos: cada técnica ofensiva

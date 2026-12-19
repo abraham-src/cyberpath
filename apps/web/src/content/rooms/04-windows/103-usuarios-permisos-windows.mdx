@@ -64,14 +64,14 @@ S-1-5-21-3623811015-3361044348-30300820-1001
 └──────────── identificador del equipo o dominio ─┘ └─ RID
 ```
 
-| Cuenta o grupo              | Descripción                                                              |
-| --------------------------- | ------------------------------------------------------------------------ |
-| **Administrador** (RID 500) | Cuenta integrada; desactivada por defecto en Windows modernos            |
-| Invitado (RID 501)          | Desactivada por defecto                                                  |
-| **SYSTEM**                  | Cuenta del sistema operativo; más privilegios que un administrador       |
-| LOCAL SERVICE / NETWORK SERVICE | Cuentas con pocos privilegios para servicios                         |
-| Administradores             | Grupo local con control total del equipo                                 |
-| Usuarios                    | Grupo de cuentas estándar                                                |
+| Cuenta o grupo                  | Descripción                                                        |
+| ------------------------------- | ------------------------------------------------------------------ |
+| **Administrador** (RID 500)     | Cuenta integrada; desactivada por defecto en Windows modernos      |
+| Invitado (RID 501)              | Desactivada por defecto                                            |
+| **SYSTEM**                      | Cuenta del sistema operativo; más privilegios que un administrador |
+| LOCAL SERVICE / NETWORK SERVICE | Cuentas con pocos privilegios para servicios                       |
+| Administradores                 | Grupo local con control total del equipo                           |
+| Usuarios                        | Grupo de cuentas estándar                                          |
 
 ```powershell
 whoami /user
@@ -91,12 +91,12 @@ el token completo («Ejecutar como administrador»).
 
 ### Niveles de integridad
 
-| Nivel    | Ejemplos                                        |
-| -------- | ----------------------------------------------- |
-| Bajo     | Procesos aislados del navegador                 |
-| Medio    | Programas normales del usuario                  |
-| Alto     | Programas ejecutados como administrador         |
-| Sistema  | Servicios y procesos de SYSTEM                  |
+| Nivel   | Ejemplos                                |
+| ------- | --------------------------------------- |
+| Bajo    | Procesos aislados del navegador         |
+| Medio   | Programas normales del usuario          |
+| Alto    | Programas ejecutados como administrador |
+| Sistema | Servicios y procesos de SYSTEM          |
 
 Un proceso no puede modificar objetos de un nivel superior.
 

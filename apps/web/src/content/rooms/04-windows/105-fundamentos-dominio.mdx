@@ -66,14 +66,14 @@ tasks:
 En una empresa con cientos de equipos no se crean usuarios uno por uno en cada máquina. Se usa **Active Directory**
 (AD), el servicio de directorio de Microsoft, que centraliza usuarios, equipos, grupos y permisos.
 
-| Concepto                    | Qué es                                                                 |
-| --------------------------- | ---------------------------------------------------------------------- |
-| **Dominio**                 | Conjunto de usuarios y equipos administrados juntos (`empresa.local`)  |
-| **Controlador de dominio** (DC) | Servidor que aloja AD y autentica a todos                           |
-| **Bosque**                  | Uno o varios dominios con relaciones de confianza                      |
-| **Unidad organizativa** (OU) | Carpeta para organizar objetos y aplicarles directivas                |
-| **GPO**                     | Directiva de grupo: configuración que se aplica automáticamente        |
-| **NTDS.dit**                | La base de datos de AD en cada DC, con los hashes de todas las cuentas |
+| Concepto                        | Qué es                                                                 |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| **Dominio**                     | Conjunto de usuarios y equipos administrados juntos (`empresa.local`)  |
+| **Controlador de dominio** (DC) | Servidor que aloja AD y autentica a todos                              |
+| **Bosque**                      | Uno o varios dominios con relaciones de confianza                      |
+| **Unidad organizativa** (OU)    | Carpeta para organizar objetos y aplicarles directivas                 |
+| **GPO**                         | Directiva de grupo: configuración que se aplica automáticamente        |
+| **NTDS.dit**                    | La base de datos de AD en cada DC, con los hashes de todas las cuentas |
 
 Con una GPO un administrador puede, por ejemplo, exigir contraseñas largas, bloquear USB o instalar software en miles
 de equipos a la vez. Por eso quien controla AD controla toda la empresa.
@@ -106,22 +106,22 @@ pueden reenviarse (_relay_) o atacarse sin conexión. Microsoft está retirándo
 
 ### Grupos y cuentas sensibles
 
-| Objeto                 | Por qué es crítico                                                 |
-| ---------------------- | ------------------------------------------------------------------ |
-| **Domain Admins**      | Control total del dominio                                          |
-| Enterprise Admins      | Control total del bosque                                           |
-| **krbtgt**             | Con su clave se pueden fabricar tickets válidos para cualquier usuario |
-| Cuentas de servicio    | Suelen tener contraseñas antiguas y privilegios excesivos          |
-| Controladores de dominio | Quien los compromete obtiene todos los hashes del dominio         |
+| Objeto                   | Por qué es crítico                                                     |
+| ------------------------ | ---------------------------------------------------------------------- |
+| **Domain Admins**        | Control total del dominio                                              |
+| Enterprise Admins        | Control total del bosque                                               |
+| **krbtgt**               | Con su clave se pueden fabricar tickets válidos para cualquier usuario |
+| Cuentas de servicio      | Suelen tener contraseñas antiguas y privilegios excesivos              |
+| Controladores de dominio | Quien los compromete obtiene todos los hashes del dominio              |
 
 Un ataque típico a una empresa sigue esta cadena: equipo de un empleado → credenciales en memoria → movimiento
 lateral → cuenta privilegiada → controlador de dominio. Lo estudiarás en profundidad, con su detección, en el módulo
 CP-ADS.
 
 <Callout type="tip" title="Defensa en capas para AD">
-  Modelo de niveles (_tiering_): las cuentas de administrador del dominio solo inician sesión en los DC. Además:
-  LAPS para las contraseñas de administradores locales, el grupo _Protected Users_, deshabilitar NTLM donde sea
-  posible, rotar la contraseña de krbtgt y monitorizar los cambios en los grupos privilegiados.
+  Modelo de niveles (_tiering_): las cuentas de administrador del dominio solo inician sesión en los DC. Además: LAPS
+  para las contraseñas de administradores locales, el grupo _Protected Users_, deshabilitar NTLM donde sea posible,
+  rotar la contraseña de krbtgt y monitorizar los cambios en los grupos privilegiados.
 </Callout>
 
 </Task>

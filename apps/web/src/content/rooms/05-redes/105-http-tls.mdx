@@ -1,0 +1,174 @@
+---
+title: HTTP y TLS
+code: CP-NET-105
+module: 05-redes
+order: 5
+summary: El protocolo de la web por dentro - peticiones, respuestas, códigos de estado y cabeceras - y cómo TLS protege la comunicación con certificados.
+difficulty: fundamental
+estimatedMinutes: 55
+objectives:
+  - Leer peticiones y respuestas HTTP completas
+  - Interpretar los códigos de estado y las cabeceras principales
+  - Usar curl para hablar HTTP desde la terminal
+  - Explicar qué protege TLS y cómo funcionan los certificados
+prerequisites:
+  - 05-redes/104-dns
+tags: [redes, http, tls, curl, certificados]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Red aislada con el servidor web www.cyberpath.lab en el puerto 8080. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Peticiones y respuestas
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de curl muestra solo las cabeceras de la respuesta?
+        answerHash: 4bddcebfc11df5a477d3b87aa27a34f7d248afba02b9b2944ba3cb1437b15ed3
+        format: '**'
+        points: 5
+      - id: q2
+        kind: flag
+        prompt: El servidor web del laboratorio envía una cabecera X-Laboratorio. ¿Qué bandera contiene?
+        answerHash: b7c5efeb4b4f4a9a88ba6134bf0068ba748ccc5e045163c7b0e7b58ef3446dcb
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 15
+  - id: t2
+    title: Códigos de estado
+    questions:
+      - id: q1
+        prompt: ¿Qué código de estado devuelve http://www.cyberpath.lab:8080/antiguo?
+        answerHash: 7a972f544d25ac82eb3e22b22d2dd61a867bada07131f8755d0638df8bf95ea6
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué código devuelve /admin?
+        answerHash: 49c3ad120f8e4e8b652aefe9a69375282b8b6087773195f5e50083d2c67f507d
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: ¿Qué versión de servicio informa la API en /api/estado?
+        answerHash: 1461fb2a8d28b874ac795bdf00bc64ac25738f8e07fe1350b4725176bebc2ea5
+        format: '*.*.*'
+        points: 10
+  - id: t3
+    title: TLS y certificados
+    questions:
+      - id: q1
+        prompt: ¿Cuál es la versión más reciente de TLS?
+        answerHash: 2465cd05e4b25f7dd2354f91f1b95a30242f868a0c2e4306befc05ac9da9bfc9
+        format: '*.*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cabecera obliga al navegador a usar siempre HTTPS con un sitio? (sigla)
+        answerHash: c823f0de170556c6d09d9e8566f2bd8da524b9e391132607e96014acfdda69c1
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+**HTTP** es un protocolo de texto: el cliente envía una **petición** y el servidor contesta con una **respuesta**.
+
+```http
+GET /productos?categoria=redes HTTP/1.1
+Host: tienda.ejemplo.com
+User-Agent: Mozilla/5.0
+Accept: text/html
+Cookie: sesion=8f2c1e9a7b
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Set-Cookie: tema=oscuro; Secure; HttpOnly
+Content-Length: 5120
+
+<!doctype html>…
+```
+
+| Método          | Uso                                           |
+| --------------- | --------------------------------------------- |
+| `GET`           | Obtener un recurso                            |
+| `POST`          | Enviar datos (formularios, inicios de sesión) |
+| `PUT` / `PATCH` | Reemplazar / modificar un recurso             |
+| `DELETE`        | Borrar un recurso                             |
+| `HEAD`          | Como GET, pero solo cabeceras                 |
+| `OPTIONS`       | Qué métodos admite el recurso                 |
+
+HTTP no tiene memoria entre peticiones: las **cookies** mantienen la sesión. Robar una cookie de sesión equivale a
+robar la sesión entera.
+
+### Práctica con curl
+
+```bash
+curl http://www.cyberpath.lab:8080/
+curl -I http://www.cyberpath.lab:8080/          # solo cabeceras
+curl -v http://www.cyberpath.lab:8080/          # todo el intercambio
+```
+
+</Task>
+
+<Task id="t2">
+
+| Rango | Significado        | Códigos habituales                                                                     |
+| ----- | ------------------ | -------------------------------------------------------------------------------------- |
+| 1xx   | Informativo        | 101 Switching Protocols (WebSocket)                                                    |
+| 2xx   | Éxito              | 200 OK, 201 Created, 204 No Content                                                    |
+| 3xx   | Redirección        | 301 Moved Permanently, 302 Found, 304 Not Modified                                     |
+| 4xx   | Error del cliente  | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests |
+| 5xx   | Error del servidor | 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable                    |
+
+Diferencia clave: **401** significa «no sé quién eres» (falta autenticación) y **403** «sé quién eres, pero no
+tienes permiso».
+
+```bash
+curl -I http://www.cyberpath.lab:8080/antiguo
+curl -I http://www.cyberpath.lab:8080/admin
+curl -L http://www.cyberpath.lab:8080/antiguo     # -L sigue la redirección
+curl -s http://www.cyberpath.lab:8080/api/estado
+curl -s http://www.cyberpath.lab:8080/robots.txt
+```
+
+<Callout type="info" title="robots.txt no protege nada">
+  Es una petición amable a los buscadores para que no indexen ciertas rutas. Para un atacante es una lista de lugares
+  interesantes: nunca lo uses para «ocultar» paneles de administración.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+HTTP viaja en texto plano: cualquiera en el camino puede leerlo y modificarlo. **HTTPS** es HTTP dentro de **TLS**,
+que aporta:
+
+- **Confidencialidad**: el tráfico va cifrado.
+- **Integridad**: no se puede modificar sin que se note.
+- **Autenticación del servidor**: un **certificado** demuestra que hablas con el dominio correcto.
+
+### Certificados
+
+Un certificado X.509 asocia un dominio a una clave pública y está firmado por una **autoridad de certificación**
+(CA) en la que confía tu navegador. Let's Encrypt los emite gratis y automáticamente. Todo certificado público se
+registra en los registros de **Certificate Transparency**, que también son una fuente de reconocimiento de
+subdominios.
+
+### Versiones
+
+TLS 1.0 y 1.1 están obsoletos; **TLS 1.2** sigue siendo aceptable y **TLS 1.3** es la versión actual (más rápida y
+segura). SSL, su antecesor, está roto.
+
+### Cabeceras de seguridad
+
+| Cabecera                              | Protege contra                                    |
+| ------------------------------------- | ------------------------------------------------- |
+| `Strict-Transport-Security` (HSTS)    | Que el navegador use HTTP sin cifrar con tu sitio |
+| `Content-Security-Policy`             | Ejecución de scripts no autorizados (XSS)         |
+| `X-Frame-Options` / `frame-ancestors` | Que tu web se incruste en otra (_clickjacking_)   |
+| `X-Content-Type-Options: nosniff`     | Que el navegador «adivine» tipos de contenido     |
+
+En tu navegador, pulsa el candado de cualquier sitio HTTPS para ver su certificado: quién lo emitió, para qué dominios
+y hasta cuándo es válido.
+
+</Task>

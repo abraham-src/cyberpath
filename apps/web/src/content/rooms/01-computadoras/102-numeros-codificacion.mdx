@@ -78,11 +78,11 @@ tasks:
 Todo en una computadora (números, texto, imágenes, programas) se guarda como **bits**: ceros y unos. Para trabajar
 con ellos usamos tres bases:
 
-| Base             | Dígitos          | Ejemplo | Dónde lo verás                                   |
-| ---------------- | ---------------- | ------- | ------------------------------------------------ |
-| Binaria (2)      | 0 1              | 1010    | Máscaras de red, permisos, banderas              |
-| Decimal (10)     | 0–9              | 10      | La vida diaria                                   |
-| Hexadecimal (16) | 0–9 y A–F        | 0xA     | Direcciones de memoria, hashes, colores, MAC     |
+| Base             | Dígitos   | Ejemplo | Dónde lo verás                               |
+| ---------------- | --------- | ------- | -------------------------------------------- |
+| Binaria (2)      | 0 1       | 1010    | Máscaras de red, permisos, banderas          |
+| Decimal (10)     | 0–9       | 10      | La vida diaria                               |
+| Hexadecimal (16) | 0–9 y A–F | 0xA     | Direcciones de memoria, hashes, colores, MAC |
 
 ### De binario a decimal
 
@@ -95,13 +95,12 @@ Bits:        1   0   1   1   0   1   0   1   →  128 + 32 + 16 + 4 + 1 = 181
 
 ### Hexadecimal
 
-Un dígito hexadecimal representa exactamente **4 bits**, así que un byte se escribe con dos: `1111 1111` = `FF` =
-255. Por eso los hashes, las direcciones MAC (`00:1A:2B:…`) y los volcados de memoria usan hexadecimal. El prefijo
+Un dígito hexadecimal representa exactamente **4 bits**, así que un byte se escribe con dos: `1111 1111` = `FF` = 255. Por eso los hashes, las direcciones MAC (`00:1A:2B:…`) y los volcados de memoria usan hexadecimal. El prefijo
 `0x` indica que un número está en hexadecimal: `0x10` = 16.
 
-| Hex | 0 | 1 | … | 9 | A  | B  | C  | D  | E  | F  |
-| --- | - | - | - | - | -- | -- | -- | -- | -- | -- |
-| Dec | 0 | 1 | … | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| Hex | 0   | 1   | …   | 9   | A   | B   | C   | D   | E   | F   |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec | 0   | 1   | …   | 9   | 10  | 11  | 12  | 13  | 14  | 15  |
 
 <Callout type="tip" title="Compruébalo en la terminal">
   En el laboratorio, `echo $((2#11010110))` convierte binario a decimal y `printf '%x\n' 255` convierte decimal a
@@ -123,9 +122,8 @@ Para guardar texto, cada carácter se asocia a un número:
   `ñ` ocupa 2 bytes (`C3 B1`).
 
 <Callout type="warning" title="Por qué importa en seguridad">
-  Muchos ataques web juegan con codificaciones: caracteres que se parecen (`а` cirílica frente a `a` latina) en
-  dominios falsos para _phishing_, o filtros que revisan el texto antes de decodificarlo y dejan pasar lo que no
-  deberían.
+  Muchos ataques web juegan con codificaciones: caracteres que se parecen (`а` cirílica frente a `a` latina) en dominios
+  falsos para _phishing_, o filtros que revisan el texto antes de decodificarlo y dejan pasar lo que no deberían.
 </Callout>
 
 ### Práctica
@@ -147,11 +145,11 @@ usa la referencia: en ASCII las mayúsculas `A–Z` van del 65 al 90 y las minú
 
 Tres conceptos que conviene no confundir nunca:
 
-| Concepto          | ¿Necesita clave? | ¿Reversible?                     | Para qué sirve                          | Ejemplos                 |
-| ----------------- | ---------------- | -------------------------------- | --------------------------------------- | ------------------------ |
-| **Codificación**  | No               | Sí, por cualquiera               | Representar datos en otro formato       | Base64, hexadecimal, URL |
-| **Cifrado**       | Sí               | Solo con la clave                | Confidencialidad                        | AES, RSA, ChaCha20       |
-| **Hash**          | No               | No (función de un solo sentido)  | Integridad, almacenar contraseñas       | SHA-256, bcrypt          |
+| Concepto         | ¿Necesita clave? | ¿Reversible?                    | Para qué sirve                    | Ejemplos                 |
+| ---------------- | ---------------- | ------------------------------- | --------------------------------- | ------------------------ |
+| **Codificación** | No               | Sí, por cualquiera              | Representar datos en otro formato | Base64, hexadecimal, URL |
+| **Cifrado**      | Sí               | Solo con la clave               | Confidencialidad                  | AES, RSA, ChaCha20       |
+| **Hash**         | No               | No (función de un solo sentido) | Integridad, almacenar contraseñas | SHA-256, bcrypt          |
 
 **Base64** representa bytes con 64 caracteres imprimibles (`A–Z`, `a–z`, `0–9`, `+`, `/`) y usa `=` como relleno.
 Se usa para meter datos binarios en sitios que solo aceptan texto: correos, JSON, tokens.
