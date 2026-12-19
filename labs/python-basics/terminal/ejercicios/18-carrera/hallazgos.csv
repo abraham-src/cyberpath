@@ -1,0 +1,10 @@
+id,titulo,cvss,activo
+H-01,Inyección SQL en el buscador de productos,9.8,web-tienda
+H-02,VPN accesible sin MFA,9.1,portal-vpn
+H-03,TLS 1.0 habilitado en el servidor de correo,5.3,correo
+H-04,Credenciales por defecto en la impresora,7.5,impresora-2p
+H-05,Listado de directorios habilitado,5.3,intranet
+H-06,Falta la cabecera Content-Security-Policy,4.3,web-tienda
+H-07,Firma SMB no obligatoria,5.9,srv-archivos
+H-08,Acceso a pedidos de otros clientes (IDOR),8.1,web-tienda
+H-09,Versión del servidor visible en las cabeceras,2.6,intranet

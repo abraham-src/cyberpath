@@ -1,0 +1,79 @@
+---
+title: Portafolio, CV y entrevistas
+code: CP-CAR-103
+module: 32-carrera
+order: 3
+summary: Cómo demostrar lo que sabes sin experiencia previa, con laboratorio propio, writeups, proyectos y CV, y cómo preparar las entrevistas técnicas.
+difficulty: fundamental
+estimatedMinutes: 35
+objectives:
+  - Construir un portafolio público y ético
+  - Redactar un CV orientado a seguridad
+  - Preparar entrevistas técnicas y de comportamiento
+prerequisites:
+  - 32-carrera/102-certificaciones
+tags: [carrera, portafolio, cv, entrevistas]
+tasks:
+  - id: t1
+    title: Portafolio
+    questions:
+      - id: q1
+        prompt: En las plataformas de práctica, ¿de qué máquinas no debes publicar writeups? (las que siguen…)
+        answerHash: 7a8d460f9c49965141217156d10e2ff5b84816aa172de3f338ec656c761491fd
+        format: '*******'
+        points: 10
+  - id: t2
+    title: Entrevistas
+    questions:
+      - id: q1
+        prompt: ¿Qué método de cuatro pasos se usa para responder preguntas de comportamiento? (siglas en inglés)
+        answerHash: b79c6ced13239ac89b85f601ff7f3a27576460ac5fa6226879a529b94b9a5665
+        format: '****'
+        points: 10
+      - id: q2
+        prompt: Si no sabes una respuesta técnica en una entrevista, ¿qué es mejor, inventar o reconocerlo?
+        answerHash: 2c84d563ecc2c61d06b9e17f461010d6847f5132022ba86083bb4a467e0f59f8
+        format: '***********'
+        points: 10
+---
+
+<Task id="t1">
+
+Sin experiencia laboral, tu portafolio **es** tu experiencia. Ideas que funcionan:
+
+- **Laboratorio propio** documentado: tu equipo con Kali y máquinas vulnerables en una red aislada, un SIEM casero con
+  Wazuh o Elastic, un controlador de dominio de pruebas.
+- **Writeups** de retos y máquinas **retiradas** (las plataformas prohíben publicar soluciones de las activas) y de
+  CTF ya terminados.
+- **Proyectos**: un script de automatización defensiva, reglas Sigma o YARA, una herramienta de análisis de registros
+  como las de este curso. Con README claro y en un repositorio público.
+- **Informes de ejemplo**: el informe de la sala anterior, pulido, es una muestra excelente.
+- **Comunidad**: charlas en meetups, artículos, participación en CTF por equipos.
+
+Nunca publiques datos de clientes ni de empleadores, ni pruebes nada fuera de entornos autorizados para «tener algo
+que enseñar».
+
+### El CV
+
+Una o dos páginas. Arriba, el perfil al que aspiras. Después, habilidades **demostrables** (con enlaces al
+portafolio), certificaciones, proyectos y experiencia (incluida la de otros campos: soporte, redes o desarrollo
+cuentan mucho). Adapta las palabras clave a cada oferta.
+
+</Task>
+
+<Task id="t2">
+
+Las entrevistas suelen tener tres partes:
+
+1. **Técnica**: «¿qué pasa cuando escribes una URL en el navegador?», «explica Kerberos», «¿cómo investigarías un
+   inicio de sesión sospechoso?». Piensa en voz alta: valoran el razonamiento.
+2. **Práctica**: un reto, un registro que analizar o un informe que revisar.
+3. **Comportamiento**: «cuéntame un problema difícil que resolviste». Usa el método **STAR**: situación, tarea, acción
+   y resultado.
+
+<Callout type="tip" title="Honestidad ante todo">
+  En seguridad, decir «no lo sé, pero lo averiguaría así…» es una respuesta excelente. Inventar es la peor: el
+  entrevistador lo detecta, y en un incidente real una suposición presentada como hecho puede costar muy caro.
+</Callout>
+
+</Task>

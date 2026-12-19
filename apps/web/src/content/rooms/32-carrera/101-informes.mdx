@@ -1,0 +1,103 @@
+---
+title: Informe técnico e informe ejecutivo
+code: CP-CAR-101
+module: 32-carrera
+order: 1
+summary: Cómo convertir una auditoría en un informe que la dirección entiende y el equipo técnico puede ejecutar, con los hallazgos de Comercial Norte.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Estructurar un informe técnico y un resumen ejecutivo
+  - Redactar un hallazgo completo y reproducible
+  - Clasificar hallazgos por severidad
+  - Manejar con cuidado la información sensible del cliente
+prerequisites:
+  - 10-metodologia-pentest/105-informe
+  - 31-grc/101-gestion-riesgos
+tags: [carrera, informes, comunicacion]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con los hallazgos de la auditoría en ~/18-carrera.
+tasks:
+  - id: t1
+    title: Severidades
+    questions:
+      - id: q1
+        prompt: Según CVSS 3.1, ¿cuántos hallazgos son de severidad crítica?
+        answerHash: a639d251d4a48765e38fe7ec3540a7d39eba15afe45f95c940fb6fce9ab0951d
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos son de severidad media?
+        answerHash: af3f5db47f5f45460831c73c9d867743b3f2165479b88c7e47243b2f10f4dec3
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué activo acumula más hallazgos?
+        answerHash: 63b442dc4bd187c046614e57ac08aa3739c18112b99f38d9f025e6cb27933c9a
+        format: '**********'
+        points: 10
+  - id: t2
+    title: Redacción
+    questions:
+      - id: q1
+        prompt: ¿Qué sección del informe se escribe para la dirección, sin jerga técnica? («resumen …»)
+        answerHash: 62df96c6ea431cdbc0bb9d30207ce6d9030bbf6ab1b7d724451b8d27a665efcd
+        format: '*********'
+        points: 10
+      - id: q2
+        prompt: El borrador adjunta 4000 clientes reales. ¿Cómo deben aparecer los datos personales en la evidencia?
+        answerHash: 2c6ea3d797c80009ce9c9aa30741ac654ab34df5ce0e59e664cfdcf37b50c1e4
+        format: '************'
+        points: 10
+---
+
+<Task id="t1">
+
+Un pentest o una auditoría **se juzgan por el informe**: es lo único que el cliente se queda. Ya viste la estructura en
+[la sala de informes](/salas/10-metodologia-pentest/105-informe); ahora toca escribirlo.
+
+```bash
+cd ~/18-carrera
+cat hallazgos.csv
+awk -F, 'NR>1 {s = $3>=9 ? "crítica" : $3>=7 ? "alta" : $3>=4 ? "media" : "baja"; print s, $1, $4}' hallazgos.csv | sort
+```
+
+Las bandas de CVSS 3.1: **crítica** 9,0–10,0; **alta** 7,0–8,9; **media** 4,0–6,9; **baja** 0,1–3,9. Recuerda
+ajustar la prioridad con el contexto: exposición a Internet, datos afectados y explotación conocida.
+
+</Task>
+
+<Task id="t2">
+
+### El resumen ejecutivo
+
+Una página, sin jerga: qué se evaluó, el **nivel de riesgo global**, los 3–5 problemas que más importan **en términos
+de negocio** («cualquiera en Internet podía descargar la base de datos de clientes») y qué hacer primero. Un gráfico de
+hallazgos por severidad ayuda.
+
+### Plantilla de hallazgo
+
+1. **Título** claro: «Inyección SQL en el buscador permite leer la base de datos de clientes».
+2. **Severidad** y vector CVSS.
+3. **Activo** afectado.
+4. **Descripción**: qué es el problema y por qué existe.
+5. **Impacto** en el negocio.
+6. **Evidencia** y pasos para reproducirlo, con capturas, peticiones y respuestas **recortadas**.
+7. **Recomendación** concreta (consultas parametrizadas) y referencias (OWASP, CWE).
+
+```bash
+cat hallazgo-borrador.txt
+```
+
+Reescribe el borrador con la plantilla. Fíjate en lo que **sobra**: un informe nunca incluye datos personales
+completos ni copias de bases de datos. La evidencia muestra uno o dos registros **enmascarados** (`m***@example.com`),
+y los datos extraídos se destruyen según lo acordado en las reglas de enfrentamiento.
+
+<Callout type="tip" title="Escribe para que te contraten otra vez">
+  Tono neutro (sin «super inseguro»), voz activa, frases cortas. Cada hallazgo debe poder entenderlo y reproducirlo
+  alguien que no estuvo en la prueba. Reconoce también lo que el cliente hace **bien**.
+</Callout>
+
+</Task>
