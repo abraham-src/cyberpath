@@ -1,0 +1,3 @@
+Perfil de amenazas para Comercial Norte (distribución y logística; sedes en España y México).
+Los grupos son FICTICIOS; los identificadores de técnicas de MITRE ATT&CK son reales.
+La empresa usa una VPN para el teletrabajo y para el acceso de proveedores de mantenimiento.

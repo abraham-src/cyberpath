@@ -1,0 +1,88 @@
+---
+title: Qué es un APT y cómo opera
+code: CP-APT-101
+module: 27-ciberguerra-apt
+order: 1
+summary: Las amenazas persistentes avanzadas, quién está detrás, qué buscan y cómo se nombran y siguen públicamente.
+difficulty: intermedio
+estimatedMinutes: 40
+objectives:
+  - Definir una amenaza persistente avanzada
+  - Distinguir las motivaciones de los actores
+  - Entender la cadena de ataque de Lockheed Martin
+  - Interpretar los nombres de los grupos
+prerequisites:
+  - 26-threat-intel/102-mitre-attack
+tags: [apt, ciberguerra, atribucion]
+tasks:
+  - id: t1
+    title: Definición
+    questions:
+      - id: q1
+        prompt: ¿Qué significa la P de APT?
+        answerHash: 98aa512f9c1c46513f3e9cef4088f698beecea35b63a8efd022b79348955bc6c
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántas fases tiene la Cyber Kill Chain de Lockheed Martin?
+        answerHash: 4967dd821c6621131474530132be571569a6c3359a83129a269df2e888094b29
+        format: '*'
+        points: 10
+  - id: t2
+    title: Nombres
+    questions:
+      - id: q1
+        prompt: En la taxonomía de Microsoft, ¿qué palabra llevan los nombres de los actores vinculados a Rusia?
+        answerHash: 792690f6a9c0fb244220781e56e39bfb7640636bf634c309d1b437600deaa2bc
+        format: '********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué identificador tiene APT28 en MITRE ATT&CK?
+        answerHash: 44791baca0922518258c23bfd81b83d0ff980608516f010f54f694833b6273c8
+        format: '*****'
+        caseSensitive: true
+        points: 10
+---
+
+<Task id="t1">
+
+Una **APT** (_Advanced Persistent Threat_, amenaza persistente avanzada) es un actor con **recursos**, **paciencia** y
+un **objetivo concreto**. A diferencia del delincuente oportunista, no busca la víctima más fácil: elige la suya y
+puede pasar meses dentro de la red sin ser visto.
+
+- **Avanzada**: combina herramientas propias, vulnerabilidades desconocidas (_zero-day_) y técnicas comunes.
+- **Persistente**: mantiene el acceso durante mucho tiempo y vuelve si la expulsan.
+- **Amenaza**: hay personas organizadas detrás, a menudo con apoyo de un estado.
+
+| Motivación | Qué buscan                                                          |
+| ---------- | ------------------------------------------------------------------- |
+| Espionaje  | Secretos políticos, militares, industriales, propiedad intelectual. |
+| Sabotaje   | Destruir o interrumpir (infraestructura crítica, borrado de datos). |
+| Financiera | Dinero: ransomware, robo a bancos, criptomonedas.                   |
+| Influencia | Filtraciones y desinformación.                                      |
+
+### La cadena de ataque
+
+La [Cyber Kill Chain](https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html) de Lockheed
+Martin describe siete fases: reconocimiento, preparación del arma, entrega, explotación, instalación, mando y control y
+acciones sobre el objetivo. Cortar **cualquier** fase detiene el ataque. ATT&CK la amplía con mucho más detalle.
+
+</Task>
+
+<Task id="t2">
+
+Cada empresa de seguridad bautiza a los grupos a su manera, así que un mismo actor tiene varios nombres. La
+[taxonomía de Microsoft](https://learn.microsoft.com/en-us/unified-secops/microsoft-threat-actor-naming) usa
+fenómenos meteorológicos según el origen: **Typhoon** (China), **Blizzard** (Rusia), **Sandstorm** (Irán), **Sleet**
+(Corea del Norte), y **Tempest** para grupos con motivación financiera.
+
+[MITRE ATT&CK](https://attack.mitre.org/groups/) reúne los alias y las técnicas de cada grupo con un identificador
+estable (`Gxxxx`), por ejemplo APT29 (G0016) o Lazarus Group (G0032).
+
+<Callout type="warning" title="La atribución es difícil">
+  Los atacantes reutilizan herramientas de otros, usan infraestructura alquilada y plantan pistas falsas (en los Juegos
+  Olímpicos de 2018, el malware Olympic Destroyer imitó a otros grupos). Las atribuciones públicas a un estado las hacen
+  gobiernos con información que tú no tienes. Para defender tu empresa importan las **técnicas**, no el pasaporte.
+</Callout>
+
+</Task>

@@ -1,0 +1,88 @@
+---
+title: Ataques a infraestructura crítica
+code: CP-APT-103
+module: 27-ciberguerra-apt
+order: 3
+summary: Cómo funcionan las redes industriales (OT), por qué son tan delicadas y qué enseñan los ataques a redes eléctricas y sistemas de seguridad.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Distinguir TI de OT
+  - Entender el modelo Purdue
+  - Conocer los ataques a la red eléctrica ucraniana, Triton y Volt Typhoon
+  - Conocer los marcos de defensa industrial
+prerequisites:
+  - 27-ciberguerra-apt/102-casos-historicos
+tags: [ot, ics, scada, infraestructura-critica]
+tasks:
+  - id: t1
+    title: TI y OT
+    questions:
+      - id: q1
+        prompt: En el modelo Purdue, ¿en qué nivel están los PLC que controlan directamente el proceso?
+        answerHash: 6de06d9b95fc48a5cd3b46a78d4316ded05843ff63acd1933c0ee6cc7afc17d5
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: En OT, ¿qué propiedad de seguridad suele tener prioridad sobre la confidencialidad?
+        answerHash: 79207b0cbc8ddba58255b916c6e07b5934532f8b1ee21352f20cd1b4827671b8
+        format: '**************'
+        points: 10
+  - id: t2
+    title: Casos
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de sistema atacó Triton (siglas en inglés)?
+        answerHash: 1f41e02dbd14f4a16e4cf6730fbd16ece55054c21538bed99a670fd78b632690
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: Volt Typhoon se preparaba para un posible conflicto. ¿Cómo se llama esta estrategia, «pre-…»?
+        answerHash: 2b642d0c65e7656ce980351d6e5d53168522ffbcaa310041dcef48f910f8be61
+        format: '***-***************'
+        points: 10
+---
+
+<Task id="t1">
+
+Las redes de **TI** procesan información; las de **OT** (tecnología operacional) mueven cosas reales: válvulas,
+turbinas, trenes, depuradoras. Allí se usan sistemas **ICS/SCADA** y **PLC** que llevan décadas en servicio, con
+protocolos sin autenticación (Modbus, DNP3) y que no se pueden reiniciar para parchear un martes cualquiera.
+
+| Prioridad en TI  | Prioridad en OT                       |
+| ---------------- | ------------------------------------- |
+| Confidencialidad | **Disponibilidad** y seguridad física |
+| Integridad       | Integridad                            |
+| Disponibilidad   | Confidencialidad                      |
+
+El **modelo Purdue** ordena la red industrial por niveles: 0 (sensores y actuadores), 1 (PLC y controladores), 2
+(supervisión, HMI), 3 (operaciones de planta), y 4–5 (red corporativa). La regla básica es **segmentar**: que nada de
+Internet o de la red corporativa llegue directamente a los niveles bajos, con una zona desmilitarizada intermedia.
+
+</Task>
+
+<Task id="t2">
+
+- **Red eléctrica de Ucrania (diciembre de 2015)**: los atacantes entraron por phishing, robaron credenciales y
+  abrieron interruptores a distancia; unos 225 000 clientes se quedaron sin luz durante horas. En 2016 el malware
+  Industroyer automatizó un ataque similar hablando directamente los protocolos industriales.
+- **Triton / Trisis (2017)**: atacó el **SIS** (_Safety Instrumented System_) de una planta petroquímica, el sistema
+  que detiene el proceso para evitar explosiones o fugas. Es de los pocos ataques diseñados para poner vidas en
+  peligro.
+- **Volt Typhoon (avisos de 2023–2024)**: según [CISA y sus socios](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/china),
+  un actor vinculado a China se instaló en infraestructuras críticas de EE. UU. sin robar nada, para tener acceso en
+  caso de conflicto (**pre-posicionamiento**). Usaba casi solo herramientas del propio sistema (_living off the land_).
+
+### Para defender
+
+- [MITRE ATT&CK for ICS](https://attack.mitre.org/matrices/ics/): técnicas específicas de entornos industriales.
+- [IEC 62443](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards): la
+  familia de normas de seguridad industrial.
+- [NIST SP 800-82](https://csrc.nist.gov/pubs/sp/800/82/r3/final): guía de seguridad para OT.
+
+<Callout type="warning" title="Nunca escanees una red OT">
+  Un escaneo de puertos que en TI es rutina puede bloquear un PLC antiguo y detener una planta. En OT, la monitorización
+  es **pasiva** y cualquier prueba activa se planifica con los responsables del proceso.
+</Callout>
+
+</Task>
