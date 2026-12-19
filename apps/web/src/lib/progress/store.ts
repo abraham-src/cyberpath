@@ -97,6 +97,17 @@ export function unlockHint(key: string, index: number): void {
   });
 }
 
+/** Registra insignias nuevas con su fecha. Devuelve las que no se tenían. */
+export function awardBadges(ids: string[], now = new Date()): string[] {
+  const fresh = ids.filter((id) => !getProgress().badges[id]);
+  if (fresh.length === 0) return [];
+  update((p) => {
+    for (const id of fresh) p.badges[id] = now.toISOString();
+    return p;
+  });
+  return fresh;
+}
+
 export function replaceProgress(next: Progress): void {
   write(next);
 }
