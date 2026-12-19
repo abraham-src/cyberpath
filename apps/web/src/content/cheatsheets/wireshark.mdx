@@ -1,0 +1,37 @@
+---
+title: Filtros de Wireshark
+summary: Filtros de visualización más útiles para analizar capturas de tráfico.
+order: 4
+tool: wireshark
+tags: [wireshark, redes, pcap]
+---
+
+## Filtros básicos
+
+| Filtro                                      | Qué muestra                      |
+| ------------------------------------------- | -------------------------------- |
+| `ip.addr == 192.168.1.10`                   | Tráfico desde o hacia una IP     |
+| `ip.src == 10.0.0.5` · `ip.dst == 10.0.0.5` | Solo origen o solo destino       |
+| `tcp.port == 443`                           | Un puerto TCP (origen o destino) |
+| `http` · `dns` · `tls` · `smb2`             | Un protocolo concreto            |
+| `!(arp or dns)`                             | Excluye ruido de ARP y DNS       |
+
+## Filtros de análisis
+
+| Filtro                                     | Qué muestra                                                    |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 0` | Inicios de conexión; muchos seguidos pueden indicar un escaneo |
+| `tcp.flags.reset == 1`                     | Conexiones rechazadas                                          |
+| `http.request.method == "POST"`            | Envíos de formularios                                          |
+| `http.response.code >= 400`                | Errores HTTP                                                   |
+| `dns.qry.name contains "ejemplo"`          | Consultas DNS a un dominio                                     |
+| `tls.handshake.extensions_server_name`     | Nombres de servidor en conexiones TLS (SNI)                    |
+| `frame contains "password"`                | Paquetes que contienen un texto                                |
+
+## Atajos útiles
+
+- **Clic derecho → Seguir → Flujo TCP** reconstruye una conversación completa.
+- **Estadísticas → Conversaciones** muestra quién habla con quién y cuánto.
+- **Archivo → Exportar objetos → HTTP** extrae archivos transferidos por HTTP.
+
+Más filtros en la [referencia oficial de filtros](https://www.wireshark.org/docs/dfref/).

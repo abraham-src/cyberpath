@@ -1,0 +1,34 @@
+---
+title: Puertos y protocolos comunes
+summary: Los puertos que todo profesional debe reconocer de memoria y para qué sirven.
+order: 3
+tags: [redes, puertos]
+---
+
+| Puerto         | Protocolo        | Uso                                | Nota de seguridad                                |
+| -------------- | ---------------- | ---------------------------------- | ------------------------------------------------ |
+| 20, 21/TCP     | FTP              | Transferencia de archivos          | Credenciales en texto claro; usar SFTP           |
+| 22/TCP         | SSH              | Administración remota cifrada      | Usar claves y desactivar el acceso de root       |
+| 23/TCP         | Telnet           | Administración remota              | Sin cifrado: no debe usarse                      |
+| 25/TCP         | SMTP             | Envío de correo                    | Configurar SPF, DKIM y DMARC                     |
+| 53/TCP-UDP     | DNS              | Resolución de nombres              | Vigilar túneles DNS                              |
+| 80/TCP         | HTTP             | Web sin cifrar                     | Redirigir a HTTPS                                |
+| 88/TCP         | Kerberos         | Autenticación en Active Directory  | Indica un controlador de dominio                 |
+| 110, 143/TCP   | POP3, IMAP       | Recepción de correo                | Preferir 995 y 993 (TLS)                         |
+| 135/TCP        | MSRPC            | Llamadas remotas en Windows        | No exponer a internet                            |
+| 139, 445/TCP   | SMB              | Archivos compartidos en Windows    | Nunca exponer a internet; exigir firma SMB       |
+| 161/UDP        | SNMP             | Gestión de dispositivos            | Cambiar las comunidades por defecto; usar SNMPv3 |
+| 389, 636/TCP   | LDAP, LDAPS      | Directorio                         | Preferir LDAPS                                   |
+| 443/TCP        | HTTPS            | Web cifrada                        | Revisar la versión de TLS                        |
+| 1433/TCP       | MS SQL Server    | Base de datos                      | No exponer a internet                            |
+| 3306/TCP       | MySQL / MariaDB  | Base de datos                      | No exponer a internet                            |
+| 3389/TCP       | RDP              | Escritorio remoto de Windows       | Solo detrás de VPN y con MFA                     |
+| 5432/TCP       | PostgreSQL       | Base de datos                      | No exponer a internet                            |
+| 5985, 5986/TCP | WinRM            | Administración remota de Windows   | Restringir por firewall                          |
+| 6379/TCP       | Redis            | Caché / base de datos              | Requiere autenticación                           |
+| 8080/TCP       | HTTP alternativo | Proxies, paneles de administración | Suelen olvidarse sin proteger                    |
+
+<Callout type="tip">
+  Los puertos son una convención, no una garantía: un servicio puede estar en cualquier puerto. Por eso siempre se
+  identifica el servicio real y su versión.
+</Callout>

@@ -1,0 +1,59 @@
+---
+title: Linux esencial
+summary: Comandos de la terminal de Linux más usados en administración y seguridad.
+order: 1
+tags: [linux, bash]
+---
+
+## Navegación y archivos
+
+| Comando                                   | Qué hace                                                |
+| ----------------------------------------- | ------------------------------------------------------- |
+| `pwd`                                     | Muestra el directorio actual                            |
+| `ls -la`                                  | Lista todo, incluidos archivos ocultos, con permisos    |
+| `cd /ruta` · `cd ~` · `cd -`              | Cambia de directorio, va al inicio o vuelve al anterior |
+| `cp -r origen destino`                    | Copia (recursivo para carpetas)                         |
+| `mv origen destino`                       | Mueve o renombra                                        |
+| `rm archivo` · `rm -r carpeta`            | Borra (no hay papelera: cuidado)                        |
+| `mkdir -p a/b/c`                          | Crea directorios anidados                               |
+| `cat` · `less` · `head -n 20` · `tail -f` | Ver archivos; `tail -f` sigue un log en vivo            |
+
+## Búsqueda
+
+| Comando                                  | Qué hace                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| `find / -name "*.conf" 2>/dev/null`      | Busca archivos por nombre ocultando errores                                     |
+| `find / -perm -4000 -type f 2>/dev/null` | Lista binarios con el bit SUID (auditoría de privilegios)                       |
+| `grep -rni "texto" /ruta`                | Busca texto de forma recursiva, sin distinguir mayúsculas y con número de línea |
+| `which comando`                          | Ruta del ejecutable                                                             |
+
+## Usuarios y permisos
+
+| Comando                       | Qué hace                                                       |
+| ----------------------------- | -------------------------------------------------------------- |
+| `whoami` · `id`               | Usuario actual y sus grupos                                    |
+| `sudo -l`                     | Lista lo que tu usuario puede ejecutar con sudo                |
+| `chmod 640 archivo`           | Permisos: dueño lectura y escritura, grupo lectura, otros nada |
+| `chown usuario:grupo archivo` | Cambia el propietario                                          |
+| `cat /etc/passwd`             | Cuentas del sistema (las contraseñas están en `/etc/shadow`)   |
+
+## Procesos, servicios y red
+
+| Comando                     | Qué hace                                    |
+| --------------------------- | ------------------------------------------- |
+| `ps aux` · `top` · `htop`   | Procesos en ejecución                       |
+| `kill PID` · `kill -9 PID`  | Termina un proceso                          |
+| `systemctl status servicio` | Estado de un servicio                       |
+| `journalctl -u servicio -f` | Logs de un servicio en vivo                 |
+| `ip a` · `ip r`             | Interfaces y tabla de rutas                 |
+| `ss -tulpn`                 | Puertos en escucha y el proceso que los usa |
+| `curl -I https://sitio`     | Cabeceras HTTP de una URL                   |
+
+## Paquetes (Debian/Kali y Arch)
+
+| Debian / Kali                              | Arch                     | Qué hace             |
+| ------------------------------------------ | ------------------------ | -------------------- |
+| `sudo apt update && sudo apt full-upgrade` | `sudo pacman -Syu`       | Actualiza el sistema |
+| `sudo apt install paquete`                 | `sudo pacman -S paquete` | Instala              |
+| `apt search texto`                         | `pacman -Ss texto`       | Busca paquetes       |
+| `sudo apt remove paquete`                  | `sudo pacman -R paquete` | Desinstala           |

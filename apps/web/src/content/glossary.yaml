@@ -1,0 +1,263 @@
+- id: activo
+  term: Activo
+  category: Fundamentos
+  definition: Cualquier elemento con valor para una organización que debe protegerse, como servidores, datos, aplicaciones, personas o reputación.
+- id: amenaza
+  term: Amenaza
+  category: Fundamentos
+  definition: Cualquier circunstancia o actor con potencial de causar daño a un activo explotando una vulnerabilidad.
+  related: [vulnerabilidad, riesgo]
+- id: vulnerabilidad
+  term: Vulnerabilidad
+  category: Fundamentos
+  definition: Debilidad en un sistema, proceso o control que puede ser aprovechada por una amenaza.
+  related: [cve, exploit]
+- id: riesgo
+  term: Riesgo
+  category: Fundamentos
+  definition: Combinación de la probabilidad de que una amenaza explote una vulnerabilidad y del impacto que tendría. Se gestiona mitigándolo, transfiriéndolo, evitándolo o aceptándolo.
+- id: triada-cia
+  term: Tríada CIA
+  aliases: [Confidencialidad, Integridad, Disponibilidad]
+  category: Fundamentos
+  definition: Los tres objetivos clásicos de la seguridad de la información. Confidencialidad, solo acceden quienes deben; integridad, los datos no se alteran sin autorización; disponibilidad, los sistemas funcionan cuando se necesitan.
+- id: defensa-en-profundidad
+  term: Defensa en profundidad
+  category: Fundamentos
+  definition: Estrategia que combina varias capas de controles independientes para que el fallo de una no comprometa todo el sistema.
+- id: minimo-privilegio
+  term: Mínimo privilegio
+  category: Fundamentos
+  definition: Principio según el cual cada usuario o proceso debe tener solo los permisos imprescindibles para su función.
+- id: zero-trust
+  term: Zero Trust
+  category: Arquitectura
+  definition: Modelo de seguridad que no confía en nada por estar dentro de la red; verifica explícitamente cada acceso según identidad, dispositivo y contexto.
+- id: hacking-etico
+  term: Hacking ético
+  category: Profesión
+  definition: Evaluación de la seguridad de sistemas con autorización expresa del propietario, dentro de un alcance definido y con el fin de mejorar su protección.
+  related: [pentest, alcance]
+- id: pentest
+  term: Prueba de penetración (pentest)
+  category: Profesión
+  definition: Simulación autorizada de un ataque para identificar y demostrar vulnerabilidades explotables, que termina en un informe con recomendaciones.
+- id: alcance
+  term: Alcance (scope)
+  category: Profesión
+  definition: Definición escrita de qué sistemas, técnicas y horarios están autorizados en una prueba de seguridad. Salirse del alcance puede ser ilegal.
+- id: red-team
+  term: Red Team
+  category: Profesión
+  definition: Equipo que emula adversarios reales de forma realista y prolongada para evaluar la capacidad de detección y respuesta de una organización.
+- id: blue-team
+  term: Blue Team
+  category: Profesión
+  definition: Equipo responsable de defender, monitorear, detectar y responder a incidentes en una organización.
+- id: purple-team
+  term: Purple Team
+  category: Profesión
+  definition: Colaboración entre Red Team y Blue Team en la que cada técnica ofensiva se usa para mejorar inmediatamente la detección.
+- id: soc
+  term: SOC
+  aliases: [Security Operations Center]
+  category: Defensa
+  definition: Centro de operaciones de seguridad donde analistas monitorean alertas, investigan y coordinan la respuesta a incidentes de forma continua.
+- id: siem
+  term: SIEM
+  category: Defensa
+  definition: Plataforma que centraliza, correlaciona y analiza logs de múltiples fuentes para generar alertas de seguridad. Ejemplos son Wazuh, Elastic o Splunk.
+- id: edr
+  term: EDR
+  aliases: [Endpoint Detection and Response]
+  category: Defensa
+  definition: Solución instalada en los equipos que registra su actividad, detecta comportamientos maliciosos y permite responder, por ejemplo aislando el equipo.
+- id: ids-ips
+  term: IDS / IPS
+  category: Defensa
+  definition: Sistemas de detección (IDS) y prevención (IPS) de intrusiones que analizan tráfico o eventos en busca de ataques; el IPS además los bloquea.
+- id: firewall
+  term: Firewall
+  category: Redes
+  definition: Control que permite o bloquea tráfico de red según reglas basadas en direcciones, puertos, protocolos o aplicaciones.
+- id: waf
+  term: WAF
+  aliases: [Web Application Firewall]
+  category: Defensa
+  definition: Firewall especializado en tráfico HTTP que filtra peticiones maliciosas dirigidas a aplicaciones web.
+- id: hardening
+  term: Hardening
+  category: Defensa
+  definition: Proceso de reducir la superficie de ataque de un sistema eliminando servicios innecesarios, aplicando parches y configurando opciones seguras.
+- id: superficie-de-ataque
+  term: Superficie de ataque
+  category: Fundamentos
+  definition: Conjunto de puntos por los que un atacante podría interactuar con un sistema, como servicios expuestos, aplicaciones, usuarios o integraciones.
+- id: cve
+  term: CVE
+  aliases: [Common Vulnerabilities and Exposures]
+  category: Vulnerabilidades
+  definition: Identificador público y único de una vulnerabilidad conocida, por ejemplo CVE-2021-44228 (Log4Shell).
+  related: [cvss]
+- id: cvss
+  term: CVSS
+  category: Vulnerabilidades
+  definition: Sistema estándar para puntuar la gravedad de una vulnerabilidad de 0 a 10 según su explotabilidad e impacto.
+- id: kev
+  term: CISA KEV
+  category: Inteligencia de amenazas
+  definition: Catálogo de vulnerabilidades que se sabe que están siendo explotadas activamente. Es una de las mejores referencias para priorizar parches.
+- id: exploit
+  term: Exploit
+  category: Vulnerabilidades
+  definition: Código o técnica que aprovecha una vulnerabilidad para provocar un comportamiento no previsto en un sistema.
+- id: zero-day
+  term: Zero-day (día cero)
+  category: Vulnerabilidades
+  definition: Vulnerabilidad desconocida para el fabricante o sin parche disponible en el momento en que se explota.
+- id: payload
+  term: Payload
+  category: Ataque
+  definition: Parte de un ataque que ejecuta la acción deseada una vez explotada la vulnerabilidad.
+- id: malware
+  term: Malware
+  category: Amenazas
+  definition: Software malicioso diseñado para dañar, espiar o tomar control de sistemas. Incluye virus, gusanos, troyanos, ransomware y spyware.
+- id: ransomware
+  term: Ransomware
+  category: Amenazas
+  definition: Malware que cifra los datos de la víctima y exige un rescate. La variante de doble extorsión además roba los datos y amenaza con publicarlos.
+- id: phishing
+  term: Phishing
+  category: Ingeniería social
+  definition: Engaño, normalmente por correo, para que la víctima entregue credenciales, abra un archivo malicioso o realice una acción. Variantes como spear phishing, smishing o vishing.
+- id: ingenieria-social
+  term: Ingeniería social
+  category: Ingeniería social
+  definition: Manipulación psicológica de personas para que revelen información o realicen acciones que comprometen la seguridad.
+- id: bec
+  term: BEC
+  aliases: [Business Email Compromise]
+  category: Ingeniería social
+  definition: Fraude en el que el atacante suplanta o compromete el correo de un directivo o proveedor para desviar pagos o robar información.
+- id: osint
+  term: OSINT
+  category: Reconocimiento
+  definition: Inteligencia obtenida de fuentes abiertas y públicas, como sitios web, redes sociales, registros DNS o filtraciones.
+- id: enumeracion
+  term: Enumeración
+  category: Reconocimiento
+  definition: Fase en la que se extrae información detallada de los sistemas descubiertos, como usuarios, servicios, versiones o recursos compartidos.
+- id: escalada-de-privilegios
+  term: Escalada de privilegios
+  category: Ataque
+  definition: Obtener más permisos de los asignados, por ejemplo pasar de un usuario normal a root o administrador.
+- id: movimiento-lateral
+  term: Movimiento lateral
+  category: Ataque
+  definition: Técnicas con las que un atacante se desplaza de un sistema comprometido a otros dentro de la misma red.
+- id: persistencia
+  term: Persistencia
+  category: Ataque
+  definition: Mecanismos que permiten a un atacante mantener el acceso a un sistema tras reinicios o cambios de credenciales.
+- id: c2
+  term: C2 (mando y control)
+  category: Ataque
+  definition: Infraestructura con la que un atacante controla de forma remota los sistemas comprometidos.
+- id: ioc
+  term: IoC
+  aliases: [Indicador de compromiso]
+  category: Inteligencia de amenazas
+  definition: Evidencia observable de una intrusión, como hashes de archivos, direcciones IP, dominios o claves de registro.
+- id: ttp
+  term: TTP
+  category: Inteligencia de amenazas
+  definition: Tácticas, técnicas y procedimientos de un adversario; describen cómo actúa y son más difíciles de cambiar para él que los IoC.
+- id: mitre-attack
+  term: MITRE ATT&CK
+  category: Inteligencia de amenazas
+  definition: Base de conocimiento pública que cataloga las tácticas y técnicas usadas por adversarios reales. Es el lenguaje común entre Red y Blue Team.
+- id: apt
+  term: APT
+  aliases: [Amenaza persistente avanzada]
+  category: Amenazas
+  definition: Grupo atacante con muchos recursos, frecuentemente patrocinado por un Estado, que realiza campañas prolongadas y sigilosas contra objetivos concretos.
+- id: threat-hunting
+  term: Threat hunting
+  category: Defensa
+  definition: Búsqueda proactiva de amenazas que han evadido los controles automáticos, guiada por hipótesis.
+- id: dfir
+  term: DFIR
+  category: Defensa
+  definition: Forense digital y respuesta a incidentes; disciplina que investiga qué ocurrió en un incidente y lo contiene.
+- id: cadena-de-custodia
+  term: Cadena de custodia
+  category: Forense
+  definition: Registro documentado de quién recogió, manipuló y almacenó una evidencia, necesario para que sea válida.
+- id: hash
+  term: Hash
+  category: Criptografía
+  definition: Función que transforma datos de cualquier tamaño en una huella de tamaño fijo, no reversible; un mínimo cambio en la entrada cambia el resultado por completo. Ejemplo, SHA-256.
+- id: sal
+  term: Sal (salt)
+  category: Criptografía
+  definition: Valor aleatorio que se añade a una contraseña antes de calcular su hash para que contraseñas iguales produzcan hashes distintos.
+- id: cifrado-simetrico
+  term: Cifrado simétrico
+  category: Criptografía
+  definition: Cifrado en el que la misma clave sirve para cifrar y descifrar, como AES.
+- id: cifrado-asimetrico
+  term: Cifrado asimétrico
+  category: Criptografía
+  definition: Cifrado con un par de claves, una pública y otra privada, como RSA o curvas elípticas. Es la base de las firmas digitales y de TLS.
+- id: tls
+  term: TLS
+  category: Redes
+  definition: Protocolo que cifra y autentica las comunicaciones de red; es la «S» de HTTPS.
+- id: mfa
+  term: MFA
+  aliases: [Autenticación multifactor]
+  category: Identidad
+  definition: Autenticación que exige dos o más factores distintos, como algo que sabes, algo que tienes o algo que eres.
+- id: active-directory
+  term: Active Directory
+  category: Identidad
+  definition: Servicio de directorio de Microsoft que gestiona usuarios, equipos y permisos en redes Windows empresariales.
+- id: kerberos
+  term: Kerberos
+  category: Identidad
+  definition: Protocolo de autenticación basado en tickets que usa Active Directory por defecto.
+- id: owasp-top-10
+  term: OWASP Top 10
+  category: Web
+  definition: Lista de referencia de los riesgos de seguridad más críticos en aplicaciones web, publicada por la fundación OWASP.
+- id: inyeccion-sql
+  term: Inyección SQL (SQLi)
+  category: Web
+  definition: Vulnerabilidad en la que datos del usuario se interpretan como parte de una consulta SQL. Se previene con consultas parametrizadas.
+- id: xss
+  term: XSS
+  aliases: [Cross-Site Scripting]
+  category: Web
+  definition: Vulnerabilidad que permite inyectar JavaScript en páginas que ven otros usuarios. Se previene codificando la salida y con Content Security Policy.
+- id: csrf
+  term: CSRF
+  category: Web
+  definition: Ataque que hace que el navegador de una víctima autenticada envíe peticiones no deseadas. Se previene con tokens anti-CSRF y cookies SameSite.
+- id: prompt-injection
+  term: Prompt injection
+  category: Inteligencia artificial
+  definition: Ataque contra aplicaciones con modelos de lenguaje en el que instrucciones maliciosas, directas o escondidas en datos, alteran el comportamiento del modelo.
+- id: llm
+  term: LLM
+  aliases: [Modelo de lenguaje grande]
+  category: Inteligencia artificial
+  definition: Modelo de IA entrenado con enormes cantidades de texto para predecir y generar lenguaje; base de los asistentes conversacionales actuales.
+- id: rag
+  term: RAG
+  category: Inteligencia artificial
+  definition: Técnica que añade a un LLM documentos recuperados de una base de conocimiento para que responda con información concreta y actualizada.
+- id: mitre-atlas
+  term: MITRE ATLAS
+  category: Inteligencia artificial
+  definition: Base de conocimiento de tácticas y técnicas de ataque contra sistemas de inteligencia artificial, al estilo de ATT&CK.

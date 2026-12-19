@@ -1,0 +1,44 @@
+---
+title: PowerShell para administración y seguridad
+summary: Cmdlets esenciales para administrar y auditar equipos Windows.
+order: 2
+tags: [windows, powershell]
+---
+
+## Sistema y archivos
+
+| Cmdlet                                   | Qué hace                               |
+| ---------------------------------------- | -------------------------------------- |
+| `Get-Help Get-Process -Examples`         | Ayuda con ejemplos de cualquier cmdlet |
+| `Get-ChildItem -Force`                   | Lista archivos, incluidos los ocultos  |
+| `Get-Content archivo.log -Tail 20 -Wait` | Sigue un log en vivo                   |
+| `Get-ComputerInfo`                       | Información del sistema                |
+| `Get-HotFix`                             | Parches instalados                     |
+
+## Usuarios y grupos
+
+| Cmdlet                                | Qué hace                               |
+| ------------------------------------- | -------------------------------------- |
+| `whoami /all`                         | Usuario, grupos y privilegios actuales |
+| `Get-LocalUser`                       | Cuentas locales                        |
+| `Get-LocalGroupMember Administrators` | Miembros del grupo de administradores  |
+
+## Procesos, servicios y red
+
+| Cmdlet                                           | Qué hace                        |
+| ------------------------------------------------ | ------------------------------- |
+| `Get-Process \| Sort-Object CPU -Descending`     | Procesos por consumo de CPU     |
+| `Get-Service \| Where-Object Status -eq Running` | Servicios en ejecución          |
+| `Get-NetTCPConnection -State Listen`             | Puertos en escucha              |
+| `Get-NetFirewallProfile`                         | Estado del firewall por perfil  |
+| `Test-NetConnection host -Port 443`              | Comprueba si un puerto responde |
+
+## Registros de eventos
+
+| Cmdlet                                                         | Qué hace                     |
+| -------------------------------------------------------------- | ---------------------------- |
+| `Get-WinEvent -LogName Security -MaxEvents 50`                 | Últimos eventos de seguridad |
+| `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625}` | Inicios de sesión fallidos   |
+
+Eventos clave del registro de seguridad: **4624** inicio de sesión correcto, **4625** fallido, **4672**
+privilegios especiales asignados, **4720** cuenta creada y **4732** miembro añadido a un grupo local.
