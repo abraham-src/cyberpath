@@ -1,0 +1,91 @@
+---
+title: El ciclo de inteligencia de amenazas
+code: CP-CTI-101
+module: 26-threat-intel
+order: 1
+summary: Qué es la inteligencia de amenazas, para quién se produce, cómo se genera y cómo se comparte sin poner en riesgo a nadie.
+difficulty: intermedio
+estimatedMinutes: 35
+objectives:
+  - Distinguir dato, información e inteligencia
+  - Recorrer las fases del ciclo de inteligencia
+  - Diferenciar inteligencia estratégica, operacional, táctica y técnica
+  - Aplicar el protocolo TLP 2.0
+prerequisites:
+  - 22-siem-deteccion/104-ids-ingenieria-deteccion
+tags: [cti, tlp, ciclo-de-inteligencia]
+tasks:
+  - id: t1
+    title: El ciclo
+    questions:
+      - id: q1
+        prompt: ¿En qué fase del ciclo se entrega el producto a quien lo necesita?
+        answerHash: 0f3fa3fabef3e674ef9f5ce10550a474d0a99f83b35160e58624eaf8db5f1234
+        format: '********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué tipo de inteligencia se dirige a la alta dirección para tomar decisiones de negocio?
+        answerHash: 02bcd122ac1242e572354e5022ef59d2ed2b2331d49f32ca2125392e6a0d6c34
+        format: '***********'
+        points: 10
+  - id: t2
+    title: Compartir con TLP
+    questions:
+      - id: q1
+        prompt: ¿Qué etiqueta TLP 2.0 permite publicar la información sin restricciones?
+        answerHash: ffb7608916412a7370f85d830aad50dd184f5860a18e5e5f83e9695f8375c273
+        format: '*****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué etiqueta limita la información a los asistentes de una reunión, sin poder reenviarla?
+        answerHash: eec811e26c8cf291adeb65116abeebc2dab15468c7cd4cf8307f0e768f446081
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **dato** es una IP en un registro. **Información** es saber que esa IP envió un correo de phishing a tu empresa.
+**Inteligencia** es saber que pertenece a un grupo que ataca a tu sector, qué busca, cómo opera y **qué debes hacer**.
+La inteligencia de amenazas (CTI, _Cyber Threat Intelligence_) existe para **apoyar decisiones**.
+
+### Las fases
+
+1. **Planificación y dirección**: qué preguntas hay que responder (los _requisitos de inteligencia_). Por ejemplo,
+   «¿qué grupos atacan a empresas de logística en nuestra región?».
+2. **Recolección**: fuentes abiertas, comerciales, telemetría propia, comunidades de intercambio.
+3. **Procesamiento**: normalizar, traducir, eliminar duplicados.
+4. **Análisis**: convertir los datos en conclusiones, con un nivel de confianza.
+5. **Difusión**: entregar el producto adecuado a cada destinatario, en su formato.
+6. **Retroalimentación**: ¿sirvió? ¿qué falta? Y el ciclo vuelve a empezar.
+
+### Cuatro niveles
+
+| Tipo            | Destinatario                 | Ejemplo                                                   |
+| --------------- | ---------------------------- | --------------------------------------------------------- |
+| **Estratégica** | Dirección                    | «El ransomware contra la logística creció un 40 %».       |
+| **Operacional** | Responsables de seguridad    | «Una campaña inminente contra el sector usa VPN sin MFA». |
+| **Táctica**     | SOC, ingeniería de detección | Las TTP del grupo, mapeadas a ATT&CK.                     |
+| **Técnica**     | Herramientas                 | IOC: hashes, IP, dominios.                                |
+
+</Task>
+
+<Task id="t2">
+
+El [Traffic Light Protocol (TLP 2.0)](https://www.first.org/tlp/) de FIRST indica **con quién se puede compartir**
+cada pieza de información:
+
+| Etiqueta             | Se puede compartir con…                                                |
+| -------------------- | ---------------------------------------------------------------------- |
+| **TLP:RED**          | Solo los destinatarios presentes (por ejemplo, en una reunión).        |
+| **TLP:AMBER+STRICT** | Solo dentro de la organización del destinatario.                       |
+| **TLP:AMBER**        | La organización del destinatario y sus clientes, si necesitan saberlo. |
+| **TLP:GREEN**        | La comunidad (el sector), pero no publicarlo.                          |
+| **TLP:CLEAR**        | Cualquiera; puede publicarse.                                          |
+
+<Callout type="tip" title="Analiza con humildad">
+  Expresa siempre la **confianza** de una conclusión (alta, media, baja) y separa los hechos de las hipótesis. Atribuir
+  un ataque a un país o grupo concreto es difícil y rara vez es lo que tu empresa necesita para defenderse.
+</Callout>
+
+</Task>

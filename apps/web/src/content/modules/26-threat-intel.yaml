@@ -8,5 +8,5 @@ objectives:
   - 'Consumir fuentes de inteligencia abiertas'
   - 'Priorizar vulnerabilidades por explotación real'
 estimatedHours: 8
-status: planificado
+status: disponible
 tags: [cti, mitre-attack]

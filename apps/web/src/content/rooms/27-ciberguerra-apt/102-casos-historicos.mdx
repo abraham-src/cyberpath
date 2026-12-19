@@ -1,0 +1,108 @@
+---
+title: Casos que cambiaron la ciberseguridad
+code: CP-APT-102
+module: 27-ciberguerra-apt
+order: 2
+summary: Stuxnet, WannaCry, NotPetya, SolarWinds y Colonial Pipeline, y la lección defensiva que dejó cada uno.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Conocer los incidentes más influyentes de la última década
+  - Identificar el vector de entrada de cada uno
+  - Extraer la lección defensiva que aplica a cualquier empresa
+prerequisites:
+  - 27-ciberguerra-apt/101-que-es-apt
+tags: [apt, stuxnet, notpetya, solarwinds, wannacry]
+tasks:
+  - id: t1
+    title: Sabotaje
+    questions:
+      - id: q1
+        prompt: ¿De qué fabricante eran los controladores industriales que manipulaba Stuxnet?
+        answerHash: 79eef9354d0e0d1aa464db2a41c1b54f71621e402cb73e1fa4cf0190f429a485
+        format: '*******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué programa de contabilidad ucraniano se usó para distribuir NotPetya?
+        answerHash: 01e2f54fd0b7bf0618e07f2d9483b77faeaff22b7567d5f4a50d58574b31c0f0
+        format: '*.*.***'
+        points: 10
+  - id: t2
+    title: Propagación masiva
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llamaba el exploit de SMBv1 que usó WannaCry para propagarse?
+        answerHash: 0d485b09fc5907af79afb2f7074771050bba855666298180b2bf302d23bb4fb4
+        format: '***********'
+        points: 10
+  - id: t3
+    title: Cadena de suministro y acceso remoto
+    questions:
+      - id: q1
+        prompt: ¿Qué producto de SolarWinds se troyanizó?
+        answerHash: c0167c72e6f9c3d34ebe54b7d9db7a03061e128c03a45821f243874aef6a5a5c
+        format: '*****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué control le faltaba a la cuenta de VPN usada en el ataque a Colonial Pipeline? (siglas)
+        answerHash: 85093111012943217fde01f94ba12b7a2a7f77bba520debbf0f3def06ab1af9f
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+### Stuxnet (descubierto en 2010)
+
+Un gusano diseñado para **sabotear** las centrifugadoras de enriquecimiento de uranio de Natanz (Irán). Usaba varias
+vulnerabilidades desconocidas de Windows, saltaba redes aisladas a través de memorias USB y modificaba la lógica de
+controladores (PLC) **Siemens** mientras mostraba a los operadores lecturas normales. Fue la primera ciberarma
+conocida capaz de causar daño físico.
+
+**Lección**: una red aislada no es invulnerable; los medios extraíbles y los proveedores son un camino.
+
+### NotPetya (junio de 2017)
+
+Parecía ransomware, pero era un **borrador** (_wiper_): no había forma de recuperar los datos. Entró por una
+actualización troyanizada de **M.E.Doc**, un programa de contabilidad muy usado en Ucrania, y se propagó por las redes
+de multinacionales como Maersk o Merck con credenciales robadas y exploits de SMB. Los gobiernos de EE. UU. y Reino
+Unido lo atribuyeron al ejército ruso; los daños se estimaron en unos 10 000 millones de dólares.
+
+**Lección**: las empresas pueden ser **daño colateral** de un conflicto que no tiene nada que ver con ellas.
+
+</Task>
+
+<Task id="t2">
+
+### WannaCry (mayo de 2017)
+
+Un ransomware con capacidad de **gusano** que se propagó en horas a más de 150 países usando **EternalBlue**, un
+exploit de SMBv1 filtrado meses antes. Microsoft había publicado el parche (MS17-010) dos meses antes. Afectó, entre
+otros, al sistema sanitario británico. EE. UU. y Reino Unido lo atribuyeron a Corea del Norte.
+
+**Lección**: parchear a tiempo y no exponer SMB. Un investigador lo frenó registrando un dominio que el malware
+consultaba (_kill switch_).
+
+</Task>
+
+<Task id="t3">
+
+### SolarWinds (diciembre de 2020)
+
+Los atacantes comprometieron el **proceso de compilación** de SolarWinds e insertaron una puerta trasera (SUNBURST) en
+actualizaciones firmadas de **Orion**, su plataforma de monitorización. Unas 18 000 organizaciones instalaron la
+versión maliciosa; los atacantes eligieron después unas pocas decenas de objetivos, incluidas agencias del gobierno de
+EE. UU. Se atribuyó al servicio de inteligencia exterior ruso.
+
+**Lección**: la **cadena de suministro** de software es superficie de ataque. Se responde con SBOM, compilaciones
+verificables y vigilancia del comportamiento de las herramientas de confianza.
+
+### Colonial Pipeline (mayo de 2021)
+
+El ransomware del grupo DarkSide obligó a detener el mayor oleoducto de combustible de la costa este de EE. UU. Según
+declaró la empresa ante el Congreso, la entrada fue una cuenta de VPN antigua, con una contraseña filtrada y **sin
+MFA**.
+
+**Lección**: un control básico habría bastado. Repasa [el caso práctico de ransomware](/salas/23-respuesta-incidentes/102-caso-ransomware).
+
+</Task>

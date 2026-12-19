@@ -1,0 +1,89 @@
+---
+title: Del contexto geopolítico al riesgo de tu empresa
+code: CP-APT-104
+module: 27-ciberguerra-apt
+order: 4
+summary: Construir un perfil de amenazas para una empresa concreta y decidir qué grupos importan y qué defensas reforzar.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Construir un perfil de amenazas
+  - Filtrar actores por sector, región y actividad
+  - Convertir las técnicas de los actores en prioridades de defensa
+prerequisites:
+  - 27-ciberguerra-apt/103-infraestructura-critica
+  - 26-threat-intel/104-priorizacion-kev
+tags: [apt, perfil-de-amenazas, riesgo]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con el perfil de amenazas de Comercial Norte en ~/14-apt.
+tasks:
+  - id: t1
+    title: Filtrar actores
+    questions:
+      - id: q1
+        prompt: ¿Cuántos grupos están activos en 2026, atacan sectores de Comercial Norte (logística, distribución o transporte) y operan en Europa o LatAm?
+        answerHash: f8928e187da0c845fd9302a0e64b8db7dffc30276431f610811c43b51c3d6052
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: De ellos, ¿cuál puede causar más daño a la empresa por su motivación y técnicas?
+        answerHash: a2d99dcff374052fa3d40efe74f45338ca3c5e72fedf651b6e830fce1e60b958
+        format: '***** ****'
+        points: 10
+  - id: t2
+    title: Defender
+    questions:
+      - id: q1
+        prompt: ¿Qué técnica de ese grupo apunta a la VPN de la empresa?
+        answerHash: e9723f7231f5cd7695dd95dd946085fe9aecfaf8a7845684dac7df5a3fb1fce9
+        format: '*****'
+        caseSensitive: true
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llamó la campaña de CISA de 2022 que pedía a todas las organizaciones reforzar sus defensas?
+        answerHash: 367c67f6671fd36975cd91eabf6f646b992fbc93dc394ea7eaa9f4a8075a72d8
+        format: '******* **'
+        points: 10
+---
+
+<Task id="t1">
+
+No necesitas saber todo de todos los grupos: necesitas saber **quién es probable que te ataque** y **cómo**. Eso es un
+**perfil de amenazas**, y se construye cruzando:
+
+- Tu **sector** y tus **regiones**.
+- Lo que tienes de valor: datos de clientes, dinero, propiedad intelectual, capacidad de parar a otros (cadena de
+  suministro).
+- Tu **exposición**: VPN, servicios en Internet, proveedores con acceso.
+- Los actores activos y sus técnicas.
+
+```bash
+cd ~/14-apt
+cat LEEME.txt
+cat perfil-amenazas.csv
+awk -F, 'NR>1 && $6=="si" && $3 ~ /logistica|distribucion|transporte/ && $4 ~ /Europa|LatAm/' perfil-amenazas.csv
+```
+
+Escribe el nombre del grupo tal como aparece en el CSV.
+
+</Task>
+
+<Task id="t2">
+
+Cada técnica del perfil se traduce en una pregunta: ¿la prevenimos?, ¿la detectamos?, ¿sabríamos responder? Si un
+grupo con motivación financiera usa servicios remotos externos y ransomware, la prioridad es clara: MFA en la VPN,
+inventario de cuentas de proveedores y copias de seguridad inmutables.
+
+Cuando la tensión internacional aumenta, los gobiernos publican avisos. Tras la invasión de Ucrania en 2022, CISA
+lanzó la campaña [Shields Up](https://www.cisa.gov/shields-up) con recomendaciones para cualquier organización. El
+[ENISA Threat Landscape](https://www.enisa.europa.eu/topics/cyber-threats/threat-landscape) ofrece la visión
+europea cada año.
+
+<Callout type="tip" title="El daño colateral también cuenta">
+  NotPetya no buscaba a Maersk. Si tienes filiales, proveedores o clientes en zonas de conflicto, entran en tu perfil
+  aunque nadie te tenga como objetivo.
+</Callout>
+
+</Task>

@@ -1,0 +1,7 @@
+Material de inteligencia de amenazas. TODO ES FICTICIO: el grupo, los CVE 2026-41xxx,
+los fabricantes y los dominios. Los identificadores de MITRE ATT&CK son reales.
+
+informe-lince-gris.txt   informe de una campaña para mapear a ATT&CK
+lince-gris.stix.json     paquete STIX 2.1 compartido por un CERT sectorial
+kev-extracto.json        extracto con el formato del catálogo KEV de CISA
+hallazgos-escaner.csv    vulnerabilidades encontradas en Comercial Norte
