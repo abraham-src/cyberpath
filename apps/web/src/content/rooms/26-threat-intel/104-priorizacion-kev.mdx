@@ -1,0 +1,89 @@
+---
+title: Priorizar con KEV y EPSS
+code: CP-CTI-104
+module: 26-threat-intel
+order: 4
+summary: Por qué el CVSS no basta para decidir qué parchear primero y cómo combinarlo con la explotación real (KEV) y su probabilidad (EPSS).
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Conocer el catálogo KEV de CISA y el modelo EPSS
+  - Cruzar los hallazgos de un escáner con KEV
+  - Ordenar los parches según la amenaza real
+prerequisites:
+  - 12-escaneo-enumeracion/104-gestion-vulnerabilidades
+  - 26-threat-intel/103-fuentes-stix
+tags: [cti, kev, epss, priorizacion]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con hallazgos de escáner y un extracto con formato KEV en ~/13-cti.
+tasks:
+  - id: t1
+    title: Cruzar datos
+    questions:
+      - id: q1
+        prompt: ¿Cuántos hallazgos del escáner aparecen en el extracto KEV?
+        answerHash: 070c5fb5741af7866aa7628c0639e33a097674f5a2e60326e38d9fe45fc6f388
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Qué CVE tiene el CVSS más alto pero no está en KEV?
+        answerHash: 8d1566b5a2cdd72174b63dea917b30fad0660e8f76999097d0c01a72d14998d9
+        format: '***-****-*****'
+        points: 10
+      - id: q3
+        prompt: De los hallazgos en KEV, ¿cuántos se usan en campañas de ransomware conocidas?
+        answerHash: c088a94e3591cefc407dcfb30769c1d6be00c26a1171957b7ed71611475bdd18
+        format: '*'
+        points: 10
+  - id: t2
+    title: Decidir
+    questions:
+      - id: q1
+        prompt: En KEV, usado por ransomware, expuesto a Internet y con el EPSS más alto. ¿Qué activo se parchea primero?
+        answerHash: 92232355bd6dd59743a2bdf58192fdecd3313bd815e5a860c4838673895820f1
+        format: '**********'
+        points: 20
+---
+
+<Task id="t1">
+
+El **CVSS** mide la **gravedad** técnica de una vulnerabilidad, no la probabilidad de que la exploten. De las decenas
+de miles de CVE que se publican cada año, solo una pequeña parte se explota de verdad.
+
+- **KEV** ([Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)) de CISA:
+  lista de vulnerabilidades **con explotación confirmada**, con fecha límite de corrección y un campo que indica si se
+  han usado en campañas de ransomware. Se puede descargar en JSON.
+- **EPSS** ([Exploit Prediction Scoring System](https://www.first.org/epss/)) de FIRST: probabilidad (0–1) de que una
+  CVE se explote en los próximos 30 días.
+- **SSVC** ([de CISA](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc)): un árbol de
+  decisión que combina explotación, exposición e impacto en la misión.
+
+En el laboratorio, los CVE de la serie 2026-41xxx son **ficticios**, pero el formato es el real.
+
+```bash
+cd ~/13-cti
+cat hallazgos-escaner.csv
+jq -r '.vulnerabilities[] | [.cveID, .knownRansomwareCampaignUse, .dueDate] | @tsv' kev-extracto.json
+jq -r '.vulnerabilities[].cveID' kev-extracto.json > kev.txt
+grep -F -f kev.txt hallazgos-escaner.csv
+```
+
+</Task>
+
+<Task id="t2">
+
+Un orden razonable:
+
+1. En **KEV** y **expuesto a Internet**, sobre todo si lo usa el ransomware. Plazo: días.
+2. En KEV en sistemas internos, o EPSS alto expuesto a Internet.
+3. Gravedad alta sin explotación conocida, según el valor del activo.
+4. El resto, en el ciclo normal de parches.
+
+<Callout type="warning" title="Lo crítico no siempre es lo urgente">
+  Un CVSS 10.0 en un servidor interno sin explotación conocida puede esperar a una VPN con CVSS 9.8 que los grupos de
+  ransomware ya están explotando. Explícalo así a la dirección: con la amenaza real, no con la nota.
+</Callout>
+
+</Task>

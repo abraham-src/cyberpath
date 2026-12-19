@@ -1,0 +1,73 @@
+{
+  "title": "Extracto de ejemplo con el formato del catálogo KEV (datos ficticios)",
+  "catalogVersion": "2026.11.20",
+  "count": 6,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2026-41001",
+      "vendorProject": "Pasarela Segura",
+      "product": "SG-VPN",
+      "vulnerabilityName": "Omisión de autenticación en la pasarela VPN",
+      "dateAdded": "2026-10-02",
+      "shortDescription": "Omisión de autenticación en la pasarela VPN. Se ha observado explotación activa.",
+      "requiredAction": "Aplicar las mitigaciones del fabricante o retirar el producto.",
+      "dueDate": "2026-10-23",
+      "knownRansomwareCampaignUse": "Known"
+    },
+    {
+      "cveID": "CVE-2026-41003",
+      "vendorProject": "Correo Total",
+      "product": "CT Mail Server",
+      "vulnerabilityName": "Ejecución remota de código en el servidor de correo",
+      "dateAdded": "2026-10-15",
+      "shortDescription": "Ejecución remota de código en el servidor de correo. Se ha observado explotación activa.",
+      "requiredAction": "Aplicar las mitigaciones del fabricante o retirar el producto.",
+      "dueDate": "2026-11-05",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    {
+      "cveID": "CVE-2026-41004",
+      "vendorProject": "IntraSoft",
+      "product": "IntraPortal",
+      "vulnerabilityName": "Recorrido de rutas en la intranet",
+      "dateAdded": "2026-10-28",
+      "shortDescription": "Recorrido de rutas en la intranet. Se ha observado explotación activa.",
+      "requiredAction": "Aplicar las mitigaciones del fabricante o retirar el producto.",
+      "dueDate": "2026-11-18",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    {
+      "cveID": "CVE-2026-41007",
+      "vendorProject": "Muralla Redes",
+      "product": "MR Firewall OS",
+      "vulnerabilityName": "Inyección de comandos en la interfaz de gestión",
+      "dateAdded": "2026-11-04",
+      "shortDescription": "Inyección de comandos en la interfaz de gestión. Se ha observado explotación activa.",
+      "requiredAction": "Aplicar las mitigaciones del fabricante o retirar el producto.",
+      "dueDate": "2026-11-25",
+      "knownRansomwareCampaignUse": "Known"
+    },
+    {
+      "cveID": "CVE-2026-41010",
+      "vendorProject": "Ofimática Libre",
+      "product": "OL Docs",
+      "vulnerabilityName": "Uso después de liberar en el visor de documentos",
+      "dateAdded": "2026-11-10",
+      "shortDescription": "Uso después de liberar en el visor de documentos. Se ha observado explotación activa.",
+      "requiredAction": "Aplicar las mitigaciones del fabricante o retirar el producto.",
+      "dueDate": "2026-12-01",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    {
+      "cveID": "CVE-2026-41011",
+      "vendorProject": "Respaldo Plus",
+      "product": "RP Backup",
+      "vulnerabilityName": "Credenciales embebidas en el agente de respaldo",
+      "dateAdded": "2026-11-12",
+      "shortDescription": "Credenciales embebidas en el agente de respaldo. Se ha observado explotación activa.",
+      "requiredAction": "Aplicar las mitigaciones del fabricante o retirar el producto.",
+      "dueDate": "2026-12-03",
+      "knownRansomwareCampaignUse": "Known"
+    }
+  ]
+}

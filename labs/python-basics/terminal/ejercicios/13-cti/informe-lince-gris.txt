@@ -1,0 +1,16 @@
+INFORME TLP:AMBER · CERT sectorial de distribución · 2026-11-20
+Campaña del grupo «Lince Gris» contra empresas de logística
+
+1. Acceso inicial. Las víctimas recibieron correos dirigidos con un documento de Word adjunto
+   («Albarán pendiente») que contenía una macro.
+2. Ejecución. La macro lanzaba PowerShell con un comando codificado en Base64.
+3. Persistencia. Se creó una tarea programada llamada «Sincronizador de albaranes» que se
+   ejecutaba cada hora.
+4. Acceso a credenciales. Los atacantes volcaron la memoria del proceso LSASS para obtener
+   contraseñas y hashes de los administradores.
+5. Movimiento lateral. Con esas credenciales se conectaron por Escritorio remoto (RDP) a los
+   servidores de archivos.
+6. Exfiltración. Comprimieron los datos y los subieron a un servicio de almacenamiento en la nube.
+7. Impacto. Por último cifraron los servidores y dejaron una nota de rescate.
+
+Infraestructura observada: albaranes-online.example, 198.51.100.140

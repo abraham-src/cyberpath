@@ -1,0 +1,99 @@
+---
+title: Mapear un ataque a MITRE ATT&CK
+code: CP-CTI-102
+module: 26-threat-intel
+order: 2
+summary: Traducir un informe de campaña a tácticas y técnicas de ATT&CK para compararlo, priorizar detecciones y comunicarlo.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Entender la estructura de ATT&CK (tácticas, técnicas, subtécnicas)
+  - Mapear el comportamiento descrito en un informe
+  - Usar el mapeo para revisar la cobertura de detección
+prerequisites:
+  - 26-threat-intel/101-ciclo-inteligencia
+tags: [cti, mitre-attack, ttp]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con el informe de la campaña «Lince Gris» en ~/13-cti.
+tasks:
+  - id: t1
+    title: Estructura
+    questions:
+      - id: q1
+        prompt: En ATT&CK, ¿cómo se llaman los objetivos del atacante, como «Persistencia» o «Impacto»?
+        answerHash: 703d327a36f22581238317057d8496e726eb14208e602ab6aa3f07ddcb8130a1
+        format: '********'
+        points: 10
+  - id: t2
+    title: Mapea la campaña
+    questions:
+      - id: q1
+        prompt: Paso 1, correo con un adjunto malicioso. ¿Subtécnica?
+        answerHash: 7c3bdcd5d1b90d4ff488d6ff9722fd26c63f0c53926de2cdcc611e0532b77766
+        format: '*****.***'
+        caseSensitive: true
+        points: 10
+      - id: q2
+        prompt: Paso 2, PowerShell. ¿Subtécnica?
+        answerHash: e309df75842ba9f18cac1c0624700469db2192469a6e939f34271c553782aa0b
+        format: '*****.***'
+        caseSensitive: true
+        points: 10
+      - id: q3
+        prompt: Paso 3, tarea programada. ¿Subtécnica?
+        answerHash: ae47f1c3d5cfc38a75e212b681172e07fb3464aa57bf9944cc048ae1cd153250
+        format: '*****.***'
+        caseSensitive: true
+        points: 10
+      - id: q4
+        prompt: Paso 4, volcado de la memoria de LSASS. ¿Subtécnica?
+        answerHash: c54a65e3f916ef9095c1d874da3e4fd4902685772bef091c50dc5d6e734b6131
+        format: '*****.***'
+        caseSensitive: true
+        points: 10
+      - id: q5
+        prompt: Paso 7, cifrado de los servidores. ¿Técnica?
+        answerHash: 8e5a320eab8a165375fd791bf575a8c9a7a1be43cdc9088b5a021780c1eaa665
+        format: '*****'
+        caseSensitive: true
+        points: 10
+---
+
+<Task id="t1">
+
+[MITRE ATT&CK](https://attack.mitre.org/) es una base de conocimiento, gratuita, de **cómo actúan los atacantes
+reales**. Se organiza en:
+
+- **Tácticas**: el _porqué_, el objetivo del atacante en cada momento. En la matriz Enterprise son 14: reconocimiento,
+  desarrollo de recursos, acceso inicial, ejecución, persistencia, escalada de privilegios, evasión de defensas,
+  acceso a credenciales, descubrimiento, movimiento lateral, recolección, mando y control, exfiltración e impacto.
+- **Técnicas** (`T1566`) y **subtécnicas** (`T1566.001`): el _cómo_.
+- **Procedimientos**: la implementación concreta que usó un grupo.
+- **Grupos**, **software** y **mitigaciones**, enlazados entre sí.
+
+Su compañero defensivo es [D3FEND](https://d3fend.mitre.org/), que cataloga contramedidas.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/13-cti
+cat informe-lince-gris.txt
+```
+
+Busca cada comportamiento en [attack.mitre.org](https://attack.mitre.org/techniques/enterprise/) y anota su
+identificador. Escribe los ID tal como aparecen en ATT&CK (con la T mayúscula).
+
+Después, pinta las técnicas en [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) y compara con las
+reglas de tu SIEM: los huecos te dicen qué detección construir primero. Muchas de estas técnicas ya las detectaste en
+[la caza con Sysmon](/salas/22-siem-deteccion/102-caza-sysmon).
+
+<Callout type="tip" title="Mapear bien">
+  Mapea **lo que el informe demuestra**, no lo que supones. Si dice «volcaron LSASS» pero no cómo, quédate en la
+  subtécnica que corresponde y no inventes la herramienta.
+</Callout>
+
+</Task>

@@ -1,0 +1,91 @@
+---
+title: Fuentes abiertas y STIX
+code: CP-CTI-103
+module: 26-threat-intel
+order: 3
+summary: Dónde se obtiene inteligencia gratuita y cómo se intercambia de forma estructurada con STIX 2.1 y MISP.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Conocer las fuentes abiertas de inteligencia más útiles
+  - Leer un paquete STIX 2.1
+  - Consultar indicadores con jq
+prerequisites:
+  - 26-threat-intel/101-ciclo-inteligencia
+tags: [cti, stix, misp, osint]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con un paquete STIX 2.1 en ~/13-cti.
+tasks:
+  - id: t1
+    title: Leer el paquete
+    questions:
+      - id: q1
+        prompt: ¿Cuántos objetos de tipo indicator contiene lince-gris.stix.json?
+        answerHash: 2ba4cdd4f3a11bf779e797a6bdc0d69ec09ca975e2c2610fdada169aa168def0
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama la familia de malware descrita en el paquete?
+        answerHash: fee8b4d4381b2579248aa369a00494e989e2799dd5ac69d2cd1b3c20f686124e
+        format: '*************'
+        points: 10
+      - id: q3
+        prompt: ¿Qué tipo de relación une los indicadores con el malware?
+        answerHash: 7f5336c892b578755ad1a2cf7eeccae2fd863615325fe8d3d9c08f03b7947189
+        format: '*********'
+        points: 10
+  - id: t2
+    title: Caducidad
+    questions:
+      - id: q1
+        prompt: ¿Qué indicador caduca antes? Escribe su valor.
+        answerHash: 3a7d053cdf0d24ee82758c88f43a53672715b1677c5334fc27fb00d483bdf572
+        format: '***.**.***.***'
+        points: 10
+---
+
+<Task id="t1">
+
+### Fuentes abiertas
+
+| Fuente                                                                                      | Qué ofrece                                             |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [CISA](https://www.cisa.gov/news-events/cybersecurity-advisories)                           | Avisos conjuntos con TTP e IOC, y el catálogo KEV.     |
+| [INCIBE-CERT](https://www.incibe.es/incibe-cert) y [CCN-CERT](https://www.ccn-cert.cni.es/) | Avisos y guías en español.                             |
+| [abuse.ch](https://abuse.ch/)                                                               | URLhaus, MalwareBazaar, ThreatFox: IOC de malware.     |
+| [AlienVault OTX](https://otx.alienvault.com/)                                               | Pulsos de indicadores de la comunidad.                 |
+| Informes de fabricantes                                                                     | Análisis detallados de campañas (con su propio sesgo). |
+
+### STIX 2.1
+
+[STIX](https://oasis-open.github.io/cti-documentation/) es un formato JSON para describir amenazas. Un **paquete**
+(`bundle`) contiene **objetos** (`indicator`, `malware`, `intrusion-set`, `attack-pattern`…) unidos por objetos
+`relationship`. Los paquetes se transportan con **TAXII** y se gestionan en plataformas como
+[MISP](https://www.misp-project.org/) u [OpenCTI](https://docs.opencti.io/).
+
+```bash
+cd ~/13-cti
+jq '.objects[].type' lince-gris.stix.json | sort | uniq -c
+jq '.objects[] | select(.type=="malware") | .name' lince-gris.stix.json
+jq '.objects[] | select(.type=="relationship") | .relationship_type' lince-gris.stix.json
+```
+
+</Task>
+
+<Task id="t2">
+
+Los indicadores **caducan**: una IP de un servidor alquilado puede pasar a otro cliente en semanas. Por eso STIX tiene
+`valid_until`. Bloquear indicadores caducados genera falsos positivos y ruido.
+
+```bash
+jq -r '.objects[] | select(.type=="indicator") | [.valid_until, .pattern] | @tsv' lince-gris.stix.json
+```
+
+<Callout type="tip" title="Calidad antes que cantidad">
+  Mil feeds sin contexto saturan el SIEM. Prefiere pocas fuentes relevantes para tu sector, con caducidad, nivel de
+  confianza y relación con un actor o campaña.
+</Callout>
+
+</Task>
