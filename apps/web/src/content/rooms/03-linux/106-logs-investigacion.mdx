@@ -1,0 +1,183 @@
+---
+title: 'Investigación con logs: un ataque de fuerza bruta'
+code: CP-LNX-106
+module: 03-linux
+order: 6
+summary: Analiza el registro de autenticación de un servidor comprometido, reconstruye la cronología del ataque y propón las medidas para evitarlo.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Conocer los registros clave de un sistema Linux
+  - Detectar un ataque de fuerza bruta contra SSH
+  - Reconstruir la cronología de un incidente
+  - Proponer medidas de contención y prevención
+prerequisites:
+  - 03-linux/104-procesar-texto
+tags: [linux, logs, ssh, fuerza-bruta, blue-team, incidentes]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con el registro ~/registros/auth.log de un servidor atacado. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Los registros de Linux
+    questions:
+      - id: q1
+        prompt: En Debian y Ubuntu, ¿qué archivo de /var/log registra los inicios de sesión y el uso de sudo?
+        answerHash: 25b3f895c558fe4ec279b77cce40b1869dce9da34e32b3e940a6815ce8bb1bfd
+        format: '********'
+        points: 5
+  - id: t2
+    title: Detectar el ataque
+    questions:
+      - id: q1
+        prompt: ¿Cuántos intentos de contraseña fallidos hay en total en auth.log?
+        answerHash: 24d8e6709101a4c99326c49f166efd6b5e8aa2c776b8747ca6822a50558a6fdc
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Desde qué IP se lanzó el ataque de fuerza bruta?
+        answerHash: 4898de3d8f6329f3a437102d9c6f6c44361ae2371be4fe562dc2f5ea5e5818ad
+        format: '***.*.***.**'
+        points: 10
+      - id: q3
+        prompt: ¿Qué cuenta logró comprometer el atacante?
+        answerHash: 3aae360705f73007e45d4dc936321ecd8af3746b709dcbdec409f38f2044474e
+        format: '*******'
+        points: 10
+  - id: t3
+    title: Reconstruir la cronología
+    questions:
+      - id: q1
+        prompt: ¿A qué hora exacta inició sesión el atacante? (HH:MM:SS)
+        answerHash: c2a2465bb81b08e1c8ed4e41699fdea80ec4cc21bb61a185fb989b8b238573ca
+        format: '**:**:**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué cuenta nueva creó el atacante para mantener el acceso?
+        answerHash: 1886e54c9a5f8c0b2111a690681782cacc44ff1c8a58aa4ae405dfc335289130
+        format: '********'
+        points: 10
+      - id: q3
+        prompt: ¿Qué identificador de técnica de MITRE ATT&CK corresponde a la fuerza bruta?
+        answerHash: 332f3fbd61058f43ede3ee6200ecdec524f2768afc198df87bc51bd31b8eaa66
+        format: 'T****'
+        points: 10
+  - id: t4
+    title: Contener y prevenir
+    questions:
+      - id: q1
+        prompt: ¿Qué directiva de sshd_config debes poner en «no» para impedir el acceso por contraseña y exigir claves?
+        answerHash: 0098d9169b190ed2a4e99e98135ee0ba2788683ee522bf96bfd6220853f2b6a9
+        format: '**********************'
+        points: 10
+---
+
+<Task id="t1">
+
+Cuando algo pasa en un servidor, los **registros** (_logs_) cuentan la historia. Los más importantes en Linux:
+
+| Registro                          | Contenido                                                |
+| --------------------------------- | -------------------------------------------------------- |
+| `/var/log/auth.log` (Debian/Ubuntu), `/var/log/secure` (RHEL) | Inicios de sesión, SSH, sudo, cambios de usuarios |
+| `/var/log/syslog` o `messages`    | Mensajes generales del sistema                           |
+| `journalctl`                      | Registro de systemd                                      |
+| `/var/log/apache2/`, `/var/log/nginx/` | Peticiones y errores de los servidores web          |
+| `~/.bash_history`                 | Comandos tecleados por cada usuario                      |
+| `last`, `lastb`, `wtmp`, `btmp`   | Sesiones exitosas y fallidas                             |
+
+<Callout type="warning" title="Los atacantes borran sus huellas">
+  Un registro vacío, con saltos de tiempo o recién truncado es un indicio en sí mismo. Por eso en las empresas los
+  registros se envían en tiempo real a un SIEM: lo que ya salió del servidor no se puede borrar desde él.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Es lunes por la mañana. El equipo de sistemas nota un usuario desconocido en un servidor y te pasa su `auth.log`.
+Tu misión: averiguar qué pasó.
+
+### Paso 1: visión general
+
+```bash
+cd ~/registros
+wc -l auth.log
+head auth.log
+```
+
+### Paso 2: los fallos
+
+```bash
+grep "Failed password" auth.log | wc -l
+grep "Failed password" auth.log | grep -oE "from [0-9.]+" | sort | uniq -c | sort -rn
+```
+
+Una sola IP con decenas de fallos en pocos minutos contra usuarios variados (`root`, `admin`, `oracle`…) es un
+ataque de **fuerza bruta** o de diccionario.
+
+### Paso 3: ¿tuvo éxito?
+
+```bash
+grep "Accepted" auth.log | grep -v publickey
+grep "203.0.113" auth.log | tail
+```
+
+La pregunta clave tras ver una fuerza bruta es siempre: **¿hay un acceso exitoso desde la misma IP?**
+
+</Task>
+
+<Task id="t3">
+
+Ordena lo que hizo el atacante después de entrar:
+
+```bash
+grep -n "soporte" auth.log | tail -5
+grep -E "useradd|usermod|passwd" auth.log
+```
+
+### Cronología del incidente
+
+| Hora       | Evento                                                       |
+| ---------- | ------------------------------------------------------------ |
+| …          | Decenas de contraseñas fallidas desde una IP externa         |
+| ¿?         | Acceso con contraseña a la cuenta comprometida               |
+| …          | Intento de usar `sudo` para obtener una shell de root (falló) |
+| …          | Creación de una cuenta nueva para volver más tarde           |
+
+Completa la tabla con tus hallazgos. En un informe real, cada fila llevaría la línea del registro como evidencia.
+
+### Mapeo con MITRE ATT&CK
+
+| Fase              | Técnica                                    |
+| ----------------- | ------------------------------------------ |
+| Acceso inicial    | **T1110** Brute Force y T1078 Valid Accounts |
+| Escalada (fallida) | T1548.003 Sudo and Sudo Caching           |
+| Persistencia      | T1136.001 Create Account: Local Account    |
+
+</Task>
+
+<Task id="t4">
+
+### Contención inmediata
+
+1. Bloquear la IP atacante en el firewall.
+2. Deshabilitar la cuenta comprometida y la cuenta creada por el atacante; cambiar contraseñas.
+3. Revisar qué hizo la cuenta comprometida: historial, archivos modificados, procesos, conexiones, tareas programadas
+   y claves SSH añadidas (`~/.ssh/authorized_keys`).
+4. Preservar los registros como evidencia antes de tocar nada más.
+
+### Prevención
+
+```text
+# /etc/ssh/sshd_config
+PasswordAuthentication no     # solo claves
+PermitRootLogin no            # nunca root directo
+MaxAuthTries 3
+AllowUsers ana luis           # lista blanca de usuarios
+```
+
+Además: limitar SSH a una VPN o a IP de confianza, usar **fail2ban** para bloquear IP con muchos fallos, exigir MFA y
+enviar los registros a un SIEM con una alerta para «muchos fallos seguidos de un éxito».
+
+</Task>
