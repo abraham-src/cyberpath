@@ -1,0 +1,9 @@
+hora,evento,cuenta,origen,detalle
+2026-11-21 01:20:44,4624,CN\proveedor.mant,10.8.0.14,Inicio de sesión tipo 10 (Escritorio remoto)
+2026-11-21 01:24:10,4688,CN\proveedor.mant,,Proceso creado: C:\Windows\System32\net.exe group "Domain Admins" /domain
+2026-11-21 01:51:33,4624,CN\adm_backup,10.8.0.14,Inicio de sesión tipo 3 (red)
+2026-11-21 02:10:05,4688,CN\adm_backup,,Proceso creado: C:\ProgramData\rclone\rclone.exe copy D:\Compartido remoto:cn-datos
+2026-11-21 03:19:58,4688,CN\adm_backup,,Proceso creado: C:\Windows\System32\vssadmin.exe delete shadows /all /quiet
+2026-11-21 03:20:12,4688,CN\adm_backup,,Proceso creado: C:\Windows\System32\wbadmin.exe delete catalog -quiet
+2026-11-21 03:25:51,4688,CN\adm_backup,,Proceso creado: C:\ProgramData\nf.exe -path D:\Compartido
+2026-11-21 04:55:30,1102,CN\adm_backup,,Se borró el registro de auditoría

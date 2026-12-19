@@ -1,0 +1,137 @@
+---
+title: 'Caso práctico: ransomware de fin de semana'
+code: CP-IRP-102
+module: 23-respuesta-incidentes
+order: 2
+summary: Detecta, analiza y reconstruye un ataque de ransomware con doble extorsión a partir de la nota, los registros de la VPN y los eventos del servidor.
+difficulty: avanzado
+estimatedMinutes: 70
+objectives:
+  - Analizar una nota de rescate y extraer información útil
+  - Identificar el acceso inicial en los registros de la VPN
+  - Reconstruir la cronología del ataque
+  - Detectar la exfiltración y la destrucción de copias
+prerequisites:
+  - 23-respuesta-incidentes/101-ciclo-respuesta
+  - 16-active-directory/103-ataques-deteccion
+tags: [respuesta-incidentes, ransomware, cronologia]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las evidencias del incidente en ~/ransomware.
+tasks:
+  - id: t1
+    title: Acceso inicial
+    questions:
+      - id: q1
+        prompt: ¿Con qué cuenta entró el atacante por la VPN?
+        answerHash: d3de8b36889133a2d8ebcbfa8ff283edcd6ce9bfc0455846e8dae1bafc99ea25
+        format: '**************'
+        points: 10
+      - id: q2
+        prompt: ¿Desde qué IP?
+        answerHash: bfdb8d16eea7170e12f3ac5420c58fe35937360c37849af5e1fc063c1f3b47c2
+        format: '***.*.***.***'
+        points: 5
+      - id: q3
+        prompt: ¿Qué control de seguridad no se le exigió a esa cuenta? (siglas)
+        answerHash: 8df9761872728786129abb11ac9c7251afbfcd983d8c6066d06849f07a6be467
+        format: '***'
+        points: 10
+  - id: t2
+    title: Antes del cifrado
+    questions:
+      - id: q1
+        prompt: ¿Qué herramienta usó para copiar los datos fuera de la empresa?
+        answerHash: b10a5de666c2302e0960da2d3808fc125cabdeff34a9e65f82df877b20140d6e
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué programa de Windows usó para borrar las instantáneas de volumen?
+        answerHash: 00370686743b775321d3519d28c0a332a60df5ab7707524565c12956f14f96c2
+        format: '********'
+        points: 10
+  - id: t3
+    title: El impacto
+    questions:
+      - id: q1
+        prompt: ¿A qué hora se cifró el primer archivo? (HH:MM:SS)
+        answerHash: c12e2e07721c36808e099e38d42bacf339749e35b139ac1616a777e8aa17f60b
+        format: '**:**:**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos archivos se cifraron en D:\Compartido?
+        answerHash: 08bd20cfef509a6fc99b54cc012d70d550eb662ab75b0a2bed646e8769d0c84e
+        format: '***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué ID de evento indica que se borró el registro de auditoría?
+        answerHash: f2c9d29bb4294b5858f45c81e20d382e6817b7ab7a9c74887e7900e5a986ac20
+        format: '****'
+        points: 5
+---
+
+<Task id="t1">
+
+Sábado, 07:40. Los equipos muestran una nota de rescate. Empieza por leer todo lo que hay:
+
+```bash
+cd ~/ransomware
+cat LEEME.txt nota-rescate.txt
+cat vpn.log
+```
+
+La nota ya dice mucho: el nombre del grupo, que hubo **robo de datos** («doble extorsión») y el plazo. No contactes con
+los atacantes por tu cuenta: eso es una decisión de dirección con asesoría legal y especializada.
+
+En la VPN busca intentos fallidos seguidos de un acceso, desde IP desconocidas, a horas raras, y el campo de MFA. Las
+cuentas de **proveedores** con perfiles heredados son un clásico punto de entrada.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+column -s, -t < eventos-srv-archivos.csv
+```
+
+Reconstruye la secuencia:
+
+1. Escritorio remoto a `srv-archivos` desde la IP del túnel VPN del atacante.
+2. Reconocimiento del grupo Domain Admins.
+3. Uso de `adm_backup`, la cuenta de copias que ya viste comprometida en otros módulos.
+4. **Exfiltración** con una herramienta legítima de sincronización en la nube.
+5. **Destrucción de las copias** locales: instantáneas de volumen y catálogo de copias de Windows.
+6. Ejecución del cifrador y **borrado del registro** de auditoría (los eventos se conservaron porque se reenviaban al
+   SIEM).
+
+Estas acciones están en el catálogo [#StopRansomware de CISA](https://www.cisa.gov/stopransomware), que publica las
+técnicas de cada grupo conocido.
+
+</Task>
+
+<Task id="t3">
+
+```bash
+grep -m1 '\.nfria$' archivos-srv-archivos.txt
+grep -c '\.nfria$' archivos-srv-archivos.txt
+grep -v '\.nfria$' archivos-srv-archivos.txt
+```
+
+Cronología resumida, el producto más importante del análisis:
+
+| Hora  | Evento                                      |
+| ----- | ------------------------------------------- |
+| 00:48 | Intentos de acceso a la VPN                 |
+| 01:12 | Acceso con la cuenta del proveedor, sin MFA |
+| 01:20 | Escritorio remoto al servidor de archivos   |
+| 02:10 | Exfiltración                                |
+| 03:19 | Borrado de copias                           |
+| 03:26 | Comienza el cifrado                         |
+| 04:55 | Borrado del registro                        |
+| 04:58 | Desconexión                                 |
+
+El atacante estuvo casi **cuatro horas** dentro antes de cifrar. Con alertas sobre accesos VPN anómalos o el uso de
+`vssadmin`, la empresa habría podido cortarlo a tiempo.
+
+</Task>

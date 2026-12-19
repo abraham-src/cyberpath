@@ -8,5 +8,5 @@ objectives:
   - 'Redactar y ejecutar playbooks'
   - 'Comunicar un incidente a la dirección'
 estimatedHours: 10
-status: planificado
+status: disponible
 tags: [incidentes, dfir]

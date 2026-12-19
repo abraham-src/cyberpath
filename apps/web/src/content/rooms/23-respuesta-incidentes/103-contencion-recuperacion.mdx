@@ -1,0 +1,98 @@
+---
+title: Contención, erradicación y recuperación
+code: CP-IRP-103
+module: 23-respuesta-incidentes
+order: 3
+summary: Las decisiones difíciles de las primeras horas, cómo recuperar sin reinfectarse y las obligaciones legales de notificación.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Elegir medidas de contención adecuadas sin destruir evidencias
+  - Planificar la erradicación y la recuperación segura
+  - Aplicar la regla de copias de seguridad 3-2-1-1-0
+  - Conocer las obligaciones de notificación y los actores externos
+prerequisites:
+  - 23-respuesta-incidentes/102-caso-ransomware
+tags: [respuesta-incidentes, contencion, copias-seguridad, notificacion]
+tasks:
+  - id: t1
+    title: Contención
+    questions:
+      - id: q1
+        prompt: Ante un equipo con ransomware activo, ¿es mejor aislarlo de la red o apagarlo? (responde aislar o apagar)
+        answerHash: 69688a4421397bc9ace35e1572bfcf7508e8f41b281f7de74f77bf829f239a8b
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué contraseña de cuenta especial del dominio hay que cambiar dos veces si se sospecha compromiso de Active Directory?
+        answerHash: 522391779e7240c6ff9ef902f5523ee476bc7723c0450508cf06c4244a0965aa
+        format: '******'
+        points: 5
+  - id: t2
+    title: Recuperación
+    questions:
+      - id: q1
+        prompt: En la regla 3-2-1-1-0, ¿cuántas copias de los datos debe haber en total?
+        answerHash: 1ff744ae05cc9e68ad0ec9befa7a9e1b38b443b6da8c8615de31ce40e3bb194e
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué significa el 0 de esa regla? (cero…)
+        answerHash: 6f06042d8506c0aefbdd97d609656bf334a8add087ef8b43a8a6a73f40cb8aa6
+        format: '*******'
+        points: 10
+  - id: t3
+    title: Notificación
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el equipo nacional de respuesta a incidentes de México? (siglas con guion)
+        answerHash: d7e14cff5142912cf0a9ebe1bdb9091fcefcc80aee270ed662bcf0f6d1b20d53
+        format: '****-**'
+        points: 10
+---
+
+<Task id="t1">
+
+Contener es **detener la propagación** sin destruir la evidencia que necesitarás:
+
+- **Aislar**, no apagar: desconectar de la red (o aislar desde el EDR) conserva la memoria, donde puede estar la clave de
+  cifrado, los procesos y las conexiones. Apagar solo cuando el daño continúa y no hay otra forma.
+- **Cortar el acceso del atacante**: deshabilitar `proveedor.mant` y `adm_backup`, cerrar la VPN a cuentas sin MFA,
+  bloquear la IP y el destino de la exfiltración.
+- **Proteger lo que queda**: desconectar las copias de seguridad que aún estén intactas.
+- Si el dominio está comprometido: restablecer cuentas privilegiadas y cambiar **dos veces** la contraseña de `krbtgt`.
+- **Documentar** cada acción con hora y responsable.
+
+</Task>
+
+<Task id="t2">
+
+**Erradicar**: eliminar todos los accesos y la persistencia del atacante (recuerda el módulo 14) y corregir la vía de
+entrada. **Recuperar**: volver a operar sin reinfectarse:
+
+1. Reconstruir los sistemas desde imágenes limpias, no «limpiar» los infectados.
+2. Restaurar datos de copias **verificadas** anteriores al compromiso.
+3. Volver a conectar por fases, empezando por la identidad (AD), con vigilancia reforzada.
+
+La regla de copias **3-2-1-1-0**: **3** copias de los datos, en **2** soportes distintos, **1** fuera de la sede, **1**
+desconectada o inmutable, y **0** errores al verificar la restauración. Una copia que nunca se ha probado a restaurar no
+es una copia.
+
+</Task>
+
+<Task id="t3">
+
+Un incidente así no es solo técnico:
+
+- **Datos personales**: la ley mexicana obliga a informar a los titulares cuando una vulneración afecte de forma
+  significativa a sus derechos. Otros países y sectores tienen plazos estrictos; en Europa, 72 horas a la autoridad
+  según el RGPD.
+- **Denuncia** ante la autoridad competente y aviso al **CERT-MX** de la Guardia Nacional, que coordina incidentes
+  nacionales.
+- **Aseguradora** de ciberriesgos, si existe, antes de contratar proveedores.
+- **Pago del rescate**: las autoridades lo desaconsejan; no garantiza recuperar nada ni que borren los datos, financia
+  nuevos ataques y puede violar sanciones internacionales. Es una decisión de dirección, nunca del técnico.
+
+Guía de referencia: [CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide).
+
+</Task>
