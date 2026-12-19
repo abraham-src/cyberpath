@@ -1,0 +1,155 @@
+---
+title: El visor de eventos y Sysmon
+code: CP-WIN-104
+module: 04-windows
+order: 4
+summary: Los eventos de seguridad que todo analista SOC reconoce de memoria, los tipos de inicio de sesión y cómo Sysmon amplía la visibilidad.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Navegar los registros de Windows con el visor y PowerShell
+  - Reconocer los ID de evento más importantes
+  - Interpretar los tipos de inicio de sesión
+  - Conocer qué aporta Sysmon
+prerequisites:
+  - 04-windows/103-usuarios-permisos-windows
+tags: [windows, eventos, sysmon, soc, blue-team]
+lab:
+  id: windows
+  kind: maquina-real
+  description: Se practica en tu propio Windows. Algunas consultas al registro de Seguridad requieren PowerShell como administrador.
+tasks:
+  - id: t1
+    title: Eventos de inicio de sesión
+    questions:
+      - id: q1
+        prompt: ¿Qué ID de evento registra un inicio de sesión correcto?
+        answerHash: d97db978bce2e4fe8156b5679d211ceb60b0f976d757b78d86beeda5d31f0c76
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué ID registra un inicio de sesión fallido?
+        answerHash: 364d4431ece0d4363b940d4de943331d82c3554452f8b5346391b756d1e5bb60
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué tipo de inicio de sesión (número) corresponde a Escritorio remoto (RDP)?
+        answerHash: bf373a4d3ac73d391e71b903e004588ff5a42b56ec6ab8d7454e3f080551c7de
+        format: '**'
+        points: 10
+  - id: t2
+    title: Eventos de alto valor
+    questions:
+      - id: q1
+        prompt: ¿Qué ID indica que se borró el registro de seguridad?
+        answerHash: 634e42e286287e86842b6af3fce3cea43d27219550e76be9e44cb6c1907bcd23
+        format: '****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué ID del registro System indica que se instaló un servicio nuevo?
+        answerHash: 115af8936ae558af9476c7876382bd688e6fbc24449eb9a9aaf99eb8a7176be7
+        format: '****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué ID registra la creación de una cuenta de usuario?
+        answerHash: a3c126ff4122b0360bf8862696e978c7d98fd3dd04af00d0be33eeca2d2a4260
+        format: '****'
+        points: 5
+  - id: t3
+    title: PowerShell y Sysmon
+    questions:
+      - id: q1
+        prompt: ¿Qué cmdlet consulta los registros de eventos?
+        answerHash: 8857a1393bbcf0f8961a91b48a4d01d5903b2e3db5c5d78f803f9d6b89f5e8eb
+        format: '***-********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué ID de evento de Sysmon registra la creación de procesos?
+        answerHash: 4047a16e6d4bb61f0d7f26e7d0976e9941378249a519d123df0e026cc010017c
+        format: '*'
+        points: 5
+---
+
+<Task id="t1">
+
+Windows guarda sus registros en el **Visor de eventos** (`eventvwr.msc`). Los más importantes para seguridad:
+
+- **Security**: inicios de sesión, cambios de cuentas, uso de privilegios (requiere administrador para leerlo).
+- **System**: servicios, controladores, arranques.
+- **Application**: eventos de los programas.
+- **Microsoft-Windows-PowerShell/Operational**, **Sysmon/Operational**, **Windows Defender/Operational**.
+
+### Inicios de sesión
+
+| ID       | Significado                                 |
+| -------- | ------------------------------------------- |
+| **4624** | Inicio de sesión correcto                   |
+| **4625** | Inicio de sesión fallido                    |
+| 4634/4647 | Cierre de sesión                           |
+| 4648     | Inicio de sesión con credenciales explícitas |
+| 4672     | Sesión con privilegios especiales (administrador) |
+
+El campo **Logon Type** del 4624/4625 dice **cómo** se inició la sesión:
+
+| Tipo | Significado                                   |
+| ---- | --------------------------------------------- |
+| 2    | Interactivo (en el teclado del equipo)        |
+| 3    | Red (carpetas compartidas, SMB)               |
+| 4    | Por lotes (tareas programadas)                |
+| 5    | Servicio                                      |
+| 7    | Desbloqueo de pantalla                        |
+| 10   | Interactivo remoto (**RDP**)                  |
+
+Muchos 4625 seguidos de un 4624 desde la misma IP con tipo 3 o 10 es la firma de una fuerza bruta exitosa.
+
+</Task>
+
+<Task id="t2">
+
+| ID       | Registro | Por qué importa                                               |
+| -------- | -------- | ------------------------------------------------------------- |
+| **4720** | Security | Se creó una cuenta: posible persistencia                      |
+| 4728/4732/4756 | Security | Se añadió un miembro a un grupo (¿administradores?)     |
+| 4688     | Security | Creación de proceso (si la auditoría está activada)            |
+| 4698     | Security | Se creó una tarea programada                                  |
+| **1102** | Security | **Se borró el registro de seguridad**: casi siempre malicioso  |
+| **7045** | System   | Se instaló un servicio nuevo                                  |
+| 4104     | PowerShell/Operational | Bloque de script de PowerShell ejecutado        |
+
+<Callout type="warning" title="Activa la auditoría">
+  Muchos de estos eventos no se registran con la configuración por defecto. En una empresa se activan con directivas
+  de grupo (_Advanced Audit Policy_), incluida la línea de comandos en el evento 4688.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+### Consultar eventos con PowerShell
+
+```powershell
+Get-WinEvent -ListLog * | Where-Object RecordCount -gt 0 | Select-Object LogName, RecordCount
+Get-WinEvent -LogName System -MaxEvents 20
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 7045 } -MaxEvents 10
+# Como administrador:
+Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20
+```
+
+### Sysmon
+
+**Sysmon** (de Sysinternals, gratuito) añade eventos mucho más detallados que los nativos:
+
+| ID Sysmon | Evento                                   |
+| --------- | ---------------------------------------- |
+| **1**     | Creación de proceso, con hash y línea de comandos |
+| 3         | Conexión de red                          |
+| 7         | Carga de una DLL                         |
+| 10        | Acceso a otro proceso (por ejemplo, a LSASS) |
+| 11        | Creación de archivo                      |
+| 13        | Cambio en el registro                    |
+| 22        | Consulta DNS                             |
+
+Se instala con un archivo de configuración que decide qué registrar; las configuraciones públicas de la comunidad
+(como la de SwiftOnSecurity u Olaf Hartong) son un buen punto de partida. Tienes su ficha en el Arsenal.
+
+</Task>

@@ -1,0 +1,146 @@
+---
+title: PowerShell esencial
+code: CP-WIN-102
+module: 04-windows
+order: 2
+summary: Cmdlets, la tubería de objetos, filtros y formatos; la herramienta con la que administradores y analistas trabajan en Windows.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Entender la convención Verbo-Sustantivo y encontrar comandos
+  - Trabajar con la tubería de objetos
+  - Filtrar, ordenar y seleccionar propiedades
+  - Conocer las directivas de ejecución y el registro de PowerShell
+prerequisites:
+  - 04-windows/101-arquitectura-windows
+tags: [windows, powershell]
+lab:
+  id: windows
+  kind: maquina-real
+  description: Se practica en PowerShell de tu propio Windows con comandos de solo lectura.
+tasks:
+  - id: t1
+    title: Cmdlets
+    questions:
+      - id: q1
+        prompt: ¿Qué cmdlet muestra la ayuda de cualquier otro cmdlet?
+        answerHash: f327162283ad7c166875520af2565fb17c11d8f1ef289a4a456001a3d3587444
+        format: '***-****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cmdlet lista los procesos en ejecución?
+        answerHash: 5ba57466780056a5627276cd6716c6c75d0a03fbe529f1c5b384798c3e47ea3f
+        format: '***-*******'
+        points: 5
+      - id: q3
+        prompt: ¿Qué cmdlet lista los servicios?
+        answerHash: dca56c0337118f73fc33d5a887cde4bf980ca02d89eb96eb635562140fd75ca3
+        format: '***-*******'
+        points: 5
+  - id: t2
+    title: La tubería de objetos
+    questions:
+      - id: q1
+        prompt: ¿Qué cmdlet filtra objetos según una condición?
+        answerHash: 1dfc4ec5d1ce47a7bc4ac40b80d6f3e450bfe208556fa680624f166d4b4f90f0
+        format: '*****-******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué operador de comparación significa «mayor que» en PowerShell?
+        answerHash: b49ecb07f2396adb6e80b4cce3ca887c5a962a58dc0cd2cd83a7364f6260e9d1
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: ¿Qué cmdlet exporta objetos a un archivo CSV?
+        answerHash: c947b53f26af0324e583c0f1e8d880b649bfcf6461cd2b38a156c9d10d4cc4ef
+        format: '******-***'
+        points: 5
+  - id: t3
+    title: Seguridad de PowerShell
+    questions:
+      - id: q1
+        prompt: ¿Qué cmdlet muestra la directiva de ejecución actual?
+        answerHash: 3192ba59bf2dbb50859e797c84d4d8a9041e91720127fac9986d90b2d2b3ace3
+        format: '***-***************'
+        points: 5
+      - id: q2
+        prompt: ¿Qué ID de evento registra el contenido de los bloques de script de PowerShell?
+        answerHash: fefcc9c7e0f8170d2791d616b00ab64eae0b6d738ee3fce9acc8e7378a11bf42
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+**PowerShell** es la shell y el lenguaje de automatización de Windows (también existe para Linux y macOS). Sus
+comandos se llaman **cmdlets** y siguen la forma **Verbo-Sustantivo**:
+
+| Cmdlet                  | Qué hace                                              | Equivalente aproximado en Linux |
+| ----------------------- | ----------------------------------------------------- | ------------------------------- |
+| `Get-Help`              | Ayuda de un cmdlet (`Get-Help Get-Process -Examples`) | `man`                           |
+| `Get-Command *service*` | Busca cmdlets                                         | `apropos`                       |
+| `Get-ChildItem`         | Lista archivos (alias `ls`, `dir`)                    | `ls`                            |
+| `Get-Content`           | Muestra un archivo (alias `cat`)                      | `cat`                           |
+| `Get-Process`           | Procesos                                              | `ps`                            |
+| `Get-Service`           | Servicios                                             | `systemctl list-units`          |
+| `Get-NetTCPConnection`  | Conexiones de red                                     | `ss`                            |
+| `Get-LocalUser`         | Usuarios locales                                      | `cat /etc/passwd`               |
+
+Los verbos están estandarizados: `Get` lee, `Set` cambia, `New` crea, `Remove` borra, `Start` y `Stop` inician y
+detienen. Con `Get-Verb` ves la lista completa.
+
+</Task>
+
+<Task id="t2">
+
+La gran diferencia con Bash: la tubería de PowerShell transporta **objetos**, no texto. Cada objeto tiene propiedades
+que puedes filtrar sin recortar columnas.
+
+```powershell
+Get-Process | Get-Member
+Get-Process | Where-Object CPU -gt 100
+Get-Process | Sort-Object WS -Descending | Select-Object -First 5 Name, Id, WS
+Get-Service | Where-Object Status -eq 'Running' | Measure-Object
+Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+Get-Process | Export-Csv procesos.csv -NoTypeInformation
+```
+
+| Operador | Significado   | Operador | Significado       |
+| -------- | ------------- | -------- | ----------------- |
+| `-eq`    | igual         | `-ne`    | distinto          |
+| `-gt`    | mayor que     | `-lt`    | menor que         |
+| `-like`  | comodín (`*`) | `-match` | expresión regular |
+
+<Callout type="tip" title="Práctica en tu Windows">
+  Abre PowerShell (no hace falta como administrador) y averigua qué proceso usa más memoria, cuántos servicios están
+  en ejecución y qué programas escuchan en la red.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+### Directiva de ejecución
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+La directiva de ejecución (`Restricted`, `RemoteSigned`, `AllSigned`…) evita ejecutar scripts por accidente, pero
+**no es un límite de seguridad**: la propia Microsoft lo documenta así.
+
+### Por qué los defensores vigilan PowerShell
+
+PowerShell es tan potente que también se abusa de él para ejecutar código sin dejar archivos en disco (técnicas
+_living off the land_). Las defensas:
+
+- **Script Block Logging** (evento **4104**): registra el código que realmente se ejecuta, aunque llegue ofuscado.
+- **Module Logging** y **transcripciones**: registran comandos y su salida.
+- **AMSI**: permite al antivirus inspeccionar el script antes de ejecutarlo.
+- **Constrained Language Mode**, AppLocker y WDAC: limitan qué puede hacer PowerShell.
+- Desinstalar **PowerShell 2.0**, que no admite estas protecciones.
+
+En un SOC, una línea de comandos con texto codificado en Base64, ventanas ocultas o descargas directas desde internet
+es una alerta clásica que siempre se investiga.
+
+</Task>

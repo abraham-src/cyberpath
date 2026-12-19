@@ -1,0 +1,140 @@
+---
+title: Usuarios, privilegios y UAC
+code: CP-WIN-103
+module: 04-windows
+order: 3
+summary: Cuentas, grupos y SID, el control de cuentas de usuario, los niveles de integridad y los permisos NTFS desde la óptica de la seguridad.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Entender los SID y las cuentas integradas de Windows
+  - Distinguir administradores, usuarios estándar y SYSTEM
+  - Explicar UAC y los niveles de integridad
+  - Revisar privilegios y permisos NTFS desde la línea de comandos
+prerequisites:
+  - 04-windows/102-powershell
+tags: [windows, usuarios, uac, permisos, privilegios]
+lab:
+  id: windows
+  kind: maquina-real
+  description: Se practica en tu propio Windows con comandos de solo lectura.
+tasks:
+  - id: t1
+    title: Cuentas y SID
+    questions:
+      - id: q1
+        prompt: ¿Qué RID (último número del SID) tiene la cuenta integrada de Administrador?
+        answerHash: eedd50c24adc58b3f259de6e0572e49b6f76881b74ec5676664e305b042ef4b4
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cuenta local tiene más privilegios que un administrador y ejecuta los servicios del sistema? (NT AUTHORITY\…)
+        answerHash: 917a2bea2ac2fee12a36ceec41940a3b53fee27570c0808f03333d71fda69467
+        format: '******'
+        points: 5
+  - id: t2
+    title: UAC e integridad
+    questions:
+      - id: q1
+        prompt: ¿Cuál es la sigla del control de cuentas de usuario?
+        answerHash: 0d295d23173e7c7a914106b65843b91db44a97cea603fd903ff1275027e1a471
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué comando muestra los privilegios del token de tu sesión? (comando y opción)
+        answerHash: fff896b191df814e562e64bcdff766206d32d035f23aa4a7b67db103f8ef6421
+        format: '****** /****'
+        points: 10
+  - id: t3
+    title: Permisos NTFS
+    questions:
+      - id: q1
+        prompt: ¿Qué comando de consola muestra y modifica los permisos NTFS?
+        answerHash: 954e153c2a29a97c6727f70b815f2b0c1a52a226b57c8ffb3386c840d2c1bc00
+        format: '******'
+        points: 5
+---
+
+<Task id="t1">
+
+Windows identifica a cada usuario y grupo con un **SID** (_Security Identifier_), por ejemplo:
+
+```text
+S-1-5-21-3623811015-3361044348-30300820-1001
+└──────────── identificador del equipo o dominio ─┘ └─ RID
+```
+
+| Cuenta o grupo              | Descripción                                                              |
+| --------------------------- | ------------------------------------------------------------------------ |
+| **Administrador** (RID 500) | Cuenta integrada; desactivada por defecto en Windows modernos            |
+| Invitado (RID 501)          | Desactivada por defecto                                                  |
+| **SYSTEM**                  | Cuenta del sistema operativo; más privilegios que un administrador       |
+| LOCAL SERVICE / NETWORK SERVICE | Cuentas con pocos privilegios para servicios                         |
+| Administradores             | Grupo local con control total del equipo                                 |
+| Usuarios                    | Grupo de cuentas estándar                                                |
+
+```powershell
+whoami /user
+Get-LocalUser
+Get-LocalGroupMember Administradores   # en Windows en inglés: Administrators
+```
+
+</Task>
+
+<Task id="t2">
+
+### UAC
+
+El **Control de cuentas de usuario** (UAC) hace que incluso un administrador trabaje normalmente con un token de
+usuario estándar. Cuando algo necesita privilegios, aparece la ventana de consentimiento y el proceso se ejecuta con
+el token completo («Ejecutar como administrador»).
+
+### Niveles de integridad
+
+| Nivel    | Ejemplos                                        |
+| -------- | ----------------------------------------------- |
+| Bajo     | Procesos aislados del navegador                 |
+| Medio    | Programas normales del usuario                  |
+| Alto     | Programas ejecutados como administrador         |
+| Sistema  | Servicios y procesos de SYSTEM                  |
+
+Un proceso no puede modificar objetos de un nivel superior.
+
+### Privilegios
+
+Además de los grupos, cada token tiene **privilegios**. Algunos son tan potentes que equivalen a control total y por
+eso se vigilan:
+
+- `SeDebugPrivilege`: depurar cualquier proceso, incluido LSASS.
+- `SeImpersonatePrivilege`: suplantar a otros usuarios; lo tienen muchas cuentas de servicio.
+- `SeBackupPrivilege`: leer cualquier archivo saltándose los permisos.
+
+```powershell
+whoami /priv
+whoami /groups
+```
+
+<Callout type="info" title="Buena práctica">
+  Usa una cuenta estándar para el día a día y una de administrador solo cuando la necesites. Es la medida de mínimo
+  privilegio más eficaz en un equipo Windows.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Cada archivo y carpeta NTFS tiene una lista de control de acceso (ACL) con permisos como Lectura, Escritura,
+Modificar y Control total, que se heredan de la carpeta superior.
+
+```powershell
+icacls C:\Users\Public
+Get-Acl C:\Windows\System32\drivers\etc\hosts | Format-List
+```
+
+En `icacls`, `(F)` es control total, `(M)` modificar, `(RX)` lectura y ejecución, `(R)` lectura, `(W)` escritura;
+`(OI)(CI)` indican herencia a archivos y carpetas.
+
+Hallazgos típicos de auditoría: carpetas de programas o servicios en las que los usuarios normales pueden escribir,
+lo que permite sustituir un ejecutable que luego corre como SYSTEM.
+
+</Task>

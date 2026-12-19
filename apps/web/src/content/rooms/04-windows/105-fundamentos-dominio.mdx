@@ -1,0 +1,127 @@
+---
+title: Fundamentos de un dominio Windows
+code: CP-WIN-105
+module: 04-windows
+order: 5
+summary: Qué es Active Directory, cómo se organiza un dominio, cómo funcionan Kerberos y NTLM y por qué el dominio es el objetivo principal en un ataque a una empresa.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Describir dominio, controlador de dominio, bosque y unidades organizativas
+  - Entender para qué sirven las directivas de grupo
+  - Explicar a grandes rasgos Kerberos y NTLM
+  - Reconocer las cuentas y grupos más sensibles del dominio
+prerequisites:
+  - 04-windows/103-usuarios-permisos-windows
+tags: [windows, active-directory, kerberos, dominio]
+tasks:
+  - id: t1
+    title: Active Directory
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el servidor que aloja Active Directory y autentica a los usuarios del dominio? (sigla)
+        answerHash: e23cd79bdf0262599e093fbb8ad25e693dc206c37c4d171e26db703421e64037
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué sigla tienen las directivas de grupo que aplican configuración a usuarios y equipos?
+        answerHash: 74ac7c41efac509181d6886a2079fe36fec1661634a09ffadf200a1bdf2a9035
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: ¿Cómo se llama el archivo de base de datos de Active Directory?
+        answerHash: 7a33cf0d641824c7689dc9b4736e9016670f36a9b376a3861166a31c5c8bfb55
+        format: '********'
+        points: 10
+  - id: t2
+    title: Autenticación
+    questions:
+      - id: q1
+        prompt: ¿En qué puerto escucha Kerberos?
+        answerHash: 848ad8ae1a9999e698e6e4fa886930a567e591a2ee8461aaff67cc8b914577f6
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cuenta del dominio firma los tickets de Kerberos (TGT)?
+        answerHash: fea46ff1459b362835b2b8bbb39532d321a0da95ca530e5f0c796b9805e39228
+        format: '******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué protocolo se usa para consultar el directorio? (sigla)
+        answerHash: d522b834900e5ce0f10f533a9d9c7eb0ebf520f182e5bb2123cef29db967ef35
+        format: '****'
+        points: 5
+  - id: t3
+    title: Las joyas de la corona
+    questions:
+      - id: q1
+        prompt: ¿Qué grupo tiene control total sobre todo el dominio? (en inglés)
+        answerHash: 8baf9fc3f2c5b7164e6330abf93dadd7783dab4998794f48c2106f013f886900
+        format: '****** ******'
+        points: 5
+---
+
+<Task id="t1">
+
+En una empresa con cientos de equipos no se crean usuarios uno por uno en cada máquina. Se usa **Active Directory**
+(AD), el servicio de directorio de Microsoft, que centraliza usuarios, equipos, grupos y permisos.
+
+| Concepto                    | Qué es                                                                 |
+| --------------------------- | ---------------------------------------------------------------------- |
+| **Dominio**                 | Conjunto de usuarios y equipos administrados juntos (`empresa.local`)  |
+| **Controlador de dominio** (DC) | Servidor que aloja AD y autentica a todos                           |
+| **Bosque**                  | Uno o varios dominios con relaciones de confianza                      |
+| **Unidad organizativa** (OU) | Carpeta para organizar objetos y aplicarles directivas                |
+| **GPO**                     | Directiva de grupo: configuración que se aplica automáticamente        |
+| **NTDS.dit**                | La base de datos de AD en cada DC, con los hashes de todas las cuentas |
+
+Con una GPO un administrador puede, por ejemplo, exigir contraseñas largas, bloquear USB o instalar software en miles
+de equipos a la vez. Por eso quien controla AD controla toda la empresa.
+
+</Task>
+
+<Task id="t2">
+
+### Kerberos
+
+Es el protocolo de autenticación por defecto del dominio. Funciona con **tickets**, de forma simplificada:
+
+1. Al iniciar sesión, el usuario pide al DC un **TGT** (_Ticket Granting Ticket_). El TGT está cifrado y firmado con
+   la clave de la cuenta **krbtgt**.
+2. Para acceder a un servicio (un servidor de archivos, una base de datos), presenta su TGT y obtiene un **ticket de
+   servicio** (TGS) para ese servicio concreto.
+3. El servicio valida el ticket sin que la contraseña viaje por la red.
+
+Kerberos usa el puerto **88**; el directorio se consulta por **LDAP** (389, o 636 con TLS) y los equipos usan **DNS**
+para encontrar a los DC.
+
+### NTLM
+
+Protocolo anterior basado en desafío-respuesta. Sigue presente por compatibilidad, pero es más débil: sus respuestas
+pueden reenviarse (_relay_) o atacarse sin conexión. Microsoft está retirándolo progresivamente.
+
+</Task>
+
+<Task id="t3">
+
+### Grupos y cuentas sensibles
+
+| Objeto                 | Por qué es crítico                                                 |
+| ---------------------- | ------------------------------------------------------------------ |
+| **Domain Admins**      | Control total del dominio                                          |
+| Enterprise Admins      | Control total del bosque                                           |
+| **krbtgt**             | Con su clave se pueden fabricar tickets válidos para cualquier usuario |
+| Cuentas de servicio    | Suelen tener contraseñas antiguas y privilegios excesivos          |
+| Controladores de dominio | Quien los compromete obtiene todos los hashes del dominio         |
+
+Un ataque típico a una empresa sigue esta cadena: equipo de un empleado → credenciales en memoria → movimiento
+lateral → cuenta privilegiada → controlador de dominio. Lo estudiarás en profundidad, con su detección, en el módulo
+CP-ADS.
+
+<Callout type="tip" title="Defensa en capas para AD">
+  Modelo de niveles (_tiering_): las cuentas de administrador del dominio solo inician sesión en los DC. Además:
+  LAPS para las contraseñas de administradores locales, el grupo _Protected Users_, deshabilitar NTLM donde sea
+  posible, rotar la contraseña de krbtgt y monitorizar los cambios en los grupos privilegiados.
+</Callout>
+
+</Task>
