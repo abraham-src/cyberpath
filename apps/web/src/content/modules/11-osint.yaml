@@ -1,0 +1,12 @@
+number: 11
+level: n2
+code: CP-OSI
+title: 'OSINT y reconocimiento'
+summary: 'Recopilación de información pública: dominios, subdominios, personas, tecnologías y filtraciones.'
+objectives:
+  - 'Mapear la superficie de ataque de una organización'
+  - 'Enumerar subdominios y tecnologías'
+  - 'Aplicar OSINT de forma ética y legal'
+estimatedHours: 8
+status: planificado
+tags: [osint, reconocimiento]

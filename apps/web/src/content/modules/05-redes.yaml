@@ -1,0 +1,13 @@
+number: 5
+level: n0
+code: CP-NET
+title: 'Redes de cero a avanzado'
+summary: 'Modelo OSI y TCP/IP, direccionamiento y subnetting, puertos, DNS, HTTP/TLS y análisis de tráfico con Wireshark.'
+objectives:
+  - 'Explicar el modelo OSI y TCP/IP con ejemplos reales'
+  - 'Calcular subredes'
+  - 'Entender TCP, UDP, DNS, HTTP y TLS'
+  - 'Capturar y analizar tráfico con Wireshark y tcpdump'
+estimatedHours: 16
+status: en-desarrollo
+tags: [redes, wireshark, tcp-ip]

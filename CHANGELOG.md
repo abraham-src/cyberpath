@@ -8,6 +8,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- F1: colecciones de contenido validadas con Zod (`levels`, `modules`, `rooms`). El esquema rechaza respuestas en claro.
+- F1: los 6 niveles y los 33 módulos del temario con objetivos, duración y estado.
+- F1: diseño de portal corporativo con cabecera, barra lateral, breadcrumbs, modo claro/oscuro y menú móvil.
+- F1: páginas de inicio, programa formativo, nivel, módulo y sala, más la página 404.
+- F1: componentes `<Task>` y `<Callout>` para MDX, y la sala de ejemplo `CP-ETH-101 · Bienvenida al programa`.
+- F1: script `npm run hash` para generar los hashes de las respuestas.
+- F1: guía para escribir contenido (`docs/CONTENIDO.md`).
 - F0: monorepo con npm workspaces (`apps/web`, `apps/lab-agent`, `labs`).
 - Sitio con Astro 7, React 19, Tailwind 4, MDX y TypeScript estricto.
 - Design tokens corporativos (azul marino, gris pizarra, acento verde azulado) con modo claro y oscuro.

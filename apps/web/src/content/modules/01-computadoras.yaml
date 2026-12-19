@@ -1,0 +1,13 @@
+number: 1
+level: n0
+code: CP-SYS
+title: 'Cómo funciona una computadora'
+summary: 'Hardware, sistema binario, sistemas operativos, procesos, memoria y almacenamiento: lo que hay debajo de cada ataque.'
+objectives:
+  - 'Explicar CPU, RAM, almacenamiento y firmware'
+  - 'Convertir entre binario, decimal y hexadecimal'
+  - 'Entender procesos, permisos y memoria'
+  - 'Reconocer qué es un archivo, un ejecutable y una codificación'
+estimatedHours: 6
+status: en-desarrollo
+tags: [fundamentos, hardware, sistemas]

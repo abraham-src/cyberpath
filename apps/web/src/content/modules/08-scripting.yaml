@@ -1,0 +1,12 @@
+number: 8
+level: n1
+code: CP-SCR
+title: 'Bash y PowerShell scripting'
+summary: 'Automatización en la terminal: variables, condicionales, bucles, pipes y scripts útiles para ataque y defensa.'
+objectives:
+  - 'Escribir scripts de Bash robustos'
+  - 'Automatizar Windows con PowerShell'
+  - 'Encadenar herramientas con pipes y redirecciones'
+estimatedHours: 10
+status: planificado
+tags: [bash, powershell, automatizacion]

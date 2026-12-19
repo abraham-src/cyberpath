@@ -1,0 +1,12 @@
+number: 26
+level: n4
+code: CP-CTI
+title: 'Inteligencia de amenazas'
+summary: 'Ciclo de inteligencia, MITRE ATT&CK, indicadores, fuentes abiertas, CISA KEV y priorización basada en amenazas.'
+objectives:
+  - 'Mapear un ataque a técnicas de MITRE ATT&CK'
+  - 'Consumir fuentes de inteligencia abiertas'
+  - 'Priorizar vulnerabilidades por explotación real'
+estimatedHours: 8
+status: planificado
+tags: [cti, mitre-attack]

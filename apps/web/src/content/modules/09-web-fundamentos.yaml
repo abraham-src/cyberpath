@@ -1,0 +1,13 @@
+number: 9
+level: n1
+code: CP-WEB
+title: 'La web por dentro'
+summary: 'HTML, CSS, JavaScript, HTTP, cookies y sesiones, APIs REST y bases de datos SQL.'
+objectives:
+  - 'Leer el código de una página web'
+  - 'Entender peticiones, respuestas, cookies y sesiones'
+  - 'Consumir APIs REST'
+  - 'Escribir consultas SQL básicas'
+estimatedHours: 14
+status: planificado
+tags: [web, http, sql]

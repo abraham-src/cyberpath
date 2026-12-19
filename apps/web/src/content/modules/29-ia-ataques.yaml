@@ -1,0 +1,12 @@
+number: 29
+level: n4
+code: CP-AIA
+title: 'Ataques a sistemas de IA'
+summary: 'OWASP Top 10 para LLMs, prompt injection, envenenamiento de datos, fuga de información y MITRE ATLAS.'
+objectives:
+  - 'Identificar los riesgos del OWASP Top 10 para LLMs'
+  - 'Probar una aplicación con IA en un laboratorio'
+  - 'Mapear ataques a MITRE ATLAS'
+estimatedHours: 10
+status: planificado
+tags: [ia, prompt-injection]

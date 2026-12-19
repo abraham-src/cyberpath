@@ -1,0 +1,13 @@
+number: 4
+level: n0
+code: CP-WIN
+title: 'Windows y PowerShell para seguridad'
+summary: 'Arquitectura de Windows, registro, servicios, usuarios, PowerShell y visor de eventos desde la óptica de la seguridad.'
+objectives:
+  - 'Usar PowerShell para administrar el sistema'
+  - 'Entender usuarios, grupos, UAC y el registro'
+  - 'Leer el visor de eventos e identificar eventos clave'
+  - 'Conocer los fundamentos de un dominio'
+estimatedHours: 10
+status: en-desarrollo
+tags: [windows, powershell]

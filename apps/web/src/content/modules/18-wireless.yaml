@@ -1,0 +1,12 @@
+number: 18
+level: n2
+code: CP-WIF
+title: 'Redes inalámbricas'
+summary: 'Wi-Fi (WPA2/WPA3), Bluetooth y radiofrecuencia básica. Todas las prácticas se hacen solo sobre tu propia red.'
+objectives:
+  - 'Entender WPA2, WPA3 y sus ataques'
+  - 'Auditar tu propia red con la suite aircrack-ng'
+  - 'Fortificar redes inalámbricas'
+estimatedHours: 8
+status: planificado
+tags: [wifi, aircrack]

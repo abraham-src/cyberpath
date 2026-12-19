@@ -1,0 +1,13 @@
+number: 7
+level: n1
+code: CP-PYS
+title: 'Python para seguridad'
+summary: 'Sockets, peticiones HTTP, parsing, automatización y construcción de herramientas propias.'
+objectives:
+  - 'Programar clientes y servidores con sockets'
+  - 'Automatizar peticiones web con requests'
+  - 'Construir un escáner de puertos y un fuzzer sencillos'
+  - 'Procesar logs y resultados de herramientas'
+estimatedHours: 14
+status: planificado
+tags: [python, herramientas]

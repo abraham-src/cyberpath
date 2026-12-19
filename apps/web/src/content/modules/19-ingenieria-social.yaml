@@ -1,0 +1,12 @@
+number: 19
+level: n2
+code: CP-SOC
+title: 'Ingeniería social'
+summary: 'Psicología del engaño, phishing, vishing y pretexting, y cómo diseñar campañas de concienciación autorizadas.'
+objectives:
+  - 'Reconocer las técnicas de ingeniería social'
+  - 'Analizar correos de phishing'
+  - 'Diseñar una campaña de concienciación'
+estimatedHours: 6
+status: planificado
+tags: [phishing, concienciacion]

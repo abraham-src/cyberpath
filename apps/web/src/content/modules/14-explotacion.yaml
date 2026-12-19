@@ -1,0 +1,12 @@
+number: 14
+level: n2
+code: CP-EXP
+title: 'Explotación y post-explotación'
+summary: 'Metasploit, exploits públicos, reverse shells, pivoting y persistencia en entornos de laboratorio.'
+objectives:
+  - 'Buscar, adaptar y ejecutar exploits públicos'
+  - 'Usar Metasploit de forma eficiente'
+  - 'Pivotar entre redes en un laboratorio'
+estimatedHours: 18
+status: planificado
+tags: [explotacion, metasploit]

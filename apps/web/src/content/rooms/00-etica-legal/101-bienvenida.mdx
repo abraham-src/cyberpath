@@ -1,0 +1,133 @@
+---
+title: Bienvenida al programa
+code: CP-ETH-101
+module: 00-etica-legal
+order: 1
+summary: Cómo está organizado CyberPath Academy, cómo se trabaja en una sala y las reglas de los laboratorios.
+difficulty: fundamental
+estimatedMinutes: 15
+objectives:
+  - Conocer la estructura del programa formativo
+  - Saber cómo responder preguntas, usar pistas y obtener puntos
+  - Entender las reglas de seguridad de los laboratorios
+tags: [introduccion, plataforma]
+tasks:
+  - id: t1
+    title: El programa de formación
+    questions:
+      - id: q1
+        prompt: ¿Cuántos niveles tiene el programa?
+        answerHash: 6a3b53a1b9281fda195db927f5da313c5f341c89e2f37ddb5b1cd5b2327b74c3
+        format: '*'
+        points: 5
+        explanation: Los niveles van de N0 (Fundamentos absolutos) a N5 (Desarrollo profesional).
+      - id: q2
+        prompt: ¿Cuál es el código del nivel que cubre la inteligencia artificial?
+        answerHash: 2dccd7067e5910b72d13c211abb1d6e5a80e2099bff4e08bae41c77aeedf6ea5
+        format: '**'
+        points: 5
+        hints:
+          - text: Los códigos de nivel tienen la forma N0, N1, N2…
+            cost: 1
+  - id: t2
+    title: Cómo se trabaja en una sala
+    questions:
+      - id: q1
+        prompt: ¿Qué algoritmo de hash usa la plataforma para verificar tus respuestas?
+        answerHash: 1eaf36edee149070220a1f49b30c169b55975e1a9c0269bc0491d070e1497f48
+        format: '***-***'
+        points: 10
+        hints:
+          - text: Pertenece a la familia SHA-2 y produce 256 bits.
+            cost: 2
+      - id: q2
+        prompt: ¿Cómo se llama la ayuda que puedes desbloquear a cambio de puntos?
+        answerHash: 0d9fe029fd22a644a0e944067dcd97f7a5c59dbd32dfffce61ac1cc32be6b3a4
+        format: '*****'
+        points: 5
+  - id: t3
+    title: Laboratorios y reglas de seguridad
+    questions:
+      - id: q1
+        prompt: ¿En qué dirección IP se publican siempre los puertos de los laboratorios?
+        answerHash: 918a7df78db22a43312e0c9e65ab78d809686c9583cad8bc5e5067d0ec840e17
+        format: '***.*.*.*'
+        points: 10
+        explanation: 127.0.0.1 es la interfaz de loopback; nada fuera de tu equipo puede conectarse a ella.
+      - id: q2
+        prompt: ¿Qué comando detiene un laboratorio y elimina también sus volúmenes?
+        answerHash: 6534861277357040b7dd0ff1ec8a9220daf221dc78026d164f22652d5b5c2068
+        format: '****** ******* **** **'
+        points: 10
+        hints:
+          - text: Es un subcomando de `docker compose` y lleva una opción que empieza por guion.
+            cost: 3
+---
+
+<Task id="t1">
+
+CyberPath Academy es un **programa de formación progresivo**. Está pensado para que una persona sin conocimientos previos
+llegue a desempeñarse profesionalmente en ciberseguridad.
+
+El contenido se organiza en cuatro capas:
+
+| Capa       | Qué es                                        | Ejemplo                          |
+| ---------- | --------------------------------------------- | -------------------------------- |
+| **Nivel**  | Una etapa del programa                        | N0 · Fundamentos absolutos       |
+| **Módulo** | Un área de conocimiento                       | CP-LNX · Linux desde cero        |
+| **Sala**   | Una lección con teoría y práctica             | CP-LNX-101 · La terminal         |
+| **Tarea**  | Un bloque dentro de la sala con sus preguntas | Tarea 1 · Moverse por el sistema |
+
+Los niveles avanzan de **N0** (fundamentos) a **N5** (desarrollo profesional). En el **N4** se estudian las amenazas
+actuales y la inteligencia artificial: cómo funciona, cómo se ataca y cómo se protege.
+
+<Callout type="info" title="Consejo">
+  Sigue el orden propuesto. Cada sala indica sus prerrequisitos, y los conceptos de los primeros niveles se usan
+  constantemente en los siguientes.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Cada tarea termina con preguntas. Escribe tu respuesta y la plataforma la verifica **en tu navegador**: compara el hash
+**SHA-256** de lo que escribiste con el hash guardado. Así las respuestas nunca aparecen en texto plano en el código
+fuente.
+
+- Las respuestas **no distinguen mayúsculas** salvo que la pregunta lo indique.
+- El campo **formato** te dice cuántos caracteres tiene la respuesta: `***-***` significa tres caracteres, un guion y
+  tres caracteres.
+- Si te atascas, puedes desbloquear una **pista**. Algunas cuestan puntos.
+- Al responder correctamente sumas puntos y avanzas en tu progreso.
+
+<Callout type="warning" title="Sobre la verificación">
+  En una plataforma sin servidor, alguien con conocimientos podría adivinar respuestas cortas inspeccionando el código.
+  El objetivo es **aprender**, no competir: hacer trampa solo te quita práctica.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+La práctica es el centro del programa. Hay tres tipos de laboratorio:
+
+1. **Terminal en la página**: un contenedor Docker en tu equipo, controlado desde la sala mediante el agente local de
+   CyberPath.
+2. **Aplicaciones web vulnerables**: DVWA, OWASP Juice Shop y otras, levantadas con Docker Compose.
+3. **Máquina real**: prácticas en una VM o un equipo dedicado con Kali Linux.
+
+Reglas que se aplican **siempre**:
+
+- Los puertos se publican únicamente en `127.0.0.1`, para que nadie de tu red pueda alcanzar un servicio vulnerable.
+- Levanta un laboratorio a la vez y destrúyelo al terminar:
+
+```bash
+docker compose down -v
+```
+
+<Callout type="legal" title="Marco legal">
+  Practica solo en tus laboratorios o en sistemas con autorización escrita. En México, el acceso ilícito a sistemas
+  informáticos está tipificado en los artículos 211 bis 1 a 211 bis 7 del Código Penal Federal.
+</Callout>
+
+</Task>

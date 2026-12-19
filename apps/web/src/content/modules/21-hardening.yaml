@@ -1,0 +1,12 @@
+number: 21
+level: n3
+code: CP-HRD
+title: 'Hardening y arquitectura segura'
+summary: 'Fortificación de Linux, Windows y redes, firewalls, segmentación, gestión de parches y CIS Benchmarks.'
+objectives:
+  - 'Fortificar servidores Linux y Windows'
+  - 'Configurar firewalls y segmentar redes'
+  - 'Aplicar CIS Benchmarks'
+estimatedHours: 12
+status: planificado
+tags: [hardening, firewall]

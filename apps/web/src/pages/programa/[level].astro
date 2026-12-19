@@ -1,0 +1,63 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import ModuleTable from '../../components/catalog/ModuleTable.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getLevels, getModulesByLevel, getRooms, urls, type Level } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const levels = await getLevels();
+  return levels.map((level) => ({ params: { level: level.id }, props: { level } }));
+}
+
+interface Props {
+  level: Level;
+}
+
+const { level } = Astro.props;
+const [modules, rooms] = await Promise.all([getModulesByLevel(level.id), getRooms()]);
+const roomCounts = Object.fromEntries(
+  modules.map((m) => [m.id, rooms.filter((r) => r.data.module.id === m.id).length]),
+);
+const hours = modules.reduce((h, m) => h + m.data.estimatedHours, 0);
+---
+
+<AppLayout
+  title={`${level.data.code} · ${level.data.title}`}
+  description={level.data.description}
+  breadcrumbs={[
+    { label: 'Inicio', href: urls.home() },
+    { label: 'Programa formativo', href: urls.program() },
+    { label: `${level.data.code} · ${level.data.title}` },
+  ]}
+>
+  <header class="grid gap-8 lg:grid-cols-[1fr_20rem]">
+    <div>
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-500">
+        Nivel {level.data.code}
+      </p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">{level.data.title}</h1>
+      <p class="mt-1 text-slate-500 dark:text-slate-400">{level.data.subtitle}</p>
+      <p class="mt-4 leading-relaxed text-slate-700 dark:text-slate-300">{level.data.description}</p>
+      <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">
+        {modules.length} módulos · {hours} horas estimadas
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-5 dark:border-brand-800 dark:bg-brand-900/40">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Al completar este nivel
+      </h2>
+      <ul class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+        {level.data.outcomes.map((o) => (
+          <li class="flex gap-2">
+            <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />
+            {o}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </header>
+
+  <section class="mt-10" aria-label="Módulos del nivel">
+    <ModuleTable modules={modules} roomCounts={roomCounts} />
+  </section>
+</AppLayout>

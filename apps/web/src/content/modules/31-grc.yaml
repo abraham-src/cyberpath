@@ -1,0 +1,12 @@
+number: 31
+level: n5
+code: CP-GRC
+title: 'Gobierno, riesgo y cumplimiento'
+summary: 'Gestión de riesgos, políticas, ISO 27001, NIST CSF 2.0, CIS Controls y protección de datos.'
+objectives:
+  - 'Realizar un análisis de riesgos'
+  - 'Conocer ISO 27001 y NIST CSF'
+  - 'Redactar políticas de seguridad'
+estimatedHours: 8
+status: planificado
+tags: [grc, iso27001, nist]
