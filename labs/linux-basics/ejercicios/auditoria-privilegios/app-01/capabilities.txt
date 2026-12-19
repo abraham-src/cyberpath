@@ -1,0 +1,3 @@
+$ getcap -r / 2>/dev/null
+/usr/bin/ping cap_net_raw=ep
+/usr/bin/python3.11 cap_setuid=ep

@@ -1,0 +1,8 @@
+AUDITORÍA DE PRIVILEGIOS · Comercial Norte (autorizada por TI, ref. AUD-2026-031)
+=================================================================================
+Salidas recogidas por el equipo de auditoría en dos equipos. Tu trabajo es
+encontrar las configuraciones que permitirían a un usuario sin privilegios
+convertirse en administrador, para que TI las corrija.
+
+app-01/        servidor Linux de aplicaciones (usuario auditado: soporte)
+pc-contab-07/  equipo Windows 11 de contabilidad (cuenta auditada: svc_web)

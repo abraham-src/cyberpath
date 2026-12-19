@@ -1,0 +1,98 @@
+---
+title: Detección y bastionado
+code: CP-PRV-104
+module: 15-privesc
+order: 4
+summary: Cómo detectar intentos de escalada en Linux y Windows y qué controles los hacen inútiles.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Configurar auditoría de eventos relevantes en Linux
+  - Conocer los eventos de Windows ligados a privilegios
+  - Aplicar controles preventivos de escalada
+prerequisites:
+  - 15-privesc/103-auditoria-windows
+tags: [privesc, deteccion, auditd, sysmon, hardening]
+tasks:
+  - id: t1
+    title: Linux
+    questions:
+      - id: q1
+        prompt: ¿Qué subsistema de Linux registra llamadas al sistema según reglas, por ejemplo cada ejecución de un binario?
+        answerHash: fb182635c08259d7119152c26e48ff4deea01fcdcd5847e42c451589afd5da53
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué opción de montaje impide que los bits SUID tengan efecto en un sistema de archivos como /tmp?
+        answerHash: d6a485465cef433dbf4ebd7c5040ac95fa534dbe577d8f29b3b88e591dce458c
+        format: '******'
+        points: 10
+  - id: t2
+    title: Windows
+    questions:
+      - id: q1
+        prompt: ¿Qué ID de evento registra que se asignaron privilegios especiales a un nuevo inicio de sesión?
+        answerHash: 5f2a9668c76964bd5038ef4c68b32dd4889fb4daaab72617d3178233b213a3cc
+        format: '****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué ID de evento registra que se añadió un miembro a un grupo local con seguridad habilitada, como Administradores?
+        answerHash: 09e4586d41b4853bcea7dab4ade43a39a0d58e2f52c5356539f3c2b15abd2cf0
+        format: '****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué herramienta gratuita de Sysinternals registra creación de procesos, conexiones y cambios con gran detalle?
+        answerHash: bd459a361395e14172c402245cd7cc289fa0bda0e414abb43cc7359e41beacd4
+        format: '******'
+        points: 5
+---
+
+<Task id="t1">
+
+En Linux:
+
+- **auditd** registra llamadas al sistema según reglas. Por ejemplo, cada ejecución por parte de un usuario de un
+  binario con privilegios, o cada cambio en `/etc/sudoers` y `/etc/passwd`:
+
+  ```text
+  -w /etc/sudoers -p wa -k cambios_sudoers
+  -w /etc/passwd -p wa -k cambios_cuentas
+  -a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -k ejecucion_root
+  ```
+
+  Documentación: [manual de audit.rules](https://man7.org/linux/man-pages/man7/audit.rules.7.html).
+
+- **Prevención**:
+  - Montar `/tmp`, `/home` y `/dev/shm` con `nosuid,nodev,noexec` donde sea posible.
+  - Revisar periódicamente SUID y capacidades contra una lista conocida.
+  - Contenedores con `no-new-privileges` y sin capacidades. Los laboratorios de CyberPath usan exactamente eso, por
+    eso los binarios SUID de la auditoría no servirían de nada dentro del laboratorio.
+  - Kernel y paquetes actualizados.
+
+</Task>
+
+<Task id="t2">
+
+En Windows:
+
+| Evento   | Significado                                                     |
+| -------- | --------------------------------------------------------------- |
+| **4672** | Se asignaron privilegios especiales a un nuevo inicio de sesión |
+| **4732** | Se añadió un miembro a un grupo local con seguridad habilitada  |
+| **4728** | Se añadió un miembro a un grupo global (de dominio)             |
+| **7045** | Se instaló un servicio nuevo                                    |
+| **4698** | Se creó una tarea programada                                    |
+
+[Sysmon](https://learn.microsoft.com/es-es/sysinternals/downloads/sysmon) añade creación de procesos con la línea de
+comandos y el proceso padre: un `cmd.exe` hijo de un servicio web o de `spoolsv.exe` es una alerta clásica.
+
+Prevención:
+
+- Usuarios sin derechos de administrador local y **Windows LAPS**.
+- **Control de aplicaciones** (App Control for Business o AppLocker) para que solo se ejecute software aprobado.
+- **UAC** en su nivel máximo para administradores.
+- Revisión periódica de servicios, tareas y permisos con scripts propios o herramientas como PrivescCheck.
+
+En el módulo de SIEM convertirás estos eventos en reglas de detección.
+
+</Task>

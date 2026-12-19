@@ -1,0 +1,7 @@
+C:\> cmdkey /list
+
+Currently stored credentials:
+
+    Target: Domain:interactive=CN\adm_backup
+    Type: Domain Password
+    User: CN\adm_backup

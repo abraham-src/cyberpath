@@ -1,0 +1,92 @@
+---
+title: Privilegios y escalada
+code: CP-PRV-101
+module: 15-privesc
+order: 1
+summary: Qué es escalar privilegios, por qué casi todo ataque serio lo necesita y cómo se audita un sistema para cerrar esas puertas.
+difficulty: avanzado
+estimatedMinutes: 40
+objectives:
+  - Distinguir escalada horizontal y vertical
+  - Conocer las grandes familias de vectores de escalada
+  - Aplicar el principio de mínimo privilegio
+  - Conocer herramientas de auditoría de configuración
+prerequisites:
+  - 03-linux/103-usuarios-permisos
+  - 04-windows/103-usuarios-permisos-windows
+  - 14-explotacion/104-persistencia
+tags: [privesc, minimo-privilegio, auditoria]
+tasks:
+  - id: t1
+    title: Conceptos
+    questions:
+      - id: q1
+        prompt: ¿Qué identificador tiene la táctica «Privilege Escalation» en MITRE ATT&CK?
+        answerHash: 0a453d81a2a10ce365cb3a34507d3f9ac1b3bf2247589faebbdbd8799c21e294
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el principio de dar a cada cuenta solo los permisos imprescindibles? (principio de…)
+        answerHash: 7a335287759cf850b99a4fff812c6064760b7b3d633507cba59311d6b06a1c70
+        format: '****** **********'
+        points: 5
+  - id: t2
+    title: Auditoría
+    questions:
+      - id: q1
+        prompt: ¿Qué herramienta de auditoría de código abierto, de CISOfy, revisa la configuración de seguridad de sistemas Linux?
+        answerHash: c2a0487e8b90ccb569d81cf7efbc296c8c0eeaa10fa515c8725835f79ffbddd1
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué proyecto documenta binarios de Unix que pueden abusarse si tienen SUID o permisos de sudo?
+        answerHash: 2e5eefb3f040d55aef0f5145097eff4f62b408bc7e557e9e27d356e966fec9bc
+        format: '********'
+        points: 10
+      - id: q3
+        prompt: ¿Y su equivalente para binarios y scripts de Windows? (siglas)
+        answerHash: 5b6421a38c83e965b188937bb600ae1ce1a756d8f2707834c815a91cc8eea4b7
+        format: '******'
+        points: 10
+---
+
+<Task id="t1">
+
+En el módulo anterior, el atacante entró como `www-data`, la cuenta sin privilegios del servidor web, y acabó ejecutando
+su implante como `root`. Ese salto es la **escalada de privilegios**
+([TA0004](https://attack.mitre.org/tactics/TA0004/)):
+
+- **Vertical**: de usuario normal a administrador, `root` o `SYSTEM`.
+- **Horizontal**: a otra cuenta del mismo nivel con acceso a otros datos.
+
+Las grandes familias de vectores:
+
+| Familia                  | Ejemplos                                                                    |
+| ------------------------ | --------------------------------------------------------------------------- |
+| Configuración incorrecta | Permisos de sudo amplios, SUID innecesarios, servicios con permisos débiles |
+| Credenciales             | Contraseñas en archivos de configuración, historial, credenciales guardadas |
+| Tareas automáticas       | Scripts que ejecuta root o SYSTEM y que cualquiera puede modificar          |
+| Software vulnerable      | Kernel o servicios sin parchear                                             |
+
+La defensa de fondo es el **principio de mínimo privilegio**: cada cuenta, servicio y proceso con lo imprescindible, y
+nada más.
+
+</Task>
+
+<Task id="t2">
+
+Las mismas comprobaciones que hace un atacante las hace, antes, un auditor:
+
+- [Lynis](https://cisofy.com/lynis/), de CISOfy: auditoría de bastionado para Linux y Unix.
+- [GTFOBins](https://gtfobins.github.io/): catálogo de binarios de Unix que pueden abusarse si tienen SUID, sudo o
+  capacidades. Para el defensor es la lista de lo que **nunca** debe tener esos permisos.
+- [LOLBAS](https://lolbas-project.github.io/): lo mismo para binarios y scripts de Windows («Living Off The Land»).
+- [PrivescCheck](https://github.com/itm4n/PrivescCheck): script de PowerShell que revisa configuraciones de Windows.
+
+<Callout type="tip" title="Cómo se practica en CyberPath">
+  En las dos salas siguientes revisarás las salidas de una auditoría autorizada en un servidor Linux y en un equipo
+  Windows, identificarás cada configuración peligrosa y propondrás su corrección. Si quieres ver la explotación,
+  practica en tu Kali con máquinas vulnerables a propósito y sigue la documentación de cada proyecto.
+</Callout>
+
+</Task>

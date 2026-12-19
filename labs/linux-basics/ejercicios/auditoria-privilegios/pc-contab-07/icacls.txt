@@ -1,0 +1,5 @@
+C:\> icacls "C:\Program Files\Contable Pro\Actualizador"
+C:\Program Files\Contable Pro\Actualizador NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                                          BUILTIN\Administrators:(OI)(CI)(F)
+                                          BUILTIN\Users:(OI)(CI)(M)
+                                          CREATOR OWNER:(OI)(CI)(IO)(F)

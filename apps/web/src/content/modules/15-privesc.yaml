@@ -8,5 +8,5 @@ objectives:
   - 'Escalar privilegios en Linux y Windows'
   - 'Aplicar las mitigaciones correspondientes'
 estimatedHours: 16
-status: planificado
+status: disponible
 tags: [privesc, linux, windows]

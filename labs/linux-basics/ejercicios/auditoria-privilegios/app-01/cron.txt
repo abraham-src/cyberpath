@@ -1,0 +1,10 @@
+$ cat /etc/crontab
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+17 *    * * *   root    cd / && run-parts --report /etc/cron.hourly
+*/5 *   * * *   root    /opt/mantenimiento/limpieza.sh
+30 2    * * *   root    /usr/local/sbin/copia-seguridad.sh
+
+$ ls -l /opt/mantenimiento/limpieza.sh /usr/local/sbin/copia-seguridad.sh
+-rwxrwxrwx 1 root root 412 Sep  3 09:14 /opt/mantenimiento/limpieza.sh
+-rwxr-x--- 1 root root 958 Jun 21 11:02 /usr/local/sbin/copia-seguridad.sh
