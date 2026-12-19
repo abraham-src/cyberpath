@@ -1,0 +1,11 @@
+equipo,funcion,sistema,fin_soporte,ultimo_parche
+dc01,controlador de dominio,Windows Server 2022,2031-10-14,2026-11-11
+dc02,controlador de dominio,Windows Server 2022,2031-10-14,2026-11-11
+srv-archivos,archivos,Windows Server 2012 R2,2023-10-10,2023-10-10
+srv-web,web,Debian 12,2028-06-30,2026-11-09
+srv-bd,base de datos,CentOS 7,2024-06-30,2024-06-12
+app-02,aplicaciones,Ubuntu 20.04,2025-05-31,2025-05-20
+srv-copias,copias de seguridad,Red Hat Enterprise Linux 9,2032-05-31,2026-11-02
+pc-contab-07,estación de contabilidad,Windows 10 22H2,2025-10-14,2025-10-14
+pc-recepcion,estación de recepción,Windows 11 24H2,2026-10-13,2026-10-13
+pc-direccion,estación de dirección,Windows 11 25H2,2028-10-10,2026-11-11

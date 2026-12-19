@@ -1,0 +1,78 @@
+---
+title: Principios del bastionado
+code: CP-HRD-101
+module: 21-hardening
+order: 1
+summary: Defensa en profundidad, reducción de la superficie de ataque y configuraciones de referencia para fortificar cualquier sistema de forma medible.
+difficulty: intermedio
+estimatedMinutes: 40
+objectives:
+  - Aplicar defensa en profundidad y reducción de superficie de ataque
+  - Usar CIS Benchmarks y CIS Controls como referencia
+  - Entender el ciclo de una línea base de configuración
+prerequisites:
+  - 15-privesc/104-deteccion-bastionado
+tags: [bastionado, cis, defensa-en-profundidad]
+tasks:
+  - id: t1
+    title: Principios
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la estrategia de superponer varias capas de controles para que el fallo de una no comprometa todo? (defensa en…)
+        answerHash: d009c55499bc423e3bdf62a9a6aeb043e8af04bea10d275f241121b2a77a0e04
+        format: '***********'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama la configuración segura aprobada con la que se compara cada sistema? (línea…)
+        answerHash: d8a490f207e613d707d0d21e23f37d478772f5c4c009f679c47db772044ced87
+        format: '****'
+        points: 5
+  - id: t2
+    title: Referencias
+    questions:
+      - id: q1
+        prompt: ¿Cuántos controles tiene la versión 8 de los CIS Critical Security Controls?
+        answerHash: 8b2099ad9c4b8ac7f645c1d66aff6c66182531f6017d8643a47e8ce493dcf3b2
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el grupo de implementación de los CIS Controls pensado para empresas pequeñas, la «higiene cibernética básica»? (siglas y número)
+        answerHash: 12c5e5cef0ff3965c72dee73339d32807586d28d1e88fbea0a9e29a0ead211e7
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+**Bastionar** (_hardening_) es reducir la superficie de ataque de un sistema: quitar lo que sobra y endurecer lo que
+queda. Sus principios:
+
+- **Defensa en profundidad**: varias capas independientes (red, sistema, aplicación, identidad, datos, monitorización).
+  Si una falla, otra frena o detecta al atacante.
+- **Mínima funcionalidad**: desinstalar paquetes, servicios, cuentas y puertos que no se usan.
+- **Mínimo privilegio**: cada cuenta y servicio con lo imprescindible.
+- **Seguro por defecto**: que la configuración inicial sea la segura.
+- **Línea base**: una configuración aprobada, documentada y **automatizada** (Ansible, GPO, Intune), contra la que se
+  compara cada sistema y se detectan desviaciones.
+
+</Task>
+
+<Task id="t2">
+
+No hace falta inventar la configuración segura:
+
+| Referencia                                                                                                                                                                                         | Qué ofrece                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)                                                                                                                                        | Guías detalladas por producto (Ubuntu, Windows Server, Docker, AWS…), gratis en PDF |
+| [CIS Critical Security Controls v8](https://www.cisecurity.org/controls)                                                                                                                           | 18 controles priorizados para toda la organización                                  |
+| [Microsoft Security Baselines](https://learn.microsoft.com/es-es/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines) | Directivas recomendadas para Windows                                                |
+| [DISA STIG](https://public.cyber.mil/stigs/)                                                                                                                                                       | Guías del Departamento de Defensa de EE. UU.                                        |
+
+Los CIS Controls se organizan en tres **grupos de implementación**. **IG1** es la «higiene cibernética básica» que toda
+organización debería cumplir: inventario, configuración segura, gestión de accesos, parches, copias de seguridad y
+formación.
+
+Para medir: [Lynis](https://cisofy.com/lynis/) y OpenSCAP en Linux; en Windows, las herramientas de cumplimiento de
+Microsoft y CIS-CAT Lite.
+
+</Task>

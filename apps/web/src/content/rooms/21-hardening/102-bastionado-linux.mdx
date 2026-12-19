@@ -1,0 +1,113 @@
+---
+title: Bastionado de Linux
+code: CP-HRD-102
+module: 21-hardening
+order: 2
+summary: Revisa la configuración SSH y los parámetros del kernel de un servidor real y corrige cada punto débil.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Auditar y endurecer la configuración de OpenSSH
+  - Interpretar parámetros de seguridad del kernel con sysctl
+  - Conocer las demás áreas de bastionado de un servidor Linux
+prerequisites:
+  - 21-hardening/101-principios-bastionado
+  - 03-linux/105-procesos-servicios
+tags: [bastionado, linux, ssh, sysctl]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con la configuración de app-02 en ~/bastionado.
+tasks:
+  - id: t1
+    title: SSH
+    questions:
+      - id: q1
+        prompt: ¿Qué valor tiene PermitRootLogin en app-02?
+        answerHash: 71298886166931c487e561c2455d2602c850cdc375820d45ff32ad41e4a800ad
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos intentos de autenticación permite por conexión (MaxAuthTries)?
+        answerHash: 5727619f9ac21ba10a18ec493bcad9b02b34b2eee9513b705904cdf57afe9dc3
+        format: '**'
+        points: 5
+      - id: q3
+        prompt: ¿Qué opción hay que poner en «no» para obligar a usar claves en lugar de contraseñas?
+        answerHash: 3b1c485a1957286a544e6066b0252daac6ac910051ccea36343a8df8e1395e2f
+        format: '**********************'
+        points: 10
+  - id: t2
+    title: Kernel
+    questions:
+      - id: q1
+        prompt: ¿Qué parámetro del kernel tiene desactivada la aleatorización de direcciones (ASLR)?
+        answerHash: 6170668a6d059b478c5db98024f9034b24dd25426e72f549798ddc0324f771c0
+        format: '******.******************'
+        points: 10
+      - id: q2
+        prompt: ¿Qué valor debería tener para la aleatorización completa?
+        answerHash: 5cc190164a484ad89cf99645e362a8ea06730fef677234af8eb8a9fbb359232a
+        format: '*'
+        points: 5
+      - id: q3
+        prompt: ¿Qué parámetro convierte el servidor en un enrutador sin necesitarlo?
+        answerHash: 6e43ef29feaacb64878d8694f8c8d580022ed19119c8e062c31d3068b83860a5
+        format: '***.****.**_*******'
+        points: 10
+---
+
+<Task id="t1">
+
+```bash
+cd ~/bastionado
+cat LEEME.txt
+grep -vE '^#|^$' sshd_config
+```
+
+Configuración endurecida de referencia:
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+LoginGraceTime 30
+X11Forwarding no
+AllowTcpForwarding no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowGroups ssh-admins
+```
+
+Y además: limitar el acceso por red (solo desde la VPN o una red de administración), registrar los accesos, y valorar
+herramientas como fail2ban para bloquear ataques de fuerza bruta. Comprueba la sintaxis con `sshd -t` antes de reiniciar
+el servicio, y mantén otra sesión abierta mientras pruebas para no quedarte fuera.
+
+Guía: [Mozilla OpenSSH Guidelines](https://infosec.mozilla.org/guidelines/openssh) y el CIS Benchmark de tu
+distribución.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat sysctl.txt
+grep -E 'randomize|ip_forward|redirects|log_martians' sysctl.txt
+```
+
+| Parámetro                                | Valor seguro | Por qué                                                      |
+| ---------------------------------------- | ------------ | ------------------------------------------------------------ |
+| `kernel.randomize_va_space`              | `2`          | ASLR completo: dificulta la explotación de fallos de memoria |
+| `net.ipv4.ip_forward`                    | `0`          | Un servidor no debe enrutar tráfico entre redes              |
+| `net.ipv4.conf.all.accept_redirects`     | `0`          | Evita que un ICMP redirect desvíe el tráfico                 |
+| `net.ipv4.conf.all.log_martians`         | `1`          | Registra paquetes con direcciones imposibles                 |
+| `kernel.kptr_restrict`, `dmesg_restrict` | `1`          | Oculta información del kernel a usuarios normales            |
+
+Los cambios permanentes van en `/etc/sysctl.d/99-bastionado.conf` y se aplican con `sysctl --system`.
+
+Otras áreas de un servidor Linux: actualizaciones automáticas de seguridad (`unattended-upgrades`), particiones con
+`nodev,nosuid,noexec`, AppArmor o SELinux en modo forzado, auditd, NTP y registros centralizados.
+
+</Task>

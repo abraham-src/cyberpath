@@ -1,0 +1,107 @@
+---
+title: Cortafuegos, segmentación y parches
+code: CP-HRD-104
+module: 21-hardening
+order: 4
+summary: Revisa las reglas de un cortafuegos, diseña la segmentación de una red y prioriza los sistemas sin soporte del inventario.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Auditar reglas de cortafuegos con política de denegación por defecto
+  - Diseñar una segmentación de red básica
+  - Gestionar parches y sistemas fuera de soporte
+prerequisites:
+  - 21-hardening/102-bastionado-linux
+tags: [bastionado, cortafuegos, nftables, segmentacion, parches]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con el cortafuegos de app-02 y el inventario de parches en ~/bastionado.
+tasks:
+  - id: t1
+    title: Cortafuegos
+    questions:
+      - id: q1
+        prompt: ¿Qué política por defecto tiene la cadena de entrada de app-02?
+        answerHash: eaa8d4fb51a7e14af25f6630a46ba5dec68ffb7df650d43e92cfbdd132b3210c
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué puerto de base de datos queda abierto a cualquier origen?
+        answerHash: a759ea7b61d49af029cf2ce6f989dcc5b898b601968fdb4825f38ecc4e2730e1
+        format: '****'
+        points: 10
+  - id: t2
+    title: Parches
+    questions:
+      - id: q1
+        prompt: A fecha del 14 de noviembre de 2026, ¿cuántos equipos del inventario ejecutan un sistema sin soporte?
+        answerHash: 8c32fdfb3592c5f0f608366fde843e6f00faa0f8247d5c9ab2c45e6da5883ceb
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Qué equipo sin soporte es el más urgente por su función (aloja los archivos de toda la empresa)?
+        answerHash: 410cbce7dad35a6762e23dd099ea0e64ae6b2cac7d7aa8260e2e7683b5f9f2af
+        format: '************'
+        points: 10
+      - id: q3
+        prompt: ¿Cómo se llama el modelo de seguridad que no confía en nada por estar dentro de la red y verifica cada acceso? (en inglés)
+        answerHash: 27b57d92f7826fe163de80b091485559b9509076837ccf90272d7242b855cf0f
+        format: '**** *****'
+        points: 5
+---
+
+<Task id="t1">
+
+```bash
+cd ~/bastionado
+cat nftables.conf
+```
+
+Una regla de oro: **denegar por defecto** y permitir solo lo necesario. Con `policy accept`, todo lo que no se bloquea
+explícitamente pasa. Versión corregida:
+
+```text
+chain entrada {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iif "lo" accept
+    tcp dport 22 ip saddr 10.10.9.0/24 accept   # solo desde la red de administración
+    tcp dport { 80, 443 } accept
+    tcp dport 3306 ip saddr 10.10.0.10 accept    # solo desde el servidor de aplicaciones
+    tcp dport 9100 ip saddr 10.10.0.5 accept     # solo desde el servidor de métricas
+}
+```
+
+Y la cadena de **salida** también debería restringirse: recuerda las shells inversas del módulo 14.
+
+Documentación: [wiki de nftables](https://wiki.nftables.org/).
+
+### Segmentación
+
+Separa la red por función y riesgo, con un cortafuegos entre segmentos: usuarios, servidores, administración, invitados,
+IoT y cámaras, sistemas industriales. Así una estación comprometida no alcanza directamente la base de datos. El modelo
+**zero trust** lleva la idea al extremo: ningún acceso es de confianza por estar «dentro»; cada petición se autentica y
+autoriza según identidad, dispositivo y contexto ([NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final)).
+
+</Task>
+
+<Task id="t2">
+
+```bash
+column -s, -t < parches.csv
+awk -F, 'NR > 1 && $4 < "2026-11-14"' parches.csv
+```
+
+Un sistema **sin soporte** ya no recibe parches de seguridad: cada vulnerabilidad nueva queda abierta para siempre.
+
+Gestión de parches:
+
+1. **Inventario** completo y actualizado.
+2. Priorizar por **explotación activa** (CISA KEV), exposición y criticidad del activo.
+3. Plazos definidos: por ejemplo, críticos expuestos en 72 horas y el resto en 30 días.
+4. Probar en un grupo piloto y desplegar de forma automatizada.
+5. Para sistemas que no se pueden actualizar: aislarlos, contratar soporte extendido (ESU) mientras se migran y vigilarlos
+   más de cerca.
+
+</Task>
