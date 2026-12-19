@@ -1,0 +1,154 @@
+---
+title: HTML, CSS y JavaScript
+code: CP-WEB-101
+module: 09-web-fundamentos
+order: 1
+summary: De qué está hecha una página web, qué ocurre en el navegador y por qué todo lo que se envía al cliente lo puede leer cualquiera.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Leer la estructura de un documento HTML
+  - Entender el papel de CSS y JavaScript
+  - Usar las herramientas de desarrollo del navegador
+  - Reconocer información sensible expuesta en el código del cliente
+prerequisites:
+  - 05-redes/105-http-tls
+tags: [web, html, javascript, devtools]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Tienda web de laboratorio en http://tienda:8080 y una terminal con curl. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: HTML
+    questions:
+      - id: q1
+        prompt: ¿Qué etiqueta HTML carga o contiene código JavaScript?
+        answerHash: 53acdb28611c11d61fd7c9f79a2eae7a996a574afd0c1c20fbddf282bfc7547d
+        format: '******'
+        points: 5
+      - id: q2
+        kind: flag
+        prompt: El código fuente de la portada de la tienda contiene un comentario olvidado. ¿Qué bandera revela?
+        answerHash: 4bd9d81f683655b79b07ff47262cff27a8e8262d8668537ed5d43546135e6296
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 15
+  - id: t2
+    title: JavaScript en el cliente
+    questions:
+      - id: q1
+        prompt: Lee /static/app.js. ¿Qué ruta de una API antigua aparece comentada?
+        answerHash: 37c0e860f695fa850534b5c1ea8595675a92d49e5903e7ec3fc1506dda600ec0
+        format: '/***/**/*********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué propiedad del DOM usa la tienda para insertar texto de forma segura, en lugar de innerHTML?
+        answerHash: 951b82756968a7558f5c6b67a62b107674fc6b5d5f2e2a0bb78507624a61face
+        format: '***********'
+        points: 10
+  - id: t3
+    title: Herramientas de desarrollo
+    questions:
+      - id: q1
+        prompt: ¿Qué tecla abre las herramientas de desarrollo en la mayoría de navegadores?
+        answerHash: 2ce0345915ccea12babe7046d9408d8fa64be25ef8a172da184690237266b68b
+        format: '***'
+        points: 5
+---
+
+<Task id="t1">
+
+Una página web combina tres lenguajes:
+
+| Lenguaje       | Función                | Ejemplo                                    |
+| -------------- | ---------------------- | ------------------------------------------ |
+| **HTML**       | Estructura y contenido | `<h1>Título</h1>`, `<form>`, `<a href>`    |
+| **CSS**        | Presentación           | `h1 { color: teal; }`                      |
+| **JavaScript** | Comportamiento         | Validar formularios, pedir datos a una API |
+
+```html
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Mi página</title>
+    <link rel="stylesheet" href="/estilo.css" />
+  </head>
+  <body>
+    <h1>Hola</h1>
+    <!-- Esto es un comentario: no se ve, pero viaja al navegador -->
+    <form method="post" action="/login">
+      <input name="usuario" />
+      <button>Entrar</button>
+    </form>
+    <script src="/app.js"></script>
+  </body>
+</html>
+```
+
+### Práctica
+
+```bash
+curl http://tienda:8080/
+```
+
+<Callout type="warning" title="Lo que llega al navegador es público">
+  Comentarios HTML, campos ocultos, archivos JavaScript, mapas de código fuente (`.map`): todo lo que se envía al
+  cliente lo puede leer cualquiera. Revisarlo es uno de los primeros pasos de una auditoría web, y nunca debe contener
+  contraseñas, claves de API ni rutas internas.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+JavaScript se ejecuta **en el navegador del usuario**: el servidor no tiene ningún control sobre él. Por eso:
+
+- Las validaciones en JavaScript son comodidad para el usuario, **no seguridad**: hay que repetirlas en el servidor.
+- Las claves de API puestas en el código del cliente son públicas.
+- Las rutas de API que usa el JavaScript revelan cómo funciona el servidor, incluso las que quedaron comentadas.
+
+### El DOM
+
+El navegador convierte el HTML en un árbol de objetos, el **DOM**, que JavaScript puede modificar:
+
+```javascript
+const lista = document.getElementById('productos');
+const li = document.createElement('li');
+li.textContent = nombreDelProducto; // seguro: se inserta como texto
+// li.innerHTML = nombreDelProducto; // peligroso: se interpreta como HTML
+lista.appendChild(li);
+```
+
+Si un dato controlado por otra persona se inserta con `innerHTML`, puede contener etiquetas o atributos con código: es
+el origen del **XSS** (_Cross-Site Scripting_), que estudiarás desde el punto de vista defensivo en el módulo de
+seguridad de aplicaciones web.
+
+```bash
+curl http://tienda:8080/static/app.js
+```
+
+</Task>
+
+<Task id="t3">
+
+Las **herramientas de desarrollo** del navegador (tecla **F12**, o `Ctrl+Shift+I`) son el primer instrumento de
+cualquier analista web:
+
+| Pestaña       | Para qué                                               |
+| ------------- | ------------------------------------------------------ |
+| Elementos     | Ver y modificar el DOM y el CSS en vivo                |
+| Consola       | Ejecutar JavaScript y ver errores                      |
+| Red (Network) | Ver cada petición: cabeceras, cookies, cuerpo, tiempos |
+| Aplicación    | Cookies, `localStorage`, `sessionStorage`              |
+| Fuentes       | Leer y depurar el JavaScript                           |
+
+<Callout type="tip" title="Pruébalo en esta misma plataforma">
+  Abre las herramientas de desarrollo en CyberPath, pestaña **Aplicación → Almacenamiento local**: verás cómo se guarda
+  tu progreso. Y en una sala con preguntas, la pestaña **Red** muestra que tus respuestas nunca se envían a ningún
+  servidor: se comparan con un hash en tu navegador.
+</Callout>
+
+Referencia completa: [MDN Web Docs](https://developer.mozilla.org/es/docs/Learn).
+
+</Task>

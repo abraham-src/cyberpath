@@ -75,11 +75,11 @@ set -euo pipefail
 IFS=$'\n\t'
 ```
 
-| Opción         | Efecto                                                                       |
-| -------------- | ---------------------------------------------------------------------------- |
-| `-e`           | Termina el script si un comando falla                                         |
-| `-u`           | Error si se usa una variable no definida (evita `rm -rf "$DIR/"` con `DIR` vacía) |
-| `-o pipefail`  | Una tubería falla si falla cualquiera de sus comandos, no solo el último     |
+| Opción        | Efecto                                                                            |
+| ------------- | --------------------------------------------------------------------------------- |
+| `-e`          | Termina el script si un comando falla                                             |
+| `-u`          | Error si se usa una variable no definida (evita `rm -rf "$DIR/"` con `DIR` vacía) |
+| `-o pipefail` | Una tubería falla si falla cualquiera de sus comandos, no solo el último          |
 
 ### Buenas prácticas de seguridad en scripts
 
@@ -110,17 +110,17 @@ trap 'rm -f "$tmp"' EXIT      # borra el temporal al salir, pase lo que pase
 0 3 * * 1  /usr/local/bin/respaldo.sh >> /var/log/respaldo.log 2>&1
 ```
 
-| Expresión         | Significado                         |
-| ----------------- | ----------------------------------- |
-| `*/15 * * * *`    | Cada 15 minutos                     |
-| `0 * * * *`       | Al inicio de cada hora              |
-| `30 2 * * *`      | Todos los días a las 2:30           |
-| `0 9 * * 1-5`     | De lunes a viernes a las 9:00       |
-| `@reboot`         | Al arrancar el sistema              |
+| Expresión      | Significado                   |
+| -------------- | ----------------------------- |
+| `*/15 * * * *` | Cada 15 minutos               |
+| `0 * * * *`    | Al inicio de cada hora        |
+| `30 2 * * *`   | Todos los días a las 2:30     |
+| `0 9 * * 1-5`  | De lunes a viernes a las 9:00 |
+| `@reboot`      | Al arrancar el sistema        |
 
 <Callout type="warning" title="cron y la persistencia">
-  Las tareas programadas son una técnica de persistencia muy común (MITRE ATT&CK T1053.003). En una investigación
-  revisa `crontab -l` de cada usuario, `/etc/crontab`, `/etc/cron.d/` y los temporizadores de systemd.
+  Las tareas programadas son una técnica de persistencia muy común (MITRE ATT&CK T1053.003). En una investigación revisa
+  `crontab -l` de cada usuario, `/etc/crontab`, `/etc/cron.d/` y los temporizadores de systemd.
 </Callout>
 
 </Task>

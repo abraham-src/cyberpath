@@ -1,0 +1,7 @@
+id: web-basics
+title: La web por dentro
+description: Tienda web de laboratorio con HTML, JavaScript, sesiones, una API REST con JWT y una base de datos SQLite.
+shellService: terminal
+shell: ['/bin/bash', '-l']
+user: alumno
+ttlMinutes: 90

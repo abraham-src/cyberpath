@@ -103,14 +103,14 @@ echo "Número de argumentos: $#"
 echo "Todos: $@"
 ```
 
-| Variable | Contenido                             |
-| -------- | ------------------------------------- |
-| `$0`     | Nombre del script                     |
-| `$1`…`$9` | Argumentos posicionales              |
-| `$#`     | Número de argumentos                  |
-| `$@`     | Todos los argumentos                  |
-| `$?`     | Código de salida del último comando   |
-| `$$`     | PID del script                        |
+| Variable  | Contenido                           |
+| --------- | ----------------------------------- |
+| `$0`      | Nombre del script                   |
+| `$1`…`$9` | Argumentos posicionales             |
+| `$#`      | Número de argumentos                |
+| `$@`      | Todos los argumentos                |
+| `$?`      | Código de salida del último comando |
+| `$$`      | PID del script                      |
 
 ### Condiciones
 
@@ -127,11 +127,11 @@ elif [[ -d "$1" ]]; then
 fi
 ```
 
-| Prueba        | Verdadera si…              | Prueba          | Verdadera si…        |
-| ------------- | -------------------------- | --------------- | -------------------- |
-| `-f ruta`     | es un archivo              | `-eq -ne -lt -gt` | comparación numérica |
-| `-d ruta`     | es un directorio           | `==`, `!=`      | comparación de texto |
-| `-r -w -x`    | se puede leer/escribir/ejecutar | `-z "$v"`   | la cadena está vacía |
+| Prueba     | Verdadera si…                   | Prueba            | Verdadera si…        |
+| ---------- | ------------------------------- | ----------------- | -------------------- |
+| `-f ruta`  | es un archivo                   | `-eq -ne -lt -gt` | comparación numérica |
+| `-d ruta`  | es un directorio                | `==`, `!=`        | comparación de texto |
+| `-r -w -x` | se puede leer/escribir/ejecutar | `-z "$v"`         | la cadena está vacía |
 
 <Callout type="warning" title="Entrecomilla siempre las variables">
   Escribe `"$1"`, no `$1`. Sin comillas, un nombre de archivo con espacios se parte en varios argumentos y un valor

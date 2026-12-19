@@ -1,0 +1,158 @@
+---
+title: Bases de datos y SQL
+code: CP-WEB-104
+module: 09-web-fundamentos
+order: 4
+summary: Dónde guardan los datos las aplicaciones web, cómo consultarlos con SQL y por qué las consultas deben ser siempre parametrizadas.
+difficulty: fundamental
+estimatedMinutes: 70
+objectives:
+  - Entender tablas, filas, columnas y claves
+  - Escribir consultas SELECT con filtros, orden y agregados
+  - Relacionar tablas con JOIN
+  - Explicar por qué las consultas parametrizadas evitan la inyección SQL
+prerequisites:
+  - 09-web-fundamentos/103-apis-rest-json
+tags: [web, sql, sqlite, bases-de-datos]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Copia de la base de datos de la tienda en ~/sql/tienda.db. Ábrela con sqlite3.
+tasks:
+  - id: t1
+    title: Tablas y SELECT
+    questions:
+      - id: q1
+        prompt: ¿Cuántas tablas tiene la base de datos?
+        answerHash: 8db60f469d4533eadc74b03a48e7c10dedc08dc45dfdc4250f470cd8ee599861
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos clientes hay registrados?
+        answerHash: f24ae7579cabc52c4c0325d578f0de0a8c5019f12a3aad25a286c5bb28acfc6a
+        format: '**'
+        points: 5
+      - id: q3
+        prompt: ¿Qué ciudad tiene más clientes?
+        answerHash: ba23c1275047b617879a7d806a02da3c338c16158e81faa8de047787b33aa34a
+        format: '*********'
+        points: 10
+  - id: t2
+    title: JOIN y agregados
+    questions:
+      - id: q1
+        prompt: ¿Cuál es el ingreso total de todos los pedidos (suma de cantidad × precio)?
+        answerHash: 3e4f645860441efd172fb7ebca1991ef93edeea8810f227cda3f87a403ba83c0
+        format: '*******'
+        points: 15
+      - id: q2
+        prompt: ¿Qué cliente ha gastado más en total?
+        answerHash: a534a0e02cf57cafbef3abb87a8b220e1aa8bcea2aa69a2797ffe49a6051b8fe
+        format: '***** *******'
+        points: 15
+      - id: q3
+        prompt: ¿Cuántos clientes no han hecho ningún pedido?
+        answerHash: 0bd885215d2730a5350257cd524fedc4be707164b4dc2e4af749b7be06cb1b77
+        format: '*'
+        points: 10
+  - id: t3
+    title: Consultas seguras
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llaman las consultas en las que los datos se envían separados del código SQL? (dos palabras)
+        answerHash: adbfcdbb58faf2d58301a8c55eb98cb71ee4f315fe711f5c33985e242a5dfbb4
+        format: '********* **************'
+        points: 10
+---
+
+<Task id="t1">
+
+Una base de datos relacional guarda la información en **tablas**. Cada fila es un registro y cada columna un campo. La
+**clave primaria** (`id`) identifica cada fila; una **clave foránea** apunta a la fila de otra tabla.
+
+```bash
+sqlite3 ~/sql/tienda.db
+```
+
+```sql
+.tables
+.schema clientes
+.headers on
+.mode column
+
+SELECT * FROM clientes LIMIT 5;
+SELECT COUNT(*) FROM clientes;
+SELECT nombre, precio FROM productos WHERE precio > 5000 ORDER BY precio DESC;
+SELECT ciudad, COUNT(*) AS total FROM clientes GROUP BY ciudad ORDER BY total DESC;
+```
+
+| Cláusula   | Para qué                        |
+| ---------- | ------------------------------- |
+| `SELECT`   | Columnas que quieres            |
+| `FROM`     | Tabla                           |
+| `WHERE`    | Filtrar filas                   |
+| `GROUP BY` | Agrupar para contar o sumar     |
+| `ORDER BY` | Ordenar (`DESC` descendente)    |
+| `LIMIT`    | Limitar el número de resultados |
+
+Sal de sqlite3 con `.quit`.
+
+</Task>
+
+<Task id="t2">
+
+La tabla `pedidos` guarda `cliente_id`, `producto_id` y `cantidad`. Para saber cuánto vale cada pedido hay que **unirla**
+con `productos`:
+
+```sql
+SELECT SUM(pe.cantidad * pr.precio) AS ingresos
+FROM pedidos pe
+JOIN productos pr ON pr.id = pe.producto_id;
+
+SELECT c.nombre, SUM(pe.cantidad * pr.precio) AS gastado
+FROM pedidos pe
+JOIN productos pr ON pr.id = pe.producto_id
+JOIN clientes c ON c.id = pe.cliente_id
+GROUP BY c.id
+ORDER BY gastado DESC
+LIMIT 3;
+```
+
+Para encontrar filas **sin** relación se usa `LEFT JOIN` y se buscan los nulos:
+
+```sql
+SELECT c.nombre
+FROM clientes c
+LEFT JOIN pedidos pe ON pe.cliente_id = c.id
+WHERE pe.id IS NULL;
+```
+
+</Task>
+
+<Task id="t3">
+
+Imagina una aplicación que construye la consulta **pegando texto**:
+
+```python
+# MAL: el dato del usuario se mezcla con el código SQL
+consulta = "SELECT * FROM usuarios WHERE usuario = '" + usuario + "'"
+```
+
+Si el valor contiene comillas o palabras de SQL, deja de ser un dato y pasa a formar parte de la consulta: eso es la
+**inyección SQL**, uno de los fallos más graves y antiguos de la web.
+
+La defensa es usar **consultas parametrizadas**: el código SQL y los datos viajan por separado y la base de datos nunca
+interpreta los datos como código.
+
+```python
+# BIEN: el ? es un marcador; el valor se envía aparte
+con.execute("SELECT * FROM usuarios WHERE usuario = ?", (usuario,))
+```
+
+Así lo hace la tienda del laboratorio. Medidas complementarias: un usuario de base de datos con los permisos mínimos,
+validar la entrada y no mostrar errores de SQL al usuario.
+
+Referencia: [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+y la [documentación de SQLite](https://sqlite.org/lang.html).
+
+</Task>

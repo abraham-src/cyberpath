@@ -9,5 +9,5 @@ objectives:
   - 'Consumir APIs REST'
   - 'Escribir consultas SQL básicas'
 estimatedHours: 14
-status: planificado
+status: disponible
 tags: [web, http, sql]

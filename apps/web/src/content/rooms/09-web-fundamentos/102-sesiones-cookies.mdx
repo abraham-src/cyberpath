@@ -1,0 +1,147 @@
+---
+title: Sesiones y cookies
+code: CP-WEB-102
+module: 09-web-fundamentos
+order: 2
+summary: Cómo una aplicación recuerda quién eres si HTTP no tiene memoria, qué protege cada atributo de una cookie y cómo se guardan bien las contraseñas.
+difficulty: fundamental
+estimatedMinutes: 55
+objectives:
+  - Explicar por qué HTTP necesita sesiones
+  - Seguir el flujo de inicio de sesión con curl
+  - Interpretar los atributos de seguridad de una cookie
+  - Conocer cómo se almacenan las contraseñas de forma segura
+prerequisites:
+  - 09-web-fundamentos/101-html-javascript
+tags: [web, cookies, sesiones, autenticacion]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Tienda web de laboratorio en http://tienda:8080. Cuenta de práctica alumno / laboratorio123.
+tasks:
+  - id: t1
+    title: HTTP no tiene memoria
+    questions:
+      - id: q1
+        prompt: ¿Qué código de estado devuelve /perfil si lo pides sin haber iniciado sesión?
+        answerHash: acd2db6cf8322dc0a6644dd559a671b053b2300610bee38acff74b52ca894382
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: Tras un inicio de sesión correcto, ¿qué código de redirección devuelve /login?
+        answerHash: 7748d427392ab30557793b76701e023f46ec5033a87665d4bb13eb9acffd52df
+        format: '***'
+        points: 5
+  - id: t2
+    title: Cookies
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la cookie de sesión que fija la tienda?
+        answerHash: a4fa2a21defd2cead5f22d7b399a1a92aa97f88259a5949bbe874d47dda93c29
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué atributo impide que JavaScript lea la cookie?
+        answerHash: 7f23faaa755d43ec66c28f0768cc10c255f5500062e34e3a3e94f30f2b7c7634
+        format: '********'
+        points: 10
+      - id: q3
+        kind: flag
+        prompt: Inicia sesión con la cuenta de práctica y pide /perfil con la cookie. ¿Qué bandera aparece?
+        answerHash: df5a919357756f29ec709188070dfbd9818461e9dc002255713c927d0ee24c11
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+  - id: t3
+    title: Guardar contraseñas
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el valor aleatorio que se añade a cada contraseña antes de calcular su hash?
+        answerHash: f408db7628d2df3dd76f6b6097ad2b17f05b4c671b8a76cfad5fc7fb4835bbc4
+        format: '***'
+        points: 5
+---
+
+<Task id="t1">
+
+HTTP es un protocolo **sin estado**: cada petición es independiente y el servidor no sabe si dos peticiones vienen de la
+misma persona. Para «recordar» a un usuario, la aplicación:
+
+1. Comprueba usuario y contraseña.
+2. Crea una **sesión** en el servidor con un identificador largo y aleatorio.
+3. Envía ese identificador al navegador en una **cookie** (`Set-Cookie`).
+4. El navegador la devuelve en cada petición (`Cookie`) y el servidor sabe quién eres.
+
+```bash
+curl -i http://tienda:8080/perfil
+```
+
+`-i` muestra las cabeceras de la respuesta. Ahora inicia sesión con la cuenta de práctica:
+
+```bash
+curl -i -c cookies.txt -d 'usuario=alumno&clave=laboratorio123' http://tienda:8080/login
+```
+
+- `-d` envía un formulario por POST.
+- `-c cookies.txt` guarda las cookies recibidas en un archivo.
+
+| Código  | Significado                       |
+| ------- | --------------------------------- |
+| 200     | Correcto                          |
+| 301/302 | Redirección (cabecera `Location`) |
+| 401     | Necesitas autenticarte            |
+| 403     | Autenticado, pero sin permiso     |
+
+</Task>
+
+<Task id="t2">
+
+Mira la cabecera `Set-Cookie` de la respuesta anterior y después usa la cookie guardada:
+
+```bash
+cat cookies.txt
+curl -b cookies.txt http://tienda:8080/perfil
+```
+
+`-b` envía las cookies del archivo. Cada atributo de una cookie tiene un propósito de seguridad:
+
+| Atributo        | Protege contra                                                    |
+| --------------- | ----------------------------------------------------------------- |
+| `HttpOnly`      | Que un script inyectado (XSS) lea la cookie con `document.cookie` |
+| `Secure`        | Que viaje por HTTP sin cifrar                                     |
+| `SameSite`      | Que otros sitios provoquen peticiones con tu sesión (CSRF)        |
+| `Max-Age`       | Sesiones eternas: limita su duración                              |
+| `Path`/`Domain` | Que la cookie se envíe a rutas o subdominios que no la necesitan  |
+
+<Callout type="warning" title="El identificador de sesión es como una contraseña">
+  Quien tenga tu cookie de sesión es tú para la aplicación. Por eso debe ser aleatoria, larga, renovarse al iniciar
+  sesión, invalidarse al cerrarla y caducar.
+</Callout>
+
+En el laboratorio se usa `HttpOnly` y `SameSite=Lax`; en producción, con HTTPS, también debe llevar `Secure`.
+
+</Task>
+
+<Task id="t3">
+
+Una aplicación **nunca** debe guardar contraseñas en texto plano, ni siquiera cifradas. Se guarda un **hash lento con
+sal**:
+
+- **Sal**: valor aleatorio distinto por usuario. Dos personas con la misma contraseña tienen hashes distintos, y las
+  tablas precalculadas dejan de servir.
+- **Hash lento**: algoritmos diseñados para ser costosos, como **PBKDF2**, **bcrypt**, **scrypt** o **Argon2id**.
+  SHA-256 a secas es demasiado rápido.
+
+La tienda guarda sus usuarios así:
+
+```text
+pbkdf2_sha256$200000$<sal>$<hash>
+```
+
+Algoritmo, número de iteraciones, sal y resultado. Para comprobar una contraseña se repite el cálculo con la misma sal y
+se compara.
+
+Guía de referencia: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+y [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+</Task>
