@@ -1,0 +1,180 @@
+---
+title: Marco legal de la ciberseguridad
+code: CP-ETH-103
+module: 00-etica-legal
+order: 3
+summary: Qué dice la ley en México y en el mundo sobre el acceso a sistemas y la protección de datos, y por qué la autorización lo es todo.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Conocer los delitos informáticos del Código Penal Federal mexicano
+  - Entender las obligaciones básicas de protección de datos personales
+  - Ubicar las principales leyes internacionales y el Convenio de Budapest
+  - Saber qué hacer si encuentras una vulnerabilidad por accidente
+prerequisites:
+  - 00-etica-legal/102-que-es-ciberseguridad
+tags: [legal, etica, mexico, datos-personales]
+tasks:
+  - id: t1
+    title: Delitos informáticos en México
+    questions:
+      - id: q1
+        prompt: ¿Cuántos artículos «211 bis» regulan el acceso ilícito a sistemas y equipos de informática (del 211 bis 1 al…)?
+        answerHash: 040ceaafb9a351468f671ebb66a05804f9d20771266def603f8f39ede343f226
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: Además de los sistemas del Estado, ¿los sistemas de qué tipo de instituciones tienen penas agravadas? (una palabra, «sistema …»)
+        answerHash: 300aef32d0483f9ffe499ea1f8ebd45846bcc6a916c48843eb291817c50d52fa
+        format: '**********'
+        points: 5
+      - id: q3
+        prompt: Según el 211 bis 1, ¿qué debe tener el sistema para que el acceso no autorizado sea delito? (mecanismo de…)
+        answerHash: f7b6115dd6680f7421e0510eebe0ffa1c39c145ec1c0256babb853e3902c69a8
+        format: '*********'
+        points: 5
+  - id: t2
+    title: Protección de datos personales
+    questions:
+      - id: q1
+        prompt: ¿En qué año se publicó la Ley Federal de Protección de Datos Personales en Posesión de los Particulares vigente?
+        answerHash: 3530871e284393d0ef16d935adb99fbe4fe752d763391e8010e142952830ad5f
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: En los derechos ARCO, ¿qué significa la «O»?
+        answerHash: 04d5e4fec4a39aa105238b6bf254e8b0bcdf11b7228a8bcf9b3de6091a2e8019
+        format: '*********'
+        points: 5
+      - id: q3
+        prompt: ¿Cómo se llama el documento que informa al titular qué datos se recaban y para qué? (aviso de…)
+        answerHash: 7a2def761e10c8a90fab371ce53ae528e58d78c71916cbe01f8c1c5b7649c594
+        format: '**********'
+        points: 5
+  - id: t3
+    title: Panorama internacional
+    questions:
+      - id: q1
+        prompt: ¿En qué ciudad se firmó en 2001 el primer tratado internacional sobre ciberdelincuencia?
+        answerHash: 9532c5a4d8de828e5f0318e03968a147c15361e9bdd7f55dfd151efddeeec16d
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Cuál es la sigla en inglés del reglamento europeo de protección de datos?
+        answerHash: 550cb4686e78f09ec88b560dd342e46c8410df8437d1af075b7066f33d4152d5
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué sigla tiene la ley federal de Estados Unidos contra el fraude y el abuso informático?
+        answerHash: dc9d047170ef6ec6c082b7210963c3e8243f5a4e2c6a80076dc68c3d15c48c3c
+        format: '****'
+        points: 5
+  - id: t4
+    title: Encontraste una vulnerabilidad, ¿y ahora?
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la práctica de avisar en privado al responsable y dar un plazo antes de publicar un fallo? (divulgación…)
+        answerHash: 3fc55d4318ff81c12a43900f953d63df796f95292d65fe9e7791b1b54255eecf
+        format: '***********'
+        points: 10
+---
+
+<Task id="t1">
+
+<Callout type="legal" title="Aviso">
+  Este contenido es formativo y no sustituye la asesoría de un abogado. Las leyes cambian: consulta siempre el texto
+  vigente en el Diario Oficial de la Federación (DOF) y en la Cámara de Diputados.
+</Callout>
+
+En México, el **Código Penal Federal** (CPF) dedica el capítulo «Acceso ilícito a sistemas y equipos de informática»
+a los artículos **211 bis 1 a 211 bis 7**. La idea central es sencilla: **acceder, copiar, modificar o destruir
+información sin autorización es delito**.
+
+| Artículo     | Qué regula                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| 211 bis 1    | Sistemas de particulares protegidos por algún **mecanismo de seguridad**                   |
+| 211 bis 2    | Sistemas o equipos del **Estado**; penas mayores, y más aún en seguridad pública           |
+| 211 bis 3    | Personas **autorizadas** en sistemas del Estado que abusan de su acceso                    |
+| 211 bis 4    | Sistemas de las instituciones que integran el **sistema financiero**                       |
+| 211 bis 5    | Personas autorizadas en el sistema financiero que abusan de su acceso                      |
+| 211 bis 6    | Define qué se entiende por instituciones del sistema financiero                            |
+| 211 bis 7    | Agrava la pena si la información obtenida se usa en provecho propio o ajeno                |
+
+Fíjate en tres matices:
+
+1. **Modificar o destruir** se castiga más que **conocer o copiar**, pero ambas cosas son delito.
+2. Que «solo mirabas» no te exime: copiar o conocer información ya está tipificado.
+3. Haber sido empleado o tener una contraseña no te autoriza a todo: los artículos 211 bis 3 y 5 castigan el abuso de
+   un acceso legítimo.
+
+Otras normas relevantes: la Ley Federal de Telecomunicaciones y Radiodifusión, la Ley Fintech para el sector
+financiero, y los códigos penales estatales, que tipifican conductas como la violencia digital (reformas conocidas
+como **Ley Olimpia**).
+
+</Task>
+
+<Task id="t2">
+
+### Ley de datos personales
+
+En marzo de **2025** se publicó una nueva **Ley Federal de Protección de Datos Personales en Posesión de los
+Particulares** (LFPDPPP), que sustituyó a la de 2010. Con la desaparición del INAI, la autoridad garante pasó a la
+Secretaría Anticorrupción y Buen Gobierno.
+
+Conceptos que debes dominar:
+
+- **Responsable**: quien decide sobre el tratamiento de los datos (la empresa).
+- **Encargado**: quien trata los datos por cuenta del responsable (por ejemplo, un proveedor de nube).
+- **Datos sensibles**: salud, origen étnico, creencias, preferencia sexual, datos biométricos… requieren
+  consentimiento expreso y más protección.
+- **Aviso de privacidad**: documento que informa qué datos se recaban, para qué y cómo ejercer tus derechos.
+- **Derechos ARCO**: **A**cceso, **R**ectificación, **C**ancelación y **O**posición.
+- **Vulneraciones de seguridad**: si hay una brecha que afecte significativamente los derechos de los titulares, el
+  responsable debe informarles.
+
+<Callout type="warning" title="Por qué le importa a un profesional de seguridad">
+  En una prueba de penetración puedes llegar a ver datos personales reales. El contrato debe decir cómo se tratan, y
+  tu obligación es acceder solo a lo imprescindible, no copiarlos y destruir cualquier evidencia al terminar.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+| Instrumento                     | Ámbito             | Puntos clave                                                                 |
+| ------------------------------- | ------------------ | ---------------------------------------------------------------------------- |
+| **Convenio de Budapest** (2001) | Consejo de Europa + otros países | Primer tratado sobre ciberdelito: tipifica delitos y facilita la cooperación. México no lo ha ratificado |
+| Convención de la ONU contra la ciberdelincuencia | Internacional | Aprobada por la Asamblea General en 2024; abierta a firma desde 2025 |
+| **GDPR** / RGPD                 | Unión Europea      | Protección de datos; multas de hasta 20 millones de euros o el 4 % de la facturación mundial |
+| **NIS2**                        | Unión Europea      | Obligaciones de ciberseguridad y notificación para sectores esenciales       |
+| **CFAA**                        | Estados Unidos     | _Computer Fraud and Abuse Act_: acceso no autorizado a computadoras          |
+| Computer Misuse Act             | Reino Unido        | Acceso no autorizado y daño a sistemas                                       |
+
+En Latinoamérica destacan la Ley 1273 de 2009 de Colombia, la Ley 26.388 de Argentina, la Ley 21.459 de Chile (2022) y
+el artículo 197 bis del Código Penal español, entre otras.
+
+El principio es el mismo en casi todos los países: **sin autorización, el acceso es ilícito**. Y como internet no
+tiene fronteras, un ataque puede violar las leyes de varios países a la vez.
+
+</Task>
+
+<Task id="t4">
+
+Imagina que, navegando por la web de una empresa, notas que cambiando un número en la URL ves los datos de otro
+cliente. ¿Qué haces?
+
+1. **Detente.** No sigas probando ni descargues nada: cada acceso adicional agrava tu situación.
+2. **Documenta** lo mínimo: qué viste, cuándo y cómo, sin guardar datos personales.
+3. **Busca el canal oficial**: un programa de _bug bounty_, una política de divulgación o el archivo
+   `/.well-known/security.txt` del sitio.
+4. **Notifica en privado** y da un plazo razonable (habitualmente 90 días) antes de hacer público nada.
+
+Esto se llama **divulgación responsable** o **divulgación coordinada**. Si la empresa no tiene canal, puedes recurrir a
+un CERT nacional.
+
+<Callout type="legal" title="Regla de oro">
+  En este programa solo practicarás en tus laboratorios, en tus propias máquinas o en plataformas que lo autorizan
+  expresamente. Nunca pruebes técnicas en sistemas ajenos sin un permiso escrito.
+</Callout>
+
+</Task>

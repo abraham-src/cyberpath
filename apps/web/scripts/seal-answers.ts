@@ -41,6 +41,12 @@ function parseAnswers(text: string, file: string): Map<string, string> {
   return map;
 }
 
+/** Cada `*` del formato es un carácter cualquiera; el resto debe coincidir literalmente. */
+function formatMatches(format: string, answer: string): boolean {
+  const pattern = [...format].map((c) => (c === '*' ? '.' : c.replace(/[.+?^${}()|[\]\\]/, '\\$&'))).join('');
+  return new RegExp(`^${pattern}$`, 'u').test(answer.trim());
+}
+
 let errors = 0;
 let sealed = 0;
 
@@ -63,7 +69,7 @@ for await (const file of walk(answersDir)) {
   const lines = mdx.slice(0, fmEnd).split('\n');
 
   // Primera pasada: localizar cada pregunta, su línea answerHash y si distingue mayúsculas.
-  type Q = { key: string; hashLine: number; caseSensitive: boolean };
+  type Q = { key: string; hashLine: number; caseSensitive: boolean; format?: string };
   const questions: Q[] = [];
   let task = '';
   for (const [i, line] of lines.entries()) {
@@ -74,6 +80,8 @@ for await (const file of walk(answersDir)) {
     const cur = questions.at(-1);
     if (cur && /^ {8}answerHash:/.test(line)) cur.hashLine = i;
     if (cur && /^ {8}caseSensitive: true/.test(line)) cur.caseSensitive = true;
+    const format = /^ {8}format: (['"]?)(.*)\1$/.exec(line);
+    if (cur && format) cur.format = format[2];
   }
 
   for (const q of questions) {
@@ -87,6 +95,10 @@ for await (const file of walk(answersDir)) {
       console.error(`✗ ${roomId} ${q.key}: la pregunta no tiene answerHash`);
       errors++;
       continue;
+    }
+    if (q.format && !q.format.includes('...') && !formatMatches(q.format, answer)) {
+      console.error(`✗ ${roomId} ${q.key}: «${answer}» no encaja con el formato ${q.format}`);
+      errors++;
     }
     const hash = await hashAnswer(roomId, q.key, answer, { caseSensitive: q.caseSensitive });
     const next = `        answerHash: ${hash}`;

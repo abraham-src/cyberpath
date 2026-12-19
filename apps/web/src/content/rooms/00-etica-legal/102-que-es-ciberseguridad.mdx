@@ -1,0 +1,185 @@
+---
+title: Qué es la ciberseguridad
+code: CP-ETH-102
+module: 00-etica-legal
+order: 2
+summary: La tríada CIA, la diferencia entre amenaza, vulnerabilidad y riesgo, quién ataca y por qué, y los perfiles profesionales del sector.
+difficulty: fundamental
+estimatedMinutes: 40
+objectives:
+  - Explicar confidencialidad, integridad y disponibilidad con ejemplos reales
+  - Distinguir amenaza, vulnerabilidad, exploit, riesgo e impacto
+  - Identificar los principales actores de amenaza y sus motivaciones
+  - Conocer los roles profesionales de la ciberseguridad
+prerequisites:
+  - 00-etica-legal/101-bienvenida
+tags: [fundamentos, cia, riesgo, carrera]
+tasks:
+  - id: t1
+    title: La tríada CIA
+    questions:
+      - id: q1
+        prompt: Un ransomware cifra los servidores de un hospital y nadie puede consultar los expedientes. ¿Qué principio se vio afectado principalmente?
+        answerHash: 2e1c178395bd6bceb77bcad55e6a87f5290b6c47ff9c327f239da3bca22f4204
+        format: '**************'
+        points: 5
+      - id: q2
+        prompt: Un atacante modifica el número de cuenta de destino de una transferencia sin que nadie lo note. ¿Qué principio se vio afectado?
+        answerHash: 7f5693212257905fad527aa0d8e0ca9a81c31865ad5a07e2857c85cbfd51c563
+        format: '**********'
+        points: 5
+      - id: q3
+        prompt: Se publica en un foro la base de datos de clientes de una tienda en línea. ¿Qué principio se vio afectado?
+        answerHash: 7b07ba51ccee2c55c7cedbe833f721568ac2d5c36f24478efcc41a828298114c
+        format: '****************'
+        points: 5
+  - id: t2
+    title: Amenaza, vulnerabilidad y riesgo
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el código o la técnica que aprovecha una vulnerabilidad concreta?
+        answerHash: bbc2bd0b638bbcfe77f0ab3e61113aa5a8f80e2cedb76c979f953e483914ee92
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Cuál es la sigla del catálogo público que asigna un identificador único a cada vulnerabilidad conocida?
+        answerHash: 2d2ed711a2d12dd98145e3a849b4c4ace7b31be343215d9e61c2b69a41c85157
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: ¿Qué sistema de puntuación mide la severidad de una vulnerabilidad de 0 a 10?
+        answerHash: 45e15e030e7adc1f5c0e9e33648e32694542bc0e22209901c7b6d285cb03d93f
+        format: '****'
+        points: 5
+      - id: q4
+        prompt: 'Completa la fórmula clásica: riesgo = probabilidad × ¿?'
+        answerHash: 0a6aa9240d90d131b613205b457a6a4a9c919b9a42cf2c3e84c5e67acd66687c
+        format: '*******'
+        points: 5
+  - id: t3
+    title: Actores de amenaza
+    questions:
+      - id: q1
+        prompt: ¿Cómo se denomina a un empleado o proveedor con acceso legítimo que causa un incidente, con o sin intención? (término en inglés)
+        answerHash: f230d235e2d89630f11faa9700ad36706d56911e96f937955729fada17930158
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué sigla describe a los grupos persistentes y con muchos recursos, a menudo patrocinados por un Estado?
+        answerHash: 7d9ba8a239c37e103b1471d2b1e850ef5b906852d07442434b5ffcde09863500
+        format: '***'
+        points: 5
+  - id: t4
+    title: Perfiles profesionales
+    questions:
+      - id: q1
+        prompt: ¿Qué sigla recibe el centro que vigila y responde a alertas de seguridad las 24 horas?
+        answerHash: 3b8a27e8ed6a27712e3db9fe6785a08534e580584271b8bf3e1d3c116d8ffc51
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué color identifica al equipo que combina el trabajo ofensivo y defensivo para mejorar las detecciones? (en inglés)
+        answerHash: 1309fbeba1c103b9641d97d28be4b9b40574cba5ffefa3ea436a5135cad72b4e
+        format: '******'
+        points: 5
+---
+
+<Task id="t1">
+
+La **ciberseguridad** es el conjunto de prácticas, tecnologías y procesos que protegen sistemas, redes, aplicaciones
+y datos frente a accesos no autorizados, daños o interrupciones. No es solo tecnología: personas y procesos pesan
+tanto como los firewalls.
+
+### La tríada CIA
+
+Casi cualquier incidente puede describirse como un ataque a uno o varios de estos tres principios (CIA por sus siglas
+en inglés: _Confidentiality, Integrity, Availability_):
+
+| Principio           | Pregunta que responde                         | Ejemplo de ataque                       | Controles típicos                       |
+| ------------------- | --------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| **Confidencialidad** | ¿Solo quien debe puede ver la información?   | Fuga de una base de datos               | Cifrado, control de acceso, MFA         |
+| **Integridad**      | ¿La información es correcta y no se alteró?   | Modificar una transferencia o un log    | Hashes, firmas digitales, control de cambios |
+| **Disponibilidad**  | ¿La información está accesible cuando se necesita? | Ransomware, denegación de servicio | Respaldos, redundancia, protección DDoS |
+
+A la tríada se suelen añadir dos propiedades:
+
+- **Autenticidad**: poder comprobar quién es el origen de una acción o un mensaje.
+- **No repudio**: quien realizó una acción no puede negarla después (por ejemplo, gracias a una firma digital).
+
+<Callout type="tip" title="Cómo usarla en el trabajo">
+  Cuando analices un incidente, pregúntate qué principio se rompió. Eso orienta la respuesta: una fuga exige
+  notificar y contener; un ransomware exige restaurar desde respaldos; una manipulación exige verificar qué datos
+  siguen siendo fiables.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Estos términos se confunden a menudo, pero en un informe profesional cada uno significa algo concreto:
+
+| Término           | Definición                                                       | Ejemplo                                           |
+| ----------------- | ---------------------------------------------------------------- | ------------------------------------------------- |
+| **Activo**        | Algo con valor para la organización                              | La base de datos de clientes                      |
+| **Amenaza**       | Algo o alguien que puede causar daño                             | Un grupo de ransomware                            |
+| **Vulnerabilidad** | Debilidad que la amenaza puede aprovechar                       | Un servidor sin parchear                          |
+| **Exploit**       | Código o técnica que aprovecha una vulnerabilidad                | Un programa público que explota ese fallo         |
+| **Riesgo**        | Probabilidad de que la amenaza explote la vulnerabilidad × impacto | Alto: el servidor está expuesto a internet      |
+| **Control**       | Medida que reduce el riesgo                                      | Aplicar el parche, segmentar la red               |
+
+### CVE y CVSS
+
+- **CVE** (_Common Vulnerabilities and Exposures_) asigna un identificador único a cada vulnerabilidad pública, por
+  ejemplo `CVE-2021-44228` (Log4Shell). Lo gestiona MITRE con financiación del gobierno de EE. UU.
+- **CVSS** (_Common Vulnerability Scoring System_) puntúa la severidad de 0 a 10: baja (0,1–3,9), media (4,0–6,9),
+  alta (7,0–8,9) y crítica (9,0–10). La versión actual es CVSS 4.0.
+- El **catálogo KEV** de CISA lista las vulnerabilidades que se están explotando activamente. Es una de las mejores
+  guías para priorizar parches: una vulnerabilidad «media» explotada hoy suele ser más urgente que una «crítica»
+  que nadie usa.
+
+</Task>
+
+<Task id="t3">
+
+Saber **quién** podría atacarte y **por qué** permite priorizar defensas. Los actores más comunes:
+
+| Actor                          | Motivación principal       | Ejemplos de actividad                                   |
+| ------------------------------ | -------------------------- | ------------------------------------------------------- |
+| Cibercriminales               | Dinero                     | Ransomware, fraude, robo de tarjetas, venta de accesos  |
+| Grupos APT / Estados           | Espionaje, sabotaje, poder | Espionaje industrial, ataques a infraestructura crítica |
+| Hacktivistas                   | Ideología                  | Defacement, filtraciones, denegación de servicio        |
+| Amenaza interna (_insider_)    | Venganza, dinero, error    | Robo de datos al salir de la empresa, errores de configuración |
+| Aficionados (_script kiddies_) | Notoriedad, curiosidad     | Uso de herramientas públicas sin entenderlas            |
+
+**APT** (_Advanced Persistent Threat_) describe a grupos con muchos recursos que permanecen ocultos durante meses
+dentro de una red. Los estudiarás a fondo en el módulo de ciberguerra.
+
+<Callout type="info" title="El ecosistema criminal es una industria">
+  Hoy el ransomware funciona como un negocio: unos grupos desarrollan el malware (_Ransomware-as-a-Service_), otros
+  venden accesos iniciales (_initial access brokers_) y otros negocian el rescate. Por eso una sola credencial robada
+  puede acabar en un ataque grave semanas después.
+</Callout>
+
+</Task>
+
+<Task id="t4">
+
+La ciberseguridad tiene muchos caminos profesionales. Este programa te prepara para los perfiles de entrada más
+demandados y te da la base para especializarte después.
+
+| Perfil                        | Qué hace                                                        | Equipo   |
+| ----------------------------- | --------------------------------------------------------------- | -------- |
+| Analista SOC                  | Vigila alertas, investiga y escala incidentes                   | Blue     |
+| Respuesta a incidentes (DFIR) | Contiene incidentes y realiza análisis forense                  | Blue     |
+| Pentester                     | Busca vulnerabilidades con autorización y redacta informes      | Red      |
+| Red Team                      | Simula adversarios reales de principio a fin                    | Red      |
+| Ingeniero de detección        | Crea y ajusta reglas a partir de técnicas reales                | Purple   |
+| Inteligencia de amenazas      | Estudia a los adversarios y sus técnicas                        | Blue     |
+| GRC                           | Gestiona riesgos, políticas, normativas y auditorías            | —        |
+| Seguridad de aplicaciones     | Revisa código y diseño, integra seguridad en el desarrollo      | —        |
+
+- **SOC**: _Security Operations Center_, el centro que monitoriza la seguridad de forma continua.
+- **Red team** ataca, **blue team** defiende y **purple team** es la colaboración entre ambos: cada técnica ofensiva
+  se convierte en una detección mejorada.
+
+</Task>
