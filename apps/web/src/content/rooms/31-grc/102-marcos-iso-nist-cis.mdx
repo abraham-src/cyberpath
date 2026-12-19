@@ -1,0 +1,110 @@
+---
+title: ISO 27001, NIST CSF 2.0 y CIS Controls
+code: CP-GRC-102
+module: 31-grc
+order: 2
+summary: Los tres marcos de seguridad más usados, para qué sirve cada uno y cómo hacer un análisis de brechas.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Conocer la estructura de ISO/IEC 27001:2022
+  - Conocer las funciones del NIST CSF 2.0
+  - Usar los CIS Controls para priorizar
+  - Realizar un análisis de brechas
+prerequisites:
+  - 31-grc/101-gestion-riesgos
+tags: [grc, iso27001, nist-csf, cis-controls]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con un análisis de brechas frente a CIS Controls IG1 en ~/17-grc.
+tasks:
+  - id: t1
+    title: ISO 27001
+    questions:
+      - id: q1
+        prompt: ¿Cuántos controles tiene el Anexo A de ISO/IEC 27001:2022?
+        answerHash: d17cfacd312c95cb80d1d75d6d100407713bb0a654784be24e07e675a856340d
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué documento justifica qué controles se aplican y cuáles no? («Declaración de …»)
+        answerHash: 938dac16a9fc9110cd2edba90cb06d82e55e99706440c2118c17001c52455532
+        format: '*************'
+        points: 10
+  - id: t2
+    title: NIST y CIS
+    questions:
+      - id: q1
+        prompt: ¿Qué función se añadió en la versión 2.0 del NIST CSF? (en inglés)
+        answerHash: 464c8959fe6ccd069c1e38112ce365ef29c19620a618360123f04b77c938efed
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos controles tiene CIS Controls v8?
+        answerHash: b773aed09bd946f7d5f5cfd79175b019584efd6adf3a82f6a187f0f81c1493e8
+        format: '**'
+        points: 10
+  - id: t3
+    title: Análisis de brechas
+    questions:
+      - id: q1
+        prompt: ¿Cuántas salvaguardas del análisis están sin implementar?
+        answerHash: 731f27b21c063ad6b0a1b1319314504fc06cc8fbb15834e78210f2720acbfefb
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: Redondeado al entero, ¿qué porcentaje de las salvaguardas está implementado por completo?
+        answerHash: 274fb1dc8bb909b4b55bf58ace7bfc3386ce985b23285aa6a00e0c2bc528e1dd
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+[ISO/IEC 27001](https://www.iso.org/standard/27001) define un **sistema de gestión de la seguridad de la
+información** (SGSI) y es **certificable** por una auditoría externa. Se basa en el ciclo de mejora continua
+(planificar, hacer, verificar, actuar) y en la gestión de riesgos.
+
+- Los capítulos 4 a 10 son **requisitos** del sistema: contexto, liderazgo, planificación, apoyo, operación,
+  evaluación y mejora.
+- El **Anexo A** de la versión 2022 contiene 93 controles en cuatro temas: organizativos (37), de personas (8),
+  físicos (14) y tecnológicos (34). Se detallan en ISO/IEC 27002.
+- La **Declaración de aplicabilidad** (_SoA_) indica qué controles se aplican, cuáles se excluyen y por qué.
+
+En España, el sector público aplica además el [Esquema Nacional de Seguridad (ENS)](https://ens.ccn.cni.es/).
+
+</Task>
+
+<Task id="t2">
+
+El [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) (2024) organiza la seguridad en seis
+funciones: **Govern** (gobernar, añadida en 2.0), **Identify**, **Protect**, **Detect**, **Respond** y **Recover**. No
+es certificable: sirve para describir dónde estás (perfil actual), adónde quieres llegar (perfil objetivo) y comunicarlo.
+
+Los [CIS Controls v8](https://www.cisecurity.org/controls) son 18 controles con salvaguardas concretas, ordenadas en
+tres **grupos de implementación**. **IG1** es la «higiene cibernética básica» que toda organización debería tener;
+IG2 e IG3 añaden capacidades para organizaciones más grandes o expuestas.
+
+| Marco        | Para qué sirve sobre todo                          |
+| ------------ | -------------------------------------------------- |
+| ISO 27001    | Gestionar y certificar la seguridad ante clientes. |
+| NIST CSF 2.0 | Describir la madurez y comunicarla a la dirección. |
+| CIS Controls | Saber qué hacer primero, de forma práctica.        |
+
+</Task>
+
+<Task id="t3">
+
+Un **análisis de brechas** compara lo que hay con lo que pide el marco.
+
+```bash
+cd ~/17-grc
+cat brecha-cis-ig1.csv
+awk -F, 'NR>1 {c[$3]++; n++} END {for (e in c) printf "%-13s %2d  %.0f %%\n", e, c[e], 100*c[e]/n}' brecha-cis-ig1.csv
+```
+
+El resultado alimenta un **plan de tratamiento**: cada brecha con un responsable, una fecha y un coste. ¿Cuál de las
+salvaguardas pendientes habría evitado el ransomware del caso práctico?
+
+</Task>

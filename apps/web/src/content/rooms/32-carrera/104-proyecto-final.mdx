@@ -1,0 +1,130 @@
+---
+title: 'Proyecto final: el año de Comercial Norte'
+code: CP-CAR-104
+module: 32-carrera
+order: 4
+summary: Repasa los incidentes de Comercial Norte que investigaste durante el curso, encuentra el hilo común y redacta el informe anual de seguridad para la dirección.
+difficulty: experto
+estimatedMinutes: 120
+objectives:
+  - Integrar lo aprendido en detección, respuesta, forense e inteligencia
+  - Relacionar varios incidentes y encontrar causas comunes
+  - Redactar un informe anual con un plan priorizado
+prerequisites:
+  - 32-carrera/101-informes
+  - 23-respuesta-incidentes/102-caso-ransomware
+  - 24-forense/103-memoria-volatility
+  - 14-explotacion/103-triaje-compromiso
+tags: [carrera, proyecto-final, capstone]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las evidencias de todos los incidentes de Comercial Norte.
+tasks:
+  - id: t1
+    title: Servidor web
+    questions:
+      - id: q1
+        prompt: En ~/incidente, ¿qué nombre de proceso usaba el malware del servidor web para conectarse a su C2?
+        answerHash: 4803b83110fd1799776d71f42776636dacfcf94b77c7d20ad18f8eb62029a0c5
+        format: '********'
+        points: 15
+      - id: q2
+        prompt: ¿A qué IP se conectaba?
+        answerHash: 7fb28a459235797c48d2ae9a2fbedad02424efafd23df7d9a2f1aff6e8b31149
+        format: '***.*.***.**'
+        points: 15
+  - id: t2
+    title: Ransomware
+    questions:
+      - id: q1
+        prompt: En ~/ransomware, ¿qué cuenta usaron los atacantes para entrar?
+        answerHash: b1c80f97770dd3a771ef151b7115512c6452ab52618614146d1386fef5bf5ee4
+        format: '*********.****'
+        points: 15
+      - id: q2
+        prompt: ¿A qué hora se conectó con éxito por primera vez?
+        answerHash: 9322761019e193d1a06ba8099b23372445a577662b8f7750f5de40733b53dec2
+        format: '**:**:**'
+        points: 15
+  - id: t3
+    title: Portátil
+    questions:
+      - id: q1
+        prompt: En ~/forense, ¿qué PID tenía el proceso malicioso del portátil?
+        answerHash: aebb0972c6f4eac4f935bfe4afb3487fc7c0cf770d11d523c664a9361a258b78
+        format: '****'
+        points: 15
+  - id: t4
+    title: El informe anual
+    questions:
+      - id: q1
+        prompt: ¿Qué control, ausente en la VPN y recomendado en casi todos los casos del curso, pondrías el primero del plan? (siglas)
+        answerHash: 77cd6edd4d12aa9879a6d951873e6b243db665387347e4b838e9addeca4635bb
+        format: '***'
+        points: 25
+---
+
+<Task id="t1">
+
+Durante el curso has investigado, sin saberlo, el peor año de **Comercial Norte**: un servidor web comprometido, un
+portátil infectado por una factura con macros, un ransomware que entró por la VPN, intentos de fraude por correo y un
+asistente de IA manipulado. Es hora de unir las piezas.
+
+Reúne primero los datos clave de cada caso. Las evidencias siguen en tu carpeta personal:
+
+```bash
+ls ~/incidente ~/ransomware ~/forense
+cat ~/incidente/LEEME.txt
+```
+
+Usa las técnicas de [la sala de triaje](/salas/14-explotacion/103-triaje-compromiso): conexiones establecidas,
+procesos, persistencia.
+
+</Task>
+
+<Task id="t2">
+
+Vuelve al caso de ransomware y reconstruye la entrada: [la sala del caso](/salas/23-respuesta-incidentes/102-caso-ransomware)
+te recuerda los registros que importan.
+
+```bash
+grep 'login ok' ~/ransomware/vpn.log
+```
+
+</Task>
+
+<Task id="t3">
+
+El portátil infectado dejó un volcado de memoria que se analizó con Volatility.
+
+```bash
+ls ~/forense/volatility
+```
+
+</Task>
+
+<Task id="t4">
+
+### Tu entregable
+
+Redacta el **informe anual de seguridad** para la dirección de Comercial Norte (máximo 4 páginas, más anexos):
+
+1. **Resumen ejecutivo**: qué pasó este año, en lenguaje de negocio.
+2. **Cronología** de los incidentes, con su impacto.
+3. **Causas comunes**: ¿qué se repite? Piensa en accesos remotos, correo, parches, copias y detección.
+4. **Perfil de amenazas**: quién es probable que vuelva a intentarlo (sala de [perfil de amenazas](/salas/27-ciberguerra-apt/104-riesgo-empresa)).
+5. **Plan para el año próximo**: 5–8 acciones priorizadas con responsable, coste aproximado y el riesgo que reducen
+   (usa el [registro de riesgos](/salas/31-grc/101-gestion-riesgos) y el análisis de brechas CIS).
+6. **Indicadores** para medir el progreso (tiempo de detección, porcentaje de cuentas con MFA, parches críticos en
+   plazo, restauraciones probadas).
+
+Publícalo en tu portafolio, sin datos reales, como prueba de que sabes pensar como un profesional de la seguridad.
+
+<Callout type="tip" title="Enhorabuena">
+  Si has llegado hasta aquí, has recorrido el camino completo: de no saber qué es una IP a investigar incidentes,
+  auditar sistemas, entender la IA y hablar con la dirección. Sigue practicando en laboratorios autorizados, comparte lo
+  que aprendes y ayuda a quien empieza. Bienvenido a la profesión.
+</Callout>
+
+</Task>

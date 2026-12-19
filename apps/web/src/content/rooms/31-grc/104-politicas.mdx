@@ -1,0 +1,91 @@
+---
+title: Redactar y revisar políticas de seguridad
+code: CP-GRC-104
+module: 31-grc
+order: 4
+summary: La jerarquía documental de la seguridad y cómo revisar una política con criterio técnico, con un borrador de política de contraseñas.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Distinguir política, norma, procedimiento y guía
+  - Conocer las partes de una buena política
+  - Revisar una política frente a las recomendaciones actuales
+prerequisites:
+  - 31-grc/102-marcos-iso-nist-cis
+  - 17-password-cripto/104-contrasenas
+tags: [grc, politicas, contrasenas]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con un borrador de política en ~/17-grc.
+tasks:
+  - id: t1
+    title: Jerarquía
+    questions:
+      - id: q1
+        prompt: ¿Qué documento describe paso a paso cómo realizar una tarea concreta?
+        answerHash: 376acef6f5fc8b16cc8f27ba5396035fe8fd7be884987fffa9e86bad6cf67e67
+        format: '*************'
+        points: 10
+  - id: t2
+    title: Revisa el borrador
+    questions:
+      - id: q1
+        prompt: ¿Cada cuántos días obliga el borrador a cambiar las contraseñas?
+        answerHash: fc2b2039964df750061fb9d3e34c578c4c16f428390ee08f2afa1ae2ee9bd9bd
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué guía de NIST, «SP 800-…», desaconseja los cambios periódicos forzados?
+        answerHash: facedf44f4d7baa89fb14a186bfc481aa87583554fc692315a03309533f42d15
+        format: '***'
+        caseSensitive: true
+        points: 10
+      - id: q3
+        prompt: ¿Qué punto del borrador envía la contraseña por correo? (número)
+        answerHash: 7985de8c37d948e8c19aea0b13f4a6b164bbc65583d512b7f5bb281a0b59e8a9
+        format: '*'
+        points: 10
+      - id: q4
+        prompt: ¿Qué control falta en el punto 7 para el acceso por VPN? (siglas)
+        answerHash: b0c76225f094f8a28a94ba84a7a0e4f557fcbf07b01d9f4105c06eaeb0d8acb4
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+| Documento         | Qué dice                                    | Ejemplo                                                   |
+| ----------------- | ------------------------------------------- | --------------------------------------------------------- |
+| **Política**      | El qué y el porqué; la aprueba la dirección | «Todo acceso remoto estará autenticado de forma robusta». |
+| **Norma**         | Requisitos obligatorios y medibles          | «MFA resistente a phishing en VPN y correo».              |
+| **Procedimiento** | Los pasos concretos para cumplirla          | «Cómo dar de alta el MFA a un empleado nuevo».            |
+| **Guía**          | Recomendaciones, no obligatorias            | «Cómo elegir una buena frase de contraseña».              |
+
+Una buena política tiene: objetivo, alcance, responsables, requisitos, excepciones (y quién las aprueba),
+consecuencias del incumplimiento, fecha de revisión y control de versiones. Es **breve** y comprensible: si nadie la
+lee, no protege a nadie. La plantilla de políticas de [SANS](https://www.sans.org/information-security-policy/) es un
+buen punto de partida.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/17-grc
+cat borrador-politica-contrasenas.txt
+```
+
+Revisa cada punto con las recomendaciones de [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) y lo
+que aprendiste en [la sala de contraseñas](/salas/17-password-cripto/104-contrasenas): longitud frente a complejidad,
+cambios solo ante indicios de compromiso, listas de contraseñas filtradas, gestores de contraseñas y MFA.
+
+Para cada punto incorrecto, escribe la redacción alternativa y su justificación. Ese es el entregable real de una
+revisión.
+
+<Callout type="tip" title="Política, no wishlist">
+  Una política que nadie puede cumplir (cambiar la contraseña cada 30 días, con símbolos raros) produce lo contrario de
+  lo que busca: contraseñas apuntadas en un pósit y variaciones previsibles como «Verano2026!», «Otono2026!».
+</Callout>
+
+</Task>

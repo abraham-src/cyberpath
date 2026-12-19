@@ -1,0 +1,19 @@
+salvaguarda,descripcion,estado
+1.1,Inventario detallado de activos de la empresa,parcial
+2.1,Inventario de software autorizado,no
+3.1,Proceso de gestión de datos,no
+4.1,Configuración segura documentada,parcial
+4.7,Gestionar cuentas por defecto,implementado
+5.1,Inventario de cuentas,implementado
+5.2,Contraseñas únicas,implementado
+6.3,MFA en aplicaciones expuestas a Internet,parcial
+6.4,MFA para acceso remoto a la red,no
+7.1,Proceso de gestión de vulnerabilidades,parcial
+7.3,Parches automáticos del sistema operativo,implementado
+8.1,Proceso de gestión de registros,no
+9.1,Solo navegadores y clientes de correo soportados,implementado
+10.1,Antimalware desplegado,implementado
+11.2,Copias de seguridad automatizadas,implementado
+11.4,Copia aislada de los datos de recuperación,no
+14.1,Programa de concienciación,parcial
+17.1,Responsable de gestión de incidentes,implementado

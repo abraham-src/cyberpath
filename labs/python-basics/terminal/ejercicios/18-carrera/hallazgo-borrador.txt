@@ -1,0 +1,6 @@
+BORRADOR (mal redactado, reescríbelo)
+
+Hallazgo: SQLi
+La web es super insegura, metí una comilla en el buscador y salió un error de la base de datos,
+con sqlmap me saqué toda la tabla de clientes (adjunto el CSV con los 4.000 clientes).
+Hay que arreglarlo ya.

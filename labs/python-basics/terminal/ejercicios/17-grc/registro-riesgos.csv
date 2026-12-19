@@ -1,0 +1,11 @@
+id,activo,amenaza,probabilidad,impacto,propietario
+R-01,Servidor de archivos,Ransomware,4,5,Sistemas
+R-02,Portal VPN,Acceso con credenciales robadas,4,4,Sistemas
+R-03,ERP de pedidos,Caída del proveedor de nube,2,5,Operaciones
+R-04,Correo,Fraude BEC,3,4,Finanzas
+R-05,Portátiles comerciales,Robo o pérdida,4,2,Comercial
+R-06,Web de la tienda,Inyección SQL,2,4,Desarrollo
+R-07,Almacén,Incendio,1,5,Instalaciones
+R-08,Wifi de invitados,Acceso a la red interna,2,3,Sistemas
+R-09,Copias de seguridad,Copias no restaurables,3,5,Sistemas
+R-10,Datos de clientes,Fuga por un empleado,2,4,Dirección

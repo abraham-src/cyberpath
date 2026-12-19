@@ -1,0 +1,9 @@
+COMERCIAL NORTE · Política de contraseñas (BORRADOR v0.3 para revisión)
+
+1. Las contraseñas tendrán como mínimo 8 caracteres.
+2. Deberán incluir obligatoriamente una mayúscula, un número y un símbolo.
+3. Todas las contraseñas se cambiarán cada 30 días, sin excepción.
+4. Si un empleado olvida su contraseña, el servicio de soporte se la enviará por correo electrónico.
+5. Para recordar la contraseña se permite usar una pista visible en la pantalla de inicio de sesión.
+6. Las cuentas de administración seguirán las mismas reglas que el resto.
+7. El acceso por VPN se hará con usuario y contraseña.

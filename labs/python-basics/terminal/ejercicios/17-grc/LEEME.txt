@@ -1,0 +1,5 @@
+Material de gobierno, riesgo y cumplimiento de Comercial Norte (ficticio).
+
+registro-riesgos.csv               registro de riesgos (probabilidad e impacto de 1 a 5)
+brecha-cis-ig1.csv                 análisis de brechas frente a una selección de salvaguardas del CIS Controls v8 IG1
+borrador-politica-contrasenas.txt  borrador de política que debes revisar

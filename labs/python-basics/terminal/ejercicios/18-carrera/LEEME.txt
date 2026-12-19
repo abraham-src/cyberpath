@@ -1,0 +1,4 @@
+Material para el informe final de la auditoría de Comercial Norte (ficticio).
+
+hallazgos.csv          hallazgos de la auditoría con su puntuación CVSS 3.1
+hallazgo-borrador.txt  un hallazgo mal redactado que debes reescribir con la plantilla de la sala
