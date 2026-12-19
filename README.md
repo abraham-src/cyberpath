@@ -68,7 +68,7 @@ docs/            Arquitectura y temario
 - [x] **F2**: preguntas, pistas, flags y progreso
 - [x] **F3**: panel personal, puntos, insignias y racha
 - [x] **F4**: buscador, glosario, cheat sheets y Arsenal
-- [ ] **F-LAB**: agente local + terminal web
+- [x] **F-LAB**: agente local + terminal web
 - [ ] **F5**: niveles N0 y N1 completos
 - [ ] **F6**: laboratorios web y escenarios de ataques a empresas
 - [ ] **F7**: estructura base de N2–N5 y sección de actualidad

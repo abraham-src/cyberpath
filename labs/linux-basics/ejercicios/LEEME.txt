@@ -1,0 +1,6 @@
+Bienvenido al laboratorio de Linux de CyberPath Academy.
+
+Sigue las instrucciones de la sala en la plataforma. Algunas pistas:
+  - "ls -la" muestra también los archivos ocultos.
+  - "cat archivo" muestra el contenido de un archivo.
+  - "cd carpeta" entra en una carpeta; "cd .." vuelve atrás.

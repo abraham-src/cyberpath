@@ -6,6 +6,7 @@ import Icon from '../../components/ui/Icon.astro';
 import Callout from '../../components/ui/Callout.astro';
 import Task from '../../components/room/Task.astro';
 import RoomProgress from '../../components/islands/RoomProgress';
+import LabPanel from '../../components/islands/LabPanel';
 import {
   difficultyLabel,
   formatDuration,
@@ -106,6 +107,12 @@ const labKind = {
         <Callout type="tip" title={`Laboratorio · ${labKind[room.data.lab.kind]}`}>
           {room.data.lab.description ?? 'Esta sala incluye un laboratorio práctico.'}
         </Callout>
+      )}
+
+      {room.data.lab?.kind === 'terminal' && (
+        <div data-pagefind-ignore>
+          <LabPanel client:visible labId={room.data.lab.id} title={room.data.title} />
+        </div>
       )}
 
       <div class="mt-6 xl:hidden">

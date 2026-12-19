@@ -1,0 +1,2 @@
+Este archivo solo puede leerlo su propietario (permisos 600).
+Compruébalo con: ls -l privado.txt

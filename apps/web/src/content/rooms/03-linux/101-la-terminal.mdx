@@ -1,0 +1,193 @@
+---
+title: 'La terminal: primeros pasos'
+code: CP-LNX-101
+module: 03-linux
+order: 1
+summary: Abre tu primera terminal Linux en un contenedor aislado, aprende a orientarte, leer archivos y descubrir archivos ocultos.
+difficulty: fundamental
+estimatedMinutes: 40
+objectives:
+  - Entender qué es una shell y cómo se escribe un comando
+  - Orientarte con whoami, pwd, ls y cd
+  - Leer archivos con cat e interpretar permisos básicos
+  - Encontrar archivos ocultos con ls -a
+prerequisites:
+  - 00-etica-legal/101-bienvenida
+tags: [linux, terminal, bash]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Un Debian mínimo, sin internet y sin privilegios de administrador, que se ejecuta en tu equipo con Docker. Inícialo desde el panel de abajo; al terminar, pulsa «Destruir laboratorio».
+tasks:
+  - id: t1
+    title: Tu primera terminal
+    questions:
+      - id: q1
+        prompt: ¿Con qué usuario estás conectado al laboratorio?
+        answerHash: da5b73ce628d8beec19af31ea0ea67d0803e78fe7ebe8e35af9be65469850afc
+        format: '******'
+        points: 5
+        hints:
+          - text: Ejecuta el comando whoami.
+            cost: 1
+      - id: q2
+        prompt: ¿Cuál es la ruta absoluta del directorio en el que empiezas?
+        answerHash: fd0b781eaa5e6160daf2cf9065b7305ddb76630fd0ff4f075b0365cbb94f917e
+        format: '/****/******'
+        points: 5
+        hints:
+          - text: pwd significa «print working directory».
+            cost: 1
+        explanation: El directorio personal de cada usuario suele estar en /home/<usuario>; el de root está en /root.
+  - id: t2
+    title: Moverse por el sistema y leer archivos
+    questions:
+      - id: q1
+        prompt: Según documentos/notas.txt, ¿qué medida de autenticación hay que activar para todo el equipo? (sigla)
+        answerHash: 64e73a90f12951e8e5622f03e2b673a13f291919fc8ef8d8a4c1026fe15e9710
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué permisos tiene documentos/privado.txt en notación numérica (octal)?
+        answerHash: abecac5028474f4b13bb69975151a79b80864ce625ccbd1066f1a031e7efa020
+        format: '***'
+        points: 10
+        hints:
+          - text: 'rw- vale 4+2+0 = 6, y --- vale 0.'
+            cost: 3
+      - id: q3
+        prompt: ¿Qué comando usa scripts/saludo.sh para obtener el nombre del usuario?
+        answerHash: 72c044f455ed5aab15a81372a358f6c5a2c6e8c11002fc1d8643580991680059
+        format: '******'
+        points: 5
+  - id: t3
+    title: Archivos ocultos
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de ls muestra también los archivos cuyo nombre empieza por punto?
+        answerHash: 155f2e967fd16570c4bc1426b4d042fb6e7a62007e05274f8429353888278ffb
+        format: '-*'
+        points: 5
+      - id: q2
+        kind: flag
+        prompt: Encuentra la bandera escondida en tu directorio personal.
+        answerHash: 0a4582b82e4948b3ddc9dfc9bb665ca4b784db18243daf4db5b2155989b2cdc6
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+        hints:
+          - text: Hay una carpeta oculta en /home/alumno, y dentro otro archivo oculto.
+            cost: 5
+---
+
+<Task id="t1">
+
+Una **terminal** es una ventana donde escribes órdenes en texto. El programa que interpreta esas órdenes se llama
+**shell**. En casi todas las distribuciones Linux, y en Kali, la shell por defecto es **Bash** o **Zsh**.
+
+En seguridad la terminal es imprescindible:
+
+- la mayoría de los servidores del mundo ejecutan Linux sin interfaz gráfica
+- casi todas las herramientas profesionales se usan desde la línea de comandos
+- los registros (logs) y la configuración son archivos de texto
+
+### Anatomía de un comando
+
+```text
+ls  -l  documentos
+│   │   └── argumento: sobre qué actúa el comando
+│   └────── opción: modifica cómo se comporta (empieza por guion)
+└────────── comando: qué programa ejecutar
+```
+
+El **prompt**, por ejemplo `alumno@a1b2c3:~$`, indica quién eres, en qué máquina estás y en qué carpeta te encuentras. El
+símbolo `~` es un atajo para tu directorio personal, y `$` indica un usuario normal (`#` sería root).
+
+### Práctica
+
+1. Inicia el laboratorio con el panel de arriba. La primera vez se construye la imagen y puede tardar unos minutos.
+2. Cuando aparezca el prompt, ejecuta estos comandos uno por uno:
+
+```bash
+whoami
+pwd
+```
+
+<Callout type="tip" title="Atajos que te ahorrarán tiempo">
+  <kbd>Tab</kbd> autocompleta nombres de archivos y comandos. Las flechas <kbd>↑</kbd> y <kbd>↓</kbd> recorren el
+  historial. <kbd>Ctrl</kbd>+<kbd>C</kbd> cancela el comando en curso y <kbd>Ctrl</kbd>+<kbd>L</kbd> limpia la pantalla.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+### Navegar
+
+| Comando   | Qué hace                                         |
+| --------- | ------------------------------------------------ |
+| `ls`      | Lista el contenido de la carpeta actual          |
+| `ls -l`   | Lista en formato largo: permisos, dueño, tamaño… |
+| `cd ruta` | Cambia de carpeta                                |
+| `cd ..`   | Sube a la carpeta superior                       |
+| `cd`      | Vuelve a tu directorio personal                  |
+| `cat a`   | Muestra el contenido del archivo `a`             |
+| `less a`  | Abre un archivo largo página a página (sale `q`) |
+
+Una ruta **absoluta** empieza en la raíz `/` (por ejemplo `/home/alumno/documentos`). Una ruta **relativa** parte de la
+carpeta actual (por ejemplo `documentos/notas.txt`).
+
+### Permisos
+
+Cada archivo tiene permisos para tres grupos de usuarios: **propietario**, **grupo** y **otros**. Cada grupo puede
+tener lectura (`r`), escritura (`w`) y ejecución (`x`):
+
+```text
+-rw-r--r--  1 alumno alumno  120  notas.txt
+ │  │  │
+ │  │  └── otros:       r-- → solo lectura
+ │  └───── grupo:       r-- → solo lectura
+ └──────── propietario: rw- → lectura y escritura
+```
+
+En notación numérica cada permiso tiene un valor: `r = 4`, `w = 2`, `x = 1`. Se suman por grupo, así que `rw-r--r--`
+es `644` y `rwxr-xr-x` es `755`.
+
+<Callout type="warning" title="Por qué importa en seguridad">
+  Un archivo con contraseñas o claves legible por «otros» es una de las debilidades más comunes que se encuentran en una
+  auditoría. Los permisos mal configurados también son una vía clásica de escalada de privilegios.
+</Callout>
+
+### Práctica
+
+Entra en `documentos`, lee `notas.txt` y revisa los permisos de `privado.txt` con `ls -l`. Después lee el script
+`scripts/saludo.sh` con `cat` y ejecútalo con `./scripts/saludo.sh`.
+
+</Task>
+
+<Task id="t3">
+
+En Linux, cualquier archivo o carpeta cuyo nombre empiece por punto (`.bashrc`, `.ssh`) es **oculto**: `ls` no lo
+muestra a menos que se lo pidas. No es una medida de seguridad (cualquiera con permisos puede leerlo); solo evita
+ruido en los listados.
+
+Los archivos ocultos importan porque ahí viven configuraciones sensibles:
+
+- `~/.ssh/`: claves SSH
+- `~/.bash_history`: historial de comandos, que a veces contiene contraseñas escritas por error
+- archivos `.env` de aplicaciones, con credenciales de bases de datos o claves de API
+
+Por eso revisar archivos ocultos es un paso estándar tanto al auditar un sistema como al responder a un incidente.
+
+### Práctica
+
+Busca la carpeta oculta en tu directorio personal y lee el archivo que contiene. Para buscar en todo tu directorio,
+también puedes usar:
+
+```bash
+find ~ -name ".*" -type f
+```
+
+Al terminar, pulsa **Destruir laboratorio**: el contenedor y sus datos se eliminan por completo.
+
+</Task>

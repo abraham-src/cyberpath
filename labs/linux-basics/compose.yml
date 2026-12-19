@@ -1,0 +1,27 @@
+# Laboratorio: Linux desde cero
+# Sin puertos publicados: la terminal se abre desde el agente con `docker exec`.
+name: cyberpath-linux-basics
+
+services:
+  terminal:
+    build: .
+    image: cyberpath/linux-basics:1
+    hostname: cyberpath-lab
+    init: true
+    command: ['sleep', 'infinity']
+    networks: [lab]
+    # Endurecimiento del contenedor
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3
+
+networks:
+  lab:
+    # Red interna: el contenedor no tiene salida a internet.
+    internal: true
