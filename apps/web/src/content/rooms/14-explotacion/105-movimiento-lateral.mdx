@@ -1,0 +1,106 @@
+---
+title: Movimiento lateral y pivoting
+code: CP-EXP-105
+module: 14-explotacion
+order: 5
+summary: Cómo pasa un atacante de un equipo a otro dentro de la red, por qué la segmentación lo frena y qué eventos lo delatan.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Entender el movimiento lateral y el pivoting
+  - Conocer las técnicas habituales basadas en credenciales
+  - Identificar los eventos de Windows que revelan movimiento lateral
+  - Aplicar segmentación y gestión de credenciales como defensa
+prerequisites:
+  - 14-explotacion/104-persistencia
+  - 04-windows/104-visor-eventos
+tags: [movimiento-lateral, pivoting, segmentacion, windows]
+tasks:
+  - id: t1
+    title: Conceptos
+    questions:
+      - id: q1
+        prompt: ¿Qué identificador tiene la táctica «Lateral Movement» en MITRE ATT&CK?
+        answerHash: ca767de168760800133dcd0d49068c31e822fcf0f5d7196d43b873c2f45c756a
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama en inglés la técnica de usar un equipo comprometido como trampolín para alcanzar otras redes?
+        answerHash: dae396231ebe3c5aaa905e43db696aa3daa939e253ccd7fee58bc6863c9c5c6c
+        format: '********'
+        points: 5
+  - id: t2
+    title: Detección
+    questions:
+      - id: q1
+        prompt: En el evento 4624 de Windows, ¿qué tipo de inicio de sesión corresponde a un acceso de red (por ejemplo, a un recurso compartido)?
+        answerHash: 40db346eda03827b1f592141554cdca0da3ebdd7816c7672ba7fbc5ab62488e8
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Y qué tipo corresponde a un inicio de sesión por Escritorio remoto?
+        answerHash: 566183f944e3c7eeb94e4e23bed08e4836f2e4dfc8debbfb34b0d4a2d4294ec7
+        format: '**'
+        points: 10
+  - id: t3
+    title: Defensa
+    questions:
+      - id: q1
+        prompt: ¿Qué solución de Microsoft asigna una contraseña de administrador local distinta y rotatoria a cada equipo? (siglas)
+        answerHash: bef5f7aa27b36e653d132e1d17cb0477a18643711d1f6661605be8fdaf970b76
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+El primer equipo comprometido rara vez es el objetivo. Desde él, el atacante se desplaza por la red
+([TA0008 Lateral Movement](https://attack.mitre.org/tactics/TA0008/)) hacia lo que de verdad busca: el controlador de
+dominio, las bases de datos, las copias de seguridad.
+
+- **Movimiento lateral**: usar credenciales o fallos para entrar en otros equipos (RDP, SMB, WinRM, SSH).
+- **Pivoting**: usar el equipo comprometido como trampolín para alcanzar redes que no son accesibles desde fuera
+  (túneles, reenvío de puertos, proxies).
+
+El combustible del movimiento lateral son las **credenciales**: contraseñas reutilizadas, la misma contraseña de
+administrador local en todos los equipos, hashes y tickets en memoria (lo verás en el módulo de Active Directory).
+
+</Task>
+
+<Task id="t2">
+
+En Windows, cada inicio de sesión genera el evento **4624** con un **tipo de inicio de sesión**:
+
+| Tipo | Significado                                             |
+| ---- | ------------------------------------------------------- |
+| 2    | Interactivo (teclado del propio equipo)                 |
+| 3    | Red (recursos compartidos, muchas herramientas remotas) |
+| 4    | Por lotes (tareas programadas)                          |
+| 5    | Servicio                                                |
+| 10   | Interactivo remoto (Escritorio remoto)                  |
+
+Señales de movimiento lateral: una misma cuenta iniciando sesión de tipo 3 o 10 en muchos equipos en poco tiempo,
+cuentas de administración usadas desde estaciones de usuario, servicios nuevos (evento **7045**) creados de forma remota,
+o conexiones de una estación de trabajo a otra (entre estaciones casi nunca hay tráfico legítimo).
+
+Referencia: [eventos de auditoría de inicio de sesión](https://learn.microsoft.com/es-es/windows/security/threat-protection/auditing/event-4624).
+
+</Task>
+
+<Task id="t3">
+
+| Defensa                                 | Efecto                                                                      |
+| --------------------------------------- | --------------------------------------------------------------------------- |
+| **Segmentación** de red                 | Las estaciones no alcanzan los puertos de administración de otras           |
+| **Windows LAPS**                        | Contraseña de administrador local única y rotatoria en cada equipo          |
+| Modelo de **niveles** de administración | Las cuentas de administración de dominio nunca inician sesión en estaciones |
+| **MFA** en accesos remotos              | Las credenciales robadas no bastan                                          |
+| Cortafuegos de host                     | Bloquear SMB, RDP y WinRM entrantes entre estaciones                        |
+| **EDR** y centralización de registros   | Correlacionar inicios de sesión de toda la red                              |
+
+Guía oficial: [Windows LAPS](https://learn.microsoft.com/es-es/windows-server/identity/laps/laps-overview).
+
+Con esto cierras el ciclo de ataque completo: acceso inicial, ejecución, C2, persistencia y movimiento lateral. Los
+siguientes módulos profundizan en la escalada de privilegios y en Active Directory.
+
+</Task>

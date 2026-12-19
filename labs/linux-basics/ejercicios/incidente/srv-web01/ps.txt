@@ -1,0 +1,15 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.3 167820 12904 ?        Ss   Nov10   0:04 /sbin/init
+root         412  0.0  0.4  48212 16120 ?        Ss   Nov10   0:01 /lib/systemd/systemd-journald
+root         688  0.0  0.1  15432  7712 ?        Ss   Nov10   0:00 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+root         702  0.0  0.0   6612  2720 ?        Ss   Nov10   0:00 /usr/sbin/cron -f
+root         733  0.0  0.1  55188  6140 ?        Ss   Nov10   0:00 nginx: master process /usr/sbin/nginx
+www-data     734  0.0  0.1  55900  7480 ?        S    Nov10   0:12  \_ nginx: worker process
+www-data     735  0.0  0.1  55900  7316 ?        S    Nov10   0:11  \_ nginx: worker process
+www-data     801  0.1  0.9 238004 37120 ?        Ss   Nov10   2:41 php-fpm: master process (/etc/php/8.2/fpm/php-fpm.conf)
+www-data     802  0.0  0.6 238540 25012 ?        S    Nov10   0:38  \_ php-fpm: pool www
+root           2  0.0  0.0      0     0 ?        S    Nov10   0:00 [kthreadd]
+root          45  0.0  0.0      0     0 ?        I<   Nov10   0:00  \_ [kworker/R-kblockd]
+root        9131  1.8  0.4 712340 18032 ?        Ssl  Nov13  21:07 /tmp/.cache/kworkerd
+www-data    9188  0.0  0.0   2580   908 ?        S    Nov13   0:00 sh -c /tmp/.cache/kworkerd --check
+root        9520  0.0  0.1  10072  4112 pts/0    R+   10:02   0:00 ps auxf

@@ -1,0 +1,104 @@
+---
+title: Persistencia y erradicación
+code: CP-EXP-104
+module: 14-explotacion
+order: 4
+summary: Los mecanismos que deja un atacante para volver aunque se reinicie el equipo o se cambien contraseñas, y cómo encontrarlos todos antes de dar el incidente por cerrado.
+difficulty: avanzado
+estimatedMinutes: 55
+objectives:
+  - Conocer los mecanismos de persistencia más comunes en Linux y Windows
+  - Encontrarlos en las instantáneas de un sistema comprometido
+  - Planificar la erradicación y la recuperación
+prerequisites:
+  - 14-explotacion/103-triaje-compromiso
+tags: [persistencia, respuesta-incidentes, linux, mitre]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las instantáneas del incidente en ~/incidente.
+tasks:
+  - id: t1
+    title: Encuentra la persistencia
+    questions:
+      - id: q1
+        prompt: ¿Cada cuántos minutos relanza la tarea de cron el implante?
+        answerHash: ed88e265df5c8382bfcc7c250a946c37fd9a3228d77d9794262a406ad3b70f4e
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué unidad de systemd lanza el implante al arrancar? (nombre completo del archivo)
+        answerHash: 946f455233b170c87032fe7c2fa4ea84cdc202b8b1c026802fc4170f013b76f4
+        format: '***********.*******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué cuenta, además de root, tiene UID 0?
+        answerHash: 8dea6d2f6bdb7a9728b5adc219dcc41ccf2265952dcc5fbdcddf88c59c98655a
+        format: '*******'
+        points: 10
+      - id: q4
+        prompt: ¿Qué comentario tiene la clave SSH no autorizada en la cuenta root?
+        answerHash: 0169f4785eb6ee671cd2f502ce3dc41a2bc054bd2a00f013de2a79a4c11777cd
+        format: '********@****'
+        points: 10
+  - id: t2
+    title: Erradicación
+    questions:
+      - id: q1
+        prompt: ¿Cuántos mecanismos de persistencia distintos encontraste?
+        answerHash: 3185852b3a86ccce4bfeda00b909dbdf1814e8ea7aa59dca33e38b2b3e20ec7d
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Qué identificador tiene la táctica «Persistence» en MITRE ATT&CK?
+        answerHash: d69e1d96546c9455033303186e73440f39fc6c5dddd2a12b49463dfe6c0dd52a
+        format: '******'
+        points: 5
+---
+
+<Task id="t1">
+
+La **persistencia** ([TA0003](https://attack.mitre.org/tactics/TA0003/)) son los mecanismos que permiten al atacante
+recuperar el acceso aunque se reinicie el equipo, se mate el proceso o se cambien contraseñas. Un atacante cuidadoso deja
+**varios**.
+
+| Linux                                        | Windows                                     |
+| -------------------------------------------- | ------------------------------------------- |
+| Tareas de `cron` y temporizadores de systemd | Tareas programadas                          |
+| Servicios de systemd                         | Servicios                                   |
+| Claves en `authorized_keys`                  | Claves `Run` y `RunOnce` del registro       |
+| Cuentas nuevas o con UID 0                   | Cuentas nuevas o añadidas a Administradores |
+| Scripts de inicio de sesión (`.bashrc`)      | Carpeta de inicio, suscripciones WMI        |
+
+```bash
+cd ~/incidente/srv-web01
+cat crontab-www-data.txt
+cat dbus-update.service
+awk -F: '$3 == 0' passwd.txt
+cat root-authorized_keys.txt
+```
+
+Fíjate en cómo se disfraza todo: la unidad imita un componente del sistema (`D-Bus`), la cuenta parece de
+administración (`sysadm2`), el binario imita un hilo del kernel.
+
+</Task>
+
+<Task id="t2">
+
+Para **erradicar** no basta con matar el proceso:
+
+1. **Contener**: aislar el equipo de la red manteniendo la evidencia.
+2. **Alcance**: buscar los mismos indicadores (IP `203.0.113.50`, hash del binario, nombres de archivo) en **todos** los
+   equipos. Un atacante con root en un servidor rara vez se queda en uno.
+3. **Eliminar** cada mecanismo de persistencia, la cuenta y la clave, y corregir la vía de entrada (la subida de
+   archivos).
+4. **Rotar credenciales**: todo lo que había en el servidor (`config.php`, claves SSH, tokens) debe darse por robado.
+5. **Recuperar**: lo más seguro es **reconstruir** el servidor desde una imagen limpia y restaurar solo datos
+   verificados.
+6. **Vigilar** las semanas siguientes por si el atacante vuelve por otra vía.
+
+Herramientas de ayuda en la búsqueda de persistencia: en Windows,
+[Autoruns de Sysinternals](https://learn.microsoft.com/es-es/sysinternals/downloads/autoruns); en Linux, comparar con un
+sistema limpio y herramientas de integridad como AIDE.
+
+</Task>
