@@ -1,0 +1,97 @@
+---
+title: Gestión de riesgos
+code: CP-GRC-101
+module: 31-grc
+order: 1
+summary: Identificar, evaluar y tratar riesgos de seguridad con un registro de riesgos real, y explicar las decisiones a la dirección.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Definir activo, amenaza, vulnerabilidad y riesgo
+  - Calcular el nivel de riesgo con una matriz de probabilidad e impacto
+  - Elegir la opción de tratamiento adecuada
+  - Entender el apetito y la tolerancia al riesgo
+prerequisites:
+  - 10-metodologia-pentest/104-estandares-cvss
+tags: [grc, riesgos, iso27005]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con el registro de riesgos de Comercial Norte en ~/17-grc.
+tasks:
+  - id: t1
+    title: Evaluar
+    questions:
+      - id: q1
+        prompt: ¿Qué riesgo del registro tiene el nivel más alto? (identificador)
+        answerHash: e6ccafdd92ce9c9207fa8449ca5f6c37a810404c3fd8a9b3f2c5c075855f0133
+        format: '****'
+        points: 10
+      - id: q2
+        prompt: Si la empresa tolera riesgos por debajo de 12, ¿cuántos riesgos necesitan tratamiento?
+        answerHash: 0d1ddd0f6ee0f76b34973d0bdd7455e7db54e5075b16778726a23d664c8673bc
+        format: '*'
+        points: 10
+  - id: t2
+    title: Tratar
+    questions:
+      - id: q1
+        prompt: Para el incendio del almacén (poco probable, impacto enorme), contratar un seguro es… ¿qué opción de tratamiento?
+        answerHash: 8cd4b87a7f678c6b25f4d2e8099b09a6cebffd826bff4d5ab40dc1f55e768491
+        format: '**********'
+        points: 10
+      - id: q2
+        prompt: Dejar de ofrecer un servicio porque su riesgo no compensa es… ¿qué opción?
+        answerHash: 0ee5e432745279e0a7dcc0414c8d72e0ce79b66915e11bceb8181aea26c477b8
+        format: '******'
+        points: 10
+      - id: q3
+        prompt: ¿Cómo se llama el riesgo que queda después de aplicar los controles?
+        answerHash: c70b319df3370afe93c6d2015442e224deb08128655a1894a06ccdf377113ff6
+        format: '********'
+        points: 10
+---
+
+<Task id="t1">
+
+- **Activo**: lo que tiene valor (datos, sistemas, personas, reputación).
+- **Amenaza**: lo que puede causar daño (un grupo de ransomware, un incendio, un error humano).
+- **Vulnerabilidad**: la debilidad que la amenaza aprovecha (una VPN sin MFA).
+- **Riesgo**: la posibilidad de que una amenaza aproveche una vulnerabilidad y dañe un activo. Se estima como
+  **probabilidad × impacto**.
+
+```bash
+cd ~/17-grc
+cat registro-riesgos.csv
+awk -F, 'NR>1 {print $4*$5, $1, $2, $3}' registro-riesgos.csv | sort -rn
+```
+
+Con una escala de 1 a 5, el resultado va de 1 a 25 y se pinta en una **matriz de calor**. Es un análisis
+**cualitativo**: sirve para ordenar y decidir, no para predecir pérdidas exactas. Los métodos **cuantitativos** (como
+[FAIR](https://www.fairinstitute.org/)) estiman pérdidas en dinero.
+
+La dirección fija el **apetito de riesgo** (cuánto riesgo acepta para lograr sus objetivos) y la **tolerancia** (el
+umbral a partir del cual hay que actuar).
+
+</Task>
+
+<Task id="t2">
+
+Cada riesgo por encima de la tolerancia recibe un **tratamiento** (lo describe [ISO/IEC 27005](https://www.iso.org/standard/80585.html)):
+
+| Opción         | Qué significa                              | Ejemplo                                             |
+| -------------- | ------------------------------------------ | --------------------------------------------------- |
+| **Mitigar**    | Aplicar controles para reducirlo           | MFA en la VPN, copias inmutables.                   |
+| **Transferir** | Compartirlo con un tercero                 | Un seguro, un proveedor con un SLA.                 |
+| **Evitar**     | Eliminar la actividad que lo genera        | Retirar un servicio antiguo expuesto.               |
+| **Aceptar**    | Asumirlo de forma consciente y documentada | Un riesgo bajo cuyo control cuesta más que el daño. |
+
+Tras los controles queda un **riesgo residual**, que el **propietario** del riesgo debe aceptar por escrito. Un
+registro de riesgos se revisa periódicamente y cada vez que cambia algo importante (un incidente, un sistema nuevo).
+
+<Callout type="tip" title="Habla el idioma de la dirección">
+  «Hay una CVE crítica en la VPN» no mueve un presupuesto. «Si nos cifran el servidor de archivos, perdemos tres días de
+  pedidos y unos 200 000 euros; MFA y copias inmutables cuestan 15 000» sí.
+</Callout>
+
+</Task>

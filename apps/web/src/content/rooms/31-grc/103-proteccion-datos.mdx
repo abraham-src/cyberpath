@@ -1,0 +1,81 @@
+---
+title: Protección de datos y regulación
+code: CP-GRC-103
+module: 31-grc
+order: 3
+summary: El RGPD, las leyes de protección de datos en Latinoamérica y la directiva NIS2, desde el punto de vista de un profesional de seguridad.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Conocer los principios del RGPD
+  - Saber qué hacer ante una brecha de datos personales
+  - Conocer NIS2 y otras normas que afectan a la seguridad
+prerequisites:
+  - 31-grc/102-marcos-iso-nist-cis
+tags: [grc, rgpd, privacidad, nis2]
+tasks:
+  - id: t1
+    title: RGPD
+    questions:
+      - id: q1
+        prompt: ¿En cuántas horas, como máximo, hay que notificar una brecha de datos personales a la autoridad de control?
+        answerHash: f210eef155a456ea70f56567133807d788e8b6dc80402ed15245a20d57201d20
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué principio obliga a tratar solo los datos imprescindibles para la finalidad? («… de datos»)
+        answerHash: 4c530b55fd72f54444e962a1a2514e6a03e5047162fb5a05fd4317b72c45b2c2
+        format: '************'
+        points: 10
+      - id: q3
+        prompt: ¿Cómo se llama en español la figura que supervisa el cumplimiento del RGPD en la organización? (siglas)
+        answerHash: ef6944ab9b4950a4642bda58a924f761d496df037604c4c8a40f903b7623922f
+        format: '***'
+        points: 10
+  - id: t2
+    title: Otras normas
+    questions:
+      - id: q1
+        prompt: ¿Qué directiva europea de ciberseguridad, de 2022, amplía las obligaciones a muchos más sectores?
+        answerHash: 7198398db61aead17d21f2dab21dfd4ae127e824b21bf983817a2ad1ddd6a7db
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+El [Reglamento General de Protección de Datos (RGPD)](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es) se
+aplica a cualquier organización que trate datos personales de personas en la UE, esté donde esté.
+
+**Principios** (artículo 5): licitud, lealtad y transparencia; limitación de la finalidad; **minimización** de datos;
+exactitud; limitación del plazo de conservación; integridad y confidencialidad; y responsabilidad proactiva.
+
+Lo que más afecta a seguridad:
+
+- **Seguridad del tratamiento** (artículo 32): medidas técnicas y organizativas adecuadas al riesgo (cifrado,
+  seudonimización, copias, pruebas periódicas).
+- **Brechas** (artículos 33 y 34): notificar a la autoridad en un máximo de **72 horas** desde que se tiene constancia
+  y, si el riesgo para las personas es alto, comunicárselo también a ellas. Todas las brechas se documentan.
+- **Privacidad desde el diseño** y **evaluación de impacto** (EIPD) para tratamientos de alto riesgo.
+- **Delegado de Protección de Datos** (DPD, _DPO_ en inglés) en los casos que marca la norma.
+
+En España la autoridad es la [AEPD](https://www.aepd.es/), que publica guías y una herramienta para evaluar brechas.
+
+</Task>
+
+<Task id="t2">
+
+- **[NIS2](https://eur-lex.europa.eu/eli/dir/2022/2555/oj?locale=es)** (Directiva (UE) 2022/2555): obligaciones de
+  gestión de riesgos y de notificación de incidentes para muchos sectores (energía, transporte, salud, digital,
+  fabricación…), con **responsabilidad de la dirección**. Pide una alerta temprana en 24 horas.
+- **DORA**: resiliencia operativa digital del sector financiero europeo.
+- **Latinoamérica**: cada país tiene su ley de protección de datos (por ejemplo, la LFPDPPP en México, la LGPD en
+  Brasil o la Ley 1581 en Colombia). Consulta siempre la versión vigente y su autoridad.
+- **PCI DSS**: estándar del sector de tarjetas de pago, obligatorio por contrato si procesas tarjetas.
+
+<Callout type="warning" title="Cuidado con lo que encuentras">
+  En un pentest o una investigación verás datos personales. Accede solo a lo necesario para demostrar el hallazgo, no
+  los copies a tu equipo y nunca los incluyas en el informe: basta una muestra enmascarada.
+</Callout>
+
+</Task>
