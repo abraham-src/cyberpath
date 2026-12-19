@@ -1,0 +1,86 @@
+---
+title: Bastionado de Windows
+code: CP-HRD-103
+module: 21-hardening
+order: 3
+summary: Líneas base de seguridad, protección de credenciales, reglas de reducción de la superficie de ataque y los registros que hay que activar.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Aplicar las líneas base de seguridad de Microsoft
+  - Proteger credenciales y discos
+  - Desactivar protocolos heredados peligrosos
+  - Activar los registros que necesitará el equipo de detección
+prerequisites:
+  - 21-hardening/101-principios-bastionado
+  - 04-windows/104-visor-eventos
+tags: [bastionado, windows, defender, bitlocker]
+tasks:
+  - id: t1
+    title: Configuración
+    questions:
+      - id: q1
+        prompt: ¿Qué cifrado de disco completo incluye Windows?
+        answerHash: 66f8fbd2addbce3ca9b74a6515ba2d84c6d4157195dde8b67787d05804bed251
+        format: '*********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué protocolo de resolución de nombres por multidifusión conviene desactivar porque permite capturar credenciales en la red local? (siglas)
+        answerHash: 32735dd723a04c02b95495c47d21a545a53e67cd8aeca871111c8e86385b9bd6
+        format: '*****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué función basada en virtualización aísla los secretos de LSASS para impedir el robo de hashes? (en inglés, dos palabras)
+        answerHash: 1767058fcd9473f9f3d2f74baa8c998d97fb195a0a0438bc8695cf40736b5720
+        format: '********** *****'
+        points: 10
+  - id: t2
+    title: Registros
+    questions:
+      - id: q1
+        prompt: ¿Qué ID de evento registra el contenido de los bloques de script de PowerShell?
+        answerHash: 95bc675965cc7f41f2c9faa23aa4e958fc608501a0202d4502dd73356a125b69
+        format: '****'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llaman las reglas de Microsoft Defender que bloquean comportamientos como que Office cree procesos hijos? (siglas)
+        answerHash: 0b83d1fb78320dbf9cc0b1d09e75f07d8652541a0528f956997a546ebcb75c4b
+        format: '***'
+        points: 5
+---
+
+<Task id="t1">
+
+Punto de partida: las [líneas base de seguridad de Microsoft](https://learn.microsoft.com/es-es/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines),
+que se descargan con el Security Compliance Toolkit y se aplican por GPO o Intune.
+
+Medidas clave:
+
+| Área         | Medida                                                                              |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Cuentas      | Usuarios sin administrador local, Windows LAPS, cuentas de administración separadas |
+| Credenciales | **Credential Guard** (aislamiento de LSASS), protección LSA, deshabilitar WDigest   |
+| Disco        | **BitLocker** con TPM y clave de recuperación custodiada                            |
+| Protocolos   | Desactivar SMBv1, **LLMNR** y NetBIOS sobre TCP/IP; exigir firma SMB y LDAP         |
+| Ejecución    | App Control o AppLocker, reglas **ASR** de Defender, macros de Internet bloqueadas  |
+| Antimalware  | Microsoft Defender con protección en la nube y protección contra alteraciones       |
+| Red          | Cortafuegos de Windows activado en todos los perfiles                               |
+
+**LLMNR** y NetBIOS responden a preguntas de nombre por difusión en la red local: un equipo malicioso puede contestar
+«soy yo» y recibir intentos de autenticación con hashes. Desactívalos por GPO.
+
+</Task>
+
+<Task id="t2">
+
+El bastionado incluye preparar la **detección**. Por defecto Windows registra poco:
+
+- **Directiva de auditoría avanzada**: inicios de sesión, gestión de cuentas, creación de procesos con línea de
+  comandos (evento 4688).
+- **PowerShell**: registro de bloques de script (evento **4104**) y de módulos; transcripciones.
+- **Sysmon** con una configuración de referencia como la de [SwiftOnSecurity](https://github.com/SwiftOnSecurity/sysmon-config).
+- Tamaño de los registros suficiente y **reenvío** a un SIEM.
+
+Referencia: [reglas de reducción de la superficie de ataque (ASR)](https://learn.microsoft.com/es-es/defender-endpoint/attack-surface-reduction-rules-reference).
+
+</Task>

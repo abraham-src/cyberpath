@@ -1,0 +1,104 @@
+---
+title: Responsabilidad compartida e IAM
+code: CP-CLD-101
+module: 20-cloud-contenedores
+order: 1
+summary: Qué protege el proveedor de nube y qué te toca a ti, y por qué la identidad es el nuevo perímetro. Revisa políticas IAM reales.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Explicar el modelo de responsabilidad compartida en IaaS, PaaS y SaaS
+  - Leer políticas IAM en JSON
+  - Detectar permisos excesivos y aplicar mínimo privilegio
+  - Conocer las buenas prácticas de identidad en la nube
+prerequisites:
+  - 15-privesc/101-conceptos-privilegios
+  - 09-web-fundamentos/103-apis-rest-json
+tags: [nube, aws, iam, responsabilidad-compartida]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con jq y los archivos de la revisión en ~/10-nube.
+tasks:
+  - id: t1
+    title: Responsabilidad compartida
+    questions:
+      - id: q1
+        prompt: En un servicio IaaS, ¿quién es responsable de parchear el sistema operativo de las máquinas virtuales? (el proveedor o el cliente)
+        answerHash: 4b9dee312548bb85147639a5a7e6fb101083e7f4f181d14d739157ec935335bd
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué cuenta de AWS, con poder total sobre todo, nunca debería usarse en el día a día? (en inglés)
+        answerHash: ebb9d7f61308f34a9d461ae0131cf60e18800658b7132a776b0120891d29ab0d
+        format: '****'
+        points: 5
+  - id: t2
+    title: Políticas IAM
+    questions:
+      - id: q1
+        prompt: ¿Qué valor tiene «Action» en la política del usuario dev-ci?
+        answerHash: da4c222cadeb223a1ed95d00d09ded9dd4b3dfc5ad18137059d969ff4dadcd31
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿A qué bucket da acceso la política de lectura?
+        answerHash: 4b704d9995a30f28f247dc571bbe4e98136f2c296d6071d26f534c3afdc279c6
+        format: '***********'
+        points: 5
+      - id: q3
+        prompt: ¿Qué tipo de credencial de larga duración usa dev-ci y conviene sustituir por credenciales temporales? (en inglés, dos palabras)
+        answerHash: a936919f10694bc222645c5f021e65c6119bdecae4b9d531898e0e83b704a51f
+        format: '****** ***'
+        points: 10
+---
+
+<Task id="t1">
+
+En la nube, la seguridad se reparte entre el proveedor y el cliente según el tipo de servicio:
+
+| Capa                                           | IaaS (EC2, VM) | PaaS (bases gestionadas) | SaaS (Microsoft 365) |
+| ---------------------------------------------- | -------------- | ------------------------ | -------------------- |
+| Centro de datos, hardware                      | Proveedor      | Proveedor                | Proveedor            |
+| Sistema operativo y parches                    | **Cliente**    | Proveedor                | Proveedor            |
+| Aplicación                                     | Cliente        | Cliente                  | Proveedor            |
+| **Datos, identidades, accesos, configuración** | **Cliente**    | **Cliente**              | **Cliente**          |
+
+Lo que nunca deja de ser tuyo: **quién accede** y **cómo está configurado**. Por eso casi todos los incidentes en la nube
+vienen de credenciales robadas y configuraciones incorrectas, no de fallos del proveedor.
+
+La cuenta **root** de AWS (o el administrador global de Azure) puede hacerlo todo, incluido cerrar la cuenta: MFA
+físico, sin claves de acceso y guardada para emergencias.
+
+Referencia: [modelo de responsabilidad compartida de AWS](https://aws.amazon.com/es/compliance/shared-responsibility-model/).
+
+</Task>
+
+<Task id="t2">
+
+En AWS, los permisos se definen con **políticas JSON**:
+
+```bash
+cd ~/10-nube
+cat LEEME.txt
+jq . iam-politica-ci.json
+jq '.Statement[] | {Action, Resource}' iam-politica-lectura.json
+```
+
+Cada declaración tiene `Effect` (Allow o Deny), `Action` (qué llamadas), `Resource` (sobre qué) y opcionalmente
+`Condition`. `"Action": "*"` sobre `"Resource": "*"` equivale a **administrador total**: en manos de un sistema de
+integración continua, cualquier fallo en el pipeline o fuga de su clave compromete la cuenta entera.
+
+Buenas prácticas de identidad en la nube:
+
+- **Mínimo privilegio**: solo las acciones y recursos necesarios. AWS IAM Access Analyzer genera políticas a partir del
+  uso real.
+- **Credenciales temporales** con roles y federación (por ejemplo, OIDC entre GitHub Actions y AWS) en lugar de
+  **access keys** permanentes.
+- **MFA** para todas las personas y el inicio de sesión único (SSO).
+- **Barreras de organización** (SCP en AWS, Azure Policy) que impidan acciones peligrosas incluso a los
+  administradores, como desactivar la auditoría.
+
+Guía: [buenas prácticas de IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
+
+</Task>

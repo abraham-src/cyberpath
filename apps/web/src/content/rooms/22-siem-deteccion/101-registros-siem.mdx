@@ -1,0 +1,97 @@
+---
+title: Registros y SIEM
+code: CP-DET-101
+module: 22-siem-deteccion
+order: 1
+summary: Qué registros necesita un equipo de detección, cómo los centraliza y normaliza un SIEM y qué opciones libres existen.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Identificar las fuentes de registros prioritarias
+  - Explicar la recolección, normalización y correlación en un SIEM
+  - Conocer plataformas SIEM libres y comerciales
+prerequisites:
+  - 21-hardening/103-bastionado-windows
+  - 03-linux/106-logs-investigacion
+tags: [siem, registros, wazuh, elastic]
+tasks:
+  - id: t1
+    title: Fuentes
+    questions:
+      - id: q1
+        prompt: ¿Qué puerto UDP usa por defecto el protocolo syslog?
+        answerHash: 3c9ade64963b9605d19ac4aec8dd22e3d8ddd46e7f2dd4a33b3fb5ea9f9ab218
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué servicio de sincronización horaria es imprescindible para correlacionar registros de distintos equipos? (siglas)
+        answerHash: 79effb701a956107d3eeb50d6b71018a1a84a0b3083b0c1408efb0803e423e9b
+        format: '***'
+        points: 5
+  - id: t2
+    title: Plataformas
+    questions:
+      - id: q1
+        prompt: ¿Qué plataforma SIEM/XDR de código abierto combina agentes, detección y respuesta? (empieza por W)
+        answerHash: a7c9fa699032090efa8b8489b3af744a4630e1d1157ccf7cb933b397e4a3ac7b
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el esquema común de campos de Elastic para normalizar eventos? (siglas)
+        answerHash: 69bef5bb5999c926495a192898fd84c0a5dde36d47683241099e458fc08cc978
+        format: '***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué siglas en inglés tiene el tiempo medio que se tarda en detectar un incidente?
+        answerHash: 1619e5916c9bc96101f570d33bc4fcc50988c629062b6709e7a04d195459bdd5
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+Sin registros no hay detección ni investigación. Las fuentes prioritarias:
+
+| Fuente                                | Qué aporta                                     |
+| ------------------------------------- | ---------------------------------------------- |
+| Controladores de dominio y Entra ID   | Inicios de sesión, cambios de cuentas y grupos |
+| Estaciones y servidores (Sysmon, EDR) | Procesos, conexiones, persistencia             |
+| Cortafuegos, proxy, DNS               | Comunicación con el exterior, C2, exfiltración |
+| Correo                                | Phishing entregado y reportado                 |
+| Nube (CloudTrail, registros de Azure) | Cambios en la infraestructura e identidades    |
+| Aplicaciones críticas y VPN           | Accesos y errores                              |
+
+Requisitos de base:
+
+- **Hora sincronizada** por NTP en todos los equipos, o la cronología será imposible.
+- **Retención** suficiente: muchos ataques se descubren semanas o meses después.
+- Envío fiable a un sistema central (syslog en el puerto 514, agentes) y protección contra borrado.
+
+</Task>
+
+<Task id="t2">
+
+Un **SIEM** (_Security Information and Event Management_):
+
+1. **Recoge** registros de todas las fuentes.
+2. **Normaliza** los campos (un mismo concepto, `source.ip`, aunque cada producto lo llame distinto). Elastic usa el
+   esquema **ECS**; los demás, esquemas propios u OCSF.
+3. **Correlaciona** y aplica reglas para generar alertas.
+4. Permite **buscar** e investigar.
+
+Opciones:
+
+- Libres: [Wazuh](https://documentation.wazuh.com/current/index.html) (agentes, reglas, cumplimiento),
+  [Elastic Security](https://www.elastic.co/guide/en/security/current/index.html), Security Onion (distribución completa
+  con Suricata, Zeek y Elastic).
+- Comerciales: Splunk, Microsoft Sentinel, Google SecOps, entre otros.
+
+Métricas habituales del SOC: **MTTD** (tiempo medio de detección), **MTTR** (tiempo medio de respuesta), volumen de
+alertas y porcentaje de falsos positivos.
+
+<Callout type="tip" title="Monta el tuyo">
+  En tu equipo con Kali puedes desplegar Wazuh con Docker siguiendo su guía oficial e instalar el agente en una máquina
+  virtual Windows con Sysmon. Es el mejor laboratorio para practicar lo que aprenderás en este módulo.
+</Callout>
+
+</Task>

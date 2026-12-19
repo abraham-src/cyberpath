@@ -1,0 +1,6 @@
+REVISIÓN DE BASTIONADO · servidor app-02 y red de Comercial Norte (ref. AUD-2026-052)
+=====================================================================================
+sshd_config      configuración del servidor SSH de app-02
+sysctl.txt       parámetros del kernel de app-02 (salida de "sysctl -a", extracto)
+nftables.conf    reglas del cortafuegos de app-02
+parches.csv      inventario de sistemas operativos con su fin de soporte

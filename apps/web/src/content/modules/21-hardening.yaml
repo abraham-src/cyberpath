@@ -8,5 +8,5 @@ objectives:
   - 'Configurar firewalls y segmentar redes'
   - 'Aplicar CIS Benchmarks'
 estimatedHours: 12
-status: planificado
+status: disponible
 tags: [hardening, firewall]
