@@ -1,0 +1,163 @@
+---
+title: Decisiones y bucles
+code: CP-PRG-102
+module: 06-python-logica
+order: 2
+summary: Haz que tus programas tomen decisiones y repitan tareas - if, elif, else, for, while, break y continue - aplicados a una auditoría de contraseñas.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Escribir condiciones con operadores de comparación y lógicos
+  - Repetir tareas con for y while
+  - Controlar los bucles con break y continue
+  - Recorrer un archivo línea a línea
+prerequisites:
+  - 06-python-logica/101-primeros-pasos
+tags: [python, condicionales, bucles, contraseñas]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con 200 contraseñas filtradas en ~/02-control. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Condiciones
+    questions:
+      - id: q1
+        prompt: ¿Qué operador significa «distinto de»?
+        answerHash: a0b47b13193be7963a9820b7087e0788f2c89ff065a50ba4ba5a77caaf17be73
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué palabra clave combina dos condiciones que deben cumplirse a la vez?
+        answerHash: b7de1bd15ebea9e9ab5a20a3c3ec5667e0f50ed65a7862b014aa053b00dfde7b
+        format: '***'
+        points: 5
+  - id: t2
+    title: Bucles
+    questions:
+      - id: q1
+        prompt: ¿Qué lista de números genera range(2, 10, 3)? (separados por comas, sin espacios)
+        answerHash: acc5ae85a4de6371a146734d69823164f776e59d66c9913d935aa39cdb9d4895
+        format: '*,*,*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué palabra clave termina un bucle inmediatamente?
+        answerHash: 8a2422ca90c77e2dbedc1cca19861d3dfd8bd721d3dab400eafe44adc8b98eaf
+        format: '*****'
+        points: 5
+  - id: t3
+    title: Auditoría de contraseñas
+    questions:
+      - id: q1
+        prompt: ¿Cuántas contraseñas de ~/02-control/contrasenas.txt tienen menos de 8 caracteres?
+        answerHash: ae2d4185767f253d15687bf3a9da87ecfa0029290bb5c80faa3dc39cda117046
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántas cumplen la política completa descrita en LEEME.txt?
+        answerHash: 01687d35bb6feb4bf70c2f43456c1deb7823d01486c05ad50ac3090c8030081e
+        format: '*'
+        points: 15
+        hints:
+          - text: Usa any() con un generador - any(c.isdigit() for c in clave) - para cada requisito.
+            cost: 5
+---
+
+<Task id="t1">
+
+### if, elif, else
+
+```python
+intentos = 6
+
+if intentos > 5:
+    print("Bloquear la cuenta")
+elif intentos > 3:
+    print("Pedir CAPTCHA")
+else:
+    print("Todo normal")
+```
+
+La **sangría** (4 espacios) no es estética: indica qué instrucciones pertenecen a cada bloque. Un error de sangría es
+un error de sintaxis.
+
+| Comparación | Significado     | Lógico | Significado                    |
+| ----------- | --------------- | ------ | ------------------------------ |
+| `==`        | igual           | `and`  | ambas condiciones              |
+| `!=`        | distinto        | `or`   | al menos una                   |
+| `<`, `<=`   | menor (o igual) | `not`  | niega la condición             |
+| `>`, `>=`   | mayor (o igual) | `in`   | pertenece a (`"a" in "admin"`) |
+
+```python
+puerto = 3389
+if puerto in (22, 3389) and not vpn_activa:
+    print("Acceso administrativo expuesto")
+```
+
+</Task>
+
+<Task id="t2">
+
+### for: recorrer una colección
+
+```python
+for puerto in [22, 80, 443]:
+    print(f"Revisando el puerto {puerto}")
+
+for i in range(5):          # 0, 1, 2, 3, 4
+    print(i)
+
+for i in range(2, 10, 3):   # inicio, fin (excluido), paso
+    print(i)
+```
+
+### while: repetir mientras se cumpla una condición
+
+```python
+intentos = 0
+while intentos < 3:
+    clave = input("Contraseña: ")
+    if clave == "correcta":
+        print("Acceso concedido")
+        break               # sale del bucle
+    intentos += 1
+else:
+    print("Cuenta bloqueada")   # se ejecuta si el bucle no terminó con break
+```
+
+`continue` salta a la siguiente vuelta sin ejecutar el resto del bloque.
+
+</Task>
+
+<Task id="t3">
+
+Vas a auditar 200 contraseñas filtradas de un sistema ficticio. Así se recorre un archivo línea a línea:
+
+```python
+cortas = 0
+with open("contrasenas.txt") as archivo:
+    for linea in archivo:
+        clave = linea.strip()      # quita el salto de línea
+        if len(clave) < 8:
+            cortas += 1
+print(f"Contraseñas cortas: {cortas}")
+```
+
+Métodos útiles de las cadenas:
+
+| Método           | Devuelve `True` si…         |
+| ---------------- | --------------------------- |
+| `c.isupper()`    | `c` es mayúscula            |
+| `c.isdigit()`    | `c` es un dígito            |
+| `c.isalpha()`    | `c` es una letra            |
+| `c in "!@#$%&*"` | `c` es uno de esos símbolos |
+
+Escribe ahora un programa que cuente las contraseñas que cumplen **toda** la política de `LEEME.txt`.
+
+<Callout type="info" title="Lo que enseña este ejercicio">
+  Verás que casi ninguna contraseña elegida por personas cumple una política razonable, y que muchas se repiten. Por eso
+  las organizaciones combinan políticas de longitud con listas de contraseñas prohibidas, gestores de contraseñas y MFA,
+  tal como recomienda la guía NIST SP 800-63B.
+</Callout>
+
+</Task>

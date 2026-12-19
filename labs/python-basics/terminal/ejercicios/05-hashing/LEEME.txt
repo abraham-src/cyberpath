@@ -1,0 +1,3 @@
+objetivo.txt contiene el hash SHA-256 de una contraseña de un sistema de laboratorio.
+La contraseña está en diccionario.txt. Escribe un programa que la encuentre.
+Pregunta para pensar: ¿por qué esto funciona tan rápido y cómo lo impide bcrypt o Argon2?

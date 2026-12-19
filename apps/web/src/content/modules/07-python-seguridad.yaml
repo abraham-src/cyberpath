@@ -9,5 +9,5 @@ objectives:
   - 'Construir un escáner de puertos y un fuzzer sencillos'
   - 'Procesar logs y resultados de herramientas'
 estimatedHours: 14
-status: planificado
+status: disponible
 tags: [python, herramientas]

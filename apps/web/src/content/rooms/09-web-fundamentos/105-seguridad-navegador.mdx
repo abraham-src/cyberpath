@@ -1,0 +1,137 @@
+---
+title: Seguridad del navegador
+code: CP-WEB-105
+module: 09-web-fundamentos
+order: 5
+summary: Las reglas que aplica el navegador para aislar sitios entre sí y las cabeceras con las que un servidor refuerza esa protección.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Definir un origen y la política del mismo origen
+  - Entender qué permite y qué no permite CORS
+  - Leer y valorar las cabeceras de seguridad de una respuesta
+  - Relacionar cada cabecera con el ataque que mitiga
+prerequisites:
+  - 09-web-fundamentos/103-apis-rest-json
+tags: [web, navegador, cors, csp, cabeceras]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Tienda web de laboratorio en http://tienda:8080. Usa curl -I para ver sus cabeceras.
+tasks:
+  - id: t1
+    title: Mismo origen y CORS
+    questions:
+      - id: q1
+        prompt: ¿Qué tres elementos definen un origen? (separados por comas, en el orden esquema, host, puerto)
+        answerHash: af5f3c241b7c9ca2800a5540afc98f34da0093fd872cbb1cd0145948af449257
+        format: '*******, ****, ******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué cabecera de respuesta indica qué otros orígenes pueden leer la respuesta?
+        answerHash: 1405854fbec171402fb6de850d15d039c7c0c6a62683eac1e2c1c35d9caebba3
+        format: '******-*******-*****-******'
+        points: 10
+  - id: t2
+    title: Cabeceras de seguridad
+    questions:
+      - id: q1
+        prompt: ¿Qué valor tiene la cabecera X-Frame-Options de la tienda?
+        answerHash: ee7ab6510487f44888c5991d011469c374c2ff58d6ddb948367f99bb5758b1e4
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué directiva de la CSP de la tienda restringe de dónde se cargan los scripts?
+        answerHash: 8829dead0e9ec252314246791abd6ebd1b1a760cc8b85a055580aa8f72e2e2ce
+        format: '******-***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué valor muestra la cabecera Server de la tienda?
+        answerHash: 4cc20ec96784a6e61b73acd175fc9e781a4bdb4c474bdbd8818347353a162820
+        format: '*********/***'
+        caseSensitive: true
+        points: 5
+  - id: t3
+    title: SameSite
+    questions:
+      - id: q1
+        prompt: ¿Qué valor de SameSite no envía nunca la cookie en peticiones iniciadas desde otro sitio?
+        answerHash: d1a895fdb669e8c5ad0a648d3ef5f6a6b3f35139df2a46b5fe4e1aba66803fe7
+        format: '******'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **origen** es la combinación de **esquema, host y puerto**:
+
+| URL                              | ¿Mismo origen que `https://tienda.ejemplo:443`? |
+| -------------------------------- | ----------------------------------------------- |
+| `https://tienda.ejemplo/carrito` | Sí (la ruta no importa)                         |
+| `http://tienda.ejemplo`          | No: distinto esquema                            |
+| `https://api.tienda.ejemplo`     | No: distinto host                               |
+| `https://tienda.ejemplo:8443`    | No: distinto puerto                             |
+
+La **política del mismo origen** (SOP) impide que el JavaScript de un sitio **lea** las respuestas de otro. Sin ella,
+cualquier página que visitaras podría leer tu correo o tu banco con tu sesión abierta.
+
+**CORS** (_Cross-Origin Resource Sharing_) permite al servidor **relajar** esa regla de forma controlada con
+cabeceras como `Access-Control-Allow-Origin`. Errores habituales de configuración:
+
+- Responder `*` en APIs que usan credenciales.
+- Copiar cualquier `Origin` recibido en la respuesta sin comprobarlo contra una lista.
+- Aceptar el origen `null`.
+
+Referencia: [MDN: CORS](https://developer.mozilla.org/es/docs/Web/HTTP/CORS).
+
+</Task>
+
+<Task id="t2">
+
+```bash
+curl -I http://tienda:8080/
+```
+
+| Cabecera                              | Mitiga                                                   |
+| ------------------------------------- | -------------------------------------------------------- |
+| `Content-Security-Policy`             | XSS: limita de dónde se cargan scripts, estilos, marcos… |
+| `X-Frame-Options` / `frame-ancestors` | _Clickjacking_: que te incrusten en un marco invisible   |
+| `Strict-Transport-Security`           | Degradar la conexión a HTTP                              |
+| `X-Content-Type-Options: nosniff`     | Que el navegador «adivine» el tipo de un archivo         |
+| `Referrer-Policy`                     | Filtrar URLs internas a terceros                         |
+
+La CSP de la tienda es:
+
+```text
+default-src 'self'; script-src 'self'; frame-ancestors 'none'
+```
+
+Solo se ejecutan scripts servidos por el propio origen; un `<script>` inyectado en línea no se ejecutaría.
+
+<Callout type="tip" title="Revisa tus propios sitios">
+  [Mozilla Observatory](https://developer.mozilla.org/en-US/observatory) analiza las cabeceras de cualquier sitio
+  público. Úsalo solo con sitios propios o de forma pasiva: se limita a leer la respuesta normal.
+</Callout>
+
+La cabecera `Server` revela el software del servidor. Ocultar la versión no corrige ningún fallo, pero evita dar
+pistas gratis.
+
+</Task>
+
+<Task id="t3">
+
+El atributo `SameSite` de una cookie controla si se envía en peticiones que **otro sitio** provoca, la base de los
+ataques **CSRF** (_Cross-Site Request Forgery_):
+
+| Valor    | Comportamiento                                                                     |
+| -------- | ---------------------------------------------------------------------------------- |
+| `Strict` | Nunca se envía desde otro sitio, ni al seguir un enlace                            |
+| `Lax`    | Solo en navegación de nivel superior con métodos seguros (GET al seguir un enlace) |
+| `None`   | Siempre; exige `Secure`                                                            |
+
+Los navegadores modernos aplican `Lax` por defecto. Para acciones que cambian datos, se añaden **tokens anti-CSRF**.
+
+Guías: [OWASP HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html)
+y [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+</Task>

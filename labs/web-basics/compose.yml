@@ -1,0 +1,44 @@
+# Laboratorio: la web por dentro
+name: cyberpath-web-basics
+
+services:
+  terminal:
+    build: ./terminal
+    image: cyberpath/web-terminal:1
+    hostname: cliente
+    init: true
+    command: ['sleep', 'infinity']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    networks:
+      lab:
+        ipv4_address: 172.30.70.10
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3
+
+  tienda:
+    build: ./app
+    image: cyberpath/web-tienda:1
+    hostname: tienda
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    read_only: true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    networks:
+      lab:
+        ipv4_address: 172.30.70.80
+        aliases: [tienda.cyberpath.lab]
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.70.0/24

@@ -1,0 +1,7 @@
+id: python-basics
+title: Python para seguridad
+description: Entorno Python aislado con ejercicios y un servicio de red de práctica para los módulos CP-PRG y CP-PYS.
+shellService: terminal
+shell: ['/bin/bash', '-l']
+user: alumno
+ttlMinutes: 90

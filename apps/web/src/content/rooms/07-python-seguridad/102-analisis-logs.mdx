@@ -1,0 +1,128 @@
+---
+title: Analizar registros con Python
+code: CP-PYS-102
+module: 07-python-seguridad
+order: 2
+summary: Expresiones regulares, Counter y fechas para convertir miles de líneas de registro de un firewall en respuestas útiles para el SOC.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Extraer campos con expresiones regulares
+  - Contar y agrupar eventos con collections
+  - Trabajar con fechas y horas
+  - Producir un resumen útil para un analista
+prerequisites:
+  - 07-python-seguridad/101-hashes-codificacion
+  - 03-linux/104-procesar-texto
+tags: [python, regex, logs, soc, blue-team]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con el registro de un firewall en ~/06-logs/firewall.log. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Expresiones regulares
+    questions:
+      - id: q1
+        prompt: ¿Qué módulo de Python trabaja con expresiones regulares?
+        answerHash: 6dff5a09acd9df165142cecfd3c867f357c8a743b12144e2ce2c1050d745e3dc
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué secuencia de regex coincide con un dígito?
+        answerHash: 4554780bb39ad8f600646f0b3c3790e9725265972a5ec46d14a1fbc5c4a6c4f1
+        format: '**'
+        points: 5
+  - id: t2
+    title: El registro del firewall
+    questions:
+      - id: q1
+        prompt: ¿Cuántas conexiones bloqueó (DROP) el firewall?
+        answerHash: f5f95db7126320c1073570c6473c6ac69a0c4b4318143d69b5d644f7925c1397
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué IP de origen tiene más conexiones bloqueadas?
+        answerHash: 438a7547879ee9ad99413474a31d9d9fdf28b58df31e64fd7a9bb9b902d9ce17
+        format: '***.*.***.*'
+        points: 10
+      - id: q3
+        prompt: ¿A qué puerto de destino se bloquearon más conexiones?
+        answerHash: d4eba670abff1d86f982ebd3f1e25a4b38c58fc9a43b6234e28f8201333b094b
+        format: '****'
+        points: 10
+      - id: q4
+        prompt: ¿En qué hora del día (dos dígitos) hubo más bloqueos?
+        answerHash: b32d62b95f49bd92f88cf88f76a4aeee2b21178e252f1fbd3e7ac7bb7ca40bb3
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+Una **expresión regular** describe un patrón de texto. Son imprescindibles para extraer datos de registros:
+
+| Patrón | Coincide con                 | Patrón    | Coincide con          |
+| ------ | ---------------------------- | --------- | --------------------- |
+| `\d`   | un dígito                    | `+`       | una o más veces       |
+| `\w`   | letra, dígito o `_`          | `*`       | cero o más veces      |
+| `\s`   | espacio en blanco            | `{1,3}`   | entre 1 y 3 veces     |
+| `\S`   | cualquier cosa menos espacio | `( )`     | grupo que se captura  |
+| `.`    | cualquier carácter           | `^` / `$` | inicio / fin de línea |
+
+```python
+import re
+
+linea = "2026-12-18T09:14:02 fw01 DROP TCP SRC=203.0.113.9 DST=10.10.0.1 DPT=3389"
+m = re.search(r"SRC=(\S+) .* DPT=(\d+)", linea)
+if m:
+    origen, puerto = m.group(1), int(m.group(2))
+
+ip_regex = r"\b(?:\d{1,3}\.){3}\d{1,3}\b"
+re.findall(ip_regex, linea)        # todas las IP de la línea
+```
+
+Usa cadenas `r"..."` (_raw_) para que Python no interprete las barras invertidas.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/06-logs
+head -5 firewall.log
+```
+
+Esqueleto de un analizador:
+
+```python
+import re
+from collections import Counter
+
+bloqueos = []
+with open("firewall.log", encoding="utf-8") as f:
+    for linea in f:
+        if " DROP " not in linea:
+            continue
+        m = re.search(r"T(\d{2}):.* SRC=(\S+) .* DPT=(\d+)", linea)
+        hora, origen, puerto = m.groups()
+        bloqueos.append((hora, origen, puerto))
+
+print("Bloqueos:", len(bloqueos))
+print("Orígenes:", Counter(o for _, o, _ in bloqueos).most_common(3))
+print("Puertos:", Counter(p for _, _, p in bloqueos).most_common(3))
+print("Horas:", Counter(h for h, _, _ in bloqueos).most_common(3))
+```
+
+### Del dato a la conclusión
+
+Los números solos no sirven: el analista debe interpretarlos. Si el puerto más atacado es el **3389**, alguien está
+intentando entrar por Escritorio remoto. Las recomendaciones serían retirar RDP de internet, ponerlo detrás de una
+VPN con MFA y vigilar los eventos 4625 de los servidores.
+
+<Callout type="tip" title="Reto adicional">
+  Modifica el programa para que muestre, por cada IP de origen, los puertos que intentó, y para que acepte el nombre del
+  archivo como argumento (`sys.argv` o `argparse`).
+</Callout>
+
+</Task>

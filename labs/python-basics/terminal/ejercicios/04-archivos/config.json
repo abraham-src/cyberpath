@@ -1,0 +1,17 @@
+{
+  "aplicacion": "portal-clientes",
+  "entorno": "produccion",
+  "base_de_datos": {
+    "host": "10.10.2.20",
+    "puerto": 5432,
+    "usuario": "portal_app"
+  },
+  "registro": {
+    "nivel": "INFO",
+    "retencion_dias": 90
+  },
+  "funciones": {
+    "mfa_obligatorio": true,
+    "modo_mantenimiento": false
+  }
+}

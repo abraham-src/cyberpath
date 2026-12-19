@@ -1,0 +1,165 @@
+---
+title: Bash para administración y seguridad
+code: CP-SCR-102
+module: 08-scripting
+order: 2
+summary: Scripts robustos con modo estricto, tareas programadas con cron, respaldos y un script de auditoría básica de un servidor Linux.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Escribir scripts robustos con set -euo pipefail
+  - Programar tareas con cron e interpretar sus expresiones
+  - Crear respaldos con tar y rotación de archivos
+  - Automatizar una auditoría básica de seguridad
+prerequisites:
+  - 08-scripting/101-bash-scripting
+tags: [bash, cron, respaldos, auditoria, hardening]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo para practicar scripts de administración. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Scripts robustos
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de set hace que el script se detenga en cuanto un comando falla?
+        answerHash: 3f63cbf9c4cc7624c36266eae29318b6a503c8c2b16d6be3b4b0b65aaa268702
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué comando crea un archivo temporal con un nombre impredecible?
+        answerHash: 82ce3783dd9c7d3520d3830306a8ff6a955089b290cad19121766fd4e25581ea
+        format: '******'
+        points: 10
+  - id: t2
+    title: Tareas programadas
+    questions:
+      - id: q1
+        prompt: ¿Cuántos campos de tiempo tiene una línea de crontab?
+        answerHash: 08910c0ae80e4c0e0f1307db2a8b7dcfde485f1ef23deb92281e287902f02b73
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: La expresión «0 3 * * 1» se ejecuta a las 3:00 de qué día de la semana?
+        answerHash: 11c3ed5feccb8757e5d39f7eca54be74adac3ea9655b48530b1636d6152b26ff
+        format: '*****'
+        points: 5
+      - id: q3
+        prompt: ¿Cada cuántos minutos se ejecuta «*/15 * * * *»?
+        answerHash: bbe68ddc79b8c95f69614c76f533cde7da8095fb17e2a9577fbaa0bee31b9a38
+        format: '**'
+        points: 5
+  - id: t3
+    title: Respaldos y auditoría
+    questions:
+      - id: q1
+        prompt: ¿Qué letras de opción de tar crean (c), comprimen con gzip (z) y escriben a un archivo (f)? (en ese orden)
+        answerHash: d489dd40820221e6dd68c4fea866b9cbe684d3e77752c515444ad739ea970caa
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué opción de find localiza archivos modificados en los últimos N días? (por ejemplo, -mtime …)
+        answerHash: 7bda193fe69dbd0cd09625c24b8b99aceafc22f3c993590f8bd837781a1bd1f3
+        format: '******'
+        points: 10
+---
+
+<Task id="t1">
+
+### Modo estricto
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+IFS=$'\n\t'
+```
+
+| Opción        | Efecto                                                                            |
+| ------------- | --------------------------------------------------------------------------------- |
+| `-e`          | Termina el script si un comando falla                                             |
+| `-u`          | Error si se usa una variable no definida (evita `rm -rf "$DIR/"` con `DIR` vacía) |
+| `-o pipefail` | Una tubería falla si falla cualquiera de sus comandos, no solo el último          |
+
+### Buenas prácticas de seguridad en scripts
+
+- Entrecomilla las variables: `"$archivo"`.
+- Usa `mktemp` para archivos temporales: un nombre fijo en `/tmp` puede ser aprovechado por otro usuario.
+- No guardes contraseñas en el script; léelas de un archivo con permisos `600` o de un gestor de secretos.
+- Valida los argumentos antes de usarlos.
+- Revisa tus scripts con **ShellCheck** (`shellcheck script.sh`), que detecta errores y malas prácticas.
+
+```bash
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT      # borra el temporal al salir, pase lo que pase
+```
+
+</Task>
+
+<Task id="t2">
+
+**cron** ejecuta tareas periódicas. Cada usuario tiene su tabla, que se edita con `crontab -e`:
+
+```text
+┌───────── minuto (0-59)
+│ ┌─────── hora (0-23)
+│ │ ┌───── día del mes (1-31)
+│ │ │ ┌─── mes (1-12)
+│ │ │ │ ┌─ día de la semana (0-7; 0 y 7 = domingo, 1 = lunes)
+│ │ │ │ │
+0 3 * * 1  /usr/local/bin/respaldo.sh >> /var/log/respaldo.log 2>&1
+```
+
+| Expresión      | Significado                   |
+| -------------- | ----------------------------- |
+| `*/15 * * * *` | Cada 15 minutos               |
+| `0 * * * *`    | Al inicio de cada hora        |
+| `30 2 * * *`   | Todos los días a las 2:30     |
+| `0 9 * * 1-5`  | De lunes a viernes a las 9:00 |
+| `@reboot`      | Al arrancar el sistema        |
+
+<Callout type="warning" title="cron y la persistencia">
+  Las tareas programadas son una técnica de persistencia muy común (MITRE ATT&CK T1053.003). En una investigación revisa
+  `crontab -l` de cada usuario, `/etc/crontab`, `/etc/cron.d/` y los temporizadores de systemd.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+### Un respaldo con rotación
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+origen="$HOME/documentos"
+destino="$HOME/respaldos"
+mkdir -p "$destino"
+archivo="$destino/documentos-$(date +%F).tar.gz"
+tar czf "$archivo" -C "$(dirname "$origen")" "$(basename "$origen")"
+find "$destino" -name 'documentos-*.tar.gz' -mtime +7 -delete   # conserva 7 días
+echo "Respaldo creado: $archivo"
+```
+
+Recuerda la regla **3-2-1**: tres copias, en dos soportes distintos, una fuera del sitio (y, frente al ransomware, al
+menos una inmutable o desconectada).
+
+### Mini auditoría de un servidor
+
+```bash
+#!/usr/bin/env bash
+echo "== Usuarios con UID 0 =="
+awk -F: '$3 == 0 {print $1}' /etc/passwd
+echo "== Usuarios con shell de inicio de sesión =="
+grep -vE 'nologin|false' /etc/passwd | cut -d: -f1
+echo "== Binarios SUID =="
+find / -perm -4000 -type f 2>/dev/null
+echo "== Archivos modificados en /etc en los últimos 2 días =="
+find /etc -type f -mtime -2 2>/dev/null
+echo "== Archivos con escritura para todos en /home =="
+find /home -type f -perm -o+w 2>/dev/null
+```
+
+Ejecútalo en el laboratorio y en tu Kali. Herramientas como **Lynis** llevan esta idea mucho más lejos.
+
+</Task>

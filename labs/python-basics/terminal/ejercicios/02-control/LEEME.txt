@@ -1,0 +1,6 @@
+contrasenas.txt contiene 200 contraseñas filtradas de un sistema ficticio.
+Escribe un programa que cuente cuántas cumplen esta política:
+  - al menos 10 caracteres
+  - al menos una mayúscula
+  - al menos un dígito
+  - al menos un símbolo de !@#$%&*

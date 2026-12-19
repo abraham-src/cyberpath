@@ -8,5 +8,5 @@ objectives:
   - 'Automatizar Windows con PowerShell'
   - 'Encadenar herramientas con pipes y redirecciones'
 estimatedHours: 10
-status: planificado
+status: disponible
 tags: [bash, powershell, automatizacion]

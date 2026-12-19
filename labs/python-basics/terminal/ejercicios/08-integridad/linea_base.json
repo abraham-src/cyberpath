@@ -1,0 +1,7 @@
+{
+  "config/app.conf": "5e84aedb50a35b6607881866109f48b3969dcd7a01bc9d7119e01d3b00533f5f",
+  "config/usuarios.conf": "9b9f6c8cd75c85ae619761a7a7ddb6bdebad07e6dd5c8f37d75efcc0761da4c3",
+  "web/index.html": "90dccda031535f4145cee1a19709d78731bdbc7798c8693c7ef1654437d5d69f",
+  "web/login.php": "ebfa1bdcdc89a70bbaf77f423c48cc420a9952d9cab599849e7c989b931598cc",
+  "scripts/respaldo.sh": "7cbf1ff8bf7b55ac9ffb15a50fe4bdfb93ccd24568012a5fb6cc4b2389ce2f55"
+}

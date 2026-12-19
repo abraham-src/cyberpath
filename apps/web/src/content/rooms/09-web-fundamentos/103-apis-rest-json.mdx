@@ -1,0 +1,160 @@
+---
+title: APIs REST y JSON
+code: CP-WEB-103
+module: 09-web-fundamentos
+order: 3
+summary: Cómo hablan entre sí las aplicaciones modernas, cómo leer y filtrar JSON y qué es un token JWT por dentro.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Relacionar métodos HTTP con operaciones sobre recursos
+  - Consumir una API con curl y filtrar JSON con jq
+  - Interpretar códigos de estado de una API
+  - Decodificar un JWT y entender qué protege su firma
+prerequisites:
+  - 09-web-fundamentos/102-sesiones-cookies
+tags: [web, api, rest, json, jwt]
+lab:
+  id: web-basics
+  kind: terminal
+  description: API de la tienda en http://tienda:8080/api/v1. La terminal incluye curl y jq.
+tasks:
+  - id: t1
+    title: Recursos y métodos
+    questions:
+      - id: q1
+        prompt: ¿Cuántos productos devuelve GET /api/v1/productos?
+        answerHash: 04269b42a0b8fdc328f9bdbc652e0e769f010c9fc3ed8b06100c53eeeb58a17c
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el producto con id 3?
+        answerHash: a944927b4ba52f4f423b0c7216b95c3fe973df5d899bdbb7aa97616133cf63b7
+        format: '******** ** ******* **********'
+        points: 10
+      - id: q3
+        prompt: ¿Qué producto tiene stock 0?
+        answerHash: 21dd9ecf59a37c56e84f8a8cc1c29fee9e3a9a3da3fd05c090274d3fe6050854
+        format: '****** **'
+        points: 10
+  - id: t2
+    title: Códigos de estado
+    questions:
+      - id: q1
+        prompt: ¿Qué código devuelve la API al crear un producto con POST?
+        answerHash: 075c52abebeddd87680ef500e47c69eb43faa9913cf48ad240f1952127868561
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué código devuelve si intentas borrar un producto con DELETE?
+        answerHash: 47d05e3836f1c53ba89d80d4689b757887a19718486eca81a76450d9f790cb0c
+        format: '***'
+        points: 10
+  - id: t3
+    title: Tokens JWT
+    questions:
+      - id: q1
+        prompt: ¿En qué cabecera HTTP se envía el token a la API?
+        answerHash: c3f6fa68c72239f3d10420c3f2d919a8ed2d5710f36c0242ea50dc262dfd1b47
+        format: '*************'
+        points: 5
+      - id: q2
+        prompt: ¿Qué algoritmo de firma indica la cabecera del JWT de la tienda?
+        answerHash: b069ac24198d333fdce85d7d0632ee90021c5a58b98400ef2857767ade761ad0
+        format: '*****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué rol aparece en la carga útil del token de la cuenta alumno?
+        answerHash: 10f5b55e883df7039bdcbe871c70f2d8ae7c3819b9ac3973532f48b784b5f87e
+        format: '**********'
+        points: 10
+---
+
+<Task id="t1">
+
+Una **API REST** expone **recursos** (productos, clientes, pedidos) en rutas, y el **método HTTP** indica qué hacer con
+ellos:
+
+| Método   | Operación          | Ejemplo                      |
+| -------- | ------------------ | ---------------------------- |
+| `GET`    | Leer               | `GET /api/v1/productos/3`    |
+| `POST`   | Crear              | `POST /api/v1/productos`     |
+| `PUT`    | Reemplazar         | `PUT /api/v1/productos/3`    |
+| `PATCH`  | Modificar en parte | `PATCH /api/v1/productos/3`  |
+| `DELETE` | Borrar             | `DELETE /api/v1/productos/3` |
+
+Los datos viajan en **JSON**:
+
+```bash
+curl -s http://tienda:8080/api/v1/productos | jq
+curl -s http://tienda:8080/api/v1/productos | jq 'length'
+curl -s http://tienda:8080/api/v1/productos/3 | jq '.nombre'
+curl -s http://tienda:8080/api/v1/productos | jq '.[] | select(.stock == 0)'
+```
+
+`jq` es a JSON lo que `grep` y `awk` son al texto. Manual oficial: [jqlang.org/manual](https://jqlang.org/manual/).
+
+</Task>
+
+<Task id="t2">
+
+Una API bien diseñada responde con el código correcto y valida todo lo que recibe:
+
+```bash
+curl -i http://tienda:8080/api/v1/productos/abc
+curl -i http://tienda:8080/api/v1/productos/99
+curl -i -X POST -H 'Content-Type: application/json' \
+     -d '{"nombre":"Cable","categoria":"redes","precio":150}' \
+     http://tienda:8080/api/v1/productos
+curl -i -X DELETE http://tienda:8080/api/v1/productos/1
+```
+
+| Código | Significado                         |
+| ------ | ----------------------------------- |
+| 200    | Correcto                            |
+| 201    | Creado                              |
+| 400    | Petición mal formada                |
+| 401    | Falta autenticación                 |
+| 404    | No existe                           |
+| 405    | Método no permitido en este recurso |
+| 429    | Demasiadas peticiones               |
+| 500    | Error interno del servidor          |
+
+<Callout type="warning" title="Por qué importa en seguridad">
+  Las APIs son hoy la principal superficie de ataque de muchas empresas. El proyecto [OWASP API Security Top
+  10](https://owasp.org/API-Security/) recoge los fallos más frecuentes, como no comprobar que el usuario tiene permiso
+  sobre el objeto concreto que pide (BOLA). Lo estudiarás en el nivel 2.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Muchas APIs no usan cookies sino **tokens** que el cliente envía en la cabecera `Authorization`:
+
+```bash
+TOKEN=$(curl -s -H 'Content-Type: application/json' \
+  -d '{"usuario":"alumno","clave":"laboratorio123"}' \
+  http://tienda:8080/api/v1/token | jq -r .token)
+
+curl -s -H "Authorization: Bearer $TOKEN" http://tienda:8080/api/v1/yo
+```
+
+Un **JWT** (_JSON Web Token_) tiene tres partes separadas por puntos: `cabecera.carga.firma`. Las dos primeras son JSON
+en **base64url**, no están cifradas:
+
+```bash
+echo "$TOKEN" | cut -d. -f1 | base64 -d 2>/dev/null; echo
+echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null; echo
+```
+
+(Si `base64` se queja del relleno, añade `=` al final hasta que la longitud sea múltiplo de 4.)
+
+- Cualquiera puede **leer** un JWT: nunca pongas datos secretos en él.
+- La **firma** impide **modificarlo**: si cambias el rol, la firma deja de coincidir y el servidor debe rechazarlo.
+- El servidor debe fijar qué algoritmo acepta y comprobar la caducidad (`exp`).
+
+Referencia: [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519) y
+[OWASP JWT Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html).
+
+</Task>

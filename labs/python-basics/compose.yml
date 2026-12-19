@@ -1,0 +1,43 @@
+# Laboratorio: Python desde cero y Python para seguridad
+name: cyberpath-python-basics
+
+services:
+  terminal:
+    build: ./terminal
+    image: cyberpath/python-terminal:1
+    hostname: python-lab
+    init: true
+    command: ['sleep', 'infinity']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 1
+    networks:
+      lab:
+        ipv4_address: 172.30.60.10
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3
+
+  servicio:
+    build: ./servicio
+    image: cyberpath/python-servicio:1
+    hostname: servicio
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    read_only: true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    networks:
+      lab:
+        ipv4_address: 172.30.60.20
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.60.0/24

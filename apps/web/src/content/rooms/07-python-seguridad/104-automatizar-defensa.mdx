@@ -1,0 +1,160 @@
+---
+title: Automatizar la defensa
+code: CP-PYS-104
+module: 07-python-seguridad
+order: 4
+summary: Construye dos herramientas defensivas reales - un monitor de integridad de archivos y un detector de fuerza bruta - y empaquétalas como programas de línea de comandos.
+difficulty: intermedio
+estimatedMinutes: 70
+objectives:
+  - Implementar un monitor de integridad de archivos (FIM) con hashes
+  - Detectar patrones de ataque con umbrales
+  - Crear programas con argumentos usando argparse
+  - Ejecutar comandos del sistema de forma segura con subprocess
+prerequisites:
+  - 07-python-seguridad/102-analisis-logs
+tags: [python, fim, deteccion, argparse, blue-team]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con una carpeta vigilada en ~/08-integridad y el registro del firewall en ~/06-logs. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Monitor de integridad
+    questions:
+      - id: q1
+        prompt: ¿Qué sigla en inglés reciben los sistemas de monitorización de la integridad de archivos?
+        answerHash: a13e47983981e1b504d2f6cea2b52c6d5756a9382bc934170d0f2beb799c33e5
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: Compara ~/08-integridad/vigilado con linea_base.json. ¿Qué archivo fue modificado? (ruta relativa, por ejemplo config/app.conf)
+        answerHash: 1b91e6753c0dda122adc627a5d6c994beca9dc7b78a7f69a8e5ed22708636117
+        format: '***/*********'
+        points: 15
+      - id: q3
+        prompt: Ese archivo modificado contiene código añadido. ¿Qué tipo de amenaza sugiere su comentario? (dos palabras)
+        answerHash: 749d9378ec23facbb6b01b254b62abccccea45b6638fd0059bcc039b4f3715a0
+        format: '****** *******'
+        points: 10
+  - id: t2
+    title: Detector por umbrales
+    questions:
+      - id: q1
+        prompt: En firewall.log, ¿cuántas IP externas superan los 80 bloqueos?
+        answerHash: e1cb9e97d87ac5f4e9de55929175d7a56db887439738bafdb5bd198cc6a46def
+        format: '*'
+        points: 10
+  - id: t3
+    title: Herramientas de línea de comandos
+    questions:
+      - id: q1
+        prompt: ¿Qué módulo de la biblioteca estándar procesa los argumentos de la línea de comandos?
+        answerHash: 3f78e9a2b7bef1f8985dfc85f66693c4731f291c154f35003343b760b09dcb68
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: Al usar subprocess, ¿qué valor del parámetro shell evita la inyección de comandos?
+        answerHash: 6b3d123bb25155e8d464ba31f285c1a029e028200c6a580ba16f3724f1befbd5
+        format: '*****'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **FIM** (_File Integrity Monitoring_) guarda el hash de los archivos críticos y avisa cuando cambian. Es un control
+exigido por normas como PCI DSS y detecta, por ejemplo, una _web shell_ añadida a un servidor web.
+
+### Paso 1: la línea base
+
+```python
+import hashlib, json
+from pathlib import Path
+
+def huella(carpeta: Path) -> dict[str, str]:
+    return {
+        str(p.relative_to(carpeta)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(carpeta.rglob("*")) if p.is_file()
+    }
+```
+
+### Paso 2: comparar
+
+```python
+base = json.loads(Path("linea_base.json").read_text())
+actual = huella(Path("vigilado"))
+
+for ruta in sorted(base.keys() | actual.keys()):
+    if ruta not in actual:
+        print("ELIMINADO ", ruta)
+    elif ruta not in base:
+        print("NUEVO      ", ruta)
+    elif base[ruta] != actual[ruta]:
+        print("MODIFICADO ", ruta)
+```
+
+Ejecútalo en `~/08-integridad` y revisa con `cat` el archivo que haya cambiado.
+
+<Callout type="info" title="En producción">
+  Herramientas como Wazuh, OSSEC, AIDE o Tripwire hacen esto a escala, guardan la línea base protegida y envían las
+  alertas a un SIEM. Lo que acabas de programar es su idea central.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Muchas detecciones son **umbrales**: «más de N eventos de la misma fuente en una ventana de tiempo».
+
+```python
+import re
+from collections import Counter
+
+UMBRAL = 80
+conteo = Counter()
+with open("/home/alumno/06-logs/firewall.log") as f:
+    for linea in f:
+        if " DROP " in linea and "SRC=10." not in linea:     # solo orígenes externos
+            conteo[re.search(r"SRC=(\S+)", linea)[1]] += 1
+
+sospechosas = {ip: n for ip, n in conteo.items() if n > UMBRAL}
+print(sospechosas)
+```
+
+Elegir el umbral es un equilibrio: demasiado bajo genera **falsos positivos** que agotan al SOC; demasiado alto deja
+pasar ataques lentos. Las reglas reales usan además ventanas de tiempo («50 fallos en 5 minutos»).
+
+</Task>
+
+<Task id="t3">
+
+### argparse
+
+```python
+import argparse
+
+parser = argparse.ArgumentParser(description="Monitor de integridad de CyberPath")
+parser.add_argument("carpeta", help="carpeta que se vigila")
+parser.add_argument("--base", default="linea_base.json", help="archivo de línea base")
+parser.add_argument("--crear", action="store_true", help="crea la línea base en lugar de comparar")
+args = parser.parse_args()
+```
+
+Con esto tu script acepta `python3 fim.py vigilado --base linea_base.json` y genera la ayuda `--help` automáticamente.
+
+### subprocess sin inyección
+
+```python
+import subprocess
+
+# Correcto: lista de argumentos, sin shell
+salida = subprocess.run(["ls", "-l", carpeta], capture_output=True, text=True, check=True)
+
+# Peligroso: si «carpeta» viene del usuario, puede contener «; rm -rf ~»
+subprocess.run(f"ls -l {carpeta}", shell=True)
+```
+
+Con `shell=False` (el valor por defecto con listas) cada argumento se pasa tal cual al programa, sin que la shell
+interprete `;`, `|` o `$( )`. Esta es la misma regla que sigue el agente de laboratorios de CyberPath al lanzar Docker.
+
+</Task>
