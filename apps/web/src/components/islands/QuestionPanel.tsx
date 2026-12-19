@@ -167,13 +167,12 @@ function QuestionItem({ index, roomId, taskId, question: q, roomQuestionKeys }: 
               >
                 <span className="font-semibold">Pista {i + 1}:</span> {hint.text}
               </p>
-            ) : (
+            ) : answered ? null : (
               <button
                 key={i}
                 type="button"
-                disabled={Boolean(answered)}
                 onClick={() => unlockHint(key, i)}
-                className="text-sm font-medium text-amber-700 underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-amber-400"
+                className="text-sm font-medium text-amber-700 underline-offset-2 hover:underline dark:text-amber-400"
               >
                 Ver pista {i + 1}
                 {hint.cost > 0 ? ` (−${hint.cost} pts)` : ' (gratis)'}

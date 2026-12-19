@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Icon, { type IconName } from '../components/ui/Icon.astro';
 import Breadcrumbs, { type Crumb } from '../components/ui/Breadcrumbs.astro';
+import BadgeWatcher from '../components/islands/BadgeWatcher';
 import { getLevels, urls } from '../lib/content';
 
 interface Props {
@@ -146,6 +147,8 @@ const mainNav: { label: string; href: string; icon: IconName }[] = [
         </div>
       </div>
     </div>
+
+    <BadgeWatcher client:idle />
 
     <footer class="border-t border-slate-200 bg-white text-xs text-slate-500 dark:border-brand-800 dark:bg-brand-950">
       <div class="flex flex-col gap-2 px-4 py-5 sm:flex-row sm:justify-between lg:px-6">
