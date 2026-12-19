@@ -1,0 +1,1 @@
+bloqueado.txt tiene permisos 000: nadie puede leerlo... ¿o sí puede su propietario?

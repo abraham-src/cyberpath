@@ -1,0 +1,3 @@
+Lo lograste: como propietario puedes cambiar los permisos de tus archivos.
+
+Bandera: CP{chm0d_d4_y_qu1t4_p3rm1s0s}

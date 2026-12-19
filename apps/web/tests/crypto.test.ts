@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { hashAnswer, normalizeAnswer, sha256Hex, verifyAnswer } from '../src/lib/crypto';
 
 describe('normalizeAnswer', () => {
+  it('ignora acentos y diéresis si no distingue mayúsculas', () => {
+    expect(normalizeAnswer('Autorización')).toBe(normalizeAnswer('autorizacion'));
+    expect(normalizeAnswer('Pingüino')).toBe('pinguino');
+    expect(normalizeAnswer('Año')).toBe('ano');
+  });
+
   it('recorta, colapsa espacios y pasa a minúsculas por defecto', () => {
     expect(normalizeAnswer('  Print   Working  Directory ')).toBe('print working directory');
   });

@@ -9,6 +9,7 @@ coverage/
 # logs
 *.log
 npm-debug.log*
+!labs/**/ejercicios/**/*.log
 
 # entorno y secretos: NUNCA se suben
 .env

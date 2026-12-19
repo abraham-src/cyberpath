@@ -15,7 +15,9 @@ export interface NormalizeOptions {
 
 export function normalizeAnswer(raw: string, { caseSensitive = false }: NormalizeOptions = {}): string {
   const collapsed = raw.normalize('NFC').trim().replace(/\s+/g, ' ');
-  return caseSensitive ? collapsed : collapsed.toLowerCase();
+  if (caseSensitive) return collapsed;
+  // Sin distinguir mayúsculas tampoco se distinguen acentos: «autorización» = «autorizacion».
+  return collapsed.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').toLowerCase();
 }
 
 export function saltFor(roomId: string, questionId: string): string {
