@@ -1,0 +1,5 @@
+Ejercicios de IA en Python puro (sin internet ni librerías externas).
+
+clasificador.py   bayesiano ingenuo que detecta mensajes de fraude
+similitud.py      similitud del coseno entre embeddings de juguete
+rag.py            recuperación de la política más relevante para una pregunta

@@ -1,0 +1,96 @@
+---
+title: Cómo funciona un LLM por dentro
+code: CP-AIF-102
+module: 28-ia-fundamentos
+order: 2
+summary: Redes neuronales, tokens, transformers y atención, y por qué un modelo de lenguaje inventa cosas con total seguridad.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Entender qué es una red neuronal
+  - Explicar cómo un LLM genera texto token a token
+  - Conocer la ventana de contexto, la temperatura y las alucinaciones
+  - Distinguir preentrenamiento, ajuste fino y alineamiento
+prerequisites:
+  - 28-ia-fundamentos/101-como-aprende-modelo
+tags: [ia, llm, transformer, tokens]
+tasks:
+  - id: t1
+    title: Del texto a los tokens
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llaman los fragmentos de texto (palabras o trozos de palabra) con los que trabaja un LLM?
+        answerHash: b7fb8d9b06d7b046012c0c53cd79893b442198a9a5362a0eca9f3d223f2c7961
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué arquitectura, presentada en 2017, está detrás de los LLM actuales?
+        answerHash: 0c85858244d178bef64313e0cfe32a1551e9f2f580fff2107c1b009d3049148d
+        format: '***********'
+        points: 10
+  - id: t2
+    title: Generar
+    questions:
+      - id: q1
+        prompt: ¿Qué parámetro controla lo aleatoria que es la elección del siguiente token?
+        answerHash: 03a88c31a141ecfa0a414765cfea2947b063585ac1e7b9dd82869b870bf1351a
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama la cantidad máxima de tokens que el modelo puede tener en cuenta a la vez? («ventana de…»)
+        answerHash: b68d2784756b6e05a6d53ef6a6d0df4779fc831a2453f63996d4461e4b060e6c
+        format: '********'
+        points: 10
+      - id: q3
+        prompt: ¿Cómo se llama una respuesta inventada pero presentada con seguridad?
+        answerHash: bdcbc982e9df353806e135b4f81a4a5ce5b726a6c6a298459100cc02ca13b7f8
+        format: '***********'
+        points: 10
+---
+
+<Task id="t1">
+
+### Redes neuronales
+
+Una **red neuronal** es una cadena de operaciones matemáticas sencillas (multiplicar, sumar, aplicar una función) con
+millones o billones de **parámetros** ajustables. En el entrenamiento, el algoritmo de **retropropagación** ajusta los
+parámetros poco a poco para reducir el error. Nadie programa las reglas: emergen de los datos.
+
+### Tokens
+
+Un **LLM** (_Large Language Model_) no ve letras ni palabras, sino **tokens**: fragmentos de texto que suelen ser una
+palabra corta o un trozo de una larga («ciber» + «seguridad»). Cada token se convierte en un vector de números.
+
+### Transformer y atención
+
+Los LLM actuales usan la arquitectura **Transformer**, presentada en 2017 en el artículo
+[«Attention Is All You Need»](https://arxiv.org/abs/1706.03762). Su pieza clave, la **atención**, permite que cada token
+«mire» a los demás para decidir qué es relevante: en «el banco del parque estaba mojado», «parque» ayuda a saber qué
+significa «banco».
+
+</Task>
+
+<Task id="t2">
+
+Un LLM hace una sola cosa: **predecir el siguiente token**. Genera un texto largo repitiendo esa predicción una y otra
+vez, añadiendo cada token elegido al final de lo que ya hay.
+
+- **Temperatura**: con 0 elige casi siempre el token más probable (respuestas estables); con valores altos elige
+  opciones menos probables (más variedad, más errores).
+- **Ventana de contexto**: cuántos tokens puede procesar a la vez (instrucciones, documentos, conversación). Lo que
+  queda fuera no existe para el modelo.
+- **Alucinación**: como el objetivo es producir texto **plausible**, no verdadero, el modelo puede inventar un CVE, una
+  cita o un comando con total aplomo.
+
+### Cómo se fabrica un asistente
+
+1. **Preentrenamiento** con enormes cantidades de texto: aprende el idioma y mucho conocimiento.
+2. **Ajuste fino** con ejemplos de instrucciones y respuestas: aprende a ser útil.
+3. **Alineamiento** (por ejemplo, con retroalimentación humana): aprende a rechazar lo dañino y a ser honesto.
+
+<Callout type="warning" title="Verifica siempre">
+  Un LLM es una herramienta excelente para resumir, explicar o redactar, pero cualquier dato concreto (un CVE, una
+  versión, un artículo de una ley) se comprueba en la fuente original antes de usarlo en un informe.
+</Callout>
+
+</Task>

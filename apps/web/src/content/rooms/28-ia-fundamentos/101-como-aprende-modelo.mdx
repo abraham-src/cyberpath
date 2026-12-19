@@ -1,0 +1,101 @@
+---
+title: Cómo aprende un modelo
+code: CP-AIF-101
+module: 28-ia-fundamentos
+order: 1
+summary: Aprendizaje automático desde cero, con datos, entrenamiento, evaluación y errores, entrenando un detector de fraude en Python puro.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Distinguir aprendizaje supervisado, no supervisado y por refuerzo
+  - Separar datos de entrenamiento y de prueba
+  - Interpretar exactitud, precisión, exhaustividad y la matriz de confusión
+  - Reconocer el sobreajuste
+prerequisites:
+  - 06-python-logica/104-archivos-errores-modulos
+tags: [ia, machine-learning, metricas]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con un clasificador bayesiano en ~/15-ia.
+tasks:
+  - id: t1
+    title: Tipos de aprendizaje
+    questions:
+      - id: q1
+        prompt: Si cada ejemplo de entrenamiento lleva su respuesta correcta (etiqueta), ¿qué tipo de aprendizaje es?
+        answerHash: 9fb0c751d64371a5601db3c7d27eae3df50c047b4af9f67ac858cbd9799d1461
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el problema de un modelo que memoriza el entrenamiento y falla con datos nuevos?
+        answerHash: ebe3b185a6ee8384f4887113e00c16403a5c23a16a3dea34adb1f4b6941cf837
+        format: '***********'
+        points: 10
+  - id: t2
+    title: Entrena y evalúa
+    questions:
+      - id: q1
+        prompt: ¿Qué exactitud obtiene clasificador.py sobre prueba.csv?
+        answerHash: 9b4bad018bbdab3b6fd8f6d7d15003513572e31dadee58d2a81d2d6750c9725c
+        format: '*.**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos falsos positivos comete?
+        answerHash: e36b8333e71849db5503bfdc7c19861a7b47518d6639f34da09e42632cedbc08
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué métrica mide qué parte del fraude real se detecta?
+        answerHash: f9044b099b17bb8778ddf9780bac49b36722b14fb8b3d9ffdd085e15bc672564
+        format: '*************'
+        points: 10
+---
+
+<Task id="t1">
+
+Un programa clásico sigue reglas escritas por una persona. Un modelo de **aprendizaje automático** (_machine
+learning_) encuentra las reglas por sí mismo a partir de **ejemplos**.
+
+| Tipo               | Datos                                 | Ejemplo en seguridad                                     |
+| ------------------ | ------------------------------------- | -------------------------------------------------------- |
+| **Supervisado**    | Ejemplos con etiqueta (fraude / no)   | Clasificar correos, detectar malware.                    |
+| **No supervisado** | Sin etiquetas; busca grupos o rarezas | Detectar anomalías en el tráfico o en inicios de sesión. |
+| **Por refuerzo**   | Prueba y error con recompensas        | Agentes que aprenden a jugar o a optimizar.              |
+
+Entrenar es ajustar los **parámetros** del modelo para que se equivoque lo menos posible con los ejemplos. Para saber
+si de verdad aprendió, se evalúa con datos **que nunca vio** (el conjunto de prueba). Si acierta en el entrenamiento y
+falla en la prueba, sufre **sobreajuste**: memorizó en lugar de generalizar.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/15-ia
+head -5 entrenamiento.csv
+python3 clasificador.py
+python3 clasificador.py "confirma tu contraseña, inicia sesión aquí"
+```
+
+El clasificador es un **bayesiano ingenuo**: cuenta cuántas veces aparece cada palabra en cada clase y calcula qué
+clase es más probable. Lee el código: son menos de 70 líneas.
+
+### Cómo se mide un clasificador
+
+|                 | Predice fraude          | Predice legítimo        |
+| --------------- | ----------------------- | ----------------------- |
+| **Es fraude**   | Verdadero positivo (VP) | Falso negativo (FN)     |
+| **Es legítimo** | Falso positivo (FP)     | Verdadero negativo (VN) |
+
+- **Exactitud** = aciertos / total. Engaña si las clases están desequilibradas.
+- **Precisión** = VP / (VP + FP): de lo que marca como fraude, cuánto lo es. Pocos FP = menos alertas inútiles.
+- **Exhaustividad** (_recall_) = VP / (VP + FN): de todo el fraude real, cuánto detecta.
+
+<Callout type="tip" title="Mira los errores, no solo la nota">
+  Los fallos del clasificador son mensajes que un humano también dudaría en clasificar: un proveedor real que escribe
+  «urgente» o un phishing redactado con vocabulario corporativo. Los atacantes hacen exactamente eso para esquivar a los
+  filtros: lo verás en el módulo de ataques a la IA.
+</Callout>
+
+</Task>
