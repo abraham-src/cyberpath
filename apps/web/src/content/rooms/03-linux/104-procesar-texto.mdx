@@ -1,0 +1,166 @@
+---
+title: Buscar y procesar texto
+code: CP-LNX-104
+module: 03-linux
+order: 4
+summary: Tuberías, redirecciones y las herramientas que todo analista usa a diario para exprimir registros y datos - grep, find, cut, sort, uniq, wc y awk.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Encadenar comandos con tuberías y redirigir su salida
+  - Buscar texto con grep y archivos con find
+  - Contar, ordenar y agrupar datos con sort, uniq y wc
+  - Extraer columnas con cut y awk
+prerequisites:
+  - 03-linux/102-sistema-archivos
+tags: [linux, grep, awk, pipes, logs]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con un registro de un servidor web (~/registros/access.log) y un CSV de empleados (~/datos). Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Tuberías y redirecciones
+    questions:
+      - id: q1
+        prompt: ¿Qué símbolo envía la salida de un comando como entrada del siguiente?
+        answerHash: 66243104696410a0247c769cee5655ca0e1aaf2dba30bac91b4b8a5e77764075
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué archivo especial descarta todo lo que se escribe en él?
+        answerHash: 551fd06332f28052405995d9aa49b6bd31333db5e543f88db7d0508c7dbb158b
+        format: '/***/****'
+        points: 5
+  - id: t2
+    title: Analizar el registro del servidor web
+    questions:
+      - id: q1
+        prompt: ¿Cuántas líneas tiene ~/registros/access.log?
+        answerHash: 2089b1f229188798bbe0faa5ac46b2bfa61e32104a82b7439af0424dca103ff7
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántas peticiones recibieron el código de estado 404?
+        answerHash: bb658722656a1f4cc0608a1ef4495b12b1a99cf898964b5399e857ea0df870de
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: ¿Qué dirección IP hizo más peticiones?
+        answerHash: cfdd9aca00be1fe711635a648b691fc7da06c2f63b37c850a457786485bcfa51
+        format: '***.*.*.**'
+        points: 10
+      - id: q4
+        prompt: Una IP buscó archivos sensibles como /.env o /.git/config. ¿Cuál es?
+        answerHash: 6a39b557a195a99073327f56e58927616dfedcc07e6ca2d957ab94d29c068e8e
+        format: '***.*.***.**'
+        points: 10
+      - id: q5
+        prompt: ¿Qué User-Agent usó esa IP? (tal como aparece)
+        answerHash: 2a18ae7f2013b438a34d0bf0cf75c272bc4e27cffa45d7de96c2cb9ad90a0bad
+        format: '*************/***'
+        points: 10
+  - id: t3
+    title: Datos en columnas
+    questions:
+      - id: q1
+        prompt: En ~/datos/empleados.csv, ¿cuántos empleados trabajan en el departamento TI?
+        answerHash: 5baba3ef40ae6f09d22eca47a3f928660dbf21638862fc3d9300f2a5f578521f
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos empleados trabajan en Monterrey?
+        answerHash: c579013f0b6d3da8c0a394aa685b366d99574cde8c0157d8e18d1fd59103ef04
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+La filosofía de Unix: **programas pequeños que hacen una sola cosa bien y se combinan**. La pieza que los une es la
+**tubería** (`|`): la salida de un comando se convierte en la entrada del siguiente.
+
+```bash
+cat access.log | grep 404 | wc -l
+```
+
+### Redirecciones
+
+| Símbolo       | Qué hace                                            |
+| ------------- | --------------------------------------------------- |
+| `>`           | Envía la salida a un archivo (lo sobrescribe)       |
+| `>>`          | Añade la salida al final de un archivo              |
+| `<`           | Usa un archivo como entrada                         |
+| `2>`          | Redirige los **errores** (salida de error estándar) |
+| `2>/dev/null` | Descarta los errores                                |
+| `&>`          | Redirige salida y errores a la vez                  |
+
+`/dev/null` es un «agujero negro»: todo lo que se escribe en él desaparece. Muy útil para silenciar los
+«Permiso denegado» de `find`.
+
+</Task>
+
+<Task id="t2">
+
+### Las herramientas
+
+| Comando                  | Para qué                                            | Ejemplo                             |
+| ------------------------ | --------------------------------------------------- | ----------------------------------- |
+| `grep patrón archivo`    | Líneas que contienen un patrón                      | `grep "Failed" auth.log`            |
+| `grep -i / -v / -c / -E` | Sin mayúsculas / invertir / contar / regex ampliada | `grep -c " 404 " access.log`        |
+| `wc -l`                  | Contar líneas                                       | `wc -l access.log`                  |
+| `head` / `tail`          | Primeras / últimas líneas                           | `tail -n 20 access.log`             |
+| `tail -f`                | Seguir un registro en tiempo real                   | `tail -f /var/log/syslog`           |
+| `sort`                   | Ordenar (`-n` numérico, `-r` inverso)               | `sort -rn`                          |
+| `uniq -c`                | Agrupar líneas iguales **consecutivas** y contarlas | siempre después de `sort`           |
+| `cut -d' ' -f1`          | Extraer un campo                                    | primer campo separado por espacios  |
+| `awk '{print $1}'`       | Extraer y procesar columnas                         | `awk '$9 == 404'`                   |
+| `find`                   | Buscar archivos por nombre, tipo, fecha, permisos   | `find / -name "*.conf" 2>/dev/null` |
+
+### La receta más usada del análisis de registros
+
+```bash
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+```
+
+Extrae la IP de cada línea, las ordena, cuenta las repeticiones y muestra las que más aparecen. Cambiando la columna
+obtienes las rutas más visitadas (`$7`) o los códigos de estado (`$9`).
+
+### El formato de un registro web
+
+```text
+192.0.2.10 - - [19/Dec/2026:08:00:12 -0600] "GET /productos HTTP/1.1" 200 5120 "-" "Mozilla/5.0 …"
+│                │                           │                       │   │          └── User-Agent
+│                │                           │                       │   └── bytes
+│                │                           │                       └── código de estado ($9)
+│                │                           └── método y ruta ($6, $7)
+│                └── fecha y hora
+└── IP del cliente ($1)
+```
+
+Para extraer el User-Agent, que contiene espacios, separa por comillas: `awk -F'"' '{print $6}'`.
+
+<Callout type="info" title="Así se ve un escaneo">
+  Muchas peticiones seguidas desde una sola IP, casi todas con 404 y buscando rutas como `/.env`, `/.git/config` o
+  `/wp-login.php`, son la huella típica de un escáner automatizado buscando archivos expuestos.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Muchos datos llegan en **CSV** (valores separados por comas). Con `cut` y `awk` se analizan sin abrir una hoja de
+cálculo:
+
+```bash
+cd ~/datos
+head -5 empleados.csv
+cut -d, -f4 empleados.csv | sort | uniq -c | sort -rn
+awk -F, '$5 == "Monterrey"' empleados.csv | wc -l
+awk -F, 'NR > 1 && $6 >= 10 {print $2, $3}' empleados.csv
+```
+
+- `-d,` en `cut` y `-F,` en `awk` indican que el separador es la coma.
+- `NR > 1` salta la primera línea, la cabecera.
+
+</Task>

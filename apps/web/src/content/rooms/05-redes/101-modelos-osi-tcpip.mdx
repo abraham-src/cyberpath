@@ -1,0 +1,124 @@
+---
+title: Los modelos OSI y TCP/IP
+code: CP-NET-101
+module: 05-redes
+order: 1
+summary: Cómo viaja la información por una red, capa por capa, y por qué este modelo mental es la herramienta básica para atacar, defender y diagnosticar.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Nombrar las capas de OSI y de TCP/IP y su función
+  - Ubicar protocolos y dispositivos en su capa
+  - Entender la encapsulación de los datos
+  - Relacionar ataques y defensas con cada capa
+prerequisites:
+  - 01-computadoras/101-hardware
+tags: [redes, osi, tcp-ip, encapsulacion]
+tasks:
+  - id: t1
+    title: Las capas
+    questions:
+      - id: q1
+        prompt: ¿Cuántas capas tiene el modelo OSI?
+        answerHash: 5ef89a618bc31bb1c28067e67c768d9039c2f0ebfd3d2a60a38456d35fc20428
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿En qué capa de OSI (número) funciona el protocolo IP?
+        answerHash: ff1bdc8e9ef132ebe8a030890182daa99eda01c70e7a0d8157661cae18e11b04
+        format: '*'
+        points: 5
+      - id: q3
+        prompt: ¿En qué capa de OSI (número) trabajan TCP y UDP?
+        answerHash: bda51923fa5b8fb3f3e6deb2e4ad715cfe88cb421c07055f078384149d59de93
+        format: '*'
+        points: 5
+      - id: q4
+        prompt: ¿Qué protocolo traduce direcciones IP a direcciones MAC en una red local? (sigla)
+        answerHash: 5c2ef3e801b63e7b136cf1d3af699fb09fb46dba3f4f31d12ba7ce2ad15442bb
+        format: '***'
+        points: 5
+  - id: t2
+    title: Encapsulación
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la unidad de datos en la capa de enlace (capa 2)?
+        answerHash: eebce84f50b729aaa3f36b493c82c47168912d57b38ed171ec06eadeae68c939
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos bits tiene una dirección MAC?
+        answerHash: f0ddcd0aff9bf142207cc4b73d922b6e6bb2c95d00ce165ea5ff51b6a2f4e246
+        format: '**'
+        points: 5
+  - id: t3
+    title: Ataques por capa
+    questions:
+      - id: q1
+        prompt: Suplantar la respuesta ARP para interceptar el tráfico de la red local se llama ARP… (en inglés)
+        answerHash: 2e514bfec2c7267ef7a65432ad0065b0b8e8e35c31ae4b86cd0e6d8d29138726
+        format: '********'
+        points: 10
+---
+
+<Task id="t1">
+
+Cuando abres una web, tus datos atraviesan muchos sistemas distintos: tu tarjeta de red, el router, los cables
+submarinos, el servidor. Para entenderlo se usan modelos por **capas**: cada capa resuelve un problema y se apoya en
+la de abajo.
+
+| Capa OSI       | Función                                     | Protocolos / ejemplos            | Dispositivo | TCP/IP       |
+| -------------- | ------------------------------------------- | -------------------------------- | ----------- | ------------ |
+| 7 Aplicación   | Servicios para el usuario                   | HTTP, DNS, SMTP, SSH, FTP        |             | Aplicación   |
+| 6 Presentación | Formato, cifrado, compresión                | TLS, JSON, JPEG                  |             | Aplicación   |
+| 5 Sesión       | Mantener diálogos                           | RPC, NetBIOS                     |             | Aplicación   |
+| 4 Transporte   | Entrega extremo a extremo, puertos          | **TCP**, **UDP**                 | Firewall    | Transporte   |
+| 3 Red          | Direccionamiento y enrutamiento entre redes | **IP**, ICMP                     | Router      | Internet     |
+| 2 Enlace       | Entrega dentro de la red local              | Ethernet, WiFi (802.11), **ARP** | Switch      | Acceso a red |
+| 1 Física       | Bits por el medio                           | Cable, fibra, radio              | Hub, cable  | Acceso a red |
+
+El modelo **OSI** tiene 7 capas y sirve para razonar; el modelo **TCP/IP** (4 capas) es el que implementa internet.
+
+**ARP** (_Address Resolution Protocol_) responde a la pregunta «¿quién tiene la IP 192.168.1.1?» dentro de una red
+local, para obtener la dirección física (MAC) a la que enviar la trama.
+
+</Task>
+
+<Task id="t2">
+
+Cada capa añade su propia cabecera a los datos de la capa superior. Es la **encapsulación**:
+
+```text
+Datos HTTP                                    ← capa 7
+[TCP: puertos | Datos]           = segmento   ← capa 4
+[IP: direcciones | TCP | Datos]  = paquete    ← capa 3
+[Ethernet: MAC | IP | TCP | Datos | FCS] = trama ← capa 2
+01101000 01110100 …              = bits       ← capa 1
+```
+
+El receptor hace el camino inverso. Cuando abras una captura en Wireshark verás exactamente estas capas, una debajo
+de otra.
+
+- Una **dirección MAC** tiene 48 bits (`02:00:00:00:00:15`). Los 24 primeros identifican al fabricante.
+- Una **dirección IPv4** tiene 32 bits; una **IPv6**, 128.
+
+</Task>
+
+<Task id="t3">
+
+Pensar por capas te ayuda a clasificar ataques y defensas:
+
+| Capa | Ataque típico                                                         | Defensa                                       |
+| ---- | --------------------------------------------------------------------- | --------------------------------------------- |
+| 7    | Inyección SQL, XSS, phishing                                          | Validación de entrada, WAF, formación         |
+| 4    | Escaneo de puertos, inundación SYN                                    | Firewall, limitación de conexiones            |
+| 3    | Suplantación de IP, ataques de enrutamiento                           | Filtrado de origen, RPKI                      |
+| 2    | **ARP spoofing**, MAC flooding, VLAN hopping                          | Dynamic ARP Inspection, port security, 802.1X |
+| 1    | Escuchas físicas, interferencias, dispositivos conectados sin permiso | Control de acceso físico                      |
+
+El **ARP spoofing** consiste en responder a las peticiones ARP haciéndose pasar por otro equipo (normalmente el
+router) para que el tráfico de la víctima pase por el atacante. Es la base de muchos ataques de intermediario
+(_man-in-the-middle_) en redes locales y WiFi públicas, y la razón por la que el cifrado extremo a extremo (TLS) es
+imprescindible.
+
+</Task>

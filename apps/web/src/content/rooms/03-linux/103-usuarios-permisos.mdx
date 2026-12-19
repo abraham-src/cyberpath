@@ -1,0 +1,199 @@
+---
+title: Usuarios, grupos y permisos
+code: CP-LNX-103
+module: 03-linux
+order: 3
+summary: Cómo gestiona Linux las identidades y los permisos, dónde se guardan las contraseñas, y qué son sudo, SUID y el principio de mínimo privilegio.
+difficulty: fundamental
+estimatedMinutes: 55
+objectives:
+  - Leer /etc/passwd y entender /etc/shadow
+  - Interpretar y cambiar permisos con chmod en notación simbólica y octal
+  - Entender propietarios y grupos con chown y chgrp
+  - Reconocer los riesgos de sudo y de los binarios SUID
+prerequisites:
+  - 03-linux/102-sistema-archivos
+tags: [linux, permisos, usuarios, sudo, suid]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con archivos de permisos en ~/permisos, /opt y /srv. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Usuarios y grupos
+    questions:
+      - id: q1
+        prompt: ¿Qué UID tiene siempre el usuario root?
+        answerHash: e4bac921a394ad097e070ac313f95608ebd1500a37c98cd3df55889e4757b8ee
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿En qué archivo se guardan los hashes de las contraseñas?
+        answerHash: 7a6dc4212cdffb04c1aa768a1ce09df3c8b9588240c43be6dd3fe6daf22a14e7
+        format: '/***/******'
+        points: 5
+      - id: q3
+        prompt: Ejecuta «id» en el laboratorio. ¿A qué grupo secundario pertenece alumno?
+        answerHash: 3c4dd47a01dc5cffb4e70ea6494bab8efdeda37fa8c1a08f0a6532fe18580ecd
+        format: '*********'
+        points: 5
+  - id: t2
+    title: Permisos
+    questions:
+      - id: q1
+        prompt: ¿Qué permisos en octal tiene el directorio /srv/auditoria?
+        answerHash: fcec20d252fa9fe1ba6761c5b9f4d17afa94e3721eecb8b2cef80044065474c8
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Quién es el propietario de /opt/confidencial?
+        answerHash: e8e9d69d3b038147e88fa53f418d68a4f5e9f1397ce245ef1ad4b73c850a8f0d
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿Puede alumno leer /srv/auditoria/informe.txt? (sí/no)
+        answerHash: 5d08dc6aa84a55f7ef33de6bc5bb7378d3b35383d731dc6588b0d669a867b548
+        format: '**'
+        points: 10
+      - id: q4
+        kind: flag
+        prompt: ~/permisos/bloqueado.txt tiene permisos 000. Léelo.
+        answerHash: 2656d13d73d0c357cbd1edb9c75cbb1dcc40e35f32975fe043a180e32c65a1b7
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+        hints:
+          - text: El propietario de un archivo siempre puede cambiar sus permisos, aunque no pueda leerlo.
+            cost: 5
+  - id: t3
+    title: sudo y SUID
+    questions:
+      - id: q1
+        prompt: ¿Qué permiso especial hace que un programa se ejecute con los privilegios de su propietario? (sigla)
+        answerHash: 8185c139fb90b3cb480df8841faf7b53d12a118e49bcfd8caa065e35c5528917
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué opción de sudo lista lo que tu usuario puede ejecutar como administrador?
+        answerHash: 0935da43a5b91d94e26a9fc9ccd7d91cc6954bf86c3870835c5acaa7c683ed7c
+        format: '**'
+        points: 5
+---
+
+<Task id="t1">
+
+Cada usuario tiene un nombre y un número, el **UID**. El sistema trabaja con el número: el nombre es solo una
+etiqueta.
+
+- **root** tiene siempre el UID **0** y puede hacerlo todo.
+- Los usuarios de sistema (servicios como `www-data`) suelen tener UID por debajo de 1000.
+- Las personas suelen empezar en 1000.
+
+### /etc/passwd y /etc/shadow
+
+`/etc/passwd` lo puede leer cualquiera; describe a los usuarios:
+
+```text
+alumno:x:1000:1000::/home/alumno:/bin/bash
+│      │ │    │    │ │             └── shell
+│      │ │    │    │ └── directorio personal
+│      │ │    │    └── comentario
+│      │ │    └── GID del grupo principal
+│      │ └── UID
+│      └── «x»: el hash está en /etc/shadow
+└── nombre de usuario
+```
+
+Los **hashes de las contraseñas** están en `/etc/shadow`, que solo puede leer root. Si alguna vez encuentras un
+`/etc/shadow` legible por todos, es un hallazgo crítico.
+
+```bash
+id                  # tu UID, tu grupo principal y tus grupos secundarios
+cat /etc/passwd
+cat /etc/group
+ls -l /etc/shadow
+```
+
+</Task>
+
+<Task id="t2">
+
+### Leer permisos
+
+```text
+drwxr-x---  2 ana auditores 4096 dic 19 10:00 auditoria
+│└┬┘└┬┘└┬┘    │   │
+│ │  │  │     │   └── grupo propietario
+│ │  │  │     └── usuario propietario
+│ │  │  └── otros:  ---  sin acceso
+│ │  └── grupo:     r-x  leer y entrar
+│ └── propietario:  rwx  todo
+└── tipo: d = directorio, - = archivo, l = enlace
+```
+
+En un **directorio**, `r` permite listar su contenido, `w` crear o borrar archivos dentro, y `x` entrar en él.
+
+### Cambiar permisos
+
+| Comando                            | Efecto                                     |
+| ---------------------------------- | ------------------------------------------ |
+| `chmod u+x script.sh`              | Añade ejecución al propietario             |
+| `chmod go-r privado.txt`           | Quita lectura a grupo y otros              |
+| `chmod 640 informe.txt`            | `rw-r-----`                                |
+| `chmod 750 carpeta`                | `rwxr-x---`                                |
+| `sudo chown ana:auditores archivo` | Cambia propietario y grupo (requiere root) |
+
+Recuerda: `r` = 4, `w` = 2, `x` = 1. Los valores más comunes son 600 (privado), 644 (lectura pública), 700 y 755.
+
+<Callout type="info" title="El propietario manda">
+  Aunque un archivo tenga permisos `000`, su propietario puede cambiarlos con `chmod`. Lo que el propietario no puede
+  hacer es saltarse los permisos sin cambiarlos.
+</Callout>
+
+### Práctica
+
+```bash
+ls -ld /opt/confidencial /srv/auditoria
+ls -l /srv/auditoria
+cat /opt/confidencial/nomina.txt
+cd ~/permisos && ls -l
+```
+
+</Task>
+
+<Task id="t3">
+
+### sudo
+
+`sudo` permite ejecutar comandos como root a usuarios autorizados en `/etc/sudoers`. Queda registrado en los logs y
+se puede limitar a comandos concretos.
+
+```bash
+sudo -l    # qué puedo ejecutar como administrador
+```
+
+En el laboratorio `alumno` no tiene sudo: así practicas sin riesgo. En una auditoría, `sudo -l` es de lo primero que
+se revisa: una regla demasiado permisiva (por ejemplo, permitir un editor o un intérprete como root) equivale a dar
+root.
+
+### SUID y SGID
+
+- **SUID** (`s` en el permiso del propietario, `-rwsr-xr-x`): el programa se ejecuta con los privilegios de su
+  **propietario**, no de quien lo lanza. `passwd` es SUID root para poder escribir en `/etc/shadow`.
+- **SGID**: igual, pero con el grupo.
+- **Sticky bit** (`t`, como en `/tmp`): en un directorio compartido, cada usuario solo puede borrar sus archivos.
+
+```bash
+ls -l /usr/bin/passwd
+find / -perm -4000 -type f 2>/dev/null     # lista los binarios SUID
+```
+
+Un binario SUID root que permite ejecutar comandos o leer archivos arbitrarios es una vía clásica de **escalada de
+privilegios**. La estudiarás a fondo en el módulo CP-PRV; la defensa es auditar periódicamente esta lista.
+
+### Mínimo privilegio
+
+Cada usuario, servicio y programa debe tener **solo los permisos que necesita**, y nada más. Es el principio que
+más incidentes evita.
+
+</Task>

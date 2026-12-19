@@ -1,0 +1,92 @@
+Dec 19 02:00:39 servidor sshd[4100]: Accepted publickey for ana from 192.0.2.24 port 56125 ssh2
+Dec 19 02:00:51 servidor sshd[4101]: Accepted publickey for luis from 198.51.100.7 port 46757 ssh2
+Dec 19 02:01:30 servidor sshd[4102]: Accepted publickey for luis from 198.51.100.7 port 43222 ssh2
+Dec 19 02:01:38 servidor sshd[4103]: Accepted publickey for luis from 198.51.100.7 port 43984 ssh2
+Dec 19 02:02:05 servidor sshd[4104]: Accepted publickey for ana from 192.0.2.24 port 40386 ssh2
+Dec 19 02:02:12 servidor sshd[4105]: Accepted publickey for luis from 198.51.100.7 port 46511 ssh2
+Dec 19 02:02:35 servidor sudo:    luis : TTY=pts/0 ; PWD=/home/luis ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:02:51 servidor sshd[4106]: Accepted publickey for ana from 192.0.2.24 port 44187 ssh2
+Dec 19 02:03:04 servidor sudo:    ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:03:33 servidor sshd[4107]: Accepted publickey for luis from 198.51.100.7 port 51918 ssh2
+Dec 19 02:03:41 servidor sudo:    luis : TTY=pts/0 ; PWD=/home/luis ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:03:46 servidor sshd[4108]: Accepted publickey for luis from 198.51.100.7 port 44669 ssh2
+Dec 19 02:04:01 servidor sshd[4109]: Accepted publickey for ana from 192.0.2.24 port 43361 ssh2
+Dec 19 02:04:29 servidor sshd[4110]: Accepted publickey for luis from 198.51.100.7 port 45305 ssh2
+Dec 19 02:05:01 servidor sshd[4111]: Accepted publickey for luis from 198.51.100.7 port 58868 ssh2
+Dec 19 02:05:15 servidor sshd[4112]: Accepted publickey for ana from 192.0.2.24 port 51388 ssh2
+Dec 19 02:05:19 servidor sshd[4113]: Accepted publickey for luis from 198.51.100.7 port 54903 ssh2
+Dec 19 02:05:20 servidor sshd[4114]: Accepted publickey for luis from 198.51.100.7 port 45338 ssh2
+Dec 19 02:05:44 servidor sudo:    luis : TTY=pts/0 ; PWD=/home/luis ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:06:22 servidor sshd[4115]: Accepted publickey for luis from 198.51.100.7 port 41150 ssh2
+Dec 19 02:06:55 servidor sshd[4116]: Accepted publickey for luis from 198.51.100.7 port 51407 ssh2
+Dec 19 02:07:10 servidor sshd[4117]: Accepted publickey for ana from 192.0.2.24 port 57869 ssh2
+Dec 19 02:07:11 servidor sshd[4118]: Accepted publickey for luis from 198.51.100.7 port 53677 ssh2
+Dec 19 02:07:46 servidor sshd[4119]: Accepted publickey for ana from 192.0.2.24 port 54114 ssh2
+Dec 19 02:08:08 servidor sshd[4120]: Accepted publickey for ana from 192.0.2.24 port 49330 ssh2
+Dec 19 02:08:37 servidor sshd[4121]: Accepted publickey for luis from 198.51.100.7 port 56037 ssh2
+Dec 19 02:08:46 servidor sshd[4122]: Accepted publickey for luis from 198.51.100.7 port 55582 ssh2
+Dec 19 02:09:15 servidor sudo:    luis : TTY=pts/0 ; PWD=/home/luis ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:09:20 servidor sshd[4123]: Accepted publickey for luis from 198.51.100.7 port 56018 ssh2
+Dec 19 02:09:41 servidor sshd[4124]: Accepted publickey for ana from 192.0.2.24 port 53528 ssh2
+Dec 19 02:10:11 servidor sshd[4125]: Accepted publickey for ana from 192.0.2.24 port 55649 ssh2
+Dec 19 02:10:31 servidor sshd[4126]: Accepted publickey for ana from 192.0.2.24 port 51180 ssh2
+Dec 19 02:10:59 servidor sudo:    ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:11:22 servidor sshd[4127]: Accepted publickey for luis from 198.51.100.7 port 40525 ssh2
+Dec 19 02:11:50 servidor sshd[4128]: Accepted publickey for ana from 192.0.2.24 port 59009 ssh2
+Dec 19 02:12:17 servidor sudo:    ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:12:20 servidor sshd[4129]: Accepted publickey for ana from 192.0.2.24 port 53404 ssh2
+Dec 19 02:12:36 servidor sudo:    ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 19 02:13:14 servidor sshd[4130]: Failed password for invalid user test from 198.51.100.90 port 40331 ssh2
+Dec 19 02:13:27 servidor sshd[4131]: Failed password for invalid user test from 192.0.2.77 port 44416 ssh2
+Dec 19 02:13:51 servidor sshd[4132]: Failed password for invalid user test from 198.51.100.90 port 56595 ssh2
+Dec 19 02:14:27 servidor sshd[4133]: Failed password for invalid user test from 192.0.2.150 port 47222 ssh2
+Dec 19 02:15:01 servidor sshd[4134]: Failed password for invalid user oracle from 203.0.113.45 port 50706 ssh2
+Dec 19 02:15:27 servidor sshd[4135]: Failed password for invalid user backup from 203.0.113.45 port 41389 ssh2
+Dec 19 02:16:06 servidor sshd[4136]: Failed password for invalid user admin from 203.0.113.45 port 58294 ssh2
+Dec 19 02:16:14 servidor sshd[4137]: Failed password for invalid user root from 203.0.113.45 port 55866 ssh2
+Dec 19 02:16:15 servidor sshd[4138]: Failed password for invalid user oracle from 203.0.113.45 port 57722 ssh2
+Dec 19 02:16:24 servidor sshd[4139]: Failed password for soporte from 203.0.113.45 port 46601 ssh2
+Dec 19 02:16:35 servidor sshd[4140]: Failed password for invalid user backup from 203.0.113.45 port 46121 ssh2
+Dec 19 02:16:46 servidor sshd[4141]: Failed password for invalid user oracle from 203.0.113.45 port 41433 ssh2
+Dec 19 02:17:26 servidor sshd[4142]: Failed password for invalid user oracle from 203.0.113.45 port 53130 ssh2
+Dec 19 02:18:00 servidor sshd[4143]: Failed password for invalid user oracle from 203.0.113.45 port 45909 ssh2
+Dec 19 02:18:08 servidor sshd[4144]: Failed password for soporte from 203.0.113.45 port 40841 ssh2
+Dec 19 02:18:34 servidor sshd[4145]: Failed password for invalid user backup from 203.0.113.45 port 53339 ssh2
+Dec 19 02:18:35 servidor sshd[4146]: Failed password for invalid user oracle from 203.0.113.45 port 47819 ssh2
+Dec 19 02:18:54 servidor sshd[4147]: Failed password for invalid user admin from 203.0.113.45 port 46966 ssh2
+Dec 19 02:19:11 servidor sshd[4148]: Failed password for invalid user root from 203.0.113.45 port 44846 ssh2
+Dec 19 02:19:41 servidor sshd[4149]: Failed password for soporte from 203.0.113.45 port 52009 ssh2
+Dec 19 02:20:06 servidor sshd[4150]: Failed password for invalid user admin from 203.0.113.45 port 50733 ssh2
+Dec 19 02:20:15 servidor sshd[4151]: Failed password for invalid user root from 203.0.113.45 port 58997 ssh2
+Dec 19 02:20:52 servidor sshd[4152]: Failed password for soporte from 203.0.113.45 port 54266 ssh2
+Dec 19 02:20:59 servidor sshd[4153]: Failed password for invalid user admin from 203.0.113.45 port 49690 ssh2
+Dec 19 02:21:23 servidor sshd[4154]: Failed password for invalid user admin from 203.0.113.45 port 58483 ssh2
+Dec 19 02:21:58 servidor sshd[4155]: Failed password for invalid user oracle from 203.0.113.45 port 55081 ssh2
+Dec 19 02:22:30 servidor sshd[4156]: Failed password for invalid user oracle from 203.0.113.45 port 50722 ssh2
+Dec 19 02:22:51 servidor sshd[4157]: Failed password for soporte from 203.0.113.45 port 47483 ssh2
+Dec 19 02:23:11 servidor sshd[4158]: Failed password for invalid user root from 203.0.113.45 port 59550 ssh2
+Dec 19 02:23:43 servidor sshd[4159]: Failed password for soporte from 203.0.113.45 port 49171 ssh2
+Dec 19 02:24:15 servidor sshd[4160]: Failed password for soporte from 203.0.113.45 port 40405 ssh2
+Dec 19 02:24:31 servidor sshd[4161]: Failed password for soporte from 203.0.113.45 port 42753 ssh2
+Dec 19 02:24:49 servidor sshd[4162]: Failed password for invalid user backup from 203.0.113.45 port 41969 ssh2
+Dec 19 02:25:14 servidor sshd[4163]: Failed password for soporte from 203.0.113.45 port 51261 ssh2
+Dec 19 02:25:49 servidor sshd[4164]: Failed password for soporte from 203.0.113.45 port 40624 ssh2
+Dec 19 02:25:58 servidor sshd[4165]: Failed password for soporte from 203.0.113.45 port 45769 ssh2
+Dec 19 02:26:31 servidor sshd[4166]: Failed password for soporte from 203.0.113.45 port 55265 ssh2
+Dec 19 02:26:34 servidor sshd[4167]: Failed password for soporte from 203.0.113.45 port 48733 ssh2
+Dec 19 02:26:42 servidor sshd[4168]: Failed password for soporte from 203.0.113.45 port 54129 ssh2
+Dec 19 02:27:06 servidor sshd[4169]: Failed password for soporte from 203.0.113.45 port 59338 ssh2
+Dec 19 02:27:14 servidor sshd[4170]: Failed password for soporte from 203.0.113.45 port 58841 ssh2
+Dec 19 02:27:39 servidor sshd[4171]: Accepted password for soporte from 203.0.113.45 port 51234 ssh2
+Dec 19 02:27:58 servidor sudo:  soporte : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/soporte ; USER=root ; COMMAND=/bin/bash
+Dec 19 02:28:10 servidor useradd[4172]: new user: name=sistema2, UID=1005, GID=1005, home=/home/sistema2, shell=/bin/bash
+Dec 19 02:28:43 servidor sshd[4173]: Accepted publickey for luis from 198.51.100.7 port 50177 ssh2
+Dec 19 02:28:58 servidor sshd[4174]: Accepted publickey for luis from 198.51.100.7 port 57048 ssh2
+Dec 19 02:29:10 servidor sshd[4175]: Accepted publickey for ana from 192.0.2.24 port 45499 ssh2
+Dec 19 02:29:45 servidor sshd[4176]: Accepted publickey for luis from 198.51.100.7 port 59318 ssh2
+Dec 19 02:30:17 servidor sshd[4177]: Accepted publickey for ana from 192.0.2.24 port 41529 ssh2
+Dec 19 02:30:22 servidor sshd[4178]: Accepted publickey for ana from 192.0.2.24 port 57320 ssh2
+Dec 19 02:30:30 servidor sshd[4179]: Accepted publickey for ana from 192.0.2.24 port 41914 ssh2
+Dec 19 02:30:48 servidor sshd[4180]: Accepted publickey for ana from 192.0.2.24 port 57565 ssh2
+Dec 19 02:31:03 servidor sshd[4181]: Accepted publickey for ana from 192.0.2.24 port 47583 ssh2
+Dec 19 02:31:18 servidor sshd[4182]: Accepted publickey for ana from 192.0.2.24 port 56775 ssh2

@@ -1,0 +1,147 @@
+---
+title: Archivos, ejecutables y hashes
+code: CP-SYS-104
+module: 01-computadoras
+order: 4
+summary: Por qué la extensión de un archivo puede mentir, cómo reconocer su tipo real por sus «números mágicos» y cómo verificar su integridad con hashes.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Identificar el tipo real de un archivo por su firma
+  - Reconocer ejecutables de Linux (ELF) y Windows (PE)
+  - Calcular y comparar hashes SHA-256
+  - Explicar cómo se usan los hashes en la detección de malware
+prerequisites:
+  - 01-computadoras/102-numeros-codificacion
+tags: [archivos, magic-numbers, hashes, integridad]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con archivos sospechosos en ~/binarios. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: La extensión puede mentir
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de archivo es realmente ~/binarios/factura.pdf? (formato de compresión)
+        answerHash: e1b05eb9ac2aa66101de89fe2c880446b034aae7b6dd0a7e167185405e93cb2c
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué formato de imagen es realmente ~/binarios/foto_vacaciones.jpg?
+        answerHash: e8f8138d6b1e1dc16ec9bdd0cc5b7cfe426d5ac6a5b9362e401332860a50aefc
+        format: '***'
+        points: 5
+  - id: t2
+    title: Ejecutables
+    questions:
+      - id: q1
+        prompt: ~/binarios/actualizacion.txt es en realidad un ejecutable. ¿De qué formato? (sigla)
+        answerHash: 98dba567310f3cd8203ef8419f0f2d5ab54f8d4f890c868bb69357a7d79622f2
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Con qué dos letras empiezan los ejecutables de Windows?
+        answerHash: 0c9d400757f7d0249bdb936c49f41eaa04b165f647696a632e96df388c312523
+        format: '**'
+        points: 5
+  - id: t3
+    title: Integridad con hashes
+    questions:
+      - id: q1
+        prompt: ¿Qué comando calcula el hash SHA-256 de un archivo en Linux?
+        answerHash: c604d1b22a3d9cd63a0da14ffa500aa73a70df3237b731204805357e143f3ed8
+        format: '*********'
+        points: 5
+      - id: q2
+        prompt: Compara el hash de ~/binarios/instalador.iso con el publicado en instalador.iso.sha256. ¿El archivo está íntegro? (sí/no)
+        answerHash: d369d5942aa912fd6d2d3e74fe9dc32636fa9b71a04042fa72b593340cfec995
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+En Windows, la **extensión** (`.pdf`, `.jpg`, `.exe`) decide con qué programa se abre un archivo. Pero la extensión
+es solo parte del nombre: cambiarla no cambia el contenido.
+
+Los formatos se reconocen de verdad por sus primeros bytes, llamados **firma** o **números mágicos**:
+
+| Tipo                         | Primeros bytes (hex)      | Como texto |
+| ---------------------------- | ------------------------- | ---------- |
+| PNG                          | `89 50 4E 47 0D 0A 1A 0A` | `.PNG....` |
+| JPEG                         | `FF D8 FF`                | —          |
+| PDF                          | `25 50 44 46`             | `%PDF`     |
+| ZIP (y DOCX, XLSX, JAR, APK) | `50 4B 03 04`             | `PK..`     |
+| Ejecutable de Linux (ELF)    | `7F 45 4C 46`             | `.ELF`     |
+| Ejecutable de Windows (PE)   | `4D 5A`                   | `MZ`       |
+
+Los atacantes aprovechan esto: un correo trae `factura.pdf.exe` y Windows oculta la extensión real, o un archivo
+comprimido se disfraza de documento.
+
+<Callout type="tip" title="Activa las extensiones en tu Windows">
+  En el Explorador de archivos, menú **Ver → Mostrar → Extensiones de nombre de archivo**. Es una de las medidas más
+  simples contra el malware por correo.
+</Callout>
+
+### Práctica
+
+```bash
+cd ~/binarios
+file *                 # identifica el tipo real por su contenido
+xxd factura.pdf | head -2
+```
+
+</Task>
+
+<Task id="t2">
+
+Un **ejecutable** contiene instrucciones para la CPU, además de cabeceras que le dicen al sistema cómo cargarlo:
+
+- **ELF** (_Executable and Linkable Format_) en Linux, Android y la mayoría de sistemas Unix.
+- **PE** (_Portable Executable_) en Windows: `.exe`, `.dll`, `.sys`. Empiezan por `MZ`, las iniciales de Mark
+  Zbikowski, uno de los ingenieros de MS-DOS.
+- **Mach-O** en macOS e iOS.
+
+En Linux, que un archivo se pueda ejecutar depende del **permiso de ejecución** (`x`), no de la extensión: un
+ejecutable puede llamarse `actualizacion.txt`. Por eso el análisis de malware siempre empieza identificando el tipo
+real del archivo.
+
+</Task>
+
+<Task id="t3">
+
+Una **función hash** convierte cualquier dato en una huella de tamaño fijo. Sus propiedades:
+
+- El mismo contenido produce **siempre** el mismo hash.
+- Cambiar **un solo bit** produce un hash completamente distinto (_efecto avalancha_).
+- No se puede reconstruir el contenido a partir del hash.
+
+| Algoritmo   | Tamaño   | Estado                                                            |
+| ----------- | -------- | ----------------------------------------------------------------- |
+| MD5         | 128 bits | Roto: se pueden fabricar colisiones. Solo para usos sin seguridad |
+| SHA-1       | 160 bits | Roto en la práctica desde 2017 (ataque SHAttered)                 |
+| **SHA-256** | 256 bits | Estándar actual                                                   |
+| SHA-3       | variable | Alternativa moderna                                               |
+
+### Usos en seguridad
+
+- **Verificar descargas**: comparas el hash del archivo con el que publica el proveedor. Lo hiciste con la ISO de
+  Kali al preparar tu laboratorio.
+- **Indicadores de compromiso (IOC)**: los informes de amenazas publican hashes de malware para buscarlos en tus
+  equipos y en servicios como VirusTotal.
+- **Integridad**: los sistemas de monitorización de archivos (FIM) avisan cuando cambia el hash de un archivo crítico.
+- **Evidencia forense**: el hash de una imagen de disco demuestra que no se alteró.
+
+### Práctica
+
+```bash
+cd ~/binarios
+sha256sum instalador.iso
+cat instalador.iso.sha256
+sha256sum -c instalador.iso.sha256
+```
+
+Si los hashes no coinciden, **no uses el archivo**: está dañado o fue manipulado.
+
+</Task>

@@ -1,0 +1,169 @@
+---
+title: Binario, hexadecimal y codificación
+code: CP-SYS-102
+module: 01-computadoras
+order: 2
+summary: Cómo representa una computadora números y texto, y por qué codificar (Base64, hexadecimal) no es lo mismo que cifrar.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Convertir números entre binario, decimal y hexadecimal
+  - Entender ASCII, Unicode y UTF-8
+  - Codificar y decodificar Base64 y hexadecimal en la terminal
+  - Distinguir codificación, cifrado y hash
+prerequisites:
+  - 01-computadoras/101-hardware
+tags: [binario, hexadecimal, base64, codificacion]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con archivos codificados en la carpeta ~/codificado. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Sistemas numéricos
+    questions:
+      - id: q1
+        prompt: ¿Cuánto vale en decimal el número binario 11010110?
+        answerHash: 258182df656ae4384ea5eb10f1c544b64e98d4288d486391a00661cae88441f8
+        format: '***'
+        points: 5
+        hints:
+          - text: 'Suma las posiciones con 1: 128 + 64 + 16 + 4 + 2.'
+            cost: 2
+      - id: q2
+        prompt: ¿Cómo se escribe 255 en hexadecimal?
+        answerHash: 2004d4c4d62618a3f6709c0e7fe60711c5e653e1302603d94245ca2c62ebdff2
+        format: '**'
+        points: 5
+      - id: q3
+        prompt: ¿Cuánto vale 0x7F en decimal?
+        answerHash: b9bbedff3ea845d1a2586054cb0bd77c37ffde3a1bc7e1e35013d5f6e4dfe5de
+        format: '***'
+        points: 5
+  - id: t2
+    title: Texto en la computadora
+    questions:
+      - id: q1
+        prompt: ¿Qué valor decimal tiene la letra «A» mayúscula en ASCII?
+        answerHash: b264968d771adaa05ab560284f1967ac3e6019b51c3cd5facc1ff3bd2f6938b8
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: Decodifica el archivo ~/codificado/binario.txt. ¿Qué palabra contiene?
+        answerHash: ec27f04536f8126b3e999095a5dcfd3c8ceb23e653b870f70e6face3a0c4cfa4
+        format: '****'
+        points: 10
+  - id: t3
+    title: Codificar no es cifrar
+    questions:
+      - id: q1
+        prompt: Decodifica ~/codificado/mensaje.b64. Según el mensaje, ¿qué NO es la codificación?
+        answerHash: 3f55d74ffc8ba8b296853e581217da35b5097ef24d86c8064525802badf3128d
+        format: '*******'
+        points: 10
+      - id: q2
+        kind: flag
+        prompt: ~/codificado/mensaje.hex esconde una bandera. Decodifícala.
+        answerHash: b336038ac408a0cb6e159c43efd4713444a1b8743d8a303d1611932db5214462
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+        hints:
+          - text: xxd tiene una opción para convertir hexadecimal de vuelta a bytes (-r) en formato plano (-p).
+            cost: 5
+---
+
+<Task id="t1">
+
+Todo en una computadora (números, texto, imágenes, programas) se guarda como **bits**: ceros y unos. Para trabajar
+con ellos usamos tres bases:
+
+| Base             | Dígitos   | Ejemplo | Dónde lo verás                               |
+| ---------------- | --------- | ------- | -------------------------------------------- |
+| Binaria (2)      | 0 1       | 1010    | Máscaras de red, permisos, banderas          |
+| Decimal (10)     | 0–9       | 10      | La vida diaria                               |
+| Hexadecimal (16) | 0–9 y A–F | 0xA     | Direcciones de memoria, hashes, colores, MAC |
+
+### De binario a decimal
+
+Cada posición vale el doble que la anterior, empezando por la derecha:
+
+```text
+Posición:  128  64  32  16   8   4   2   1
+Bits:        1   0   1   1   0   1   0   1   →  128 + 32 + 16 + 4 + 1 = 181
+```
+
+### Hexadecimal
+
+Un dígito hexadecimal representa exactamente **4 bits**, así que un byte se escribe con dos: `1111 1111` = `FF` = 255. Por eso los hashes, las direcciones MAC (`00:1A:2B:…`) y los volcados de memoria usan hexadecimal. El prefijo
+`0x` indica que un número está en hexadecimal: `0x10` = 16.
+
+| Hex | 0   | 1   | …   | 9   | A   | B   | C   | D   | E   | F   |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec | 0   | 1   | …   | 9   | 10  | 11  | 12  | 13  | 14  | 15  |
+
+<Callout type="tip" title="Compruébalo en la terminal">
+  En el laboratorio, `echo $((2#11010110))` convierte binario a decimal y `printf '%x\n' 255` convierte decimal a
+  hexadecimal. La calculadora `bc` también está instalada.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+### ASCII y Unicode
+
+Para guardar texto, cada carácter se asocia a un número:
+
+- **ASCII** define 128 caracteres: `A` = 65, `a` = 97, `0` = 48, espacio = 32.
+- **Unicode** asigna un número a cada carácter de todos los idiomas (más de 150 000), incluidos `ñ`, `á` y los
+  emoji.
+- **UTF-8** es la forma más común de guardar Unicode: los caracteres ASCII ocupan 1 byte y el resto de 2 a 4. La
+  `ñ` ocupa 2 bytes (`C3 B1`).
+
+<Callout type="warning" title="Por qué importa en seguridad">
+  Muchos ataques web juegan con codificaciones: caracteres que se parecen (`а` cirílica frente a `a` latina) en dominios
+  falsos para _phishing_, o filtros que revisan el texto antes de decodificarlo y dejan pasar lo que no deberían.
+</Callout>
+
+### Práctica
+
+Inicia el laboratorio y ejecuta:
+
+```bash
+cd ~/codificado
+cat binario.txt
+echo -n "A" | xxd
+```
+
+`xxd` muestra los bytes de cualquier dato en hexadecimal. Convierte cada grupo de 8 bits de `binario.txt` a decimal y
+usa la referencia: en ASCII las mayúsculas `A–Z` van del 65 al 90 y las minúsculas `a–z` del 97 al 122.
+
+</Task>
+
+<Task id="t3">
+
+Tres conceptos que conviene no confundir nunca:
+
+| Concepto         | ¿Necesita clave? | ¿Reversible?                    | Para qué sirve                    | Ejemplos                 |
+| ---------------- | ---------------- | ------------------------------- | --------------------------------- | ------------------------ |
+| **Codificación** | No               | Sí, por cualquiera              | Representar datos en otro formato | Base64, hexadecimal, URL |
+| **Cifrado**      | Sí               | Solo con la clave               | Confidencialidad                  | AES, RSA, ChaCha20       |
+| **Hash**         | No               | No (función de un solo sentido) | Integridad, almacenar contraseñas | SHA-256, bcrypt          |
+
+**Base64** representa bytes con 64 caracteres imprimibles (`A–Z`, `a–z`, `0–9`, `+`, `/`) y usa `=` como relleno.
+Se usa para meter datos binarios en sitios que solo aceptan texto: correos, JSON, tokens.
+
+```bash
+echo -n "hola" | base64        # aG9sYQ==
+echo "aG9sYQ==" | base64 -d     # hola
+```
+
+Encontrar una contraseña «protegida» en Base64 dentro de un archivo de configuración o de un script es un hallazgo
+habitual en auditorías: equivale a tenerla en texto plano.
+
+### Práctica
+
+Decodifica `mensaje.b64` con `base64 -d` y `mensaje.hex` con `xxd -r -p`.
+
+</Task>

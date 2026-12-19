@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "astro": "astro",
-    "hash": "node scripts/hash-answer.ts"
+    "hash": "node scripts/hash-answer.ts",
+    "seal": "node scripts/seal-answers.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

@@ -1,0 +1,159 @@
+---
+title: Procesos, servicios y paquetes
+code: CP-LNX-105
+module: 03-linux
+order: 5
+summary: Controla procesos y señales, entiende systemd y los servicios, instala software con apt y revisa qué escucha en la red.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Listar, vigilar y terminar procesos
+  - Usar señales y trabajos en segundo plano
+  - Gestionar servicios con systemctl y leer su registro con journalctl
+  - Instalar y auditar paquetes con apt y dpkg
+prerequisites:
+  - 03-linux/103-usuarios-permisos
+tags: [linux, procesos, systemd, apt]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con un servicio simulado en ~/procesos. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Procesos y señales
+    questions:
+      - id: q1
+        prompt: ¿Qué número tiene la señal SIGKILL, que termina un proceso sin dejarle reaccionar?
+        answerHash: f587012916b8aafaf12c3e7b98357620054760d12782d9f0883234e7e6975156
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué número tiene SIGTERM, la señal que envía kill por defecto?
+        answerHash: 22cb0c279406c74650890a93177586ef55efbd76ca1be415a7a2a3dbdc1882cc
+        format: '**'
+        points: 5
+      - id: q3
+        kind: flag
+        prompt: Ejecuta ~/procesos/servicio-falso.sh en segundo plano y termínalo con una señal SIGTERM. ¿Qué bandera muestra?
+        answerHash: 003a6bb3f20f5a38cd03f0e4391ea023b3d7abb213a2f4c0cd9d5de84c09578c
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+        hints:
+          - text: Lánzalo con «./servicio-falso.sh &», anota su PID y usa «kill PID».
+            cost: 5
+  - id: t2
+    title: Servicios con systemd
+    questions:
+      - id: q1
+        prompt: ¿Qué subcomando de systemctl hace que un servicio arranque automáticamente al iniciar el sistema?
+        answerHash: f70189cfcefb8eb521f3f5030a8ae25bea6dd2d00954a3a5caf2ddca3c23eeec
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué comando muestra los registros de systemd?
+        answerHash: 0987671e185dbe6e7c10d27d290d8b33a7254d4eed8650c858da2089b1fc608c
+        format: '**********'
+        points: 5
+  - id: t3
+    title: Paquetes y red
+    questions:
+      - id: q1
+        prompt: ¿Qué comando de bajo nivel lista los paquetes .deb instalados? (con su opción)
+        answerHash: ee4ad4dc35cad4d8f91efbcc64d7263dde3b7429196fed44ab64799549db0e43
+        format: '**** **'
+        points: 5
+      - id: q2
+        prompt: ¿Qué comando moderno muestra los puertos en escucha y sustituye a netstat?
+        answerHash: 8e3eefb504f1ebd024ea38dfb3a91480ea193142d97bdbfe4eca198e0cfc7b11
+        format: '**'
+        points: 5
+---
+
+<Task id="t1">
+
+| Comando            | Qué hace                                                     |
+| ------------------ | ------------------------------------------------------------ |
+| `ps aux`           | Instantánea de todos los procesos                            |
+| `top` / `htop`     | Vista interactiva por consumo de CPU y memoria (sal con `q`) |
+| `pgrep -a nombre`  | Busca procesos por nombre                                    |
+| `kill PID`         | Envía SIGTERM: pide al proceso que termine                   |
+| `kill -9 PID`      | Envía SIGKILL: el kernel lo termina sin aviso                |
+| `killall nombre`   | Señal a todos los procesos con ese nombre                    |
+| `comando &`        | Ejecuta en segundo plano                                     |
+| `jobs`, `fg`, `bg` | Gestionan los trabajos de tu shell                           |
+| `Ctrl+Z`           | Suspende el proceso en primer plano                          |
+| `nohup comando &`  | Sigue ejecutándose aunque cierres la sesión                  |
+
+### Señales
+
+| Señal   | Número | Significado                                                                   |
+| ------- | ------ | ----------------------------------------------------------------------------- |
+| SIGHUP  | 1      | La terminal se cerró; muchos servicios la usan para recargar su configuración |
+| SIGINT  | 2      | Interrupción: lo que envía `Ctrl+C`                                           |
+| SIGKILL | 9      | Terminación inmediata; el proceso no puede capturarla                         |
+| SIGTERM | 15     | Terminación ordenada; el proceso puede limpiar antes de salir                 |
+| SIGSTOP | 19     | Pausa el proceso                                                              |
+
+Usa primero `kill` (SIGTERM) y solo si el proceso no responde, `kill -9`.
+
+### Práctica
+
+```bash
+cd ~/procesos
+./servicio-falso.sh &
+ps aux | grep servicio
+kill <PID>
+```
+
+</Task>
+
+<Task id="t2">
+
+En casi todas las distribuciones modernas el primer proceso (PID 1) es **systemd**, que arranca y vigila los
+**servicios** (también llamados demonios).
+
+```bash
+systemctl status ssh           # estado de un servicio
+sudo systemctl start ssh       # iniciarlo ahora
+sudo systemctl stop ssh        # detenerlo
+sudo systemctl enable ssh      # que arranque con el sistema
+sudo systemctl disable ssh     # que no arranque con el sistema
+systemctl list-units --type=service --state=running
+journalctl -u ssh --since today   # registros de un servicio
+```
+
+<Callout type="warning" title="Persistencia">
+  Crear o modificar un servicio de systemd es una de las técnicas favoritas de los atacantes para sobrevivir a un
+  reinicio (MITRE ATT&CK T1543.002). Revisar los servicios nuevos o modificados en `/etc/systemd/system` es parte de
+  cualquier investigación en Linux, igual que revisar `crontab`.
+</Callout>
+
+Los contenedores del laboratorio no ejecutan systemd; practica estos comandos en tu equipo con Kali.
+
+</Task>
+
+<Task id="t3">
+
+### Paquetes
+
+```bash
+sudo apt update && sudo apt upgrade     # actualizar
+sudo apt install nombre                 # instalar
+sudo apt remove nombre                  # desinstalar
+dpkg -l                                 # paquetes instalados
+dpkg -l | grep openssh                  # ¿está instalado?
+apt list --upgradable                   # actualizaciones pendientes
+```
+
+Mantener los paquetes actualizados es la defensa más eficaz contra la explotación de vulnerabilidades conocidas.
+
+### ¿Qué escucha en la red?
+
+```bash
+ss -tulpn        # t=TCP u=UDP l=en escucha p=proceso n=sin resolver nombres
+```
+
+Un puerto en escucha que nadie sabe explicar es una alarma: puede ser un servicio innecesario o una puerta trasera.
+
+</Task>

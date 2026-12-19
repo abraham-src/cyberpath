@@ -1,0 +1,153 @@
+---
+title: El sistema operativo por dentro
+code: CP-SYS-103
+module: 01-computadoras
+order: 3
+summary: Kernel y espacio de usuario, procesos e hilos, memoria virtual y llamadas al sistema; la base para entender malware, escalada de privilegios y forense.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Explicar la separación entre kernel y espacio de usuario
+  - Entender qué es un proceso, un hilo y un PID
+  - Describir la memoria virtual y por qué cada proceso está aislado
+  - Observar procesos reales en Linux con ps, pstree y /proc
+prerequisites:
+  - 01-computadoras/101-hardware
+tags: [sistema-operativo, procesos, memoria, kernel]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo para observar procesos reales. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Kernel y espacio de usuario
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el núcleo del sistema operativo que controla hardware, memoria y procesos?
+        answerHash: 30479fdb793660c173c5160e92f60c9d12a12cbd3fc6a57e9f5a40076e12536d
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama en inglés el mecanismo con el que un programa pide un servicio al kernel? (una palabra)
+        answerHash: 0b6598db93fd5c05425d206a0532e4cc1a94fb6d4fb924cd89a3615fe696c38f
+        format: '*******'
+        points: 5
+  - id: t2
+    title: Procesos e hilos
+    questions:
+      - id: q1
+        prompt: ¿Qué sigla identifica a cada proceso con un número único?
+        answerHash: 09f82d005f78f17555f10ebef76b6d0fdf94c78d820ee80a68660c0508e75195
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: En el laboratorio, ¿qué comando muestra los procesos en forma de árbol?
+        answerHash: 8ac105c71852ed34a76e8de8817e0fe7f8c307fb9888a1c845994078cd751f4c
+        format: '******'
+        points: 5
+      - id: q3
+        prompt: ¿Qué directorio virtual de Linux expone la información de cada proceso en una carpeta con su número?
+        answerHash: 875b4f7218e997572ec8e0df59c4e3750222be4d0da4b3e93b24b0dc7438905d
+        format: '*****'
+        points: 5
+  - id: t3
+    title: La memoria
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama en Linux el espacio de disco que se usa como extensión de la RAM?
+        answerHash: fe2858870d5450aeb110a62f6bce23668247cfe99891fd3ad8688d4ebef3778c
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué sigla tiene la técnica que coloca la memoria de cada proceso en direcciones aleatorias para dificultar los exploits?
+        answerHash: 8173747ab560ad0ac6cf5528c1eb3ca14aa8d5d6f2b2dd6ca67a9c06f16acc9c
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+El **sistema operativo** (Windows, Linux, macOS, Android…) administra el hardware y ofrece servicios a los programas.
+Su parte central es el **kernel**.
+
+```text
+┌───────────────────────────────────────────────┐
+│ Espacio de usuario: navegador, terminal, apps │  ← menos privilegios (anillo 3)
+├──────────────── llamadas al sistema ──────────┤
+│ Kernel: procesos, memoria, archivos, red,     │  ← control total (anillo 0)
+│ controladores de dispositivos                 │
+├───────────────────────────────────────────────┤
+│ Hardware: CPU, RAM, discos, red               │
+└───────────────────────────────────────────────┘
+```
+
+- Los programas normales no tocan el hardware directamente: le piden al kernel que lo haga mediante **llamadas al
+  sistema** (_syscalls_): abrir un archivo (`open`), leerlo (`read`), crear un proceso (`fork`, `execve`)…
+- La CPU impone la separación con **anillos de privilegio**: el kernel corre en el anillo 0 y las aplicaciones en el
+  anillo 3.
+- Un fallo en el kernel o en un controlador es especialmente grave: quien lo explote obtiene control total del
+  equipo. Por eso muchos ataques de escalada de privilegios apuntan al kernel, y los atacantes avanzados instalan
+  controladores vulnerables a propósito (técnica _BYOVD_, _Bring Your Own Vulnerable Driver_).
+
+</Task>
+
+<Task id="t2">
+
+Un **programa** es un archivo en disco. Un **proceso** es un programa en ejecución, con su propia memoria, sus
+archivos abiertos y un usuario propietario.
+
+- Cada proceso tiene un **PID** (_Process ID_) y un **PPID**, el PID de su proceso padre.
+- Un proceso puede tener varios **hilos** (_threads_) que comparten su memoria y se ejecutan en paralelo.
+- El proceso hereda los **privilegios del usuario** que lo lanza: si un servicio corre como root o SYSTEM y alguien
+  lo compromete, obtiene esos privilegios.
+
+<Callout type="info" title="Relaciones padre-hijo y detección">
+  Los analistas SOC vigilan relaciones de procesos sospechosas. Por ejemplo, que Word (`WINWORD.EXE`) lance PowerShell
+  es muy poco normal y suele indicar un documento malicioso.
+</Callout>
+
+### Práctica
+
+```bash
+ps aux            # todos los procesos: usuario, PID, CPU, memoria y comando
+pstree -p         # árbol de procesos con sus PID
+echo $$           # PID de tu propia shell
+ls /proc/$$       # la carpeta de tu shell en /proc
+cat /proc/$$/status | head
+```
+
+`/proc` no existe en el disco: el kernel lo genera al vuelo para mostrar información de cada proceso y del sistema.
+Las herramientas como `ps` leen de ahí.
+
+</Task>
+
+<Task id="t3">
+
+### Memoria virtual
+
+Cada proceso cree tener toda la memoria para él solo: trabaja con direcciones **virtuales** que el kernel y la CPU
+traducen a direcciones físicas de la RAM. Así:
+
+- un proceso **no puede leer la memoria de otro** sin permiso del kernel,
+- si la RAM se agota, el sistema mueve páginas poco usadas al disco: el **swap** en Linux o el archivo de paginación
+  (`pagefile.sys`) en Windows.
+
+La memoria de un proceso se divide en zonas: el **código**, los **datos**, el **heap** (memoria dinámica) y la
+**pila** o _stack_ (variables locales y direcciones de retorno de las funciones). Los desbordamientos de búfer
+clásicos sobrescriben la pila para cambiar el flujo del programa.
+
+### Defensas de memoria
+
+| Defensa            | Qué impide                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| **ASLR**           | Coloca el código y los datos en direcciones aleatorias: el atacante no sabe adónde saltar |
+| **DEP / NX**       | Marca la pila y el heap como no ejecutables                                               |
+| **Stack canaries** | Detectan que la pila se sobrescribió antes de usar la dirección de retorno                |
+| **CFG / CET**      | Verifican que los saltos del programa vayan a destinos legítimos                          |
+
+<Callout type="tip" title="Conexión con el forense">
+  Como la RAM contiene procesos, conexiones, claves y malware que nunca toca el disco, en una respuesta a incidentes se
+  captura la memoria antes de apagar el equipo. Lo practicarás con Volatility en el módulo de forense.
+</Callout>
+
+</Task>

@@ -1,0 +1,155 @@
+---
+title: El sistema de archivos
+code: CP-LNX-102
+module: 03-linux
+order: 2
+summary: La jerarquía de directorios de Linux, rutas, y cómo crear, copiar, mover y borrar archivos con seguridad usando comodines.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Conocer la jerarquía estándar de directorios (FHS)
+  - Crear, copiar, mover, renombrar y borrar archivos y carpetas
+  - Usar comodines para trabajar con muchos archivos a la vez
+  - Evitar los errores destructivos más comunes
+prerequisites:
+  - 03-linux/101-la-terminal
+tags: [linux, archivos, fhs, comodines]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Debian mínimo con una carpeta desordenada en ~/organiza. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: La jerarquía de directorios
+    questions:
+      - id: q1
+        prompt: ¿En qué directorio se guarda la configuración del sistema?
+        answerHash: 6b92fe2b8f598cde879803c5b0094255d7094ef2cd65c8e026ecde381d14af26
+        format: '/***'
+        points: 5
+      - id: q2
+        prompt: ¿En qué directorio se guardan los registros (logs) del sistema?
+        answerHash: eaf8df3f9411e37e47850126fe173949cef2c4d468548b55a9db52511e635e0a
+        format: '/***/***'
+        points: 5
+      - id: q3
+        prompt: ¿Cuál es el directorio personal del usuario root?
+        answerHash: c902a1edc7231ca1dedc666f813ce08a4fb72b7043441c57f5acf899451d0275
+        format: '/****'
+        points: 5
+  - id: t2
+    title: Crear, copiar y mover
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de cp copia una carpeta con todo su contenido?
+        answerHash: 501a0b41ef69087f396c99c32ffded1a386ceb6e82dfa8e5a9472a0f5e41b2f6
+        format: '**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué opción de mkdir crea también las carpetas intermedias que no existan?
+        answerHash: 663b308188bc9da271c0632f2352f46434f44ad89c7593306074e93428b9f858
+        format: '**'
+        points: 5
+  - id: t3
+    title: Comodines y la carpeta desordenada
+    questions:
+      - id: q1
+        prompt: ¿Cuántos archivos .log hay en ~/organiza?
+        answerHash: 34c7d06fe9787d39098efc43f8983506ab4c892cd9ecdf19fbc4e4b2ec63cb34
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos archivos hay en total en ~/organiza?
+        answerHash: e547b4cbf83f24d385fec2b94760252e1af38656cafbe946d5b3ebf4078def9f
+        format: '**'
+        points: 5
+      - id: q3
+        prompt: ¿Qué comodín representa exactamente un carácter cualquiera?
+        answerHash: 3a1a494f601af0305ffeda37009855238c0b2633d6133958e4de4706a269e653
+        format: '*'
+        points: 5
+---
+
+<Task id="t1">
+
+En Linux todo cuelga de una única raíz, `/`. No hay letras de unidad como `C:`: los discos y memorias USB se «montan»
+en carpetas. La organización sigue el estándar **FHS** (_Filesystem Hierarchy Standard_):
+
+| Directorio           | Contenido                                               | Interés para seguridad                                          |
+| -------------------- | ------------------------------------------------------- | --------------------------------------------------------------- |
+| `/etc`               | Configuración del sistema y de los servicios            | `passwd`, `shadow`, `sudoers`, configuraciones con credenciales |
+| `/var/log`           | Registros del sistema y de las aplicaciones             | La primera parada en una investigación                          |
+| `/home`              | Directorios personales de los usuarios                  | Claves SSH, historiales, documentos                             |
+| `/root`              | Directorio personal del administrador                   | Solo accesible por root                                         |
+| `/tmp`               | Archivos temporales; cualquiera puede escribir          | Lugar favorito del malware para dejar archivos                  |
+| `/bin`, `/usr/bin`   | Programas de los usuarios                               | Binarios sustituidos por versiones troyanizadas                 |
+| `/sbin`, `/usr/sbin` | Programas de administración                             |                                                                 |
+| `/opt`               | Software de terceros                                    |                                                                 |
+| `/dev`               | Dispositivos como archivos (`/dev/sda`, `/dev/null`)    |                                                                 |
+| `/proc`              | Información de procesos y del kernel, generada al vuelo | Ver procesos y conexiones                                       |
+| `/var/www`           | Sitios web (convención habitual)                        | Archivos subidos y _web shells_                                 |
+
+En Linux **todo es un archivo**: también los dispositivos, las conexiones y los procesos.
+
+```bash
+ls /
+ls -l /etc | head
+```
+
+</Task>
+
+<Task id="t2">
+
+| Comando               | Qué hace                                            |
+| --------------------- | --------------------------------------------------- |
+| `mkdir proyectos`     | Crea una carpeta                                    |
+| `mkdir -p a/b/c`      | Crea la ruta completa, con las carpetas intermedias |
+| `touch archivo.txt`   | Crea un archivo vacío (o actualiza su fecha)        |
+| `cp origen destino`   | Copia un archivo                                    |
+| `cp -r carpeta copia` | Copia una carpeta con todo su contenido             |
+| `mv viejo nuevo`      | Mueve o renombra                                    |
+| `rm archivo`          | Borra un archivo **sin papelera**                   |
+| `rm -r carpeta`       | Borra una carpeta y todo su contenido               |
+| `rmdir carpeta`       | Borra una carpeta solo si está vacía                |
+| `tree`                | Muestra el árbol de carpetas                        |
+
+<Callout type="danger" title="rm no perdona">
+  En la terminal no existe la papelera. `rm -rf` borra sin preguntar, y un espacio de más (`rm -rf / carpeta` en lugar
+  de `rm -rf /carpeta`) puede destruir el sistema. Usa `rm -i` para que pida confirmación y revisa dos veces cualquier
+  comando con `rm -r`.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Los **comodines** (_globbing_) permiten referirse a muchos archivos a la vez. La shell los expande antes de ejecutar
+el comando:
+
+| Comodín | Coincide con                    | Ejemplo            | Resultado                       |
+| ------- | ------------------------------- | ------------------ | ------------------------------- |
+| `*`     | Cualquier cadena, incluso vacía | `ls *.pdf`         | Todos los PDF                   |
+| `?`     | Exactamente un carácter         | `ls informe?.txt`  | `informe1.txt`, `informeA.txt`… |
+| `[abc]` | Uno de los caracteres indicados | `ls [fp]*.jpg`     | JPG que empiezan por f o p      |
+| `{a,b}` | Cada alternativa (expansión)    | `mkdir {img,docs}` | Crea `img` y `docs`             |
+
+### Práctica: ordena la carpeta
+
+```bash
+cd ~/organiza
+ls
+ls *.log | wc -l
+mkdir -p imagenes documentos registros notas
+mv *.jpg imagenes/
+mv *.pdf documentos/
+mv *.log registros/
+mv *.txt notas/
+tree
+```
+
+<Callout type="tip" title="Prueba antes de actuar">
+  Antes de mover o borrar con comodines, ejecuta primero `ls` con el mismo patrón para ver exactamente a qué archivos
+  afectará.
+</Callout>
+
+</Task>

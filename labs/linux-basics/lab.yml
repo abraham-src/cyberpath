@@ -1,6 +1,6 @@
 id: linux-basics
-title: Linux desde cero
-description: Sistema Debian mínimo con archivos de práctica para las salas del módulo CP-LNX.
+title: Linux y fundamentos
+description: Debian mínimo con archivos de práctica para los módulos CP-SYS, CP-LNX y CP-SCR.
 shellService: terminal
 shell: ['/bin/bash', '-l']
 user: alumno

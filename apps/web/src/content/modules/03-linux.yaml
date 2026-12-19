@@ -9,5 +9,5 @@ objectives:
   - 'Administrar procesos, servicios y paquetes'
   - 'Leer logs y buscar información con grep, find y awk'
 estimatedHours: 14
-status: en-desarrollo
+status: disponible
 tags: [linux, bash, terminal]

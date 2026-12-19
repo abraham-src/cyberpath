@@ -1,0 +1,135 @@
+---
+title: Virtualización y redes de laboratorio
+code: CP-LAB-101
+module: 02-laboratorio
+order: 1
+summary: Hipervisores, máquinas virtuales, instantáneas y modos de red para montar un laboratorio que no ponga en riesgo tu red ni tus datos.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Distinguir hipervisores de tipo 1 y tipo 2
+  - Usar instantáneas para volver a un estado limpio
+  - Elegir el modo de red adecuado para cada práctica
+  - Diseñar un laboratorio aislado de tu red doméstica
+prerequisites:
+  - 01-computadoras/103-sistema-operativo
+tags: [virtualizacion, virtualbox, redes, laboratorio]
+lab:
+  id: virtualbox
+  kind: maquina-real
+  description: Se practica en tu propio equipo con VirtualBox (gratuito) o VMware Workstation Pro (gratuito para uso personal).
+tasks:
+  - id: t1
+    title: Hipervisores
+    questions:
+      - id: q1
+        prompt: ¿De qué tipo es un hipervisor que se instala directamente sobre el hardware, sin sistema operativo anfitrión, como ESXi o Proxmox? (número)
+        answerHash: beb244d6cef76a023ca6b1a33ba8a24062854020a61f238523587300e6af113f
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el sistema que corre dentro de la máquina virtual? (sistema…)
+        answerHash: d59781bc8d592fb731658f027eccf4a6ced2eb4caa0575afe56388d08a67661a
+        format: '********'
+        points: 5
+  - id: t2
+    title: Instantáneas
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama en inglés la copia del estado de una VM a la que puedes volver en cualquier momento?
+        answerHash: 515e02c2c3d86ec7a3f696e7e897aab298a4931e88bc9f6a421bd5913669493e
+        format: '********'
+        points: 5
+  - id: t3
+    title: Modos de red
+    questions:
+      - id: q1
+        prompt: ¿Qué modo de red de VirtualBox conecta la VM solo con el anfitrión, sin salida a internet? (en inglés, con guion)
+        answerHash: 455350402dc5b813d3e7cea5c1dbc0bc7dd6177b7481c85e98db42d431f3da67
+        format: '****-****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué modo pone la VM en tu red doméstica como si fuera otro equipo más? (en inglés)
+        answerHash: d51759e3f2b1e628ca223f6a07f0d3bf21140611635b0881835735811ff933f6
+        format: '*******'
+        points: 5
+      - id: q3
+        prompt: ¿Qué modo de VirtualBox permite que varias VM se vean entre sí y salgan a internet con una red propia? (dos palabras en inglés)
+        answerHash: 0d179f0f1e563efad727c18414e31de19fdf201006b9987d0fee4d9487d960ee
+        format: '*** *******'
+        points: 10
+---
+
+<Task id="t1">
+
+Una **máquina virtual** (VM) es una computadora simulada por software: tiene su propia CPU virtual, memoria, disco y
+red, y ejecuta un sistema operativo completo. El programa que crea y gestiona las VM es el **hipervisor**.
+
+| Tipo       | Dónde se instala                     | Ejemplos                                        | Uso típico                     |
+| ---------- | ------------------------------------ | ----------------------------------------------- | ------------------------------ |
+| **Tipo 1** | Directamente sobre el hardware       | VMware ESXi, Proxmox VE, Microsoft Hyper-V, KVM | Servidores y centros de datos  |
+| **Tipo 2** | Sobre un sistema operativo anfitrión | VirtualBox, VMware Workstation Pro, Parallels   | Laboratorios en tu computadora |
+
+Vocabulario:
+
+- **Anfitrión** (_host_): tu computadora física y su sistema.
+- **Invitado** (_guest_): el sistema que corre dentro de la VM.
+- **Contenedor**: a diferencia de una VM, comparte el kernel del anfitrión. Es más ligero pero aísla menos. Lo verás
+  en la sala de Docker.
+
+<Callout type="info" title="Requisito: virtualización en el firmware">
+  Los hipervisores necesitan las extensiones de virtualización de la CPU (Intel VT-x o AMD-V/SVM) activadas en UEFI. En
+  Windows, Docker Desktop y WSL2 necesitan además la característica «Plataforma de máquina virtual».
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Las **instantáneas** (_snapshots_) guardan el estado completo de una VM: disco, configuración y, opcionalmente, la
+memoria. Son tu botón de deshacer.
+
+Buenas prácticas:
+
+1. Instala el sistema, actualízalo y toma una instantánea llamada «limpia».
+2. Antes de cada práctica arriesgada (malware, cambios de configuración, explotación), toma otra.
+3. Al terminar, vuelve a la instantánea limpia.
+
+<Callout type="warning" title="Las instantáneas no son respaldos">
+  Dependen del disco original: si este se daña, las pierdes todas. Para conservar una VM, expórtala (en VirtualBox:
+  **Archivo → Exportar servicio virtualizado**, formato OVA).
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+El modo de red decide con quién puede hablar la VM. Elegirlo bien es lo que separa un laboratorio seguro de uno que
+expone tu red doméstica.
+
+| Modo (VirtualBox)    | La VM ve a…                        | Internet | Cuándo usarlo                                        |
+| -------------------- | ---------------------------------- | -------- | ---------------------------------------------------- |
+| **NAT**              | Solo al anfitrión, como un router  | Sí       | Navegar y actualizar una sola VM                     |
+| **NAT Network**      | Otras VM de esa red y al anfitrión | Sí       | Laboratorio con varias VM que necesitan actualizarse |
+| **Host-only**        | Anfitrión y VM de la misma red     | No       | Atacar una VM vulnerable desde Kali sin exponer nada |
+| **Internal Network** | Solo VM de la misma red interna    | No       | Máximo aislamiento: análisis de malware              |
+| **Bridged** (puente) | Toda tu red doméstica              | Sí       | Casi nunca en prácticas: expone la VM a tu red       |
+
+### Diseño recomendado
+
+```text
+            Internet
+               │
+         ┌─────┴─────┐
+         │ Anfitrión │
+         └─────┬─────┘
+     NAT Network (actualizaciones)
+               │
+   ┌───────────┴───────────┐
+   │  Kali  ←host-only→  Máquina vulnerable (sin internet)
+```
+
+Una máquina **intencionadamente vulnerable nunca debe estar en modo puente**: cualquiera en tu red, o en una red WiFi
+pública, podría comprometerla y usarla para entrar.
+
+</Task>

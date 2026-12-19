@@ -1,0 +1,139 @@
+---
+title: Arquitectura de Windows
+code: CP-WIN-101
+module: 04-windows
+order: 1
+summary: Los procesos críticos de Windows, el registro, NTFS y los lugares donde se esconden la persistencia y las credenciales.
+difficulty: fundamental
+estimatedMinutes: 45
+objectives:
+  - Reconocer los procesos legítimos del sistema y su jerarquía
+  - Entender la estructura del registro y sus colmenas
+  - Conocer las particularidades de NTFS relevantes para la seguridad
+  - Identificar ubicaciones típicas de persistencia
+prerequisites:
+  - 01-computadoras/103-sistema-operativo
+tags: [windows, registro, procesos, ntfs]
+lab:
+  id: windows
+  kind: maquina-real
+  description: Se practica en tu propio Windows 10 u 11 con comandos de solo lectura.
+tasks:
+  - id: t1
+    title: Procesos críticos
+    questions:
+      - id: q1
+        prompt: ¿Qué PID tiene siempre el proceso «System» en Windows?
+        answerHash: 9822c287e824c183bd5e237602072308818a0030d0dc2de062dc3544b9999c2d
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué proceso valida los inicios de sesión y guarda credenciales en memoria? (con extensión)
+        answerHash: bd37cf5e3613f8d0c7158692fd9148f6f624db26c6af744575739bb0248aa92a
+        format: '*********'
+        points: 10
+      - id: q3
+        prompt: ¿Qué proceso aloja la mayoría de los servicios de Windows y aparece muchas veces? (con extensión)
+        answerHash: 37d34a83aa14c9baaffb6cc9bd490f9b9020673581b7543441cdc5a221dc18ee
+        format: '***********'
+        points: 5
+  - id: t2
+    title: El registro
+    questions:
+      - id: q1
+        prompt: ¿Qué colmena raíz del registro contiene la configuración de todo el equipo? (abreviatura)
+        answerHash: 91c8e86c0ee53b63b2aeefc6a93e8e8da8b8e12d7664ab39f5804970a32861ba
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama la clave de registro, muy usada para persistencia, que ejecuta programas al iniciar sesión? (una palabra)
+        answerHash: 72f76ac18d6d3a48b6185ad92a510fab626a162859a2188314d2d38530f74bc0
+        format: '***'
+        points: 5
+  - id: t3
+    title: NTFS
+    questions:
+      - id: q1
+        prompt: ¿Qué sigla reciben los flujos de datos alternativos de NTFS, que permiten ocultar datos dentro de un archivo?
+        answerHash: 79a6d325041a760223ea3ccd0535f58c7af27b7ce8291b3f03970ee515b88319
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+Windows domina los equipos de escritorio de las empresas, así que la mayoría de los incidentes empiezan en un
+Windows. Conocer cómo es un sistema **sano** es imprescindible para reconocer uno comprometido.
+
+### Procesos que debes conocer
+
+| Proceso          | Función                                                 | Señales de alerta                                      |
+| ---------------- | ------------------------------------------------------- | ------------------------------------------------------ |
+| `System` (PID 4) | Kernel e hilos del sistema                              | —                                                      |
+| `smss.exe`       | Administrador de sesiones; el primer proceso de usuario | Más de una instancia permanente                        |
+| `csrss.exe`      | Subsistema cliente/servidor                             | Ruta distinta de `C:\Windows\System32`                 |
+| `wininit.exe`    | Inicia servicios y LSASS en la sesión 0                 | Más de una instancia                                   |
+| `services.exe`   | Administrador de servicios                              | Padre distinto de `wininit.exe`                        |
+| `lsass.exe`      | Autenticación y credenciales                            | Más de uno, o procesos que leen su memoria             |
+| `svchost.exe`    | Aloja servicios; hay muchas instancias                  | Padre distinto de `services.exe` o ruta extraña        |
+| `explorer.exe`   | El escritorio del usuario                               | Lanza `powershell.exe` o `cmd.exe` de forma inesperada |
+
+**LSASS** es un objetivo muy buscado tras comprometer un equipo, porque su memoria puede contener secretos de los
+usuarios que iniciaron sesión. Por eso Windows ofrece protecciones como **LSA Protection** y **Credential Guard**, y
+los EDR alertan cuando un proceso intenta leer su memoria.
+
+<Callout type="tip" title="Práctica en tu Windows">
+  Abre el Administrador de tareas (`Ctrl+Shift+Esc`), pestaña **Detalles**, y busca estos procesos. Para ver la
+  jerarquía padre-hijo, la herramienta gratuita **Process Explorer** de Sysinternals es la referencia.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+El **registro** es la base de datos jerárquica de configuración de Windows. Se divide en colmenas (_hives_):
+
+| Raíz               | Abreviatura | Contenido                               |
+| ------------------ | ----------- | --------------------------------------- |
+| HKEY_LOCAL_MACHINE | **HKLM**    | Configuración de todo el equipo         |
+| HKEY_CURRENT_USER  | **HKCU**    | Configuración del usuario actual        |
+| HKEY_USERS         | HKU         | Perfiles de todos los usuarios cargados |
+| HKEY_CLASSES_ROOT  | HKCR        | Asociaciones de archivos y objetos COM  |
+
+### Persistencia en el registro
+
+Un programa malicioso quiere volver a ejecutarse tras un reinicio. Las claves **Run** son lo primero que revisa un
+analista:
+
+```text
+HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+HKLM\Software\Microsoft\Windows\CurrentVersion\Run
+```
+
+Otras ubicaciones habituales de persistencia: tareas programadas, servicios nuevos, la carpeta de Inicio y las
+suscripciones WMI. La herramienta **Autoruns** de Sysinternals las muestra todas juntas.
+
+```powershell
+Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+```
+
+</Task>
+
+<Task id="t3">
+
+**NTFS** es el sistema de archivos de Windows. Características con impacto en seguridad:
+
+- **Permisos (ACL)** por usuario y grupo en cada archivo y carpeta.
+- **Flujos de datos alternativos (ADS)**: un archivo puede tener datos en un flujo con nombre, invisibles para el
+  Explorador. Windows los usa para marcar los archivos descargados de internet (`Zone.Identifier`, la «marca de la
+  web» que activa los avisos de seguridad).
+- **Instantáneas de volumen (VSS)**: el ransomware intenta borrarlas antes de cifrar para impedir la recuperación.
+  Borrar instantáneas con `vssadmin` es una alerta clásica.
+- **MFT**: la tabla maestra de archivos, una mina de oro para el forense.
+
+```powershell
+Get-Item .\descarga.exe -Stream *
+Get-Content .\descarga.exe -Stream Zone.Identifier
+```
+
+</Task>

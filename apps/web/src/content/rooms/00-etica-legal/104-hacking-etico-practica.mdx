@@ -1,0 +1,147 @@
+---
+title: Hacking ético en la práctica
+code: CP-ETH-104
+module: 00-etica-legal
+order: 4
+summary: Cómo se contrata y se ejecuta un trabajo de seguridad ofensiva de forma legal, los documentos que lo respaldan y cómo funcionan los programas de bug bounty.
+difficulty: fundamental
+estimatedMinutes: 40
+objectives:
+  - Identificar los documentos que autorizan una prueba de seguridad
+  - Definir alcance y reglas de enfrentamiento
+  - Conocer el ciclo de vida de un pentest de principio a fin
+  - Participar correctamente en programas de bug bounty y divulgación
+prerequisites:
+  - 00-etica-legal/103-marco-legal
+tags: [etica, pentest, bug-bounty, alcance]
+tasks:
+  - id: t1
+    title: Antes de empezar, el papeleo
+    questions:
+      - id: q1
+        prompt: ¿Qué sigla en inglés reciben las reglas de enfrentamiento que fijan cómo, cuándo y con qué límites se prueba?
+        answerHash: 4e9d14a344a4674431f5caab9bb07e661610eaaaa876ba52d05b2677fb92d440
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Cómo se llama el acuerdo de confidencialidad que firma el pentester? (sigla en inglés)
+        answerHash: e19a7d883fb72fcbafaf00248ff2ce25d25a7d35f55870232e5e57e34018abe9
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: El cliente te da acceso a 10.0.5.0/24, pero descubres un servidor interesante en 10.0.6.12. ¿Está dentro del alcance? (sí/no)
+        answerHash: c34add96cdd72d0e19ff62b09b431ec88129e6235af3fbf446b047c0dcffc462
+        format: '**'
+        points: 10
+  - id: t2
+    title: El ciclo de vida de un pentest
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de prueba se realiza cuando el pentester recibe el código fuente, credenciales y diagramas? (caja…)
+        answerHash: caf397fd34f20ce7caad2e6964978286c52985ee6b885775c2421ac7fb4eceec
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Cuál es el entregable más importante de un pentest?
+        answerHash: 5398ec13bd29b58ddadda5916d7aefec27fcb4e9dfcbedc13ab3e6ede8525aac
+        format: '*******'
+        points: 5
+  - id: t3
+    title: Bug bounty y security.txt
+    questions:
+      - id: q1
+        prompt: ¿En qué carpeta de un sitio web se publica el archivo security.txt? (ruta que empieza y termina con /)
+        answerHash: 36e19f41a171e2f4618bc8ee0f1d045526034c1fd5929fcbe179e17a5ebc9490
+        format: '/***********/'
+        points: 5
+      - id: q2
+        prompt: ¿Qué número de RFC estandariza el archivo security.txt?
+        answerHash: ecfbdecc053479c840a50b8ef4a6ddae8c9b6f9adf7564a1eeb3a19d239a8ca7
+        format: '****'
+        points: 5
+---
+
+<Task id="t1">
+
+La diferencia entre un pentester y un delincuente no son las herramientas: es la **autorización**. Antes de tocar un
+solo sistema, un trabajo profesional cuenta con estos documentos:
+
+| Documento                                | Para qué sirve                                                              |
+| ---------------------------------------- | --------------------------------------------------------------------------- |
+| **Contrato o SOW** (_Statement of Work_) | Qué se va a hacer, cuándo, a qué precio y qué se entrega                    |
+| **NDA** (_Non-Disclosure Agreement_)     | Obliga a mantener en secreto todo lo que veas                               |
+| **Carta de autorización**                | Firmada por alguien con autoridad real sobre los sistemas. Llévala siempre  |
+| **Alcance** (_scope_)                    | Lista exacta de IP, dominios, aplicaciones y cuentas incluidos… y excluidos |
+| **ROE** (_Rules of Engagement_)          | Horarios, técnicas prohibidas, contactos de emergencia y cómo parar         |
+
+### Cómo leer el alcance
+
+- Lo que **no está escrito** en el alcance **está fuera** del alcance.
+- Si descubres algo interesante fuera de él, **lo anotas y preguntas**; no lo pruebas.
+- Cuidado con los servicios de terceros: que una empresa use un proveedor de nube no te autoriza a atacar al
+  proveedor. Muchos publican sus propias políticas de pruebas.
+- Las técnicas que pueden causar daño (denegación de servicio, ingeniería social, pruebas físicas) se autorizan de
+  forma explícita y por separado.
+
+</Task>
+
+<Task id="t2">
+
+### Tipos de prueba según la información inicial
+
+| Tipo            | Qué sabe el pentester                      | Simula a…                                   |
+| --------------- | ------------------------------------------ | ------------------------------------------- |
+| **Caja negra**  | Nada, solo el objetivo                     | Un atacante externo                         |
+| **Caja gris**   | Algo: una cuenta de usuario, documentación | Un usuario o un atacante con acceso inicial |
+| **Caja blanca** | Todo: código, credenciales, diagramas      | Una auditoría exhaustiva                    |
+
+### Fases
+
+1. **Preparación**: alcance, ROE, contactos, ventanas de prueba.
+2. **Reconocimiento**: reunir información sobre el objetivo.
+3. **Escaneo y enumeración**: descubrir servicios, versiones y puntos de entrada.
+4. **Análisis de vulnerabilidades**: validar qué debilidades son reales.
+5. **Explotación**: demostrar el impacto de forma controlada.
+6. **Post-explotación**: medir hasta dónde llega el acceso, siempre dentro del alcance.
+7. **Informe**: hallazgos, evidencias, riesgo y recomendaciones priorizadas.
+8. **Retest**: comprobar que las correcciones funcionan.
+
+El cliente paga por el **informe**: un hallazgo que no se documenta bien no existe. Lo trabajarás a fondo en los
+módulos de metodología y de carrera profesional.
+
+<Callout type="info" title="Metodologías de referencia">
+  PTES (_Penetration Testing Execution Standard_), la guía de pruebas de OWASP (WSTG), NIST SP 800-115 y OSSTMM. Las
+  estudiarás en el módulo CP-PTM.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+### Programas de bug bounty
+
+Muchas empresas invitan a investigadores a buscar fallos a cambio de reconocimiento o dinero, mediante plataformas
+como HackerOne, Bugcrowd, Intigriti o YesWeHack. Cada programa define:
+
+- el **alcance** (dominios y aplicaciones incluidos),
+- las **vulnerabilidades excluidas** (por ejemplo, denegación de servicio o fallos sin impacto real),
+- las **reglas** (no acceder a datos de otros usuarios, no usar ingeniería social, límites de peticiones),
+- las **recompensas** según la severidad.
+
+Romper las reglas del programa te deja sin su protección legal (_safe harbor_).
+
+### security.txt
+
+El **RFC 9116** estandariza un archivo en `/.well-known/security.txt` donde una organización indica cómo reportarle
+vulnerabilidades:
+
+```text
+Contact: mailto:seguridad@ejemplo.com
+Expires: 2027-12-31T23:59:59.000Z
+Policy: https://ejemplo.com/politica-divulgacion
+Preferred-Languages: es, en
+```
+
+Si gestionas un sitio, publicarlo es una de las medidas más sencillas y útiles que puedes tomar.
+
+</Task>

@@ -1,0 +1,162 @@
+---
+title: Direccionamiento IP y subredes
+code: CP-NET-102
+module: 05-redes
+order: 2
+summary: Direcciones IPv4 e IPv6, máscaras, notación CIDR, cálculo de subredes, rangos privados y cómo se mueve un paquete entre redes.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Leer direcciones IPv4 con su máscara en notación CIDR
+  - Calcular red, broadcast y número de hosts de una subred
+  - Reconocer los rangos privados y especiales
+  - Entender la puerta de enlace, NAT e IPv6
+prerequisites:
+  - 05-redes/101-modelos-osi-tcpip
+  - 01-computadoras/102-numeros-codificacion
+tags: [redes, ip, subnetting, cidr, ipv6]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Red aislada 172.30.50.0/24 con tres equipos. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Direcciones y máscaras
+    questions:
+      - id: q1
+        prompt: ¿Qué máscara decimal corresponde a /27?
+        answerHash: 733fe930a3afdfd3945309b3ee183ddb0add8397b45ce7e3d5fc920fe7d52652
+        format: '***.***.***.***'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos hosts utilizables tiene una red /24?
+        answerHash: 8853ecb954f5d018773e5f89e44645395acda38baf32bb438bd9e0151f0fe3ac
+        format: '***'
+        points: 5
+  - id: t2
+    title: Calcular subredes
+    questions:
+      - id: q1
+        prompt: ¿Cuál es la dirección de broadcast de 192.168.10.0/26?
+        answerHash: 8f21a9306a60074894370cb55df1d0af106b611c42b07b8bdd4de333d8d11dfe
+        format: '***.***.**.**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos hosts utilizables tiene una red /28?
+        answerHash: 7baeb81ada790c8fac2786c252d5e9498131335c49d7b9f0dc10835b4a79a0db
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: ¿A qué red /20 pertenece la dirección 172.16.37.200?
+        answerHash: f2b96d5094da5e5a9bb2634136947821db2f37d69629ac7768375c90fdaac73b
+        format: '***.**.**.*/**'
+        points: 10
+        hints:
+          - text: En una /20 el tercer octeto avanza de 16 en 16 - 0, 16, 32, 48…
+            cost: 3
+  - id: t3
+    title: Rangos especiales e IPv6
+    questions:
+      - id: q1
+        prompt: ¿Qué rango privado de clase A empieza por 10? (en CIDR)
+        answerHash: f5d910524b1d8bbc0f1672d68f8caffb762fc0697bd75f605f010e1e54efcaec
+        format: '**.*.*.*/*'
+        points: 5
+      - id: q2
+        prompt: ¿Cuál es la dirección de loopback en IPv6?
+        answerHash: e4c0caacd76fd5cbd48df4c183190247201420732bc7ebd4f73bca81ea0180b1
+        format: '***'
+        points: 5
+      - id: q3
+        prompt: En el laboratorio, ejecuta «ip -4 addr». ¿Qué dirección IPv4 tiene tu equipo «estacion»?
+        answerHash: c511ad7e5750aff052bdf24dbb380c2cf9fbb0fc0fd958a80c24b8f3d88ca2f5
+        format: '***.**.**.**'
+        points: 5
+---
+
+<Task id="t1">
+
+Una dirección **IPv4** tiene 32 bits, escritos como cuatro números de 0 a 255: `192.168.1.25`. Siempre va acompañada
+de una **máscara** que indica qué parte identifica a la **red** y qué parte al **equipo**.
+
+```text
+IP:       192.168.1.25    11000000.10101000.00000001.00011001
+Máscara:  255.255.255.0   11111111.11111111.11111111.00000000
+                          └──────── red (24 bits) ───┘└ host ┘
+```
+
+La notación **CIDR** escribe la máscara como el número de bits de red: `192.168.1.25/24`.
+
+| CIDR | Máscara         | Direcciones | Hosts utilizables |
+| ---- | --------------- | ----------- | ----------------- |
+| /8   | 255.0.0.0       | 16 777 216  | 16 777 214        |
+| /16  | 255.255.0.0     | 65 536      | 65 534            |
+| /24  | 255.255.255.0   | 256         | 254               |
+| /25  | 255.255.255.128 | 128         | 126               |
+| /26  | 255.255.255.192 | 64          | 62                |
+| /27  | 255.255.255.224 | 32          | 30                |
+| /28  | 255.255.255.240 | 16          | 14                |
+| /30  | 255.255.255.252 | 4           | 2                 |
+| /32  | 255.255.255.255 | 1           | un solo equipo    |
+
+Se restan 2 porque la primera dirección identifica a la **red** y la última es el **broadcast** (llega a todos).
+
+</Task>
+
+<Task id="t2">
+
+### Método rápido
+
+1. **Tamaño del bloque** = 2^(32 − prefijo). Para /26: 2^6 = 64.
+2. Las redes empiezan en **múltiplos del bloque** en el octeto donde «corta» la máscara.
+3. **Broadcast** = inicio de la siguiente red − 1.
+
+Ejemplo: `10.4.7.130/25` → bloque de 128 en el último octeto → redes `.0` y `.128` → la IP está en
+`10.4.7.128/25`, con broadcast `10.4.7.255` y hosts del `.129` al `.254`.
+
+Cuando la máscara corta en el tercer octeto (prefijos de /17 a /23), el bloque se aplica a ese octeto: en una /20 el
+bloque es 2^(24−20) = 16, así que las redes van `x.x.0.0`, `x.x.16.0`, `x.x.32.0`…
+
+<Callout type="tip" title="Compruébalo en el laboratorio">
+  La herramienta `ipcalc` hace estos cálculos: `ipcalc 192.168.10.0/26`. Primero resuélvelo a mano y luego verifica.
+</Callout>
+
+**Por qué importa en seguridad**: el alcance de un pentest se define en rangos CIDR, las reglas de firewall usan
+subredes y la segmentación de red (separar servidores, usuarios e invitados en subredes distintas) es una de las
+defensas que más frenan a un atacante.
+
+</Task>
+
+<Task id="t3">
+
+### Rangos que debes reconocer
+
+| Rango                                               | Uso                                    |
+| --------------------------------------------------- | -------------------------------------- |
+| `10.0.0.0/8`                                        | Privado (RFC 1918)                     |
+| `172.16.0.0/12`                                     | Privado (de 172.16 a 172.31)           |
+| `192.168.0.0/16`                                    | Privado                                |
+| `127.0.0.0/8`                                       | Loopback: el propio equipo             |
+| `169.254.0.0/16`                                    | APIPA: el equipo no obtuvo IP por DHCP |
+| `100.64.0.0/10`                                     | NAT de operador (CGNAT)                |
+| `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` | Reservados para documentación          |
+
+Las direcciones privadas no se enrutan en internet: tu router las traduce a su IP pública mediante **NAT**. Para
+salir de su red, cada equipo envía los paquetes a su **puerta de enlace** (el router).
+
+### IPv6
+
+128 bits en hexadecimal: `2001:db8:85a3::8a2e:370:7334`. `::` resume grupos de ceros; `::1` es el loopback y `fe80::`
+las direcciones de enlace local. Muchas redes tienen IPv6 activo aunque nadie lo vigile: un descuido frecuente en las
+auditorías.
+
+### Práctica
+
+```bash
+ip -4 addr          # tus direcciones IPv4
+ip route            # tu tabla de rutas y puerta de enlace
+ping -c 2 172.30.50.80
+ipcalc 172.30.50.0/24
+```
+
+</Task>

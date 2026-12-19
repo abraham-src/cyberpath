@@ -1,0 +1,61 @@
+# Laboratorio: redes de cero a avanzado
+# Red interna sin salida a internet y sin puertos publicados en el equipo anfitrión.
+name: cyberpath-redes-basics
+
+x-endurecido: &endurecido
+  security_opt: ['no-new-privileges:true']
+  pids_limit: 128
+  mem_limit: 128m
+  cpus: 0.5
+  networks:
+    lab: {}
+
+services:
+  terminal:
+    <<: *endurecido
+    build: ./terminal
+    image: cyberpath/redes-terminal:1
+    hostname: estacion
+    init: true
+    command: ['sleep', 'infinity']
+    cap_drop: [ALL]
+    dns: [172.30.50.53]
+    dns_search: [cyberpath.lab]
+    networks:
+      lab:
+        ipv4_address: 172.30.50.10
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3
+
+  dns:
+    <<: *endurecido
+    build: ./dns
+    image: cyberpath/redes-dns:1
+    hostname: ns1
+    # dnsmasq arranca como root para abrir el puerto 53 y luego baja a un usuario sin privilegios.
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE, SETUID, SETGID]
+    networks:
+      lab:
+        ipv4_address: 172.30.50.53
+
+  web:
+    <<: *endurecido
+    build: ./web
+    image: cyberpath/redes-web:1
+    hostname: www
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    networks:
+      lab:
+        ipv4_address: 172.30.50.80
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24
