@@ -1,0 +1,172 @@
+---
+import { getEntry, render } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Callout from '../../components/ui/Callout.astro';
+import Task from '../../components/room/Task.astro';
+import {
+  difficultyLabel,
+  formatDuration,
+  getRooms,
+  roomPoints,
+  roomQuestionCount,
+  urls,
+  type Room,
+} from '../../lib/content';
+
+export async function getStaticPaths() {
+  const rooms = await getRooms();
+  return rooms.map((room) => {
+    const siblings = rooms.filter((r) => r.data.module.id === room.data.module.id);
+    const i = siblings.findIndex((r) => r.id === room.id);
+    return { params: { id: room.id }, props: { room, prev: siblings[i - 1], next: siblings[i + 1] } };
+  });
+}
+
+interface Props {
+  room: Room;
+  prev?: Room;
+  next?: Room;
+}
+
+const { room, prev, next } = Astro.props;
+const module = await getEntry(room.data.module);
+const level = await getEntry(module.data.level);
+
+// Los componentes MDX (<Task>) leen la sala actual desde aquí.
+Astro.locals.room = room;
+const { Content } = await render(room);
+
+const meta = [
+  { icon: 'target' as const, label: difficultyLabel[room.data.difficulty] },
+  { icon: 'clock' as const, label: formatDuration(room.data.estimatedMinutes) },
+  { icon: 'flag' as const, label: `${roomQuestionCount(room)} preguntas · ${roomPoints(room)} pts` },
+];
+
+const labKind = {
+  terminal: 'Terminal en la página',
+  web: 'Aplicación web en Docker',
+  'maquina-real': 'Práctica en máquina real',
+} as const;
+---
+
+<AppLayout
+  title={`${room.data.code} · ${room.data.title}`}
+  description={room.data.summary}
+  breadcrumbs={[
+    { label: 'Programa', href: urls.program() },
+    { label: level.data.code, href: urls.level(level.id) },
+    { label: module.data.title, href: urls.module(module.id) },
+    { label: room.data.title },
+  ]}
+>
+  <div class="grid gap-10 xl:grid-cols-[1fr_16rem]">
+    <article class="min-w-0">
+      <header class="border-b border-slate-200 pb-6 dark:border-brand-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="brand" mono>
+            {room.data.code}
+          </Badge>
+          {room.data.draft && <Badge variant="warning">Borrador</Badge>}
+        </div>
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">{room.data.title}</h1>
+        <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{room.data.summary}</p>
+        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
+          {meta.map((m) => (
+            <li class="flex items-center gap-1.5">
+              <Icon name={m.icon} class="h-4 w-4 text-slate-400" />
+              {m.label}
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <section
+        class="mt-6 rounded-lg border border-slate-200 bg-white p-5 dark:border-brand-800 dark:bg-brand-900/40"
+        aria-labelledby="objetivos"
+      >
+        <h2 id="objetivos" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Objetivos de aprendizaje
+        </h2>
+        <ul class="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2 dark:text-slate-300">
+          {room.data.objectives.map((o) => (
+            <li class="flex gap-2">
+              <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />
+              {o}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {room.data.lab && (
+        <Callout type="tip" title={`Laboratorio · ${labKind[room.data.lab.kind]}`}>
+          {room.data.lab.description ?? 'Esta sala incluye un laboratorio práctico.'}
+        </Callout>
+      )}
+
+      <div class="mt-8 space-y-8">
+        <Content components={{ Task, Callout }} />
+      </div>
+
+      <nav
+        class="mt-12 flex justify-between gap-4 border-t border-slate-200 pt-6 text-sm dark:border-brand-800"
+        aria-label="Salas del módulo"
+      >
+        {prev ? (
+          <a
+            href={urls.room(prev.id)}
+            class="text-slate-600 hover:text-brand-700 dark:text-slate-300 dark:hover:text-white"
+          >
+            ← {prev.data.code} · {prev.data.title}
+          </a>
+        ) : (
+          <a
+            href={urls.module(module.id)}
+            class="text-slate-600 hover:text-brand-700 dark:text-slate-300 dark:hover:text-white"
+          >
+            ← Volver al módulo
+          </a>
+        )}
+        {next && (
+          <a
+            href={urls.room(next.id)}
+            class="text-right text-slate-600 hover:text-brand-700 dark:text-slate-300 dark:hover:text-white"
+          >
+            {next.data.code} · {next.data.title} →
+          </a>
+        )}
+      </nav>
+    </article>
+
+    <aside class="hidden xl:block" aria-label="Contenido de la sala">
+      <div class="sticky top-24 space-y-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tareas</p>
+          <ol class="mt-3 space-y-1 border-l border-slate-200 text-sm dark:border-brand-800">
+            {room.data.tasks.map((t, i) => (
+              <li>
+                <a
+                  href={`#tarea-${t.id}`}
+                  class="-ml-px block border-l border-transparent py-1 pl-4 text-slate-600 hover:border-brand-500 hover:text-brand-800 dark:text-slate-400 dark:hover:text-white"
+                >
+                  {i + 1}. {t.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+        {room.data.tags.length > 0 && (
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Etiquetas</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {room.data.tags.map((t) => (
+                <Badge mono>{t}</Badge>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </aside>
+  </div>
+</AppLayout>

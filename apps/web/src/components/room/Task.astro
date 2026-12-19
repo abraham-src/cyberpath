@@ -1,0 +1,43 @@
+---
+/**
+ * Bloque de tarea dentro del MDX de una sala: <Task id="t1">…teoría…</Task>
+ * Lee la sala actual desde Astro.locals (la fija la página de la sala) para
+ * mostrar el título y las preguntas definidas en el frontmatter.
+ */
+import QuestionList from './QuestionList.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const room = Astro.locals.room;
+if (!room) throw new Error('<Task> solo puede usarse dentro de una sala.');
+
+const index = room.data.tasks.findIndex((t) => t.id === id);
+const task = room.data.tasks[index];
+if (!task) throw new Error(`La sala ${room.id} no define la tarea "${id}" en su frontmatter.`);
+---
+
+<section
+  id={`tarea-${task.id}`}
+  class="scroll-mt-24 rounded-lg border border-slate-200 bg-white shadow-sm dark:border-brand-800 dark:bg-brand-900/40"
+  aria-labelledby={`tarea-${task.id}-titulo`}
+>
+  <header class="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3 dark:border-brand-800 dark:bg-brand-900/70">
+    <span class="flex h-7 min-w-7 items-center justify-center rounded bg-brand-800 px-1.5 font-mono text-xs font-semibold text-white">
+      {index + 1}
+    </span>
+    <h2 id={`tarea-${task.id}-titulo`} class="text-base font-semibold text-brand-900 dark:text-white">
+      Tarea {index + 1} · {task.title}
+    </h2>
+  </header>
+  <div class="prose prose-slate max-w-none px-5 py-5 dark:prose-invert prose-headings:text-brand-900 prose-a:text-brand-600 prose-code:before:content-none prose-code:after:content-none dark:prose-headings:text-white dark:prose-a:text-brand-300">
+    <slot />
+  </div>
+  {task.questions.length > 0 && (
+    <div class="border-t border-slate-200 px-5 py-5 dark:border-brand-800">
+      <QuestionList roomId={room.id} taskId={task.id} questions={task.questions} />
+    </div>
+  )}
+</section>
