@@ -1,0 +1,7 @@
+2026-11-20 18:31:02 login ok      usuario=l.mendez        ip=198.51.100.77  mfa=si   ip_tunel=10.8.0.11
+2026-11-20 19:05:47 logout        usuario=l.mendez        ip=198.51.100.77
+2026-11-21 00:48:13 login fallido usuario=admin           ip=203.0.113.201  motivo=usuario_inexistente
+2026-11-21 00:48:15 login fallido usuario=soporte         ip=203.0.113.201  motivo=contrasena_incorrecta
+2026-11-21 00:49:02 login fallido usuario=proveedor.mant  ip=203.0.113.201  motivo=contrasena_incorrecta
+2026-11-21 01:12:36 login ok      usuario=proveedor.mant  ip=203.0.113.201  mfa=no_requerido(perfil_heredado)  ip_tunel=10.8.0.14
+2026-11-21 04:58:09 logout        usuario=proveedor.mant  ip=203.0.113.201

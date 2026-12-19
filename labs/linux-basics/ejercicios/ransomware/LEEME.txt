@@ -1,0 +1,9 @@
+INCIDENTE INC-2026-131 · Comercial Norte · sábado 21/11/2026
+=============================================================
+A las 07:40 un guardia reporta que los equipos de la oficina muestran una nota de rescate.
+El equipo de respuesta reunió:
+  nota-rescate.txt          nota encontrada en los escritorios
+  archivos-srv-archivos.txt listado de D:\Compartido del servidor de archivos
+  vpn.log                   registro del concentrador VPN
+  eventos-srv-archivos.csv  eventos de seguridad exportados de srv-archivos
+Todas las horas en hora local (UTC-6). Grupo, dominios e IPs son ficticios.

@@ -1,0 +1,101 @@
+---
+title: Forense de disco y tallado de archivos
+code: CP-FOR-102
+module: 24-forense
+order: 2
+summary: Qué queda en un disco cuando se borra un archivo y cómo recuperarlo por sus firmas, aunque no quede rastro en el sistema de archivos.
+difficulty: avanzado
+estimatedMinutes: 60
+objectives:
+  - Entender qué ocurre al borrar un archivo
+  - Localizar archivos por sus números mágicos dentro de una imagen
+  - Extraer un archivo de una imagen con dd
+  - Conocer las herramientas forenses de disco
+prerequisites:
+  - 24-forense/101-principios-forenses
+tags: [forense, disco, carving, sleuthkit]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con la imagen ~/forense/evidencias/disco-portatil.img.
+tasks:
+  - id: t1
+    title: Firmas
+    questions:
+      - id: q1
+        prompt: ¿En qué desplazamiento (en bytes, decimal) empieza el PDF dentro de la imagen?
+        answerHash: f3d4abb18f6fc9c748c20b4c42d69de9d273bf73292b5f0a0036d60aa550d897
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿En qué desplazamiento empieza la imagen PNG?
+        answerHash: 5028828584701a4a97dfe9d60211b5198dd0f5ddd661f80d2db42439866b58ed
+        format: '*****'
+        points: 10
+  - id: t2
+    title: Recupera
+    questions:
+      - id: q1
+        kind: flag
+        prompt: Extrae el PDF. ¿Qué bandera contiene?
+        answerHash: 9fedd8e99c8fe809bb52ad4f577e6a5352671b88d3018d13b58209e224f07f40
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+      - id: q2
+        prompt: ¿Qué archivo contiene el ZIP incrustado?
+        answerHash: 10f7c2cb5fec29b80f32c355918e088836316033cc488783ce6dee847ca78aae
+        format: '*******************.***'
+        points: 10
+---
+
+<Task id="t1">
+
+Al **borrar** un archivo, el sistema de archivos normalmente solo marca su espacio como libre; los datos siguen ahí hasta
+que se sobrescriben. (En discos SSD, la orden TRIM puede hacer que se borren de verdad poco después.)
+
+Si las estructuras del sistema de archivos se perdieron, aún se puede **tallar** (_carving_): buscar los **números
+mágicos** con los que empieza cada tipo de archivo.
+
+| Tipo            | Firma inicial (hex)       | Como texto |
+| --------------- | ------------------------- | ---------- |
+| PDF             | `25 50 44 46`             | `%PDF`     |
+| PNG             | `89 50 4E 47 0D 0A 1A 0A` | `.PNG`     |
+| ZIP, DOCX, XLSX | `50 4B 03 04`             | `PK..`     |
+| JPEG            | `FF D8 FF`                | —          |
+| ELF             | `7F 45 4C 46`             | `.ELF`     |
+
+```bash
+cd ~/forense/evidencias
+xxd disco-portatil.img | head -3
+grep -obUaP '%PDF' disco-portatil.img
+grep -obUaP '\x89PNG' disco-portatil.img
+grep -obUaP 'PK\x03\x04' disco-portatil.img
+```
+
+`-o` muestra solo la coincidencia, `-b` su desplazamiento en bytes, `-a` trata el binario como texto y `-P` permite
+escribir bytes en hexadecimal.
+
+</Task>
+
+<Task id="t2">
+
+Con el desplazamiento, `dd` copia el fragmento. El PDF termina en `%%EOF`; basta con copiar de sobra:
+
+```bash
+dd if=disco-portatil.img of=~/recuperado.pdf bs=1 skip=102400 count=2000
+file ~/recuperado.pdf
+grep -ao 'CP{[^}]*}' ~/recuperado.pdf
+```
+
+En un ZIP, el nombre de cada archivo comprimido aparece en claro en su cabecera local:
+
+```bash
+dd if=disco-portatil.img bs=1 skip=163840 count=200 2>/dev/null | xxd | head
+```
+
+Herramientas profesionales: [The Sleuth Kit y Autopsy](https://www.sleuthkit.org/autopsy/docs/) (sistemas de archivos,
+archivos borrados, líneas de tiempo), PhotoRec y bulk_extractor para tallado. Todas están en Kali; consulta su
+documentación oficial.
+
+</Task>

@@ -1,0 +1,91 @@
+---
+title: Principios del análisis forense
+code: CP-FOR-101
+module: 24-forense
+order: 1
+summary: Orden de volatilidad, adquisición sin alterar, verificación con hashes y cadena de custodia. Comprueba la integridad de dos evidencias reales.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Aplicar el orden de volatilidad al recoger evidencias
+  - Verificar la integridad de una evidencia con hashes
+  - Revisar una hoja de cadena de custodia
+prerequisites:
+  - 23-respuesta-incidentes/103-contencion-recuperacion
+  - 01-computadoras/104-archivos-hashes
+tags: [forense, cadena-de-custodia, hashes, adquisicion]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con las evidencias del caso en ~/forense.
+tasks:
+  - id: t1
+    title: Adquisición
+    questions:
+      - id: q1
+        prompt: ¿Qué RFC describe las directrices para recoger y archivar evidencias, incluido el orden de volatilidad?
+        answerHash: 230c63945985f5c91f6e96dc3a5d51a0a59552e92814600d5ac1e90c7bd31484
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué dispositivo impide que el equipo del analista modifique el disco que está copiando? (bloqueador de…)
+        answerHash: 11ce542e555849d01f10427124ae8c5a2f1a43d201c13cff4f5c2d17091fda71
+        format: '*********'
+        points: 5
+  - id: t2
+    title: Integridad y custodia
+    questions:
+      - id: q1
+        prompt: ¿Qué evidencia ya no coincide con el hash registrado al adquirirla? (identificador E-0X)
+        answerHash: 0ef55f74ce1ef40fb074ea29b9965118d77cc3cf55b7fa94a7ac6e55fdc671bf
+        format: '****'
+        points: 15
+      - id: q2
+        prompt: ¿Qué destinatario de una transferencia no firmó la hoja de custodia?
+        answerHash: 6b79c53389a6bd6ebe18d027def971da521046febfa9e3aa257ffa3c2d5b0002
+        format: '******** *******'
+        points: 10
+---
+
+<Task id="t1">
+
+El análisis forense busca respuestas que puedan **sostenerse ante terceros**: un juez, una aseguradora, un auditor. Por
+eso importa tanto **cómo** se obtienen las evidencias como lo que contienen.
+
+**Orden de volatilidad** ([RFC 3227](https://www.rfc-editor.org/rfc/rfc3227)): recoger primero lo que desaparece antes.
+
+```text
+Registros y caché de CPU → memoria RAM, conexiones y procesos → archivos temporales
+→ disco → registros remotos → copias de seguridad y archivo
+```
+
+Reglas de la adquisición:
+
+- Trabajar siempre sobre **copias**, nunca sobre el original.
+- Usar un **bloqueador de escritura** (físico o por software) al copiar discos.
+- Calcular el **hash** de la evidencia al adquirirla y anotarlo.
+- Documentarlo todo: quién, cuándo, dónde, cómo y con qué herramienta.
+
+Herramientas de adquisición: `dd` y `dc3dd` para discos, FTK Imager, y para memoria WinPmem o AVML.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/forense/evidencias
+cat cadena-custodia.txt
+sha256sum disco-portatil.img usb-recepcion.img
+```
+
+Compara cada hash con el registrado. Si no coincide, la evidencia **cambió** después de adquirirla (aquí, alguien montó
+la memoria USB sin bloqueador de escritura) y su valor probatorio queda comprometido: hay que documentarlo y, si es
+posible, volver a adquirir del original.
+
+La **cadena de custodia** registra cada traspaso de la evidencia con fecha, motivo y firmas de quien entrega y quien
+recibe. Un hueco en la cadena permite a la otra parte alegar que la evidencia pudo manipularse.
+
+Referencia: [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final), guía para integrar el análisis forense en la
+respuesta a incidentes.
+
+</Task>

@@ -1,0 +1,91 @@
+---
+title: Línea de tiempo e informe forense
+code: CP-FOR-104
+module: 24-forense
+order: 4
+summary: Une las evidencias de todas las fuentes en una sola cronología, mide el tiempo de permanencia del atacante y redacta las conclusiones.
+difficulty: avanzado
+estimatedMinutes: 50
+objectives:
+  - Combinar evidencias de varias fuentes en una línea de tiempo
+  - Calcular el tiempo de permanencia del atacante
+  - Redactar conclusiones forenses defendibles
+prerequisites:
+  - 24-forense/103-memoria-volatility
+tags: [forense, linea-de-tiempo, plaso, informe]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con la línea de tiempo del caso en ~/forense/linea-tiempo.csv.
+tasks:
+  - id: t1
+    title: Cronología
+    questions:
+      - id: q1
+        prompt: ¿Cuántos segundos pasaron desde la entrega del correo hasta que se abrió el documento?
+        answerHash: 65a96d3d5f4ad0959d788825cd223241d2744b3ed8d1c3edde1eb9d564375bb5
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos bytes ocupaba el archivo descargado según el proxy?
+        answerHash: b2e5cabfd52cb20c5bc99c5e5940bed733e8c0827372ae6d949fae9e0ff2ffa7
+        format: '******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué fuente registró la creación del ejecutable en el disco? (siglas)
+        answerHash: 4e9418b6b786393a0ef1cf73778118beff2bc2b68305feb391d1b1943e3c0e5f
+        format: '***'
+        points: 5
+  - id: t2
+    title: Herramientas y conclusiones
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el motor de código abierto que genera «superlíneas de tiempo» a partir de cientos de fuentes?
+        answerHash: c3e53f8c8e8b3d131367c769f06a63836bb5680358102db5648dde8ea0c75e55
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿En qué fecha se produjo el primer compromiso conocido? (AAAA-MM-DD)
+        answerHash: b2b5d78082c1f28f1bb30f8f7bc8a7ebec23db4d63df786f2f5cd70397911ddd
+        format: '****-**-**'
+        points: 10
+---
+
+<Task id="t1">
+
+Cada fuente cuenta una parte: Sysmon los procesos, el proxy las descargas, la MFT los archivos, la VPN los accesos. La
+**línea de tiempo** las une, siempre en **UTC** para evitar errores de zona horaria.
+
+```bash
+cd ~/forense
+column -s, -t < linea-tiempo.csv | less -S
+grep -E 'Correo|WINWORD' linea-tiempo.csv
+grep 'Proxy' linea-tiempo.csv
+```
+
+Fíjate en el salto entre el 13 y el 21 de noviembre: el primer compromiso (phishing) y el ransomware podrían ser **dos
+intrusiones distintas** o la misma con una pausa. Las credenciales robadas de LSASS el día 13 son un vínculo plausible
+que el informe debe presentar como hipótesis, no como hecho, mientras no haya pruebas.
+
+</Task>
+
+<Task id="t2">
+
+Herramientas: [Plaso (log2timeline)](https://plaso.readthedocs.io/) extrae marcas de tiempo de cientos de formatos y
+[Timesketch](https://timesketch.org/) permite analizarlas en equipo.
+
+El **tiempo de permanencia** (_dwell time_) es el tiempo entre el primer compromiso y la detección. Reducirlo es uno de
+los objetivos principales de cualquier programa de detección.
+
+Un informe forense:
+
+1. **Resumen** para no técnicos.
+2. **Alcance** y preguntas que se querían responder.
+3. **Evidencias** analizadas, con hashes y cadena de custodia.
+4. **Metodología** y herramientas, con versiones.
+5. **Hallazgos** con la evidencia que los sostiene.
+6. **Conclusiones**, distinguiendo hechos probados, inferencias e hipótesis.
+
+Que otro analista, con las mismas evidencias, pueda llegar a las mismas conclusiones.
+
+</Task>

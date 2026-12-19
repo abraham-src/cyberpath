@@ -1,0 +1,13 @@
+fecha_utc,fuente,equipo,descripcion
+2026-11-13 14:03:40,Sysmon,pc-contab-07,Proceso OUTLOOK.EXE iniciado por p.ochoa
+2026-11-13 16:41:55,Correo,mx,Entregado a p.ochoa: 'Factura noviembre' con adjunto Factura-noviembre.docm
+2026-11-13 16:42:07,Sysmon,pc-contab-07,WINWORD.EXE abre Factura-noviembre.docm
+2026-11-13 16:42:16,Sysmon,pc-contab-07,powershell.exe -enc lanzado por WINWORD.EXE
+2026-11-13 16:42:30,Sysmon,pc-contab-07,certutil.exe descarga svc.bin de 203.0.113.66
+2026-11-13 16:42:31,Proxy,proxy01,GET http://203.0.113.66/svc.bin 200 (241664 bytes)
+2026-11-13 16:43:13,MFT,pc-contab-07,Creado C:\Users\Public\svchost32.exe
+2026-11-13 16:43:18,Cortafuegos,fw01,10.10.5.37 -> 203.0.113.66:8443 permitido
+2026-11-13 16:49:13,Sysmon,pc-contab-07,Tarea programada 'OneDrive Sync Helper' creada
+2026-11-13 17:00:41,Sysmon,pc-contab-07,svchost32.exe accede a lsass.exe
+2026-11-21 01:12:36,VPN,vpn01,Acceso de proveedor.mant desde 203.0.113.201 sin MFA
+2026-11-21 03:26:11,MFT,srv-archivos,Primer archivo cifrado .nfria

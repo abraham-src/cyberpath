@@ -1,0 +1,83 @@
+---
+title: Playbooks, ejercicios y lecciones aprendidas
+code: CP-IRP-104
+module: 23-respuesta-incidentes
+order: 4
+summary: Cómo convertir la experiencia en procedimientos repetibles, entrenarlos antes de necesitarlos y mejorar después de cada incidente.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Escribir un playbook de respuesta
+  - Organizar un ejercicio de mesa
+  - Conducir una revisión posterior al incidente
+  - Conocer la automatización con SOAR
+prerequisites:
+  - 23-respuesta-incidentes/103-contencion-recuperacion
+tags: [respuesta-incidentes, playbooks, tabletop, soar]
+tasks:
+  - id: t1
+    title: Playbooks y ejercicios
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama en inglés el ejercicio en que el equipo discute un escenario simulado sin tocar sistemas? (una palabra)
+        answerHash: efbbe93ea10a0c2511c6bf8c6fb3a5d7a5a1cb90c1fbf8459921685c3eafd955
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué siglas tienen las plataformas que automatizan y orquestan la respuesta a alertas?
+        answerHash: d42278f2ae3b02645d3e42359518e779ef70f119bb10f4afe8ed3c37e6b44cbe
+        format: '****'
+        points: 5
+  - id: t2
+    title: Lecciones aprendidas
+    questions:
+      - id: q1
+        prompt: ¿Con qué palabra inglesa se describe una revisión posterior que se centra en procesos y no en culpar a personas?
+        answerHash: dd5913dc090771697ef1b99e4d01fa5020797b57f2c012bb8910ec11fdca0de1
+        format: '*********'
+        points: 10
+      - id: q2
+        prompt: En el caso del ransomware, ¿qué medida habría impedido el acceso inicial? (siglas)
+        answerHash: 3911d97094bfc8068da36654743aa21a2cc25f15afeff0a19c60ea93c931343b
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **playbook** es el procedimiento para un tipo de incidente concreto: ransomware, phishing con credenciales robadas,
+cuenta privilegiada comprometida, filtración en la nube. Estructura mínima:
+
+1. **Disparadores**: qué alertas o reportes lo activan.
+2. **Roles** y contactos (incluidos proveedores, legal y comunicación).
+3. **Pasos** de análisis, contención, erradicación y recuperación, con criterios de decisión.
+4. **Comunicación**: a quién, cuándo y con qué plantilla.
+5. **Cierre**: qué evidencias guardar y cuándo se da por terminado.
+
+Ejemplos públicos: [playbooks de CISA](https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks)
+y la colección [IR playbooks de la comunidad](https://gitlab.com/syntax-ir/playbooks).
+
+Se entrenan con **ejercicios de mesa** (_tabletop_): el equipo recorre un escenario («sábado, 07:40, nota de rescate…»)
+y descubre qué falta en el plan, sin riesgo. CISA publica [paquetes de ejercicios](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages)
+gratuitos.
+
+Las plataformas **SOAR** automatizan pasos repetitivos: enriquecer una alerta, bloquear una IP, deshabilitar una cuenta.
+
+</Task>
+
+<Task id="t2">
+
+Tras cada incidente relevante, una **revisión posterior** dentro de las dos semanas siguientes:
+
+- ¿Qué pasó y cuándo? La cronología.
+- ¿Qué funcionó y qué no?
+- ¿Qué habría permitido detectarlo antes o impedirlo?
+- Acciones de mejora con **responsable y fecha**.
+
+Debe ser **blameless** (sin culpables): si la conclusión es «el administrador se equivocó», nadie volverá a contar sus
+errores. La pregunta correcta es qué permitió que el error tuviera consecuencias.
+
+Para el caso del ransomware, las mejoras evidentes: MFA en **todos** los accesos remotos, revisión de cuentas de
+proveedores, alertas sobre `vssadmin` y exfiltración, cuentas de copias sin privilegios de dominio y copias inmutables.
+
+</Task>

@@ -8,5 +8,5 @@ objectives:
   - 'Analizar memoria con Volatility'
   - 'Construir una línea de tiempo del incidente'
 estimatedHours: 14
-status: planificado
+status: disponible
 tags: [forense, volatility]

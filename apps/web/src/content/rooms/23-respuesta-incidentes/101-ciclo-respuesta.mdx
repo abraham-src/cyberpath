@@ -1,0 +1,99 @@
+---
+title: El ciclo de respuesta a incidentes
+code: CP-IRP-101
+module: 23-respuesta-incidentes
+order: 1
+summary: Qué es un incidente, cómo se organiza un equipo de respuesta y las fases que sigue cualquier respuesta profesional según NIST.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Distinguir evento, alerta e incidente
+  - Conocer las fases de respuesta de NIST y su relación con CSF 2.0
+  - Clasificar incidentes por severidad
+  - Entender la preparación como fase más importante
+prerequisites:
+  - 22-siem-deteccion/101-registros-siem
+tags: [respuesta-incidentes, nist, csirt]
+tasks:
+  - id: t1
+    title: Conceptos
+    questions:
+      - id: q1
+        prompt: ¿Qué siglas tiene el equipo de respuesta a incidentes de seguridad informática?
+        answerHash: 86ec1e480ec62210bd43affcfa54d341740e649ac60977e215d9f17cfb012e2a
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántas fases tiene el ciclo clásico de NIST SP 800-61 revisión 2?
+        answerHash: a196b7fd14890a8b3ff64122ff874ef1f73c74a4787518577eb248d6195f49fe
+        format: '*'
+        points: 5
+      - id: q3
+        prompt: ¿Qué fase, previa a cualquier incidente, determina en gran medida el éxito de la respuesta?
+        answerHash: 75a92c26a50cb119247439ded4f0fabf7849b5ad9e5214c45c814852769011de
+        format: '***********'
+        points: 5
+  - id: t2
+    title: NIST actual
+    questions:
+      - id: q1
+        prompt: ¿Con qué marco de NIST alineó la revisión 3 de SP 800-61, publicada en 2025? (siglas y versión)
+        answerHash: 3391c4442959cfd34bc0d65d94494572a2c051e66c7f4b0d94c31b46bfbabe39
+        format: '*** ***'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama la función de CSF 2.0 que agrupa gobierno, roles y estrategia? (en inglés)
+        answerHash: f32688f734f3242c4c53c93798667221e67bc37749f2540fb82bc08911ae8471
+        format: '******'
+        points: 10
+---
+
+<Task id="t1">
+
+- **Evento**: cualquier cosa observable (un inicio de sesión, una conexión).
+- **Alerta**: un evento que una regla considera sospechoso.
+- **Incidente**: una violación, o amenaza inminente de violación, de la seguridad: un compromiso confirmado, un
+  ransomware, una filtración, una denegación de servicio.
+
+Un **CSIRT** (_Computer Security Incident Response Team_) coordina la respuesta. No son solo técnicos: incluye o se apoya
+en dirección, legal, comunicación, recursos humanos y proveedores externos.
+
+El ciclo clásico de [NIST SP 800-61r2](https://csrc.nist.gov/pubs/sp/800/61/r2/final) tiene **cuatro fases**:
+
+```text
+1. Preparación → 2. Detección y análisis → 3. Contención, erradicación y recuperación → 4. Actividad posterior
+                          ↑______________________________________________|
+```
+
+La **preparación** decide casi todo: contactos, planes, playbooks, registros, copias de seguridad probadas, herramientas
+y personas formadas **antes** del incidente. A las 3 de la mañana de un sábado no es momento de buscar el teléfono del
+proveedor de la VPN.
+
+</Task>
+
+<Task id="t2">
+
+En abril de 2025 NIST publicó la [revisión 3 de SP 800-61](https://csrc.nist.gov/pubs/sp/800/61/r3/final), que integra
+la respuesta a incidentes en las seis funciones del **CSF 2.0**:
+
+| Función CSF 2.0 | Papel en la respuesta a incidentes                  |
+| --------------- | --------------------------------------------------- |
+| **Govern**      | Políticas, roles, responsabilidades y estrategia    |
+| Identify        | Activos, riesgos y mejoras aprendidas de incidentes |
+| Protect         | Controles que evitan incidentes                     |
+| Detect          | Encontrar y analizar posibles incidentes            |
+| Respond         | Gestionar, contener, comunicar                      |
+| Recover         | Restaurar y volver a la normalidad                  |
+
+### Severidad
+
+Clasifica cada incidente para decidir recursos y a quién avisar. Un esquema simple:
+
+| Nivel   | Ejemplo                                                   | Respuesta                                     |
+| ------- | --------------------------------------------------------- | --------------------------------------------- |
+| Crítico | Ransomware en servidores, filtración de datos de clientes | Comité de crisis, todo el equipo, proveedores |
+| Alto    | Cuenta privilegiada comprometida                          | CSIRT inmediato, 24/7                         |
+| Medio   | Malware contenido en una estación                         | Horario laboral ampliado                      |
+| Bajo    | Phishing reportado sin clics                              | Proceso habitual                              |
+
+</Task>
