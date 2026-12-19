@@ -1,0 +1,126 @@
+---
+title: Control de acceso y autenticación
+code: CP-WAP-104
+module: 13-hacking-web
+order: 4
+summary: El fallo número uno de la web, los ataques contra el inicio de sesión y cómo se detectan ambos en los registros.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Explicar IDOR y la escalada de privilegios horizontal y vertical
+  - Revisar código en busca de comprobaciones de autorización ausentes
+  - Detectar enumeración de objetos y fuerza bruta en registros
+  - Aplicar defensas de autenticación
+prerequisites:
+  - 13-hacking-web/103-xss-csrf
+tags: [web, idor, autorizacion, autenticacion, fuerza-bruta]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Terminal con el código a revisar en ~/revision y el registro ~/registros/tienda-access.log.
+tasks:
+  - id: t1
+    title: Control de acceso
+    questions:
+      - id: q1
+        prompt: ¿Qué archivo de ~/revision devuelve un pedido sin comprobar que pertenece al usuario?
+        answerHash: 6d8cd747008f7ed765e995dbb5bbc03c408b99cc52066f922d164f09e671359e
+        format: '*******.**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué IP recorrió pedidos de otros clientes en la API?
+        answerHash: b2bae2a4c8235a2ff3c9953e2527287576f4f2765b412c69701655b93347519e
+        format: '***.*.*.***'
+        points: 10
+      - id: q3
+        prompt: ¿Cuántos pedidos distintos consultó?
+        answerHash: c6721c3f09df70277091095c8d9b2f8a3ce2adf794ffc1a1e6b3afe9d99136ea
+        format: '***'
+        points: 10
+  - id: t2
+    title: Autenticación
+    questions:
+      - id: q1
+        prompt: ¿Cuántos intentos de inicio de sesión fallidos hizo 192.0.2.201?
+        answerHash: 93b0ab3a0f38a8302055e9c9e358d739a5e7ec9951f5b708c710fcec67a171b1
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿A qué hora consiguió iniciar sesión? (HH:MM:SS)
+        answerHash: b2aafc76c37c3615b6d1217f0effdcfadf20da03fbf39465c09abd8b20a4d327
+        format: '**:**:**'
+        points: 15
+      - id: q3
+        prompt: ¿Qué archivo de ~/revision guarda contraseñas con un hash rápido e inseguro?
+        answerHash: 21ada7d20adc711330bc94ee80c81f98631c8c1c72046cf1487ec0722f83cbed
+        format: '*******.**'
+        points: 5
+---
+
+<Task id="t1">
+
+**Control de acceso roto** es que un usuario pueda hacer o ver lo que no le corresponde:
+
+- **Horizontal**: ver los datos de otro usuario del mismo nivel (los pedidos de otro cliente).
+- **Vertical**: acceder a funciones de un rol superior (el panel de administración).
+
+El caso más común es el **IDOR** (_Insecure Direct Object Reference_), que en APIs se llama **BOLA**: la aplicación
+recibe un identificador (`/api/v1/pedidos/1042`) y lo devuelve **sin comprobar** que pertenece a quien lo pide.
+
+```bash
+cat ~/revision/modulo5.py
+```
+
+La corrección es comprobar la propiedad **en el servidor, en cada petición**:
+
+```python
+def ver_pedido(con, usuario_actual, pedido_id):
+    return con.execute(
+        "SELECT * FROM pedidos WHERE id = ? AND cliente_id = ?",
+        (pedido_id, usuario_actual.cliente_id),
+    ).fetchone()
+```
+
+Ocultar botones en la interfaz o usar identificadores difíciles de adivinar **no** es control de acceso.
+
+En el registro, el IDOR se ve como un cliente que pide muchos objetos **consecutivos** con éxito:
+
+```bash
+cd ~/registros
+grep '/api/v1/pedidos/' tienda-access.log | awk '{print $1}' | sort | uniq -c
+grep '/api/v1/pedidos/' tienda-access.log | awk '{print $7}' | sort -u | wc -l
+```
+
+Guía: [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
+
+</Task>
+
+<Task id="t2">
+
+Ataques contra el inicio de sesión:
+
+| Ataque                | Descripción                                           |
+| --------------------- | ----------------------------------------------------- |
+| Fuerza bruta          | Muchas contraseñas contra una cuenta                  |
+| _Password spraying_   | Una contraseña común contra muchas cuentas            |
+| _Credential stuffing_ | Pares usuario/contraseña filtrados de otros servicios |
+
+```bash
+grep 'POST /login' tienda-access.log | awk '{print $1, $9}' | sort | uniq -c
+grep 'POST /login' tienda-access.log | grep '" 302 '
+```
+
+Un acierto **después** de cientos de fallos desde la misma IP es una cuenta comprometida: hay que bloquear la sesión,
+cambiar la contraseña y revisar qué hizo el atacante después.
+
+Defensas:
+
+- **MFA**, la más eficaz.
+- Limitar intentos por cuenta y por IP, con retardos crecientes.
+- Rechazar contraseñas filtradas o comunes.
+- Mensajes de error que no revelen si el usuario existe.
+- Guardar contraseñas con **Argon2id, bcrypt, scrypt o PBKDF2**; nunca con MD5 o SHA-1 a secas (`modulo7.py`).
+
+Guía: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
+
+</Task>

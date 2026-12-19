@@ -1,0 +1,121 @@
+---
+title: Inyección SQL y de comandos
+code: CP-WAP-102
+module: 13-hacking-web
+order: 2
+summary: Por qué mezclar datos con código es tan peligroso, cómo se reconoce en una revisión de código y cómo se ve un ataque de inyección en los registros.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Reconocer código vulnerable a inyección SQL y de comandos
+  - Aplicar la corrección adecuada a cada caso
+  - Detectar intentos de inyección en un registro de acceso
+prerequisites:
+  - 13-hacking-web/101-owasp-top10
+  - 09-web-fundamentos/104-bases-datos-sql
+tags: [web, inyeccion, sqli, revision-codigo, deteccion]
+lab:
+  id: web-basics
+  kind: terminal
+  description: Terminal con el código a revisar en ~/revision y el registro ~/registros/tienda-access.log.
+tasks:
+  - id: t1
+    title: Revisión de código
+    questions:
+      - id: q1
+        prompt: En ~/revision, ¿qué archivo es vulnerable a inyección SQL?
+        answerHash: 28e0a8f9a56ffec4809b730795c6fb7df7adfc45a9427820259a4da4e8817e4f
+        format: '*******.**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué archivo es vulnerable a inyección de comandos del sistema operativo?
+        answerHash: d5b88ef2a39eaa5214d481d25891297bbdaaced01eb0f7a668ab34bdc0e78e79
+        format: '*******.**'
+        points: 10
+      - id: q3
+        prompt: ¿Qué número de CWE corresponde a la inyección de comandos del sistema operativo?
+        answerHash: f0968d714504442f36558c1512fb32692b37ab4d4bce84fdf615cb2e57d64532
+        format: '**'
+        points: 5
+  - id: t2
+    title: Detección en registros
+    questions:
+      - id: q1
+        prompt: ¿Qué IP realizó los intentos de inyección SQL contra /buscar?
+        answerHash: 49e6a4f3a434d3597de610f48d6ce4d1086298b36adca98c5eb49b6fc60d0fd0
+        format: '***.**.***.**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántas peticiones hizo esa IP en total? (no todas las cargas contienen palabras de SQL)
+        answerHash: b72e37aa7335d2300c2615c9eb2a84892bd8cbf5d7182c9432e44cb028b3bf09
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: Según su User-Agent, ¿qué herramienta automática usó?
+        answerHash: 614ab9e3fbc38d6d565208c0cde00135e1184489709a93932801b80902f5dce0
+        format: '******'
+        points: 5
+---
+
+<Task id="t1">
+
+La **inyección** ocurre cuando un dato del usuario acaba interpretado como **código** por otro intérprete: el motor SQL,
+la shell del sistema, un intérprete de plantillas, LDAP… La raíz es siempre la misma: **construir instrucciones
+pegando texto**.
+
+```bash
+cd ~/revision
+ls
+cat modulo1.py modulo2.py modulo3.py
+```
+
+Compara `modulo1.py` con `modulo2.py`: uno usa un marcador `?` y pasa el valor aparte (consulta parametrizada); el otro
+mete el texto del usuario dentro de la cadena SQL.
+
+| Tipo                         | CWE    | Corrección                                                                                                                             |
+| ---------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Inyección SQL                | CWE-89 | Consultas parametrizadas o un ORM; nunca concatenar                                                                                    |
+| Inyección de comandos del SO | CWE-78 | No llamar a la shell: usar bibliotecas, o `subprocess.run([...])` con lista de argumentos y sin `shell=True`; validar con lista blanca |
+
+```python
+# Corrección de modulo3.py
+import ipaddress, subprocess
+
+def diagnostico(equipo: str) -> int:
+    ipaddress.ip_address(equipo)  # lanza ValueError si no es una IP válida
+    return subprocess.run(["ping", "-c", "1", equipo], timeout=5).returncode
+```
+
+Guías: [OWASP Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
+y [OS Command Injection Defense](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html).
+Para ver la explotación en un entorno legal, usa los laboratorios de inyección SQL de la
+[Web Security Academy](https://portswigger.net/web-security/sql-injection).
+
+</Task>
+
+<Task id="t2">
+
+El registro `~/registros/tienda-access.log` es el de un día de la tienda, en formato combinado de Apache y nginx:
+
+```text
+IP - - [fecha] "MÉTODO RUTA HTTP/1.1" estado bytes "referer" "user-agent"
+```
+
+Los ataques de inyección dejan huellas reconocibles: comillas, `UNION SELECT`, `OR 1=1`, `SLEEP(`, comentarios `--`.
+Suelen ir **codificados en URL** (`%27` es una comilla, `%20` un espacio).
+
+```bash
+cd ~/registros
+grep -i 'union' tienda-access.log | head -3
+grep -iE 'union|select|sleep|%27' tienda-access.log | awk '{print $1}' | sort | uniq -c
+grep -c '^198.51.100.23 ' tienda-access.log
+python3 -c 'import urllib.parse,sys; print(urllib.parse.unquote(sys.argv[1]))' '%27%20OR%201%3D1--%20-'
+```
+
+<Callout type="warning" title="Qué hacer al detectarlo">
+  Un intento no es un éxito. Comprueba los códigos de respuesta y el tamaño de las respuestas, busca errores de base de
+  datos en los registros de la aplicación y verifica que la consulta afectada es parametrizada. Después, bloquea el
+  origen y documenta el incidente.
+</Callout>
+
+</Task>
