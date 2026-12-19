@@ -1,0 +1,33 @@
+# dependencias
+node_modules/
+
+# builds y tipos generados
+dist/
+.astro/
+coverage/
+
+# logs
+*.log
+npm-debug.log*
+
+# entorno y secretos: NUNCA se suben
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# respuestas de las salas en claro (solo locales, para el autor)
+answers.local.*
+content-answers/
+
+# datos de laboratorios
+labs/**/data/
+labs/**/*.local.yml
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
