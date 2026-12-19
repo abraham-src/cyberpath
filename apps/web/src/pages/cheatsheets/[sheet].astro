@@ -1,0 +1,48 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+import Callout from '../../components/ui/Callout.astro';
+import { urls } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const sheets = await getCollection('cheatsheets');
+  return sheets.map((sheet) => ({ params: { sheet: sheet.id }, props: { sheet } }));
+}
+
+interface Props {
+  sheet: CollectionEntry<'cheatsheets'>;
+}
+
+const { sheet } = Astro.props;
+const { Content } = await render(sheet);
+const tool = sheet.data.tool ? await getEntry(sheet.data.tool) : undefined;
+---
+
+<AppLayout
+  title={`${sheet.data.title} · Cheat sheet`}
+  description={sheet.data.summary}
+  breadcrumbs={[
+    { label: 'Inicio', href: urls.home() },
+    { label: 'Cheat sheets', href: '/cheatsheets' },
+    { label: sheet.data.title },
+  ]}
+>
+  <article class="max-w-4xl" data-pagefind-body>
+    <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">{sheet.data.title}</h1>
+    <p class="mt-3 text-lg text-slate-600 dark:text-slate-400">{sheet.data.summary}</p>
+    {tool && (
+      <p class="mt-2 text-sm">
+        Ficha de la herramienta:{' '}
+        <a href={`/arsenal/${tool.id}`} class="text-brand-600 hover:underline dark:text-brand-300">
+          {tool.data.name}
+        </a>
+      </p>
+    )}
+    <div
+      class="prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:text-brand-900 prose-a:text-brand-600 prose-code:before:content-none prose-code:after:content-none prose-table:text-sm dark:prose-headings:text-white dark:prose-a:text-brand-300"
+      data-room-content
+    >
+      <Content components={{ Callout }} />
+    </div>
+  </article>
+</AppLayout>

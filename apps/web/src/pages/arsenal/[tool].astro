@@ -1,0 +1,157 @@
+---
+import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Callout from '../../components/ui/Callout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import OsTabs from '../../components/ui/OsTabs.astro';
+import { toolCategories } from '../../content.config';
+import { urls } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map((tool) => ({ params: { tool: tool.id }, props: { tool } }));
+}
+
+interface Props {
+  tool: CollectionEntry<'tools'>;
+}
+
+const { tool } = Astro.props;
+const t = tool.data;
+const modules = await getEntries(t.modules);
+
+const platforms = [
+  ['kali', 'Kali / Debian'],
+  ['arch', 'Arch Linux'],
+  ['windows', 'Windows'],
+  ['macos', 'macOS'],
+  ['multiplataforma', 'Multiplataforma'],
+] as const;
+
+const installTabs = platforms
+  .filter(([key]) => t.install[key])
+  .map(([key, label]) => {
+    const content = t.install[key]!;
+    // Se muestra como comando si no es una indicación en lenguaje natural.
+    const code =
+      !/^(Instalador|Instaladores|Descarga|Binarios|Paquetes|Incluido|No disponible|Despliegue|Instalación)/.test(
+        content,
+      );
+    return { id: key, label, content, code };
+  });
+
+const tierLabel = { dominio: 'Dominio', competencia: 'Competencia', catalogo: 'Catálogo' } as const;
+const kindLabel = { manual: 'Manual', pdf: 'PDF', guia: 'Guía', curso: 'Curso' } as const;
+---
+
+<AppLayout
+  title={`${t.name} · Arsenal`}
+  description={t.summary}
+  breadcrumbs={[{ label: 'Inicio', href: urls.home() }, { label: 'Arsenal', href: '/arsenal' }, { label: t.name }]}
+>
+  <article class="max-w-4xl" data-pagefind-body>
+    <header>
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge variant="brand">{toolCategories[t.category]}</Badge>
+        <Badge>{tierLabel[t.tier]}</Badge>
+        {t.license && <Badge>{t.license}</Badge>}
+      </div>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">{t.name}</h1>
+      <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{t.summary}</p>
+      <a
+        href={t.website}
+        rel="noopener noreferrer"
+        target="_blank"
+        class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:underline dark:text-brand-300"
+      >
+        Sitio oficial <Icon name="external" class="h-3.5 w-3.5" />
+      </a>
+    </header>
+
+    {t.useCases.length > 0 && (
+      <section class="mt-8">
+        <h2 class="text-lg font-semibold text-brand-900 dark:text-white">Uso profesional</h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+          {t.useCases.map((u) => (
+            <li class="flex gap-2">
+              <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />
+              {u}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-lg font-semibold text-brand-900 dark:text-white">Instalación</h2>
+      <div class="mt-3">
+        <OsTabs label={`Instalación de ${t.name}`} items={installTabs} />
+      </div>
+      {!t.install.arch && (
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          En Arch Linux, muchas herramientas de seguridad están disponibles en el repositorio BlackArch.
+        </p>
+      )}
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-lg font-semibold text-brand-900 dark:text-white">Documentación oficial para aprender a usarla</h2>
+      <ul class="mt-3 space-y-2">
+        {t.docs.map((d) => (
+          <li>
+            <a
+              href={d.url}
+              rel="noopener noreferrer"
+              target="_blank"
+              class="group flex items-center gap-3 rounded-md border border-slate-200 bg-white px-4 py-3 hover:border-brand-300 dark:border-brand-800 dark:bg-brand-900/40 dark:hover:border-brand-600"
+            >
+              <Badge variant="accent">{kindLabel[d.kind]}</Badge>
+              <span class="flex-1 text-sm font-medium text-slate-800 group-hover:text-brand-600 dark:text-slate-100 dark:group-hover:text-brand-200">
+                {d.label}
+              </span>
+              <Icon name="external" class="h-4 w-4 text-slate-400" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {t.detection && (
+      <Callout type="info" title="Vista del Blue Team: cómo se detecta y se mitiga">
+        {t.detection}
+      </Callout>
+    )}
+
+    <Callout type="legal">
+      Usa esta herramienta únicamente en tus laboratorios o en sistemas con autorización escrita del propietario.
+    </Callout>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      {modules.length > 0 && (
+        <section>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Módulos donde se estudia
+          </h2>
+          <ul class="mt-3 space-y-1 text-sm">
+            {modules.map((m) => (
+              <li>
+                <a href={urls.module(m.id)} class="text-brand-600 hover:underline dark:text-brand-300">
+                  {m.data.code} · {m.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {t.alternatives.length > 0 && (
+        <section>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Alternativas
+          </h2>
+          <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">{t.alternatives.join(' · ')}</p>
+        </section>
+      )}
+    </div>
+  </article>
+</AppLayout>
