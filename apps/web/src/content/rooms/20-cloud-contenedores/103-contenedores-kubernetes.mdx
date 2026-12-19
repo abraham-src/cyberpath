@@ -1,0 +1,106 @@
+---
+title: Seguridad de contenedores y Kubernetes
+code: CP-CLD-103
+module: 20-cloud-contenedores
+order: 3
+summary: Imágenes seguras, contenedores sin privilegios y los ajustes de Kubernetes que convierten un contenedor en una puerta al nodo entero.
+difficulty: avanzado
+estimatedMinutes: 55
+objectives:
+  - Revisar un Dockerfile con criterios de seguridad
+  - Detectar configuraciones peligrosas en un manifiesto de Kubernetes
+  - Conocer el escaneo de imágenes y los estándares de seguridad de pods
+prerequisites:
+  - 02-laboratorio/103-docker
+  - 20-cloud-contenedores/101-responsabilidad-iam
+tags: [contenedores, docker, kubernetes, trivy]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con el Dockerfile y el manifiesto a revisar en ~/10-nube.
+tasks:
+  - id: t1
+    title: Imagen
+    questions:
+      - id: q1
+        prompt: ¿Qué variable de entorno del Dockerfile contiene un secreto?
+        answerHash: dd3296b9169203beb4dba8c8cf134abc53d3b0f2cf880ce0569f05026abf40bd
+        format: '***********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué etiqueta de imagen base hace que las compilaciones no sean reproducibles?
+        answerHash: 4dd0ff7c31027d5014eb079674eaf770a3e3d297fb55c9cc7a0eefb875d33ab5
+        format: '******'
+        points: 5
+      - id: q3
+        prompt: ¿Qué instrucción falta para que el contenedor no se ejecute como root?
+        answerHash: ee23a1c969f8ed6ee9c9448d91d92201b63e16c90e05366c8b6157dada961c67
+        format: '****'
+        points: 5
+  - id: t2
+    title: Kubernetes
+    questions:
+      - id: q1
+        prompt: ¿Qué opción de securityContext da al contenedor prácticamente todos los poderes del nodo?
+        answerHash: 2a05e80c858ed01f80c12cf58a33a9f329b6bd073f1d36cf7c99d250a77163ff
+        format: '**********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué ruta del nodo se monta dentro del pod?
+        answerHash: 46f1515fe69bffcd21779eb388f09f2458c023df0b7a6629922ea18442381fb5
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué perfil de Pod Security Standards es el más estricto?
+        answerHash: 2a25c4e12318b9e1892b37fb033c67984145f855261a2607763a8395bad34ab2
+        format: '**********'
+        points: 10
+---
+
+<Task id="t1">
+
+```bash
+cd ~/10-nube
+cat Dockerfile.app
+```
+
+Problemas que debes saber ver:
+
+| Problema                       | Por qué                                                               | Corrección                                                                   |
+| ------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `FROM node:latest`             | Cambia sin aviso; imagen grande con cientos de paquetes               | Versión fija y mínima (`node:22-alpine` o distroless), idealmente por digest |
+| Secreto en `ENV`               | Queda en la imagen y en su historial; cualquiera con la imagen lo lee | Secretos en tiempo de ejecución (gestor de secretos)                         |
+| `COPY . .` sin `.dockerignore` | Puede copiar `.git`, `.env` y claves                                  | `.dockerignore` y copias selectivas                                          |
+| Sin `USER`                     | Se ejecuta como root                                                  | `USER node` o un usuario sin privilegios                                     |
+| `EXPOSE 22`                    | Un servidor SSH en un contenedor no tiene sentido                     | Quitarlo                                                                     |
+
+Los escáneres de imágenes como [Trivy](https://trivy.dev/latest/docs/) encuentran paquetes vulnerables, secretos y
+configuraciones incorrectas en imágenes, Dockerfiles y manifiestos. Los laboratorios de CyberPath siguen estas reglas:
+usuarios sin privilegios, `cap_drop: ALL`, `no-new-privileges` y sistemas de archivos de solo lectura.
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat pod-diagnostico.yaml
+```
+
+Este pod «temporal» es un acceso total al nodo:
+
+- `privileged: true`: desactiva casi todo el aislamiento; el contenedor ve los dispositivos del host.
+- `hostPath: /` montado en `/host`: el sistema de archivos completo del nodo, incluidas las credenciales del kubelet.
+- `hostPID` y `hostNetwork`: ve los procesos y la red del nodo.
+- `runAsUser: 0`: root.
+
+Quien controle ese pod controla el nodo y, desde él, probablemente el clúster.
+
+Defensas:
+
+- [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/): los perfiles
+  `privileged`, `baseline` y **`restricted`**, aplicados por espacio de nombres con Pod Security Admission.
+- **RBAC** con mínimo privilegio: casi nadie necesita crear pods en producción.
+- Políticas de admisión (Kyverno, OPA Gatekeeper) que rechacen imágenes sin firmar o configuraciones peligrosas.
+- [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes) y herramientas como kube-bench.
+
+</Task>

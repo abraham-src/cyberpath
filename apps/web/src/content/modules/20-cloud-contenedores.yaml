@@ -8,5 +8,5 @@ objectives:
   - 'Auditar contenedores e imágenes'
   - 'Aplicar buenas prácticas de IAM'
 estimatedHours: 14
-status: planificado
+status: disponible
 tags: [cloud, docker, kubernetes]

@@ -1,0 +1,105 @@
+---
+title: Configuraciones peligrosas e incidentes en la nube
+code: CP-CLD-102
+module: 20-cloud-contenedores
+order: 2
+summary: Buckets públicos, claves filtradas y criptominería. Investiga en CloudTrail cómo un atacante usó una clave de acceso robada.
+difficulty: avanzado
+estimatedMinutes: 65
+objectives:
+  - Reconocer buckets de almacenamiento expuestos
+  - Investigar un registro de auditoría de la nube con jq
+  - Reconstruir el ataque y proponer la contención
+  - Conocer herramientas de gestión de la postura de seguridad (CSPM)
+prerequisites:
+  - 20-cloud-contenedores/101-responsabilidad-iam
+tags: [nube, aws, cloudtrail, s3, respuesta-incidentes]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con jq y los archivos de la revisión en ~/10-nube.
+tasks:
+  - id: t1
+    title: Almacenamiento expuesto
+    questions:
+      - id: q1
+        prompt: ¿Qué bucket permite descargar sus objetos a cualquiera en Internet?
+        answerHash: 82704c4737a7efac7232d308c8899fa687236ce1d0aa89b628bddb8194097de5
+        format: '*****************'
+        points: 10
+  - id: t2
+    title: Investiga CloudTrail
+    questions:
+      - id: q1
+        prompt: ¿Desde qué IP actuó el atacante?
+        answerHash: 6224ba976aed5a7d5f49e9e38bd8546fe99293e6c4c7ae53d5c16a96c6ff0a3c
+        format: '***.*.***.**'
+        points: 5
+      - id: q2
+        prompt: ¿Qué llamada a la API intentó desactivar la auditoría?
+        answerHash: 0c2de563f47b60caa9536fba3d4ad95b807ed82929cd4bc186baee862cc866b9
+        format: '***********'
+        points: 10
+      - id: q3
+        prompt: ¿Qué usuario nuevo creó para mantener el acceso?
+        answerHash: 755e73384661fc1d2303533322fadb8206ea0740b80f156d98f80ce5975cc79a
+        format: '***********'
+        points: 10
+      - id: q4
+        prompt: ¿En qué región lanzó instancias?
+        answerHash: 633721c244f931d34ab1faded8db54869ce69e66ae167198d59ec1b73838da22
+        format: '**-*********-*'
+        points: 10
+      - id: q5
+        prompt: ¿Qué archivo descargó del bucket de respaldos? (clave completa)
+        answerHash: 7b7bbfbf6383085874a7e5822f7614117cc7cd7d96de2f56ce4fab037b898165
+        format: '**/********-****-**-**.***.**'
+        caseSensitive: true
+        points: 10
+---
+
+<Task id="t1">
+
+```bash
+cd ~/10-nube
+jq '.Statement[] | {Principal, Action, Resource}' bucket-politica.json
+```
+
+`"Principal": "*"` significa **cualquiera**, sin autenticar. Los buckets abiertos han expuesto miles de millones de
+registros: copias de bases de datos, documentos de identidad, historiales médicos. AWS activa por defecto el **bloqueo de
+acceso público** en las cuentas nuevas; desactivarlo debería requerir una justificación y una revisión.
+
+Para compartir con un proveedor existen alternativas seguras: URL prefirmadas con caducidad, o dar acceso a la cuenta del
+proveedor por su identificador.
+
+</Task>
+
+<Task id="t2">
+
+**CloudTrail** registra cada llamada a la API de la cuenta: quién, qué, cuándo y desde dónde.
+
+```bash
+jq -r '.Records[] | [.eventTime, .sourceIPAddress, .userIdentity.userName, .eventName] | @tsv' cloudtrail.json
+jq '.Records[] | select(.sourceIPAddress == "203.0.113.88") | .eventName' cloudtrail.json
+jq '.Records[] | select(.eventName == "StopLogging")' cloudtrail.json
+jq '.Records[] | select(.eventName == "RunInstances") | {awsRegion, requestParameters}' cloudtrail.json
+```
+
+La secuencia típica de un ataque en la nube: comprobar la identidad de la clave robada (`GetCallerIdentity`), enumerar
+recursos, **intentar cegar la auditoría**, crear persistencia (usuario y clave nuevos con permisos de administrador),
+monetizar (instancias de GPU para **criptominería** en una región que la empresa no usa) y robar datos.
+
+Fíjate en el `errorCode` de `StopLogging`: una **SCP** de la organización lo impidió. Es un ejemplo perfecto de por qué
+las barreras de organización son tan valiosas.
+
+Contención:
+
+1. **Desactivar** las claves de `dev-ci` y del usuario creado, y revisar todo lo que hicieron.
+2. Terminar las instancias y revisar **todas** las regiones.
+3. Cerrar el bucket público y valorar la notificación por la filtración de datos de clientes.
+4. Averiguar cómo se filtró la clave: repositorios, registros del pipeline, imágenes de contenedor.
+
+Herramientas de postura de seguridad (CSPM) de código abierto: [Prowler](https://docs.prowler.com/) y
+[ScoutSuite](https://github.com/nccgroup/ScoutSuite/wiki). Matriz de técnicas: [MITRE ATT&CK Cloud](https://attack.mitre.org/matrices/enterprise/cloud/).
+
+</Task>

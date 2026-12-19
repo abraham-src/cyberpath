@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: diagnostico-temporal
+  namespace: produccion
+spec:
+  hostNetwork: true
+  hostPID: true
+  containers:
+    - name: herramientas
+      image: debian:bookworm
+      command: ["sleep", "infinity"]
+      securityContext:
+        privileged: true
+        runAsUser: 0
+      volumeMounts:
+        - name: raiz-del-nodo
+          mountPath: /host
+  volumes:
+    - name: raiz-del-nodo
+      hostPath:
+        path: /

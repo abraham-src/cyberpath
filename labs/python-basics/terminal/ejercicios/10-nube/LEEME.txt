@@ -1,0 +1,8 @@
+REVISIÓN DE SEGURIDAD EN LA NUBE · Comercial Norte (cuenta AWS 111122223333, ficticia)
+=====================================================================================
+iam-politica-ci.json      política adjunta al usuario de integración continua "dev-ci"
+iam-politica-lectura.json política del rol de reportes
+bucket-politica.json      política del bucket de respaldos
+cloudtrail.json           registro de auditoría de la cuenta, 13/11/2026 (extracto)
+Dockerfile.app            imagen de la aplicación web
+pod-diagnostico.yaml      pod desplegado "temporalmente" en el clúster de producción
