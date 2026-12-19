@@ -28,7 +28,14 @@ function loadOrCreateToken(): string {
 }
 
 const token = loadOrCreateToken();
-const origins = parseOrigins(process.env.CYBERPATH_ORIGINS);
+/** Orígenes extra: variable CYBERPATH_ORIGINS y archivo ~/.cyberpath/origins (uno por línea). */
+function loadOrigins(): string[] {
+  const file = join(homedir(), '.cyberpath', 'origins');
+  const fromFile = existsSync(file) ? readFileSync(file, 'utf8').split(/\r?\n/) : [];
+  return parseOrigins([process.env.CYBERPATH_ORIGINS ?? '', ...fromFile].join(','));
+}
+
+const origins = loadOrigins();
 const labs = loadCatalog(labsDir);
 
 const server = createAgentServer({ port: PORT, token, origins, labs });
