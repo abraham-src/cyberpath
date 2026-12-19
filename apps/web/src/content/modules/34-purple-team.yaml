@@ -1,0 +1,12 @@
+number: 34
+level: n5
+code: CP-PUR
+title: 'Escenarios purple team'
+summary: 'Diez ejercicios en los que un equipo rojo emula una técnica real y tú, como equipo azul, la encuentras en la telemetría y diseñas su detección y su defensa.'
+objectives:
+  - 'Relacionar técnicas de ATT&CK con la telemetría que generan'
+  - 'Cazar ataques en registros de Linux, Windows, DNS y proxy'
+  - 'Diseñar detecciones y defensas para cada técnica'
+estimatedHours: 10
+status: disponible
+tags: [purple-team, deteccion, mitre-attack]

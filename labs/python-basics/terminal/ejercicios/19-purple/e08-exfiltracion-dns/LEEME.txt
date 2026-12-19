@@ -1,0 +1,1 @@
+Registro de consultas del DNS interno (hora, cliente, consulta, tipo).

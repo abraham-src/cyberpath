@@ -1,0 +1,233 @@
+Dec 02 08:03:01 srv-sftp-01 sshd[1348]: Accepted publickey for sftp-logistica from 10.20.0.18 port 49795 ssh2
+Dec 02 08:07:11 srv-sftp-01 sshd[9693]: Accepted publickey for sftp-logistica from 10.20.0.16 port 53271 ssh2
+Dec 02 08:11:49 srv-sftp-01 sshd[9497]: Accepted publickey for sftp-logistica from 10.20.0.12 port 42255 ssh2
+Dec 02 08:18:04 srv-sftp-01 sshd[6967]: Accepted publickey for sftp-ventas from 10.20.0.29 port 50242 ssh2
+Dec 02 08:22:50 srv-sftp-01 sshd[6917]: Accepted publickey for sftp-ventas from 10.20.0.24 port 54417 ssh2
+Dec 02 08:29:06 srv-sftp-01 sshd[7469]: Accepted publickey for sftp-logistica from 10.20.0.12 port 48070 ssh2
+Dec 02 08:30:11 srv-sftp-01 sshd[1967]: Accepted publickey for sftp-ventas from 10.20.0.29 port 58170 ssh2
+Dec 02 08:32:00 srv-sftp-01 sshd[6701]: Failed password for root from 198.51.100.46 port 57940 ssh2
+Dec 02 08:34:36 srv-sftp-01 sshd[3732]: Accepted publickey for sftp-logistica from 10.20.0.26 port 40060 ssh2
+Dec 02 08:39:20 srv-sftp-01 sshd[4651]: Accepted publickey for sftp-ventas from 10.20.0.22 port 47220 ssh2
+Dec 02 08:41:04 srv-sftp-01 sshd[2000]: Accepted publickey for sftp-logistica from 10.20.0.13 port 54048 ssh2
+Dec 02 08:43:44 srv-sftp-01 sshd[6914]: Accepted publickey for sftp-ventas from 10.20.0.11 port 50945 ssh2
+Dec 02 08:50:12 srv-sftp-01 sshd[7094]: Accepted publickey for sftp-logistica from 10.20.0.15 port 53315 ssh2
+Dec 02 08:54:43 srv-sftp-01 sshd[6309]: Accepted publickey for sftp-ventas from 10.20.0.19 port 58442 ssh2
+Dec 02 08:59:46 srv-sftp-01 sshd[4678]: Accepted publickey for sftp-logistica from 10.20.0.23 port 58916 ssh2
+Dec 02 09:02:24 srv-sftp-01 sshd[2791]: Accepted publickey for sftp-ventas from 10.20.0.19 port 51335 ssh2
+Dec 02 09:06:00 srv-sftp-01 sshd[4954]: Failed password for root from 198.51.100.130 port 43238 ssh2
+Dec 02 09:07:20 srv-sftp-01 sshd[6628]: Accepted publickey for sftp-logistica from 10.20.0.19 port 42285 ssh2
+Dec 02 09:12:45 srv-sftp-01 sshd[1261]: Accepted publickey for sftp-logistica from 10.20.0.26 port 40435 ssh2
+Dec 02 09:19:17 srv-sftp-01 sshd[3247]: Accepted publickey for sftp-ventas from 10.20.0.19 port 50552 ssh2
+Dec 02 09:20:00 srv-sftp-01 sshd[5185]: Failed password for root from 198.51.100.24 port 40575 ssh2
+Dec 02 09:23:54 srv-sftp-01 sshd[3238]: Accepted publickey for sftp-logistica from 10.20.0.10 port 50796 ssh2
+Dec 02 09:28:40 srv-sftp-01 sshd[6767]: Accepted publickey for sftp-logistica from 10.20.0.21 port 45128 ssh2
+Dec 02 09:30:26 srv-sftp-01 sshd[5383]: Accepted publickey for sftp-logistica from 10.20.0.26 port 44483 ssh2
+Dec 02 09:33:42 srv-sftp-01 sshd[9556]: Accepted publickey for sftp-ventas from 10.20.0.20 port 58696 ssh2
+Dec 02 09:39:30 srv-sftp-01 sshd[2352]: Accepted publickey for sftp-ventas from 10.20.0.16 port 47968 ssh2
+Dec 02 09:41:19 srv-sftp-01 sshd[8353]: Accepted publickey for sftp-ventas from 10.20.0.12 port 55273 ssh2
+Dec 02 09:42:12 srv-sftp-01 sshd[7352]: Accepted publickey for sftp-ventas from 10.20.0.20 port 51561 ssh2
+Dec 02 09:47:22 srv-sftp-01 sshd[8999]: Accepted publickey for sftp-logistica from 10.20.0.20 port 47440 ssh2
+Dec 02 09:52:55 srv-sftp-01 sshd[1169]: Accepted publickey for sftp-ventas from 10.20.0.15 port 58334 ssh2
+Dec 02 09:57:31 srv-sftp-01 sshd[8245]: Accepted publickey for sftp-logistica from 10.20.0.14 port 49387 ssh2
+Dec 02 10:00:01 srv-sftp-01 sshd[1559]: Failed password for invalid user oracle from 203.0.113.45 port 46668 ssh2
+Dec 02 10:00:04 srv-sftp-01 sshd[5691]: Failed password for root from 203.0.113.45 port 51559 ssh2
+Dec 02 10:00:07 srv-sftp-01 sshd[1512]: Failed password for root from 203.0.113.45 port 47754 ssh2
+Dec 02 10:00:08 srv-sftp-01 sshd[1982]: Failed password for invalid user oracle from 203.0.113.45 port 56736 ssh2
+Dec 02 10:00:12 srv-sftp-01 sshd[5483]: Failed password for invalid user test from 203.0.113.45 port 57364 ssh2
+Dec 02 10:00:16 srv-sftp-01 sshd[4934]: Failed password for deploy from 203.0.113.45 port 53115 ssh2
+Dec 02 10:00:17 srv-sftp-01 sshd[6101]: Failed password for admin from 203.0.113.45 port 49583 ssh2
+Dec 02 10:00:19 srv-sftp-01 sshd[3827]: Failed password for invalid user test from 203.0.113.45 port 51624 ssh2
+Dec 02 10:00:20 srv-sftp-01 sshd[1648]: Failed password for admin from 203.0.113.45 port 52730 ssh2
+Dec 02 10:00:23 srv-sftp-01 sshd[5612]: Failed password for invalid user test from 203.0.113.45 port 59078 ssh2
+Dec 02 10:00:26 srv-sftp-01 sshd[1713]: Failed password for admin from 203.0.113.45 port 50137 ssh2
+Dec 02 10:00:28 srv-sftp-01 sshd[5350]: Failed password for invalid user oracle from 203.0.113.45 port 54743 ssh2
+Dec 02 10:00:32 srv-sftp-01 sshd[1156]: Failed password for deploy from 203.0.113.45 port 43862 ssh2
+Dec 02 10:00:34 srv-sftp-01 sshd[9094]: Failed password for ubuntu from 203.0.113.45 port 41487 ssh2
+Dec 02 10:00:35 srv-sftp-01 sshd[1115]: Failed password for invalid user test from 203.0.113.45 port 58309 ssh2
+Dec 02 10:00:38 srv-sftp-01 sshd[3541]: Failed password for deploy from 203.0.113.45 port 58022 ssh2
+Dec 02 10:00:41 srv-sftp-01 sshd[9725]: Failed password for root from 203.0.113.45 port 55046 ssh2
+Dec 02 10:00:42 srv-sftp-01 sshd[4623]: Failed password for invalid user oracle from 203.0.113.45 port 58952 ssh2
+Dec 02 10:00:44 srv-sftp-01 sshd[1321]: Failed password for root from 203.0.113.45 port 46825 ssh2
+Dec 02 10:00:45 srv-sftp-01 sshd[9331]: Failed password for ubuntu from 203.0.113.45 port 57562 ssh2
+Dec 02 10:00:48 srv-sftp-01 sshd[6760]: Failed password for deploy from 203.0.113.45 port 51169 ssh2
+Dec 02 10:00:49 srv-sftp-01 sshd[8488]: Failed password for ubuntu from 203.0.113.45 port 48435 ssh2
+Dec 02 10:00:52 srv-sftp-01 sshd[3605]: Failed password for deploy from 203.0.113.45 port 46108 ssh2
+Dec 02 10:00:55 srv-sftp-01 sshd[6493]: Failed password for ubuntu from 203.0.113.45 port 50104 ssh2
+Dec 02 10:00:58 srv-sftp-01 sshd[6922]: Failed password for admin from 203.0.113.45 port 52915 ssh2
+Dec 02 10:01:01 srv-sftp-01 sshd[2258]: Failed password for invalid user oracle from 203.0.113.45 port 44693 ssh2
+Dec 02 10:01:05 srv-sftp-01 sshd[7292]: Failed password for ubuntu from 203.0.113.45 port 56332 ssh2
+Dec 02 10:01:07 srv-sftp-01 sshd[4925]: Failed password for ubuntu from 203.0.113.45 port 52500 ssh2
+Dec 02 10:01:10 srv-sftp-01 sshd[9774]: Failed password for invalid user test from 203.0.113.45 port 50920 ssh2
+Dec 02 10:01:13 srv-sftp-01 sshd[1137]: Failed password for deploy from 203.0.113.45 port 44115 ssh2
+Dec 02 10:01:17 srv-sftp-01 sshd[3091]: Failed password for deploy from 203.0.113.45 port 56232 ssh2
+Dec 02 10:01:19 srv-sftp-01 sshd[5608]: Failed password for ubuntu from 203.0.113.45 port 53929 ssh2
+Dec 02 10:01:23 srv-sftp-01 sshd[8302]: Failed password for ubuntu from 203.0.113.45 port 43585 ssh2
+Dec 02 10:01:24 srv-sftp-01 sshd[9348]: Failed password for root from 203.0.113.45 port 42324 ssh2
+Dec 02 10:01:27 srv-sftp-01 sshd[7883]: Failed password for invalid user oracle from 203.0.113.45 port 45524 ssh2
+Dec 02 10:01:29 srv-sftp-01 sshd[8529]: Failed password for admin from 203.0.113.45 port 53894 ssh2
+Dec 02 10:01:30 srv-sftp-01 sshd[3779]: Failed password for invalid user oracle from 203.0.113.45 port 57807 ssh2
+Dec 02 10:01:31 srv-sftp-01 sshd[1313]: Failed password for invalid user oracle from 203.0.113.45 port 56667 ssh2
+Dec 02 10:01:35 srv-sftp-01 sshd[5313]: Failed password for invalid user oracle from 203.0.113.45 port 49447 ssh2
+Dec 02 10:01:38 srv-sftp-01 sshd[4427]: Failed password for deploy from 203.0.113.45 port 55475 ssh2
+Dec 02 10:01:42 srv-sftp-01 sshd[6907]: Failed password for root from 203.0.113.45 port 45396 ssh2
+Dec 02 10:01:46 srv-sftp-01 sshd[8830]: Failed password for ubuntu from 203.0.113.45 port 55862 ssh2
+Dec 02 10:01:50 srv-sftp-01 sshd[6441]: Failed password for root from 203.0.113.45 port 49898 ssh2
+Dec 02 10:01:51 srv-sftp-01 sshd[1827]: Failed password for deploy from 203.0.113.45 port 41680 ssh2
+Dec 02 10:01:52 srv-sftp-01 sshd[7364]: Failed password for ubuntu from 203.0.113.45 port 43015 ssh2
+Dec 02 10:01:56 srv-sftp-01 sshd[7656]: Failed password for ubuntu from 203.0.113.45 port 55660 ssh2
+Dec 02 10:01:58 srv-sftp-01 sshd[3196]: Failed password for deploy from 203.0.113.45 port 54227 ssh2
+Dec 02 10:01:59 srv-sftp-01 sshd[4134]: Failed password for invalid user oracle from 203.0.113.45 port 47013 ssh2
+Dec 02 10:02:01 srv-sftp-01 sshd[1293]: Failed password for ubuntu from 203.0.113.45 port 44588 ssh2
+Dec 02 10:02:03 srv-sftp-01 sshd[8791]: Failed password for admin from 203.0.113.45 port 50193 ssh2
+Dec 02 10:02:06 srv-sftp-01 sshd[5400]: Failed password for admin from 203.0.113.45 port 49478 ssh2
+Dec 02 10:02:07 srv-sftp-01 sshd[4399]: Failed password for invalid user oracle from 203.0.113.45 port 50303 ssh2
+Dec 02 10:02:11 srv-sftp-01 sshd[5477]: Failed password for admin from 203.0.113.45 port 49135 ssh2
+Dec 02 10:02:13 srv-sftp-01 sshd[7260]: Failed password for root from 203.0.113.45 port 40455 ssh2
+Dec 02 10:02:14 srv-sftp-01 sshd[4980]: Failed password for invalid user test from 203.0.113.45 port 42359 ssh2
+Dec 02 10:02:18 srv-sftp-01 sshd[1037]: Failed password for admin from 203.0.113.45 port 56249 ssh2
+Dec 02 10:02:21 srv-sftp-01 sshd[8033]: Failed password for ubuntu from 203.0.113.45 port 42679 ssh2
+Dec 02 10:02:23 srv-sftp-01 sshd[1640]: Failed password for deploy from 203.0.113.45 port 59236 ssh2
+Dec 02 10:02:24 srv-sftp-01 sshd[2944]: Failed password for root from 203.0.113.45 port 48581 ssh2
+Dec 02 10:02:27 srv-sftp-01 sshd[5598]: Failed password for admin from 203.0.113.45 port 52188 ssh2
+Dec 02 10:02:29 srv-sftp-01 sshd[8316]: Failed password for deploy from 203.0.113.45 port 55457 ssh2
+Dec 02 10:02:30 srv-sftp-01 sshd[6977]: Failed password for admin from 203.0.113.45 port 59133 ssh2
+Dec 02 10:02:34 srv-sftp-01 sshd[4884]: Failed password for root from 203.0.113.45 port 55308 ssh2
+Dec 02 10:02:37 srv-sftp-01 sshd[5007]: Failed password for invalid user test from 203.0.113.45 port 40434 ssh2
+Dec 02 10:02:39 srv-sftp-01 sshd[2483]: Failed password for deploy from 203.0.113.45 port 43660 ssh2
+Dec 02 10:02:42 srv-sftp-01 sshd[9102]: Failed password for deploy from 203.0.113.45 port 48515 ssh2
+Dec 02 10:02:43 srv-sftp-01 sshd[5549]: Failed password for ubuntu from 203.0.113.45 port 56923 ssh2
+Dec 02 10:02:45 srv-sftp-01 sshd[1772]: Failed password for ubuntu from 203.0.113.45 port 59701 ssh2
+Dec 02 10:02:49 srv-sftp-01 sshd[6877]: Failed password for admin from 203.0.113.45 port 52736 ssh2
+Dec 02 10:02:53 srv-sftp-01 sshd[2134]: Failed password for invalid user test from 203.0.113.45 port 44226 ssh2
+Dec 02 10:02:54 srv-sftp-01 sshd[9852]: Failed password for deploy from 203.0.113.45 port 58330 ssh2
+Dec 02 10:02:55 srv-sftp-01 sshd[4777]: Failed password for admin from 203.0.113.45 port 53830 ssh2
+Dec 02 10:02:59 srv-sftp-01 sshd[8154]: Failed password for admin from 203.0.113.45 port 45581 ssh2
+Dec 02 10:03:01 srv-sftp-01 sshd[7755]: Failed password for ubuntu from 203.0.113.45 port 53117 ssh2
+Dec 02 10:03:04 srv-sftp-01 sshd[1357]: Failed password for root from 203.0.113.45 port 58385 ssh2
+Dec 02 10:03:07 srv-sftp-01 sshd[4773]: Failed password for ubuntu from 203.0.113.45 port 52751 ssh2
+Dec 02 10:03:11 srv-sftp-01 sshd[6905]: Failed password for admin from 203.0.113.45 port 50540 ssh2
+Dec 02 10:03:13 srv-sftp-01 sshd[6916]: Failed password for deploy from 203.0.113.45 port 48020 ssh2
+Dec 02 10:03:14 srv-sftp-01 sshd[5497]: Failed password for ubuntu from 203.0.113.45 port 54348 ssh2
+Dec 02 10:03:15 srv-sftp-01 sshd[7071]: Failed password for invalid user oracle from 203.0.113.45 port 58030 ssh2
+Dec 02 10:03:18 srv-sftp-01 sshd[4375]: Failed password for deploy from 203.0.113.45 port 45609 ssh2
+Dec 02 10:03:19 srv-sftp-01 sshd[4236]: Failed password for ubuntu from 203.0.113.45 port 50053 ssh2
+Dec 02 10:03:21 srv-sftp-01 sshd[8074]: Failed password for root from 203.0.113.45 port 56123 ssh2
+Dec 02 10:03:23 srv-sftp-01 sshd[1418]: Failed password for invalid user test from 203.0.113.45 port 45721 ssh2
+Dec 02 10:03:27 srv-sftp-01 sshd[7906]: Failed password for invalid user test from 203.0.113.45 port 41232 ssh2
+Dec 02 10:03:28 srv-sftp-01 sshd[9048]: Failed password for ubuntu from 203.0.113.45 port 47343 ssh2
+Dec 02 10:03:31 srv-sftp-01 sshd[4306]: Failed password for invalid user oracle from 203.0.113.45 port 57571 ssh2
+Dec 02 10:03:33 srv-sftp-01 sshd[3564]: Failed password for invalid user test from 203.0.113.45 port 53895 ssh2
+Dec 02 10:03:36 srv-sftp-01 sshd[9680]: Failed password for admin from 203.0.113.45 port 49113 ssh2
+Dec 02 10:03:38 srv-sftp-01 sshd[6433]: Failed password for root from 203.0.113.45 port 49531 ssh2
+Dec 02 10:03:42 srv-sftp-01 sshd[5787]: Failed password for root from 203.0.113.45 port 56777 ssh2
+Dec 02 10:03:45 srv-sftp-01 sshd[4451]: Failed password for deploy from 203.0.113.45 port 57083 ssh2
+Dec 02 10:03:47 srv-sftp-01 sshd[3485]: Failed password for ubuntu from 203.0.113.45 port 52305 ssh2
+Dec 02 10:03:48 srv-sftp-01 sshd[2269]: Failed password for invalid user oracle from 203.0.113.45 port 45457 ssh2
+Dec 02 10:03:49 srv-sftp-01 sshd[6723]: Failed password for invalid user test from 203.0.113.45 port 55401 ssh2
+Dec 02 10:03:51 srv-sftp-01 sshd[4719]: Failed password for ubuntu from 203.0.113.45 port 52364 ssh2
+Dec 02 10:03:54 srv-sftp-01 sshd[1462]: Failed password for root from 203.0.113.45 port 58047 ssh2
+Dec 02 10:03:56 srv-sftp-01 sshd[7080]: Failed password for root from 203.0.113.45 port 55708 ssh2
+Dec 02 10:03:57 srv-sftp-01 sshd[4575]: Failed password for deploy from 203.0.113.45 port 54416 ssh2
+Dec 02 10:04:00 srv-sftp-01 sshd[6674]: Accepted publickey for sftp-ventas from 10.20.0.25 port 50922 ssh2
+Dec 02 10:04:00 srv-sftp-01 sshd[4457]: Failed password for invalid user test from 203.0.113.45 port 52383 ssh2
+Dec 02 10:04:03 srv-sftp-01 sshd[7901]: Failed password for deploy from 203.0.113.45 port 49721 ssh2
+Dec 02 10:04:07 srv-sftp-01 sshd[6689]: Failed password for root from 203.0.113.45 port 59089 ssh2
+Dec 02 10:04:09 srv-sftp-01 sshd[2148]: Failed password for root from 203.0.113.45 port 40769 ssh2
+Dec 02 10:04:11 srv-sftp-01 sshd[6291]: Failed password for admin from 203.0.113.45 port 46234 ssh2
+Dec 02 10:04:14 srv-sftp-01 sshd[5546]: Failed password for ubuntu from 203.0.113.45 port 47740 ssh2
+Dec 02 10:04:15 srv-sftp-01 sshd[1063]: Failed password for root from 203.0.113.45 port 51220 ssh2
+Dec 02 10:04:18 srv-sftp-01 sshd[1239]: Failed password for invalid user oracle from 203.0.113.45 port 56581 ssh2
+Dec 02 10:04:19 srv-sftp-01 sshd[4039]: Failed password for admin from 203.0.113.45 port 57568 ssh2
+Dec 02 10:04:22 srv-sftp-01 sshd[1367]: Failed password for ubuntu from 203.0.113.45 port 44013 ssh2
+Dec 02 10:04:25 srv-sftp-01 sshd[6388]: Failed password for ubuntu from 203.0.113.45 port 51383 ssh2
+Dec 02 10:04:26 srv-sftp-01 sshd[4646]: Failed password for invalid user oracle from 203.0.113.45 port 48845 ssh2
+Dec 02 10:04:29 srv-sftp-01 sshd[7403]: Failed password for root from 203.0.113.45 port 47625 ssh2
+Dec 02 10:04:33 srv-sftp-01 sshd[8361]: Failed password for invalid user test from 203.0.113.45 port 57009 ssh2
+Dec 02 10:04:37 srv-sftp-01 sshd[7823]: Failed password for deploy from 203.0.113.45 port 47571 ssh2
+Dec 02 10:04:38 srv-sftp-01 sshd[5582]: Failed password for invalid user test from 203.0.113.45 port 41555 ssh2
+Dec 02 10:04:39 srv-sftp-01 sshd[9894]: Failed password for admin from 203.0.113.45 port 51717 ssh2
+Dec 02 10:04:42 srv-sftp-01 sshd[3942]: Failed password for invalid user test from 203.0.113.45 port 58910 ssh2
+Dec 02 10:04:46 srv-sftp-01 sshd[8363]: Failed password for root from 203.0.113.45 port 51775 ssh2
+Dec 02 10:04:47 srv-sftp-01 sshd[7824]: Failed password for invalid user test from 203.0.113.45 port 42038 ssh2
+Dec 02 10:04:49 srv-sftp-01 sshd[5913]: Failed password for invalid user oracle from 203.0.113.45 port 53762 ssh2
+Dec 02 10:04:52 srv-sftp-01 sshd[4265]: Failed password for invalid user test from 203.0.113.45 port 55953 ssh2
+Dec 02 10:04:56 srv-sftp-01 sshd[4766]: Failed password for invalid user test from 203.0.113.45 port 43471 ssh2
+Dec 02 10:04:59 srv-sftp-01 sshd[5173]: Failed password for deploy from 203.0.113.45 port 56296 ssh2
+Dec 02 10:05:02 srv-sftp-01 sshd[9015]: Failed password for ubuntu from 203.0.113.45 port 53805 ssh2
+Dec 02 10:05:05 srv-sftp-01 sshd[6065]: Failed password for admin from 203.0.113.45 port 51379 ssh2
+Dec 02 10:05:07 srv-sftp-01 sshd[4343]: Failed password for root from 203.0.113.45 port 49502 ssh2
+Dec 02 10:05:09 srv-sftp-01 sshd[9049]: Failed password for ubuntu from 203.0.113.45 port 41803 ssh2
+Dec 02 10:05:11 srv-sftp-01 sshd[9329]: Failed password for invalid user test from 203.0.113.45 port 44511 ssh2
+Dec 02 10:05:15 srv-sftp-01 sshd[4201]: Failed password for deploy from 203.0.113.45 port 47862 ssh2
+Dec 02 10:05:19 srv-sftp-01 sshd[7083]: Failed password for root from 203.0.113.45 port 55018 ssh2
+Dec 02 10:05:20 srv-sftp-01 sshd[9200]: Failed password for admin from 203.0.113.45 port 44046 ssh2
+Dec 02 10:05:22 srv-sftp-01 sshd[4020]: Failed password for root from 203.0.113.45 port 53118 ssh2
+Dec 02 10:05:23 srv-sftp-01 sshd[6379]: Failed password for deploy from 203.0.113.45 port 52385 ssh2
+Dec 02 10:05:27 srv-sftp-01 sshd[8792]: Failed password for root from 203.0.113.45 port 51147 ssh2
+Dec 02 10:05:31 srv-sftp-01 sshd[9179]: Failed password for admin from 203.0.113.45 port 43073 ssh2
+Dec 02 10:05:34 srv-sftp-01 sshd[1613]: Failed password for invalid user test from 203.0.113.45 port 57749 ssh2
+Dec 02 10:05:35 srv-sftp-01 sshd[5184]: Failed password for deploy from 203.0.113.45 port 47590 ssh2
+Dec 02 10:05:39 srv-sftp-01 sshd[2722]: Failed password for admin from 203.0.113.45 port 46508 ssh2
+Dec 02 10:05:40 srv-sftp-01 sshd[2997]: Failed password for invalid user test from 203.0.113.45 port 54564 ssh2
+Dec 02 10:05:41 srv-sftp-01 sshd[3306]: Failed password for invalid user test from 203.0.113.45 port 52345 ssh2
+Dec 02 10:05:43 srv-sftp-01 sshd[4630]: Failed password for invalid user oracle from 203.0.113.45 port 47389 ssh2
+Dec 02 10:05:46 srv-sftp-01 sshd[2752]: Failed password for invalid user oracle from 203.0.113.45 port 52119 ssh2
+Dec 02 10:05:49 srv-sftp-01 sshd[7581]: Failed password for admin from 203.0.113.45 port 46163 ssh2
+Dec 02 10:05:52 srv-sftp-01 sshd[2553]: Failed password for root from 203.0.113.45 port 57105 ssh2
+Dec 02 10:05:56 srv-sftp-01 sshd[4283]: Failed password for admin from 203.0.113.45 port 59583 ssh2
+Dec 02 10:05:57 srv-sftp-01 sshd[1170]: Failed password for admin from 203.0.113.45 port 48345 ssh2
+Dec 02 10:05:59 srv-sftp-01 sshd[6930]: Failed password for ubuntu from 203.0.113.45 port 45073 ssh2
+Dec 02 10:06:03 srv-sftp-01 sshd[9444]: Failed password for root from 203.0.113.45 port 42981 ssh2
+Dec 02 10:06:05 srv-sftp-01 sshd[2490]: Failed password for ubuntu from 203.0.113.45 port 49466 ssh2
+Dec 02 10:06:06 srv-sftp-01 sshd[3400]: Failed password for invalid user oracle from 203.0.113.45 port 57197 ssh2
+Dec 02 10:06:09 srv-sftp-01 sshd[6171]: Failed password for admin from 203.0.113.45 port 50149 ssh2
+Dec 02 10:06:12 srv-sftp-01 sshd[1660]: Failed password for ubuntu from 203.0.113.45 port 59060 ssh2
+Dec 02 10:06:14 srv-sftp-01 sshd[8149]: Failed password for deploy from 203.0.113.45 port 53598 ssh2
+Dec 02 10:06:17 srv-sftp-01 sshd[1883]: Failed password for root from 203.0.113.45 port 46317 ssh2
+Dec 02 10:06:19 srv-sftp-01 sshd[7336]: Failed password for invalid user oracle from 203.0.113.45 port 51370 ssh2
+Dec 02 10:06:23 srv-sftp-01 sshd[5964]: Failed password for deploy from 203.0.113.45 port 46315 ssh2
+Dec 02 10:06:26 srv-sftp-01 sshd[2090]: Failed password for ubuntu from 203.0.113.45 port 54420 ssh2
+Dec 02 10:06:30 srv-sftp-01 sshd[5162]: Failed password for invalid user test from 203.0.113.45 port 47634 ssh2
+Dec 02 10:06:33 srv-sftp-01 sshd[1906]: Failed password for invalid user oracle from 203.0.113.45 port 40647 ssh2
+Dec 02 10:06:36 srv-sftp-01 sshd[9967]: Failed password for invalid user test from 203.0.113.45 port 48906 ssh2
+Dec 02 10:06:39 srv-sftp-01 sshd[7966]: Failed password for deploy from 203.0.113.45 port 51015 ssh2
+Dec 02 10:06:41 srv-sftp-01 sshd[1901]: Failed password for root from 203.0.113.45 port 57445 ssh2
+Dec 02 10:06:42 srv-sftp-01 sshd[1126]: Failed password for admin from 203.0.113.45 port 59482 ssh2
+Dec 02 10:06:43 srv-sftp-01 sshd[8995]: Failed password for root from 203.0.113.45 port 41199 ssh2
+Dec 02 10:06:44 srv-sftp-01 sshd[8386]: Failed password for invalid user test from 203.0.113.45 port 46402 ssh2
+Dec 02 10:06:45 srv-sftp-01 sshd[5346]: Failed password for ubuntu from 203.0.113.45 port 42185 ssh2
+Dec 02 10:06:49 srv-sftp-01 sshd[5747]: Failed password for deploy from 203.0.113.45 port 51927 ssh2
+Dec 02 10:06:50 srv-sftp-01 sshd[1642]: Failed password for admin from 203.0.113.45 port 50939 ssh2
+Dec 02 10:06:52 srv-sftp-01 sshd[5283]: Failed password for root from 203.0.113.45 port 50969 ssh2
+Dec 02 10:06:53 srv-sftp-01 sshd[3682]: Failed password for admin from 203.0.113.45 port 59272 ssh2
+Dec 02 10:06:56 srv-sftp-01 sshd[5784]: Failed password for invalid user oracle from 203.0.113.45 port 42671 ssh2
+Dec 02 10:06:59 srv-sftp-01 sshd[2582]: Failed password for root from 203.0.113.45 port 41623 ssh2
+Dec 02 10:07:03 srv-sftp-01 sshd[8495]: Failed password for deploy from 203.0.113.45 port 55075 ssh2
+Dec 02 10:07:05 srv-sftp-01 sshd[2689]: Failed password for root from 203.0.113.45 port 59801 ssh2
+Dec 02 10:07:06 srv-sftp-01 sshd[3659]: Failed password for deploy from 203.0.113.45 port 44599 ssh2
+Dec 02 10:07:08 srv-sftp-01 sshd[9663]: Failed password for invalid user oracle from 203.0.113.45 port 48729 ssh2
+Dec 02 10:07:10 srv-sftp-01 sshd[3440]: Failed password for ubuntu from 203.0.113.45 port 58923 ssh2
+Dec 02 10:07:13 srv-sftp-01 sshd[6619]: Failed password for invalid user oracle from 203.0.113.45 port 56589 ssh2
+Dec 02 10:07:17 srv-sftp-01 sshd[7025]: Failed password for ubuntu from 203.0.113.45 port 53057 ssh2
+Dec 02 10:07:18 srv-sftp-01 sshd[2071]: Failed password for root from 203.0.113.45 port 52073 ssh2
+Dec 02 10:07:21 srv-sftp-01 sshd[9374]: Accepted password for deploy from 203.0.113.45 port 51522 ssh2
+Dec 02 10:08:11 srv-sftp-01 sshd[9241]: Accepted publickey for sftp-logistica from 10.20.0.16 port 51104 ssh2
+Dec 02 10:14:06 srv-sftp-01 sshd[3486]: Accepted publickey for sftp-logistica from 10.20.0.22 port 42831 ssh2
+Dec 02 10:17:39 srv-sftp-01 sshd[7197]: Accepted publickey for sftp-ventas from 10.20.0.22 port 45809 ssh2
+Dec 02 10:20:33 srv-sftp-01 sshd[3888]: Accepted publickey for sftp-logistica from 10.20.0.29 port 47714 ssh2
+Dec 02 10:26:56 srv-sftp-01 sshd[3946]: Accepted publickey for sftp-logistica from 10.20.0.25 port 41166 ssh2
+Dec 02 10:32:00 srv-sftp-01 sshd[8841]: Failed password for root from 198.51.100.239 port 59714 ssh2
+Dec 02 10:32:02 srv-sftp-01 sshd[6952]: Accepted publickey for sftp-logistica from 10.20.0.25 port 43869 ssh2
+Dec 02 10:37:00 srv-sftp-01 sshd[6369]: Failed password for root from 198.51.100.205 port 48160 ssh2
+Dec 02 10:38:23 srv-sftp-01 sshd[8267]: Accepted publickey for sftp-logistica from 10.20.0.21 port 41576 ssh2
+Dec 02 10:39:20 srv-sftp-01 sshd[1678]: Accepted publickey for sftp-logistica from 10.20.0.28 port 41306 ssh2
+Dec 02 10:42:00 srv-sftp-01 sshd[4187]: Failed password for root from 198.51.100.238 port 59873 ssh2
+Dec 02 10:44:28 srv-sftp-01 sshd[8547]: Accepted publickey for sftp-ventas from 10.20.0.25 port 57345 ssh2
+Dec 02 10:50:21 srv-sftp-01 sshd[3079]: Accepted publickey for sftp-logistica from 10.20.0.14 port 57589 ssh2
+Dec 02 10:53:00 srv-sftp-01 sshd[8211]: Failed password for root from 198.51.100.235 port 43726 ssh2
+Dec 02 10:55:39 srv-sftp-01 sshd[2920]: Accepted publickey for sftp-ventas from 10.20.0.23 port 51386 ssh2
+Dec 02 11:15:00 srv-sftp-01 sshd[6409]: Failed password for root from 198.51.100.66 port 52132 ssh2
+Dec 02 12:04:00 srv-sftp-01 sshd[7243]: Failed password for root from 198.51.100.232 port 58680 ssh2
+Dec 02 12:07:00 srv-sftp-01 sshd[9556]: Failed password for root from 198.51.100.217 port 40062 ssh2
+Dec 02 12:19:00 srv-sftp-01 sshd[2931]: Failed password for root from 198.51.100.8 port 47066 ssh2
+Dec 02 12:48:00 srv-sftp-01 sshd[1273]: Failed password for root from 198.51.100.199 port 56694 ssh2

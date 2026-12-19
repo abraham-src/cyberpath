@@ -1,0 +1,80 @@
+---
+title: 'Purple 10 · Beaconing de mando y control'
+code: CP-PUR-110
+module: 34-purple-team
+order: 10
+summary: Un equipo llama a casa cada minuto, con paquetes casi idénticos. Encuentra el patrón entre miles de conexiones normales.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 14-explotacion/102-shells-c2
+tags: [purple-team, c2, beaconing, t1071]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e10-beaconing.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿A qué IP se conecta el beacon?
+        answerHash: ce2723adad05fb4b048ef64765a78970355d00b272a875b54aa999e66bccab5b
+        format: '***.**.***.**'
+        points: 15
+      - id: q2
+        prompt: ¿Qué equipo interno lo genera?
+        answerHash: ab11e6d6fbfe58bceb64589271bcd1224a0111f6aef3808668025b2f101c51b1
+        format: '**.**.*.**'
+        points: 15
+      - id: q3
+        prompt: ¿Cada cuántos segundos, aproximadamente, se conecta?
+        answerHash: 862377704fbb86007639af372ae86e4e89e6cb185de4caa0134e8356ae417cb9
+        format: '**'
+        points: 15
+      - id: q4
+        prompt: ¿Cuántas conexiones registra el proxy hacia ese destino?
+        answerHash: 94613c5c729e93c9e6777a2ffcd546802e723a182e2ec39caf02dce8f4e73524
+        format: '***'
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1071.001 (Application Layer Protocol: Web Protocols)
+
+El implante consulta periódicamente a su servidor de mando y control por HTTPS para recibir órdenes. Añade algo de variación (_jitter_), pero la regularidad y el tamaño constante de las peticiones lo delatan.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e10-beaconing
+cat LEEME.txt
+awk -F, 'NR>1 {print $2" "$3}' proxy.csv | sort | uniq -c | sort -rn | head
+awk -F, '$3=="198.51.100.77" {print $1}' proxy.csv | head -5
+awk -F, '$3=="198.51.100.77" {print $5}' proxy.csv | sort -n | sed -n '1p;$p'
+```
+
+### Detección
+
+Un par cliente-destino con conexiones a intervalos casi constantes, de tamaño similar, durante horas, hacia una IP sin reputación y con un user-agent anticuado o raro.
+
+### Defensa
+
+Salida a Internet solo por el proxy con inspección, bloqueo de destinos sin categorizar, análisis de beaconing en el SIEM (herramientas como [RITA](https://github.com/activecm/rita)) y aislamiento del equipo al confirmarlo.
+
+</Task>

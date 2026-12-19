@@ -1,0 +1,41 @@
+{"ts": "2026-12-02T08:17:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T08:49:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T08:54:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T09:04:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T09:36:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T09:46:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T09:48:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T09:57:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T09:57:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T10:01:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T10:02:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T10:04:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T10:27:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T10:59:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T11:05:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T11:14:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T11:16:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T11:19:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T11:28:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T11:33:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T11:33:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T11:48:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T12:21:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T12:21:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T12:30:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T12:36:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T12:52:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T13:03:00", "EventID": 10, "SourceImage": "C:\\Users\\Public\\svcmon.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1010", "SourceUser": "CN\\adm_backup"}
+{"ts": "2026-12-02T13:07:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T13:11:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T13:18:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T13:45:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T13:45:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T13:45:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T13:46:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T14:01:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T14:05:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T14:12:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T14:24:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\wininit.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}
+{"ts": "2026-12-02T14:25:00", "EventID": 10, "SourceImage": "C:\\Windows\\System32\\csrss.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1400"}
+{"ts": "2026-12-02T14:27:00", "EventID": 10, "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}

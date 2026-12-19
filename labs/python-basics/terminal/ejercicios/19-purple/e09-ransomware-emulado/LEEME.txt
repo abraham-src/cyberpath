@@ -1,0 +1,2 @@
+Sysmon de srv-pruebas-01: el equipo rojo ejecutó una emulación de ransomware INOFENSIVA
+(renombra copias de archivos de prueba; no cifra nada).

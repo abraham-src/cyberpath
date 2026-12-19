@@ -1,0 +1,79 @@
+---
+title: 'Purple 03 · Contenedor ISO y acceso directo'
+code: CP-PUR-103
+module: 34-purple-team
+order: 3
+summary: Tras el bloqueo de las macros, los atacantes envían imágenes ISO con un acceso directo. Sigue la cadena desde el correo hasta la conexión externa.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 22-siem-deteccion/102-caza-sysmon
+tags: [purple-team, phishing, iso, lnk, t1553]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e03-iso-lnk.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Qué binario del sistema lanza el acceso directo?
+        answerHash: a4231376130ee62f2e444bf4ce455d69363a6cf01ed1edca36f44a159484130e
+        format: '********.***'
+        points: 15
+      - id: q2
+        prompt: ¿Qué DLL carga?
+        answerHash: d7753df0167152e3da72f49bf16f02b4c03d70c2d6df62a4ebb42e3488fd71c8
+        format: '*****.***'
+        points: 15
+      - id: q3
+        prompt: ¿A qué IP se conecta después?
+        answerHash: 69634527d4e8b184bb70430ab848873732650c065d7124a92f1a71d111c8c4ff
+        format: '***.*.***.***'
+        points: 15
+      - id: q4
+        prompt: ¿Qué subtécnica de ATT&CK es la evasión de Mark-of-the-Web?
+        answerHash: 57cd1c43df8100ace3d8f195a25547835eec37d5111e54cf0261de7d25492fde
+        format: '*****.***'
+        caseSensitive: true
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1553.005 (Mark-of-the-Web Bypass) y T1218.011 (Rundll32)
+
+Los archivos dentro de una ISO montada no heredaban la marca «descargado de Internet» (_Mark-of-the-Web_), así que se saltaban avisos. El acceso directo `.lnk` se disfraza de PDF y lanza un binario legítimo del sistema que carga una DLL de la imagen.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e03-iso-lnk
+cat LEEME.txt
+jq -r '[.ts, .EventID, .Image, (.CommandLine // .TargetFilename // .DestinationIp)] | @tsv' sysmon.jsonl | grep -iE 'iso|rundll32|203\.'
+```
+
+### Detección
+
+`rundll32.exe` con padre `explorer.exe` cargando una DLL desde una unidad montada (E:, F:…), seguido de una conexión de red de ese mismo proceso.
+
+### Defensa
+
+Bloquear en la pasarela de correo los adjuntos ISO, IMG y VHD; aplicar el parche que propaga Mark-of-the-Web; reglas de ASR que limitan los procesos que lanzan los LNK; y alerta sobre rundll32 con conexiones salientes.
+
+</Task>

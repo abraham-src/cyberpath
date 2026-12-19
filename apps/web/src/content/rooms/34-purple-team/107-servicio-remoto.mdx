@@ -1,0 +1,80 @@
+---
+title: 'Purple 07 · Movimiento lateral con servicios remotos'
+code: CP-PUR-107
+module: 34-purple-team
+order: 7
+summary: Un servicio con nombre aleatorio aparece en cuatro servidores en ocho minutos. Reconstruye el movimiento lateral.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 14-explotacion/105-movimiento-lateral
+tags: [purple-team, movimiento-lateral, servicios, t1569]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e07-servicio-remoto.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el servicio malicioso?
+        answerHash: a3e40cb6ba86e22829b56d1e8690634e97bb5005fee2f8cebb511b5932493a17
+        format: '********'
+        caseSensitive: true
+        points: 15
+      - id: q2
+        prompt: ¿Desde qué IP se conecta la cuenta?
+        answerHash: 259797f6f1f67b304a0511ace914d6daa3514422eea7f3c92e3b7b6fbca79f5d
+        format: '**.**.*.**'
+        points: 15
+      - id: q3
+        prompt: ¿En cuántos servidores se instala?
+        answerHash: b896049d830e1d22a30450839eaef64d610ed2904eb4bb7d89642023b6ea0eda
+        format: '*'
+        points: 15
+      - id: q4
+        prompt: ¿Qué cuenta se usa?
+        answerHash: 0744b7dfea56686051ed0a64a156eae7515c4507bf63762fb86e76c83d5b534f
+        format: '***_******'
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1021.002 (SMB/Windows Admin Shares) y T1569.002 (Service Execution)
+
+Con una cuenta de administrador, el atacante copia un ejecutable al recurso `ADMIN$` de cada servidor y crea un servicio que lo ejecuta como SYSTEM. Es el funcionamiento de herramientas de administración remota legítimas, por eso pasa desapercibido.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e07-servicio-remoto
+cat LEEME.txt
+awk -F, '$3==7045' eventos-servidores.csv
+awk -F, '$4=="adm_backup" && $3==4624' eventos-servidores.csv
+```
+
+### Detección
+
+Evento 7045 con nombre de servicio aleatorio o ruta en `ADMIN$`/`%COMSPEC%`, precedido de un inicio de sesión de red (tipo 3) de una cuenta privilegiada desde un puesto de trabajo.
+
+### Defensa
+
+Modelo de administración por niveles (las cuentas de servidor no inician sesión desde puestos), LAPS, cortafuegos que limite SMB entre servidores y alertas por servicios nuevos fuera de cambios aprobados.
+
+</Task>

@@ -1,0 +1,80 @@
+---
+title: 'Purple 06 · Kerberoasting'
+code: CP-PUR-106
+module: 34-purple-team
+order: 6
+summary: Una cuenta pide de golpe tickets de servicio con cifrado débil. Detecta la ráfaga y protege las cuentas de servicio.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 16-active-directory/102-kerberos-ntlm
+tags: [purple-team, kerberos, active-directory, t1558]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e06-kerberoasting.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Qué cuenta solicita los tickets sospechosos?
+        answerHash: 8eb8eb29b162a942a464d865d1e99217e31186ee4d6e6df1e1d2970ea8f2de50
+        format: '*.*******'
+        points: 15
+      - id: q2
+        prompt: ¿Cuántos tickets RC4 pide?
+        answerHash: 5f48628f27be47ec0c79dbc168e0b4c58ae525cf2c50064523c43cfbdac55591
+        format: '*'
+        points: 15
+      - id: q3
+        prompt: ¿Qué código de tipo de cifrado corresponde a RC4?
+        answerHash: a74e4c9360cfb8403263d9017255aadd1f634bf8bd406ac420013c69a8a20e99
+        format: '****'
+        points: 15
+      - id: q4
+        prompt: ¿Qué subtécnica de ATT&CK es?
+        answerHash: 390468ffb69d35b147cffc418c40fff3e4494cd0183a64bbdd95daa07d7be690
+        format: '*****.***'
+        caseSensitive: true
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1558.003 (Kerberoasting)
+
+Cualquier usuario del dominio puede pedir un ticket para un servicio. Parte del ticket va cifrada con la contraseña de la cuenta de servicio, así que el atacante se lo lleva e intenta descifrarlo sin conexión. Pide RC4 porque es mucho más débil que AES.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e06-kerberoasting
+cat LEEME.txt
+awk -F, '{print $5}' tickets-4769.csv | sort | uniq -c
+awk -F, '$5=="0x17" {print $1, $3, $4, $6}' tickets-4769.csv
+```
+
+### Detección
+
+Una cuenta que solicita varios tickets de servicio en segundos con cifrado `0x17` (RC4) en un dominio donde lo normal es `0x12` (AES256).
+
+### Defensa
+
+Contraseñas largas y aleatorias (o gMSA) en las cuentas de servicio, deshabilitar RC4, mínimo privilegio para esas cuentas y cuentas «señuelo» con SPN que alerten al ser solicitadas.
+
+</Task>

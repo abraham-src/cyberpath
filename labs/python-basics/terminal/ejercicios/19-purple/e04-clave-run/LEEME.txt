@@ -1,0 +1,1 @@
+Sysmon (evento 13, valor del Registro modificado) de varios equipos.
