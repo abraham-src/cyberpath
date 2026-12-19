@@ -1,0 +1,17 @@
+# Laboratorio OWASP WebGoat · https://owasp.org/www-project-webgoat/
+# Publicado SOLO en 127.0.0.1. Nunca cambies la dirección de publicación.
+name: cyberpath-webgoat
+
+services:
+  webgoat:
+    image: docker.io/webgoat/webgoat:latest
+    environment:
+      TZ: Europe/Madrid
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 256
+    mem_limit: 1g
+    cpus: 1.5
+    ports:
+      - '127.0.0.1:8080:8080'
+      - '127.0.0.1:9090:9090'

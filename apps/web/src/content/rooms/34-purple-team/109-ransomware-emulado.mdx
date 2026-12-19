@@ -1,0 +1,80 @@
+---
+title: 'Purple 09 · Simulacro de ransomware'
+code: CP-PUR-109
+module: 34-purple-team
+order: 9
+summary: El equipo rojo emula, sin cifrar nada, el comportamiento de un ransomware. ¿Lo habría detenido tu detección antes del impacto?
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 23-respuesta-incidentes/102-caso-ransomware
+tags: [purple-team, ransomware, t1486, t1490]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e09-ransomware-emulado.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Qué extensión añade el simulador a los archivos? (sin el punto)
+        answerHash: 7780eda60e68ba11cf1698efec9ddd590920d2a9ff3ae7abefdbfd80359d3f3b
+        format: '********'
+        points: 15
+      - id: q2
+        prompt: ¿Cuántos archivos renombra?
+        answerHash: a216243a24e42bcbce2a117b22bea346f49faba6ffc4cdcbc96d4b3d5ff03799
+        format: '***'
+        points: 15
+      - id: q3
+        prompt: ¿Qué programa borra las instantáneas?
+        answerHash: 80638bb9a4ced6ddbe13452eb670a4165bf81c63ae85dbb861a863a0d175eb03
+        format: '********.***'
+        points: 15
+      - id: q4
+        prompt: ¿Qué técnica de ATT&CK corresponde a impedir la recuperación del sistema?
+        answerHash: b658fe7403faedf36260a916c6f7a8871009b579d7f0e31d9c0767fecb7f6436
+        format: '*****'
+        caseSensitive: true
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1490 (Inhibit System Recovery) y T1486 (Data Encrypted for Impact)
+
+Antes de cifrar, el ransomware borra las instantáneas de volumen y desactiva la recuperación de Windows para impedir la restauración. Después renombra y cifra miles de archivos en poco tiempo. Herramientas de emulación como [Atomic Red Team](https://atomicredteam.io/) o [MITRE Caldera](https://caldera.mitre.org/) reproducen estos pasos de forma inofensiva en ejercicios autorizados.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e09-ransomware-emulado
+cat LEEME.txt
+jq -r 'select(.EventID==1) | [.ts, .Image, .CommandLine] | @tsv' sysmon.jsonl
+jq -r 'select(.EventID==11) | .TargetFilename' sysmon.jsonl | grep -oE '\.[a-z]+$' | sort | uniq -c
+```
+
+### Detección
+
+`vssadmin delete shadows`, `wbadmin delete` o `bcdedit ... recoveryenabled no` son señales de alta confianza: casi nunca son legítimas. Detectarlas permite actuar **antes** del cifrado masivo.
+
+### Defensa
+
+Copias inmutables y fuera de línea, regla de bloqueo y aislamiento automático del equipo ante el borrado de instantáneas, protección contra ransomware del EDR y carpetas con acceso controlado.
+
+</Task>

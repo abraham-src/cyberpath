@@ -1,0 +1,81 @@
+---
+title: 'Purple 01 · Fuerza bruta contra SSH'
+code: CP-PUR-101
+module: 34-purple-team
+order: 1
+summary: Un servidor SFTP expuesto recibe miles de intentos de contraseña. Encuentra el ataque, la cuenta comprometida y cómo evitarlo.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 22-siem-deteccion/101-registros-siem
+tags: [purple-team, ssh, fuerza-bruta, t1110]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e01-fuerza-bruta-ssh.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Desde qué IP se lanza el ataque?
+        answerHash: 2ddaa2f82c0b8dba7e257878775de17e3760a8ec1b8ae9aedb87b7e254cc53b5
+        format: '***.*.***.**'
+        points: 15
+      - id: q2
+        prompt: ¿Cuántos intentos fallidos hace esa IP?
+        answerHash: 5371b44930b66157cd3e32fcc54518e53ae36ffc65fd9f3f857cb0287c99e44c
+        format: '***'
+        points: 15
+      - id: q3
+        prompt: ¿Qué cuenta queda comprometida?
+        answerHash: d25d333b14a5a38dbcc625fb667e11b0489c046e4c6bd8c95d45e3f842a5cb47
+        format: '******'
+        points: 15
+      - id: q4
+        prompt: ¿Qué subtécnica de ATT&CK es?
+        answerHash: 85ce817a61b630e2e592d6d2a7daddc8903fae1e13030288e979dbe33ff8bc71
+        format: '*****.***'
+        caseSensitive: true
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1110.001 (Password Guessing)
+
+El atacante prueba contraseñas habituales contra cuentas típicas (`root`, `admin`, `deploy`) de un servicio expuesto a Internet. Basta una cuenta con una contraseña débil.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e01-fuerza-bruta-ssh
+cat LEEME.txt
+grep -c 'Failed password' auth.log
+grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head
+grep 'Accepted password' auth.log
+```
+
+### Detección
+
+Muchos fallos desde una misma IP en poco tiempo **seguidos de un éxito** desde esa IP. El éxito es lo que convierte el ruido en incidente.
+
+### Defensa
+
+Autenticación solo por clave pública (`PasswordAuthentication no`), restringir el acceso por IP o VPN, limitar intentos (fail2ban) y alertar ante un inicio de sesión correcto tras fallos.
+
+</Task>

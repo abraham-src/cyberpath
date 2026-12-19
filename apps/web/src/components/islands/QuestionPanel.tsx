@@ -52,7 +52,7 @@ interface ItemProps {
   roomQuestionKeys: string[];
 }
 
-function QuestionItem({ index, roomId, taskId, question: q, roomQuestionKeys }: ItemProps) {
+export function QuestionItem({ index, roomId, taskId, question: q, roomQuestionKeys }: ItemProps) {
   const progress = useProgress();
   const key = questionKey(roomId, `${taskId}`, q.id);
   // La sal del hash usa "tarea/pregunta" (igual que `npm run hash`).

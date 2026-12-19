@@ -1,0 +1,7 @@
+id: dvwa
+title: DVWA (Damn Vulnerable Web Application)
+description: Aplicación PHP deliberadamente vulnerable, con niveles de seguridad ajustables, para practicar las vulnerabilidades web clásicas.
+apps:
+  - label: DVWA
+    url: http://127.0.0.1:4280/
+ttlMinutes: 120

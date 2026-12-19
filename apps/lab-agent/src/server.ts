@@ -83,6 +83,8 @@ export function createAgentServer(opts: ServerOptions) {
         [...opts.labs.values()].map(async (l) => ({
           id: l.id,
           title: l.title,
+          terminal: Boolean(l.shellService),
+          apps: l.apps,
           running: await labRunning(l).catch(() => false),
         })),
       );
@@ -96,7 +98,17 @@ export function createAgentServer(opts: ServerOptions) {
       if (!lab) return send(res, 404, { error: 'laboratorio desconocido' }, origin);
 
       if (action === 'status' && req.method === 'GET') {
-        return send(res, 200, { id, running: await labRunning(lab).catch(() => false) }, origin);
+        return send(
+          res,
+          200,
+          {
+            id,
+            running: await labRunning(lab).catch(() => false),
+            terminal: Boolean(lab.shellService),
+            apps: lab.apps,
+          },
+          origin,
+        );
       }
       if (req.method !== 'POST') return send(res, 405, { error: 'método no permitido' }, origin);
       if (busy.has(id)) return send(res, 409, { error: 'operación en curso' }, origin);
@@ -118,7 +130,12 @@ export function createAgentServer(opts: ServerOptions) {
           clearTimeout(timers.get(id));
           timers.delete(id);
         }
-        return send(res, 200, { id, running: action === 'start' }, origin);
+        return send(
+          res,
+          200,
+          { id, running: action === 'start', terminal: Boolean(lab.shellService), apps: lab.apps },
+          origin,
+        );
       } finally {
         busy.delete(id);
       }

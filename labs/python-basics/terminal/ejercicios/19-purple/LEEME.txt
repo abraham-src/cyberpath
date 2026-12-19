@@ -1,0 +1,3 @@
+Escenarios purple team de Comercial Norte. Cada carpeta es un ejercicio autorizado del equipo rojo:
+tu misión, como equipo azul, es encontrarlo en la telemetría y proponer la detección y la defensa.
+Todo es ficticio y ningún archivo contiene código malicioso.

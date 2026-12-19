@@ -1,0 +1,9 @@
+id: webgoat
+title: OWASP WebGoat
+description: Aplicación Java de OWASP con lecciones guiadas que explican cada vulnerabilidad y piden explotarla y corregirla paso a paso. Incluye WebWolf como servidor auxiliar.
+apps:
+  - label: WebGoat
+    url: http://127.0.0.1:8080/WebGoat
+  - label: WebWolf
+    url: http://127.0.0.1:9090/WebWolf
+ttlMinutes: 120

@@ -1,0 +1,7 @@
+id: privesc-linux
+title: Auditoría de privilegios en Linux
+description: Servidor Debian con configuraciones inseguras deliberadas (SUID, sudo, cron, capacidades y archivos sensibles) para auditar desde una cuenta sin privilegios.
+shellService: servidor
+shell: ['/bin/bash', '-l']
+user: alumno
+ttlMinutes: 90

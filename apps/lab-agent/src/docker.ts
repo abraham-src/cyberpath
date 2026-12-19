@@ -36,6 +36,7 @@ export const startLab = (lab: LabDefinition) => compose(lab, ['up', '-d', '--bui
 export const stopLab = (lab: LabDefinition) => compose(lab, ['down', '-v', '--remove-orphans']);
 
 export async function findShellContainer(lab: LabDefinition) {
+  if (!lab.shellService) return null;
   const [info] = await docker.listContainers({
     filters: {
       label: [`com.docker.compose.project=${projectName(lab)}`, `com.docker.compose.service=${lab.shellService}`],
@@ -46,5 +47,9 @@ export async function findShellContainer(lab: LabDefinition) {
 }
 
 export async function labRunning(lab: LabDefinition): Promise<boolean> {
-  return (await findShellContainer(lab)) !== null;
+  if (lab.shellService) return (await findShellContainer(lab)) !== null;
+  const running = await docker.listContainers({
+    filters: { label: [`com.docker.compose.project=${projectName(lab)}`], status: ['running'] },
+  });
+  return running.length > 0;
 }

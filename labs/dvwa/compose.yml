@@ -1,0 +1,34 @@
+# Laboratorio DVWA · https://github.com/digininja/DVWA
+# Publicado SOLO en 127.0.0.1. Nunca cambies la dirección de publicación.
+name: cyberpath-dvwa
+
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    environment:
+      DB_SERVER: db
+    depends_on: [db]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 1
+    ports:
+      - '127.0.0.1:4280:80'
+    networks: [dvwa]
+
+  db:
+    image: docker.io/library/mariadb:10
+    # Valores por defecto del proyecto DVWA: solo sirven dentro de esta red aislada.
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: p@ssw0rd
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 1
+    networks: [dvwa]
+
+networks:
+  dvwa: {}

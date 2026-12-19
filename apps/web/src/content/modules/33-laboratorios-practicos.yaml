@@ -1,0 +1,13 @@
+number: 33
+level: n5
+code: CP-LAB
+title: 'Prácticas en laboratorios vulnerables'
+summary: 'DVWA, OWASP Juice Shop, WebGoat, una auditoría de privilegios en vivo y Metasploitable 2 en tu máquina con Kali, siempre en entornos propios y aislados.'
+objectives:
+  - 'Montar y usar laboratorios vulnerables de forma segura'
+  - 'Relacionar cada vulnerabilidad con su corrección en el código'
+  - 'Auditar un servidor Linux real desde una cuenta sin privilegios'
+  - 'Preparar un laboratorio aislado en VirtualBox para tu máquina con Kali'
+estimatedHours: 20
+status: disponible
+tags: [laboratorios, dvwa, juice-shop, webgoat, metasploitable]

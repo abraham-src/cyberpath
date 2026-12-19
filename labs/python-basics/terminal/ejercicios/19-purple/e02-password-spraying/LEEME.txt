@@ -1,0 +1,1 @@
+Eventos de autenticación del controlador de dominio (4624 correcto, 4625 fallido).

@@ -1,0 +1,1 @@
+auth.log de srv-sftp-01 (servidor SFTP expuesto a Internet).

@@ -1,0 +1,21 @@
+# Laboratorio: auditoría de privilegios en Linux
+name: cyberpath-privesc-linux
+
+services:
+  servidor:
+    build: .
+    image: cyberpath/privesc-linux:1
+    hostname: srv-app-02
+    init: true
+    command: ['sleep', 'infinity']
+    cap_drop: [ALL]
+    # Impide que SUID y capacidades concedan privilegios: el laboratorio es de detección.
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    network_mode: none
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3

@@ -1,0 +1,80 @@
+---
+title: 'Purple 05 · Acceso a la memoria de LSASS'
+code: CP-PUR-105
+module: 34-purple-team
+order: 5
+summary: Muchos procesos legítimos abren LSASS; uno lo hace para robar credenciales. Aprende a separar ambos por la ruta y los permisos pedidos.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 22-siem-deteccion/102-caza-sysmon
+tags: [purple-team, credenciales, lsass, t1003]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e05-lsass.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Qué ejecutable accede a LSASS de forma sospechosa?
+        answerHash: fec6a7708677982d2ab75cb2fc7075f4a9f3755794d8bb687e3bca6868677e60
+        format: '******.***'
+        points: 15
+      - id: q2
+        prompt: ¿Qué valor de GrantedAccess solicita?
+        answerHash: fa10252794594e709d5556dad95f7656593f8f6518e5bad50f25559b643f0e37
+        format: '******'
+        points: 15
+      - id: q3
+        prompt: ¿Con qué cuenta se ejecuta?
+        answerHash: 1130073cd73e9c3a582564c268e0b7f4c17c4cbe816052224e89723a456d8800
+        format: '***_******'
+        points: 15
+      - id: q4
+        prompt: ¿Qué subtécnica de ATT&CK es?
+        answerHash: 1a37034bf810db267d878508f25488b3556693a2a63a8f769a9df6046be13da6
+        format: '*****.***'
+        caseSensitive: true
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1003.001 (OS Credential Dumping: LSASS Memory)
+
+LSASS guarda en memoria material de autenticación de las sesiones abiertas. Un atacante con privilegios abre el proceso para leer su memoria y obtener hashes o tickets con los que moverse por la red.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e05-lsass
+cat LEEME.txt
+jq -r '[.SourceImage, .GrantedAccess] | @tsv' sysmon-acceso.jsonl | sort | uniq -c | sort -rn
+jq 'select(.SourceImage | test("Users"))' sysmon-acceso.jsonl
+```
+
+### Detección
+
+Acceso a `lsass.exe` desde un binario fuera de las rutas del sistema o del antivirus, con permisos de lectura de memoria (por ejemplo `0x1010`, que incluye `PROCESS_VM_READ`).
+
+### Defensa
+
+Credential Guard y LSA Protection (RunAsPPL), regla de ASR que bloquea el robo de credenciales de LSASS, cuentas de administración por niveles y EDR que bloquee el acceso.
+
+</Task>

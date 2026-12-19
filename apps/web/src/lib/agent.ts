@@ -20,6 +20,17 @@ export interface Health {
   docker: boolean;
 }
 
+export interface LabApp {
+  label: string;
+  url: string;
+}
+
+export interface LabStatus {
+  running: boolean;
+  terminal?: boolean;
+  apps?: LabApp[];
+}
+
 export class AgentError extends Error {
   constructor(
     message: string,
@@ -43,8 +54,8 @@ async function call<T>(path: string, init: RequestInit = {}, token = getAgentTok
 export const agent = {
   health: () => call<Health>('/health', {}, null),
   verifyToken: (token: string) => call<{ labs: unknown[] }>('/labs', {}, token),
-  status: (id: string) => call<{ running: boolean }>(`/labs/${id}/status`),
-  start: (id: string) => call<{ running: boolean }>(`/labs/${id}/start`, { method: 'POST' }),
-  stop: (id: string) => call<{ running: boolean }>(`/labs/${id}/stop`, { method: 'POST' }),
+  status: (id: string) => call<LabStatus>(`/labs/${id}/status`),
+  start: (id: string) => call<LabStatus>(`/labs/${id}/start`, { method: 'POST' }),
+  stop: (id: string) => call<LabStatus>(`/labs/${id}/stop`, { method: 'POST' }),
   terminalUrl: (id: string) => `${AGENT_URL.replace(/^http/, 'ws')}/labs/${id}/terminal`,
 };

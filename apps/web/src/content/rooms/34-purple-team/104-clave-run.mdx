@@ -1,0 +1,75 @@
+---
+title: 'Purple 04 · Persistencia en la clave Run'
+code: CP-PUR-104
+module: 34-purple-team
+order: 4
+summary: Entre cientos de valores legítimos de arranque automático, uno no encaja. Encuéntralo con una línea base.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 14-explotacion/104-persistencia
+tags: [purple-team, persistencia, registro, t1547]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e04-clave-run.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el valor sospechoso?
+        answerHash: c46de1b34c11140b0ad66d03a51b123fb55fcbf3e82f5f8c2ff26dbd945df1a2
+        format: '************'
+        points: 15
+      - id: q2
+        prompt: ¿En qué equipo aparece?
+        answerHash: 8297f3c9c0bbdac0a1e7a55d6906b1314e4560c3617c6312426986cc437eaf00
+        format: '**-**'
+        points: 15
+      - id: q3
+        prompt: ¿Qué subtécnica de ATT&CK es?
+        answerHash: a20ddaa69f1c59c210a86b34e7247c698cfbe5bab3cd157657975c939cdd8c09
+        format: '*****.***'
+        caseSensitive: true
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1547.001 (Registry Run Keys / Startup Folder)
+
+El programa se añade a `HKCU\...\CurrentVersion\Run` para ejecutarse en cada inicio de sesión del usuario. No necesita privilegios de administrador y se disfraza con un nombre de software conocido.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e04-clave-run
+cat LEEME.txt
+jq -r '.TargetObject | split("\\")[-1]' sysmon-registro.jsonl | sort | uniq -c
+jq -r 'select(.Details | test("AppData\\\\Roaming")) | [.Host, .User, .TargetObject, .Details] | @tsv' sysmon-registro.jsonl
+```
+
+### Detección
+
+Valores Run que apuntan a carpetas escribibles por el usuario (`AppData\Roaming`, `Temp`, `Public`) y que no están en la **línea base** de software aprobado.
+
+### Defensa
+
+Inventario y línea base de arranque automático, control de aplicaciones (AppLocker o WDAC) que impida ejecutar desde AppData, y revisión periódica con Autoruns.
+
+</Task>

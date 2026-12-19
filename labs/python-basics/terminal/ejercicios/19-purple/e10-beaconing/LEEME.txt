@@ -1,0 +1,1 @@
+Registro del proxy web (hora, cliente, destino, puerto, bytes, user-agent).

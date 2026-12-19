@@ -1,0 +1,14 @@
+# Laboratorio OWASP Juice Shop · https://owasp.org/www-project-juice-shop/
+# Publicado SOLO en 127.0.0.1. Nunca cambies la dirección de publicación.
+name: cyberpath-juice-shop
+
+services:
+  juice-shop:
+    image: docker.io/bkimminich/juice-shop:latest
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1
+    ports:
+      - '127.0.0.1:3000:3000'

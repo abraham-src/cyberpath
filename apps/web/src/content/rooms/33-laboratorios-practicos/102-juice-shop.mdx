@@ -1,0 +1,67 @@
+---
+title: OWASP Juice Shop
+code: CP-LAB-102
+module: 33-laboratorios-practicos
+order: 2
+summary: Una tienda moderna con más de cien retos clasificados por dificultad y categoría del OWASP Top 10, con su propio marcador.
+difficulty: avanzado
+estimatedMinutes: 120
+objectives:
+  - Levantar Juice Shop de forma segura
+  - Encontrar el marcador de retos
+  - Relacionar cada reto con su categoría de OWASP y su corrección
+prerequisites:
+  - 13-hacking-web/101-owasp-top10
+  - 33-laboratorios-practicos/101-dvwa
+tags: [laboratorios, juice-shop, owasp]
+lab:
+  id: juice-shop
+  kind: web
+  description: OWASP Juice Shop en un contenedor, publicado solo en http://127.0.0.1:3000.
+tasks:
+  - id: t1
+    title: Reconocimiento
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la página oculta que muestra todos los retos y tu progreso? (en inglés)
+        answerHash: cefcad90960620d5976a4166027fe6afa178d2566c5506d87dc21f7e8fb0e2df
+        format: '***** *****'
+        points: 15
+      - id: q2
+        prompt: ¿Con qué entorno de JavaScript del lado del servidor está construida la API?
+        answerHash: f34cdb2f81bd66db6a96ad3c9c1d5c3fdfa4b49321ec70e5ef9e7c4d193b531c
+        format: '****.**'
+        points: 10
+      - id: q3
+        prompt: ¿Cómo se llama el libro oficial y gratuito que explica todos los retos? («Pwning OWASP …»)
+        answerHash: b7369cae2bb77f976fa0f92fd50225972a9a5c064e55efb53e66394175316e14
+        format: '***** ****'
+        points: 10
+---
+
+<Task id="t1">
+
+[OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) es probablemente la aplicación vulnerable más completa:
+una tienda de zumos con frontend en Angular y una API en Node.js, con más de cien retos de una a seis estrellas.
+
+Pulsa **Iniciar laboratorio** y abre Juice Shop. El primer reto es encontrar el **marcador** de retos, que no aparece
+en el menú: observa el código JavaScript que descarga la aplicación y las rutas que define. Las herramientas de
+desarrollo del navegador (F12) son suficientes.
+
+Cuando lo encuentres, verás los retos agrupados por categoría (inyección, XSS, control de acceso roto, datos
+sensibles…). Para cada reto que resuelvas, anota en tu cuaderno de laboratorio:
+
+1. La categoría del OWASP Top 10 y la sala del curso relacionada.
+2. Qué error de diseño o de código lo permite.
+3. Cómo lo corregirías.
+
+El libro oficial [Pwning OWASP Juice Shop](https://pwning.owasp-juice.shop/) explica la aplicación, las pistas y,
+en su apéndice, las soluciones. Intenta cada reto antes de mirarlas.
+
+<Callout type="tip" title="Usa tu proxy">
+  Configura tu navegador con el proxy de interceptación que preparaste en el módulo de hacking web. Ver las peticiones a
+  la API es la mitad de cada reto. Juice Shop guarda el progreso solo mientras el contenedor existe: si lo destruyes, el
+  marcador vuelve a cero.
+</Callout>
+
+</Task>

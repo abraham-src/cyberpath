@@ -1,0 +1,80 @@
+---
+title: 'Purple 08 · Exfiltración por DNS'
+code: CP-PUR-108
+module: 34-purple-team
+order: 8
+summary: Cientos de consultas a subdominios imposibles de un mismo dominio. Descubre el canal de exfiltración y quién lo usa.
+difficulty: avanzado
+estimatedMinutes: 45
+objectives:
+  - Entender la técnica y cómo la emula un equipo rojo
+  - Encontrarla en la telemetría
+  - Proponer una detección y las defensas
+prerequisites:
+  - 22-siem-deteccion/104-ids-ingenieria-deteccion
+tags: [purple-team, dns, exfiltracion, t1048]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con la telemetría del escenario en ~/19-purple/e08-exfiltracion-dns.
+tasks:
+  - id: t1
+    title: El ataque
+    questions: []
+  - id: t2
+    title: Caza en la telemetría
+    questions:
+      - id: q1
+        prompt: ¿Qué dominio se usa para exfiltrar?
+        answerHash: f7365eeeede56e1b3a418c7a8bb26f1d53052b425d2b064ed38dfb1f6ab14368
+        format: '*************.*******'
+        points: 15
+      - id: q2
+        prompt: ¿Qué equipo interno lo usa? (IP)
+        answerHash: 28f35b37db7f9e028c866a7fa8b460b8e72134fc7695a785cd6f30f5960df81a
+        format: '**.**.*.**'
+        points: 15
+      - id: q3
+        prompt: ¿Cuántas consultas envía?
+        answerHash: 84f037eae55e517cca72d4fc5587b7c8d05ef020f88c85349bcd0c1831ff88e9
+        format: '***'
+        points: 15
+      - id: q4
+        prompt: ¿Qué tipo de registro DNS consulta?
+        answerHash: 4499c626256d306d38aa1883260999317a1f3eb06a022fd05a7109d55fd74418
+        format: '***'
+        points: 15
+---
+
+<Task id="t1">
+
+**Técnica:** T1048 (Exfiltration Over Alternative Protocol) y T1071.004 (DNS)
+
+El DNS casi nunca se bloquea. El atacante trocea los datos, los codifica (por ejemplo en Base32) y los envía como subdominios de un dominio que controla; su servidor DNS autoritativo los recibe y los reconstruye.
+
+<Callout type="tip" title="Cómo funciona un ejercicio purple team">
+  El equipo rojo ejecuta la técnica de forma controlada y autorizada; el equipo azul la busca, mide si sus defensas la
+  detectaron y mejora lo que faltó. Aquí tienes la telemetría que generó el ejercicio.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cd ~/19-purple/e08-exfiltracion-dns
+cat LEEME.txt
+awk '{print $4}' dns-consultas.log | awk -F. '{print $(NF-1)"."$NF}' | sort | uniq -c | sort -rn | head
+awk 'length($4) > 50 {print $3}' dns-consultas.log | sort | uniq -c
+grep -c 'cdn-sync-stat' dns-consultas.log
+```
+
+### Detección
+
+Subdominios muy largos y de alta entropía, gran volumen de consultas únicas a un mismo dominio y tipos de registro poco habituales (TXT) desde un equipo de usuario.
+
+### Defensa
+
+Que los equipos solo usen el DNS corporativo, bloqueo de dominios recién registrados, filtrado DNS con reputación y alertas por longitud y entropía de las consultas.
+
+</Task>

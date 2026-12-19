@@ -109,7 +109,7 @@ const labKind = {
         </Callout>
       )}
 
-      {room.data.lab?.kind === 'terminal' && (
+      {(room.data.lab?.kind === 'terminal' || room.data.lab?.kind === 'web') && (
         <div data-pagefind-ignore>
           <LabPanel client:visible labId={room.data.lab.id} title={room.data.title} />
         </div>
