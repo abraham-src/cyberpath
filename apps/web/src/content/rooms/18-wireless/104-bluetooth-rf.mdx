@@ -1,0 +1,83 @@
+---
+title: Bluetooth, RFID y radiofrecuencia
+code: CP-WIF-104
+module: 18-wireless
+order: 4
+summary: Las otras tecnologías inalámbricas de una empresa (Bluetooth, tarjetas de acceso RFID y NFC, dispositivos de radio) y sus riesgos.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Conocer los riesgos de Bluetooth y Bluetooth Low Energy
+  - Distinguir las tecnologías RFID de baja y alta frecuencia
+  - Entender qué es la radio definida por software y sus límites legales
+prerequisites:
+  - 18-wireless/101-fundamentos-wifi
+tags: [bluetooth, rfid, nfc, sdr]
+tasks:
+  - id: t1
+    title: Bluetooth
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el conjunto de vulnerabilidades de Bluetooth publicado en 2017 que permitía tomar control sin emparejamiento?
+        answerHash: dce0083ef1ac446b6fc9348f4ec6d76edf4c02c5d69d86c73f00f3ef3960e995
+        format: '*********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué siglas tiene la versión de bajo consumo de Bluetooth usada en wearables y sensores?
+        answerHash: f09420bebf98c8b90db0fdb7f82a96b487eb8d4ff64f76bf12f3452c0756cc78
+        format: '***'
+        points: 5
+  - id: t2
+    title: RFID y NFC
+    questions:
+      - id: q1
+        prompt: ¿A qué frecuencia, en kHz, trabajan las tarjetas de proximidad antiguas de baja frecuencia, fáciles de clonar?
+        answerHash: f0ed1219c3353118d66a54cb47150e369507225613a02a7f0ad0b1654fe382a4
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿A qué frecuencia, en MHz, trabajan NFC y las tarjetas de alta frecuencia?
+        answerHash: 52488d0cab9d563cb84d2d4fdfc622065e58811fab2cda4e405f15c8eacfb007
+        format: '**.**'
+        points: 10
+---
+
+<Task id="t1">
+
+**Bluetooth** está en teléfonos, portátiles, auriculares, teclados, cerraduras y equipos médicos.
+
+| Riesgo                                | Ejemplo                                                                             |
+| ------------------------------------- | ----------------------------------------------------------------------------------- |
+| Vulnerabilidades en la pila Bluetooth | **BlueBorne** (2017): control remoto sin emparejamiento en millones de dispositivos |
+| Debilidades del protocolo             | KNOB (2019) y BLUFFS (2023): forzar claves débiles                                  |
+| Dispositivos **BLE** inseguros        | Cerraduras y sensores sin autenticación ni cifrado                                  |
+| Rastreo                               | Direcciones fijas que permiten seguir a una persona                                 |
+
+Defensa: actualizar firmware y sistema, desactivar Bluetooth cuando no se usa, no aceptar emparejamientos inesperados y
+evaluar la seguridad de cualquier dispositivo BLE antes de comprarlo.
+
+</Task>
+
+<Task id="t2">
+
+Las tarjetas de acceso físico usan **RFID**:
+
+| Tipo                 | Frecuencia    | Ejemplos                        | Seguridad                                                              |
+| -------------------- | ------------- | ------------------------------- | ---------------------------------------------------------------------- |
+| Baja frecuencia (LF) | **125 kHz**   | Tarjetas de proximidad antiguas | Solo un número sin cifrar: se copian en segundos con un lector cercano |
+| Alta frecuencia (HF) | **13.56 MHz** | NFC, MIFARE, tarjetas de pago   | Desde nada (MIFARE Classic, roto) hasta muy fuerte (DESFire EV2/EV3)   |
+
+Para una empresa: migrar de 125 kHz a tarjetas HF con criptografía moderna, combinar tarjeta con PIN o biometría en
+zonas sensibles y tratar las tarjetas perdidas como un incidente.
+
+### Radio definida por software
+
+Con una **SDR** (radio definida por software) y dispositivos como HackRF o Flipper Zero se pueden recibir y analizar
+muchas señales: mandos de garaje, sensores, alarmas. Recibir para estudiar tus propios dispositivos es una práctica
+habitual de investigación; **transmitir** en bandas reguladas o reproducir señales de aparatos ajenos puede ser ilegal.
+Antes de investigar, revisa la regulación del espectro de tu país (en México, la CRT, que sustituyó al IFT en 2025).
+
+Para empezar con SDR de forma legal y solo en recepción: [GNU Radio](https://wiki.gnuradio.org/) y la documentación de
+tu receptor.
+
+</Task>

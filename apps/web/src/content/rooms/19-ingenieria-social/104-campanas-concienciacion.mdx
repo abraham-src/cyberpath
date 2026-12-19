@@ -1,0 +1,82 @@
+---
+title: Campañas de concienciación autorizadas
+code: CP-SOC-104
+module: 19-ingenieria-social
+order: 4
+summary: Cómo diseñar, ejecutar y medir una simulación de phishing ética que mejore la seguridad sin dañar la confianza de la plantilla.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Planificar una campaña de simulación con autorización y reglas claras
+  - Elegir métricas útiles
+  - Convertir los resultados en formación y mejoras técnicas
+prerequisites:
+  - 19-ingenieria-social/103-vishing-fisico
+  - 10-metodologia-pentest/103-alcance-reglas
+tags: [concienciacion, phishing, gophish, cultura]
+tasks:
+  - id: t1
+    title: Planificación
+    questions:
+      - id: q1
+        prompt: ¿Qué framework de código abierto se usa para simulaciones de phishing autorizadas?
+        answerHash: f6ab8a895fb6c6ddcd262423d2d92815efd2eee9242f79d037186a6d7e14f53a
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: Si alguien hace clic en la simulación, ¿se le debe sancionar? (sí o no)
+        answerHash: ff6b92bc1d1659c8a2b23bf7418967b3b11a91b7baf07f95f80342827e7b4279
+        format: '**'
+        points: 5
+  - id: t2
+    title: Métricas
+    questions:
+      - id: q1
+        prompt: ¿Qué tasa, más que la de clics, indica que la plantilla actúa como sensor de seguridad? (tasa de…)
+        answerHash: 5e8247793c56b9cc796dfe0508364f3337beea97ecfab1a42a887a1967b9b56f
+        format: '*******'
+        points: 10
+      - id: q2
+        prompt: Una campaña se envió a 200 personas; 30 hicieron clic y 90 la reportaron. ¿Qué porcentaje la reportó?
+        answerHash: c4457ac7c09d94eab6458dde3773981bd556183f2cc30a9b81742d8526a0eb9d
+        format: '**'
+        points: 10
+---
+
+<Task id="t1">
+
+Una simulación de phishing es una prueba de ingeniería social, y como cualquier prueba necesita **autorización** y
+**reglas**:
+
+1. **Aprobación por escrito** de dirección, y coordinación con Recursos Humanos, Legal y, si existe, el comité de
+   empresa.
+2. **Objetivo**: medir y formar, nunca «pillar» a nadie.
+3. **Límites**: no usar temas crueles o que jueguen con miedos reales (despidos, salud, bonos que no existen), no pedir
+   datos reales ni guardar las contraseñas que se escriban.
+4. **Formación inmediata** al que cae: una página breve que explique las señales que no vio.
+5. **Sin sanciones** por caer. Castigar enseña a esconder errores, y en un incidente real lo que más importa es que
+   alguien avise rápido.
+
+La herramienta libre más usada es [GoPhish](https://docs.getgophish.com/user-guide/); las grandes plataformas de
+formación incluyen la suya. Consulta su documentación oficial.
+
+</Task>
+
+<Task id="t2">
+
+| Métrica                        | Qué mide                                                   |
+| ------------------------------ | ---------------------------------------------------------- |
+| Tasa de clics                  | Cuántos cayeron. Depende mucho de la dificultad del correo |
+| Tasa de credenciales           | Cuántos escribieron datos: la más grave                    |
+| **Tasa de reporte**            | Cuántos avisaron a seguridad con el botón de reporte       |
+| Tiempo hasta el primer reporte | Lo rápido que el equipo de seguridad se entera             |
+
+La métrica que de verdad importa es la **tasa de reporte**: en un ataque real basta con que una persona avise a tiempo
+para bloquear la campaña para todos. Calcula: `reportes / enviados × 100`.
+
+Cierra el ciclo con mejoras **técnicas**, porque la formación sola no basta: botón de reporte en el cliente de correo,
+etiquetas de remitente externo, DMARC en `reject`, filtros de dominios parecidos y MFA resistente al phishing.
+
+Referencia: [guía de CISA sobre phishing](https://www.cisa.gov/stopransomware/phishing-guidance-stopping-attack-cycle-phase-one).
+
+</Task>

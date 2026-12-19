@@ -1,0 +1,140 @@
+---
+title: Análisis de correos de phishing
+code: CP-SOC-102
+module: 19-ingenieria-social
+order: 2
+summary: Lee las cabeceras de tres correos reales, distingue el legítimo de los fraudulentos y extrae los indicadores para bloquearlos.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Leer las cabeceras de un correo electrónico
+  - Interpretar los resultados de SPF, DKIM y DMARC
+  - Detectar dominios parecidos, Reply-To engañosos y enlaces disfrazados
+  - Extraer indicadores de compromiso de un correo
+prerequisites:
+  - 19-ingenieria-social/101-psicologia-engano
+  - 11-osint/102-dominios-infraestructura
+tags: [phishing, correo, spf, dkim, dmarc, bec]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal Linux con tres correos en formato .eml en ~/correos.
+tasks:
+  - id: t1
+    title: El correo legítimo
+    questions:
+      - id: q1
+        prompt: ¿Cuál de los tres correos es legítimo? (nombre del archivo)
+        answerHash: 3174745fce79d4f1f6523e9526e5314537161459c9738a7991def7b6ae9298bb
+        format: '******-*.***'
+        points: 5
+  - id: t2
+    title: El fraude del director
+    questions:
+      - id: q1
+        prompt: ¿Qué dominio parecido usa el remitente de correo-2.eml?
+        answerHash: fe3bb0f60cccb68c3ec1dad9fa4f475d72faf6829a4883060834168eb5aabf8c
+        format: '**************.*******'
+        points: 10
+      - id: q2
+        prompt: ¿A qué dominio irían las respuestas (Reply-To)?
+        answerHash: 2997ddd680bd1d6c4f1223b1a083a8eefa0ea2df4a14bd0751d2e5fe2091a12c
+        format: '*************.*******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué importe pide transferir? (tal como aparece, sin la moneda)
+        answerHash: 3a361064ba546cec3695af86f5b7ff150bd86e89995ad146e64ff010ad2cbf95
+        format: '*******'
+        points: 5
+      - id: q4
+        prompt: ¿Cómo se llama este tipo de fraude, en el que se suplanta a un directivo o proveedor para conseguir pagos? (siglas)
+        answerHash: 316ab8fcc8aaf843e233442c90ef36d70d2f563543cdc5f0c9f8d172c7e64513
+        format: '***'
+        points: 10
+  - id: t3
+    title: El buzón lleno
+    questions:
+      - id: q1
+        prompt: En correo-3.eml, ¿qué resultado da la comprobación SPF?
+        answerHash: 6d61ff82292b4b28539b46a720325c0274a36aafc35216077f7fc4d3f697ec3f
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿A qué dominio lleva realmente el enlace?
+        answerHash: 88e16d6d01b8ae5dc81958937f97b7c35c16ef4038fa10c84d5149d802b80d01
+        format: '*****************.*******'
+        points: 10
+---
+
+<Task id="t1">
+
+Un archivo `.eml` es el correo completo: **cabeceras** y cuerpo. Los clientes de correo esconden casi todas las
+cabeceras, pero ahí está la verdad sobre su origen.
+
+```bash
+cd ~/correos
+cat correo-1.eml
+grep -E '^(From|Reply-To|Return-Path|Subject):' correo-*.eml
+grep -A3 '^Authentication-Results' correo-*.eml
+```
+
+| Cabecera                 | Qué mirar                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| `From`                   | Lo que ve el usuario. El nombre visible es texto libre: puede decir cualquier cosa |
+| `Reply-To`               | A dónde irá la respuesta. Si difiere del remitente, sospecha                       |
+| `Return-Path`            | Dirección técnica de rebote (la que comprueba SPF)                                 |
+| `Received`               | Servidores por los que pasó; el último añadido está arriba                         |
+| `Authentication-Results` | Lo que comprobó tu servidor: **SPF**, **DKIM** y **DMARC**                         |
+
+- **SPF**: ¿la IP que envía está autorizada por el dominio del `Return-Path`?
+- **DKIM**: ¿el mensaje lleva una firma válida del dominio?
+- **DMARC**: ¿el dominio del `From` coincide con uno que pasó SPF o DKIM, y qué hacer si no?
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat correo-2.eml
+```
+
+`correo-2.eml` **pasa SPF**. No es un error: el atacante registró su propio dominio parecido y configuró SPF para él.
+SPF, DKIM y DMARC demuestran que el correo viene del dominio que dice, **no** que ese dominio sea el bueno. Compara letra
+por letra el dominio del remitente con el real, `comercialnorte.example`.
+
+Es un caso de libro de **BEC** (_Business Email Compromise_): suplantación del director, urgencia, secreto, imposibilidad
+de verificar por teléfono y una cuenta bancaria nueva. Según el
+[informe del IC3 del FBI](https://www.ic3.gov/AnnualReport/Reports), el BEC causa cada año pérdidas de miles de millones
+de dólares, más que el ransomware.
+
+Defensa: procedimiento obligatorio de **verificación por otro canal** para cualquier cambio de cuenta o pago urgente,
+alertas de dominios parecidos, y etiquetas de «remitente externo» en los correos que vienen de fuera.
+
+</Task>
+
+<Task id="t3">
+
+```bash
+cat correo-3.eml
+grep -o 'href="[^"]*"' correo-3.eml
+```
+
+El texto del enlace dice `https://portal.office.com/verificar`, pero el `href`, que es adonde va de verdad, apunta a
+otro sitio. En el navegador, pasa el ratón por encima de un enlace antes de hacer clic para ver su destino real.
+
+Aquí el `From` dice `microsoft.com`, pero SPF y DMARC **fallan**: el atacante falsificó el remitente desde un servidor
+que Microsoft no autoriza. La política DMARC del dominio pidió rechazarlo, y tu servidor lo mandó a cuarentena.
+
+### Indicadores de compromiso
+
+Para bloquear y buscar otros correos de la campaña, extrae: IP de envío, dominios del remitente y de los enlaces,
+`Reply-To`, asunto y, si hay adjuntos, sus hashes. Herramientas útiles:
+[MXToolbox Header Analyzer](https://mxtoolbox.com/EmailHeaders.aspx) y el analizador de cabeceras de Microsoft.
+
+<Callout type="warning" title="Nunca abras enlaces ni adjuntos sospechosos en tu equipo">
+  Analízalos con el texto, como aquí, o en un entorno aislado. Para comprobar una URL o un archivo sin abrirlo, usa
+  servicios como [VirusTotal](https://www.virustotal.com/) o [urlscan.io](https://urlscan.io/), y recuerda que lo que
+  subes a esos servicios puede quedar visible para otros.
+</Callout>
+
+</Task>

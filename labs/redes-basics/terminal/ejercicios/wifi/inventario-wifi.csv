@@ -1,0 +1,12 @@
+bssid,ssid,canal,banda,seguridad,cifrado,autenticacion,wps,fabricante,senal_dbm,ubicacion
+24:DE:C6:10:A1:01,CN-Corporativa,1,2.4GHz,WPA2/WPA3,CCMP,802.1X,no,Aruba,-48,Recepción
+24:DE:C6:10:A1:02,CN-Corporativa,36,5GHz,WPA2/WPA3,CCMP,802.1X,no,Aruba,-45,Recepción
+24:DE:C6:10:B2:01,CN-Corporativa,6,2.4GHz,WPA2/WPA3,CCMP,802.1X,no,Aruba,-52,Planta 2
+24:DE:C6:10:B2:02,CN-Corporativa,149,5GHz,WPA2/WPA3,CCMP,802.1X,no,Aruba,-50,Planta 2
+24:DE:C6:10:A1:11,CN-Invitados,11,2.4GHz,WPA3,CCMP,SAE,no,Aruba,-55,Recepción
+24:DE:C6:10:C3:01,CN-Almacen,6,2.4GHz,WPA2,CCMP,PSK,no,Aruba,-61,Almacén
+00:1A:2B:77:41:9C,CN-Corporativa,11,2.4GHz,OPEN,,,no,TP-Link,-39,Sala de juntas
+C8:3A:35:5E:20:10,Impresora-2P,6,2.4GHz,WEP,WEP,,no,HP,-58,Planta 2
+F4:F2:6D:91:0B:3E,Ventas-Movil,1,2.4GHz,WPA2,CCMP,PSK,si,TP-Link,-63,Planta 2
+B0:4E:26:8A:33:12,CAFETERIA_GRATIS,11,2.4GHz,OPEN,,,no,Tenda,-71,Planta baja (exterior)
+7C:10:C9:44:5A:01,Vecino_Oficina_3B,44,5GHz,WPA2,CCMP,PSK,si,ASUS,-82,Exterior

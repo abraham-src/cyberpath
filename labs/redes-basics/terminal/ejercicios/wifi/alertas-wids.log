@@ -1,0 +1,9 @@
+2026-11-12 09:14:22 INFO  AP 24:DE:C6:10:A1:01 canal 1 sin incidencias
+2026-11-12 10:02:51 WARN  SSID corporativo "CN-Corporativa" anunciado por BSSID no autorizado 00:1A:2B:77:41:9C (TP-Link) canal 11, sin cifrado
+2026-11-12 10:03:07 WARN  Cliente 9E:41:0A:2C:77:18 (portátil de dirección) asociado a BSSID no autorizado 00:1A:2B:77:41:9C
+2026-11-12 10:05:40 ALERT Ráfaga de tramas de desautenticación: 412 tramas en 30 s con origen falsificado 24:DE:C6:10:A1:01 hacia difusión (canal 1)
+2026-11-12 10:05:41 ALERT Ráfaga de tramas de desautenticación: 398 tramas en 30 s con origen falsificado 24:DE:C6:10:B2:01 hacia difusión (canal 6)
+2026-11-12 10:06:15 WARN  14 clientes reasociados a BSSID no autorizado 00:1A:2B:77:41:9C tras la desautenticación
+2026-11-12 10:31:02 WARN  Red WEP detectada: "Impresora-2P" C8:3A:35:5E:20:10
+2026-11-12 11:47:33 WARN  WPS activo en red no corporativa "Ventas-Movil" F4:F2:6D:91:0B:3E dentro del edificio
+2026-11-12 12:00:00 INFO  Resumen: 2 eventos de desautenticación masiva, 1 punto de acceso gemelo malicioso, 3 redes no autorizadas en el edificio

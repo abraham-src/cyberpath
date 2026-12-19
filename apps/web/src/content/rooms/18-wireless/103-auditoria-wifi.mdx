@@ -1,0 +1,100 @@
+---
+title: Auditoría inalámbrica
+code: CP-WIF-103
+module: 18-wireless
+order: 3
+summary: Analiza la auditoría Wi-Fi de una oficina y las alertas de su sistema de detección para encontrar un punto de acceso gemelo malicioso, redes no autorizadas y configuraciones débiles.
+difficulty: avanzado
+estimatedMinutes: 55
+objectives:
+  - Comparar las redes visibles con el inventario autorizado
+  - Reconocer un punto de acceso gemelo malicioso
+  - Interpretar alertas de un WIDS
+  - Proponer correcciones
+prerequisites:
+  - 18-wireless/102-seguridad-wpa
+tags: [wifi, auditoria, evil-twin, wids]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Terminal con la auditoría inalámbrica de la oficina en ~/wifi.
+tasks:
+  - id: t1
+    title: Inventario
+    questions:
+      - id: q1
+        prompt: ¿Qué BSSID anuncia el SSID corporativo sin ser un punto de acceso autorizado?
+        answerHash: d1c749d8ae5fd909f261b75ce27ba17303f2b985f123c3a2aec7ba6367549e30
+        format: '**:**:**:**:**:**'
+        points: 10
+      - id: q2
+        prompt: ¿De qué fabricante es ese aparato?
+        answerHash: 72ff37e5136724ff55cf9dbc026fd0617b8a4259fe595771cbbb68a9132d6a92
+        format: '*******'
+        points: 5
+      - id: q3
+        prompt: ¿Qué red dentro del edificio usa WEP?
+        answerHash: 421b75df63149acf54cd48fd90dda3ac247ee818eef623e2b828202fe284cade
+        format: '************'
+        points: 5
+  - id: t2
+    title: Alertas
+    questions:
+      - id: q1
+        prompt: ¿Qué tipo de trama falsificó el atacante para expulsar a los clientes de los puntos de acceso legítimos? (en español)
+        answerHash: 046ea575faff4df9afc6d43f504601c4289e51e3ef885dd2a97f110ebcca24a5
+        format: '****************'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos clientes se reasociaron al punto de acceso malicioso?
+        answerHash: 2d9c2aa443eb892fcfe825374cb2f79c881d8e55765b056ec1cf3eebc0b72e98
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: ¿Qué red no corporativa del edificio tiene WPS activo?
+        answerHash: 6fc1015bb418e2f148d948ea58195661bfd7342a41bc68df72a5be5e90a08d1b
+        format: '************'
+        points: 10
+---
+
+<Task id="t1">
+
+```bash
+cd ~/wifi
+cat LEEME.txt
+column -s, -t < inventario-wifi.csv | less -S
+grep 'CN-Corporativa' inventario-wifi.csv
+awk -F, '$5 == "OPEN" || $5 == "WEP"' inventario-wifi.csv
+```
+
+Compara cada red con el inventario autorizado del `LEEME.txt`. Señales de un **punto de acceso gemelo malicioso**
+(_evil twin_): el mismo SSID, pero con un BSSID de **otro fabricante**, **sin cifrado** o con otra seguridad, y una
+señal muy fuerte (está cerca).
+
+La parte de la MAC que identifica al fabricante es el **OUI**, los tres primeros bytes. Puedes consultarlo en el
+[registro público del IEEE](https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries).
+
+</Task>
+
+<Task id="t2">
+
+```bash
+cat alertas-wids.log
+grep -E 'WARN|ALERT' alertas-wids.log
+```
+
+La historia del ataque: el atacante instaló un punto de acceso con el mismo nombre que la red corporativa, **sin
+cifrado**, y envió ráfagas de **desautenticación** falsificadas para expulsar a los clientes de los puntos de acceso
+legítimos. Al reconectarse, algunos equipos eligieron el gemelo malicioso. Desde ahí, el atacante puede interceptar su
+tráfico o mostrar un portal falso que pida la contraseña.
+
+Correcciones:
+
+1. Localizar y retirar el aparato (la señal de -39 dBm en la sala de juntas indica que está muy cerca).
+2. **PMF obligatorio** (802.11w o WPA3) para que las desautenticaciones falsas no tengan efecto.
+3. Perfiles Wi-Fi gestionados en los equipos corporativos: solo conectarse a `CN-Corporativa` con 802.1X y validación del
+   certificado del servidor, nunca a una red abierta con ese nombre.
+4. Eliminar WEP: sustituir la impresora o conectarla por cable.
+5. Prohibir y vigilar puntos de acceso personales con WPS dentro del edificio.
+
+</Task>

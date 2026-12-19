@@ -1,0 +1,32 @@
+Return-Path: <bounce@mailer.comercia1norte.example>
+Received: from mailer.comercia1norte.example (unknown [203.0.113.140])
+	by mx.comercialnorte.example with ESMTP id 9Hq7Ze2aB; Thu, 12 Nov 2026 13:47:05 -0600
+Authentication-Results: mx.comercialnorte.example;
+	spf=pass smtp.mailfrom=mailer.comercia1norte.example;
+	dkim=none;
+	dmarc=none header.from=comercia1norte.example
+From: "Roberto Garza (Director General)" <direccion@comercia1norte.example>
+Reply-To: rgarza.direccion@correo-seguro.example
+To: Pedro Ochoa <p.ochoa@comercialnorte.example>
+Subject: URGENTE y confidencial - pago a proveedor hoy
+Date: Thu, 12 Nov 2026 13:47:02 -0600
+Message-ID: <a81f-77c2-4410@mailer.comercia1norte.example>
+X-Mailer: Mass Mailer Pro 4.2
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Pedro:
+
+Estoy en una junta con el consejo y no puedo atender llamadas. Necesito que hoy mismo,
+antes de las 15:00, se haga una transferencia de 248,500 MXN al nuevo proveedor de la
+adquisición que estamos cerrando. Es un tema confidencial: no lo comentes con nadie de
+Finanzas hasta que se anuncie.
+
+Banco: Banco Ejemplo, cuenta a nombre de Servicios Integrales Delta S.A.
+Los datos completos te los mando en cuanto me confirmes por este medio.
+
+Confirma en cuanto lo tengas listo.
+
+Roberto Garza
+Director General
+Enviado desde mi iPhone

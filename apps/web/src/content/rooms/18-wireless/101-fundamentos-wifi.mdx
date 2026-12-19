@@ -1,0 +1,90 @@
+---
+title: Fundamentos de Wi-Fi
+code: CP-WIF-101
+module: 18-wireless
+order: 1
+summary: Bandas, canales, tramas y cómo se asocia un cliente a una red inalámbrica, la base para entender cualquier ataque o defensa Wi-Fi.
+difficulty: intermedio
+estimatedMinutes: 40
+objectives:
+  - Conocer bandas, canales y estándares 802.11
+  - Distinguir SSID y BSSID
+  - Entender los tipos de tramas y el proceso de asociación
+prerequisites:
+  - 05-redes/101-modelos-osi-tcpip
+tags: [wifi, '802.11', redes]
+tasks:
+  - id: t1
+    title: Bandas y canales
+    questions:
+      - id: q1
+        prompt: ¿Qué tres canales de 2.4 GHz no se solapan entre sí? (separados por comas, de menor a mayor)
+        answerHash: a2090306fa9d520cfd1e8c6c9d19e13a6bcc161aff162d9dda5f9c37132010ce
+        format: '*, *, **'
+        points: 10
+      - id: q2
+        prompt: ¿Qué banda nueva, en GHz, añadió Wi-Fi 6E?
+        answerHash: eea5273cf4f680c5984faf08eb3234362a8e1433fc70838c81ea420ae34b2deb
+        format: '*'
+        points: 5
+  - id: t2
+    title: Tramas
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama la trama que un punto de acceso emite periódicamente para anunciar su red? (en inglés)
+        answerHash: fc51e32b36c9f15b836b7cc002b648114893b1c0609f37c78eeee5edb790a450
+        format: '******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué identificador es la dirección MAC de la radio de un punto de acceso? (siglas)
+        answerHash: 213123d0abb394c5ec714f16eb0bc3832a888e076097023fe122faede30a1080
+        format: '*****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué enmienda de 802.11 protege las tramas de gestión, como la desautenticación? (802.11…)
+        answerHash: 30da5d12a187b787b585a6f1dc3e4bdb3aed80ab5b0b3f12a84f1538c93ebe14
+        format: '***.***'
+        points: 10
+---
+
+<Task id="t1">
+
+Las redes Wi-Fi siguen la familia de estándares **IEEE 802.11**:
+
+| Nombre comercial | Estándar | Bandas                  |
+| ---------------- | -------- | ----------------------- |
+| Wi-Fi 4          | 802.11n  | 2.4 y 5 GHz             |
+| Wi-Fi 5          | 802.11ac | 5 GHz                   |
+| Wi-Fi 6 / 6E     | 802.11ax | 2.4, 5 y **6 GHz** (6E) |
+| Wi-Fi 7          | 802.11be | 2.4, 5 y 6 GHz          |
+
+- **2.4 GHz**: más alcance, muy congestionada. En América solo los canales **1, 6 y 11** no se solapan.
+- **5 y 6 GHz**: más canales y velocidad, menos alcance.
+
+<Callout type="warning" title="El espectro está regulado">
+  Emitir señales que interfieran con otras redes (inhibidores, _jammers_) es ilegal en México y en casi todos los
+  países. Todas las prácticas de este módulo se hacen solo sobre tu propia red y sin interferir con las de otros.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+- **SSID**: el nombre de la red («CN-Corporativa»). Varios puntos de acceso pueden anunciar el mismo.
+- **BSSID**: la MAC de la radio de cada punto de acceso. Identifica el aparato concreto.
+
+Tipos de tramas 802.11:
+
+| Tipo        | Ejemplos                                                                               |
+| ----------- | -------------------------------------------------------------------------------------- |
+| **Gestión** | _Beacon_ (anuncio de la red), _probe_, autenticación, asociación, **desautenticación** |
+| **Control** | RTS, CTS, ACK                                                                          |
+| **Datos**   | El tráfico de los usuarios                                                             |
+
+Históricamente las tramas de gestión no iban protegidas: cualquiera podía falsificar una **desautenticación** y
+expulsar clientes de la red. La enmienda **802.11w** (_Protected Management Frames_, PMF) lo corrige y es obligatoria en
+WPA3.
+
+Referencia: [Wi-Fi Alliance: seguridad](https://www.wi-fi.org/discover-wi-fi/security).
+
+</Task>

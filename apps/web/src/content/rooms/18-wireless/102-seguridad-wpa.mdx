@@ -1,0 +1,94 @@
+---
+title: De WEP a WPA3
+code: CP-WIF-102
+module: 18-wireless
+order: 2
+summary: La evolución de la seguridad Wi-Fi, por qué WEP y WPS están rotos, qué protege el saludo de cuatro vías y cómo se configura una red corporativa segura.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Comparar WEP, WPA2 y WPA3
+  - Entender el saludo de cuatro vías y el riesgo de las claves compartidas
+  - Conocer WPA2/WPA3-Enterprise con 802.1X
+prerequisites:
+  - 18-wireless/101-fundamentos-wifi
+  - 17-password-cripto/104-contrasenas
+tags: [wifi, wpa2, wpa3, '802.1x']
+tasks:
+  - id: t1
+    title: Protocolos
+    questions:
+      - id: q1
+        prompt: ¿Cuántos mensajes tiene el saludo con el que WPA2 deriva las claves de cifrado?
+        answerHash: 7218d42dfbec4e76cc8040698b4b2a8ffedc783b62aa00aaa4a3b9508e458509
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué mecanismo de autenticación usa WPA3-Personal en lugar de la clave precompartida clásica? (siglas)
+        answerHash: afa1de0eeca7be11ff8056522f1341a0ea1161b0a08f281bff350b61c5575979
+        format: '***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué función de configuración rápida conviene desactivar porque su PIN de 8 dígitos se puede adivinar? (siglas)
+        answerHash: c5d24f1c5c6997fe6654082229e9ed1ca8f14d6873159021051b32b0e0e840e4
+        format: '***'
+        points: 5
+  - id: t2
+    title: Redes corporativas
+    questions:
+      - id: q1
+        prompt: ¿Qué estándar IEEE de control de acceso usan WPA2/WPA3-Enterprise para autenticar a cada usuario?
+        answerHash: 393acdf66ffcf2fb830731c5aca3cefd6f23f54fd3514aead91acb7f11cce7bc
+        format: '***.**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué método EAP, basado en certificados de cliente, es el más robusto? (siglas con guion)
+        answerHash: c6df9863ecb0eea77ec8971da2e6a83ce9f282c6985b40c051d24aaed67fea37
+        format: '***-***'
+        points: 10
+---
+
+<Task id="t1">
+
+| Protocolo | Año  | Estado                                                                                          |
+| --------- | ---- | ----------------------------------------------------------------------------------------------- |
+| **WEP**   | 1999 | Roto: la clave se recupera en minutos. No debe existir                                          |
+| **WPA**   | 2003 | Parche transitorio (TKIP). Retirado                                                             |
+| **WPA2**  | 2004 | AES-CCMP. Seguro si la contraseña es fuerte; vulnerable a ataques de diccionario fuera de línea |
+| **WPA3**  | 2018 | SAE, PMF obligatorio, secreto perfecto hacia adelante                                           |
+
+**WPA2-Personal (PSK)**: todos comparten una contraseña. Al conectarse, cliente y punto de acceso hacen el **saludo de
+cuatro vías** para derivar claves de sesión. Quien capture ese saludo puede probar contraseñas **fuera de línea**, sin
+límite, por eso una contraseña corta de WPA2 equivale a no tener contraseña.
+
+**WPA3-Personal** sustituye el PSK por **SAE** (_Simultaneous Authentication of Equals_), que resiste los ataques de
+diccionario fuera de línea.
+
+**WPS** permite conectar con un PIN de 8 dígitos que en realidad se comprueba en dos mitades: se adivina en horas.
+Desactívalo siempre.
+
+Las herramientas de auditoría Wi-Fi, como la suite [Aircrack-ng](https://www.aircrack-ng.org/documentation.html) o
+[Kismet](https://www.kismetwireless.net/docs/), necesitan un adaptador con **modo monitor**. Aprende a usarlas con su
+documentación oficial y solo sobre tu propia red.
+
+</Task>
+
+<Task id="t2">
+
+Una empresa no debería usar una contraseña compartida para su red interna: cuando alguien deja la empresa, habría que
+cambiarla en todos los equipos. La solución es **WPA2/WPA3-Enterprise**:
+
+```text
+Cliente (suplicante) ←→ Punto de acceso (autenticador) ←→ Servidor RADIUS
+                         802.1X / EAP
+```
+
+- Cada usuario se autentica con **sus** credenciales o, mejor, con un **certificado** (**EAP-TLS**).
+- El cliente debe **validar el certificado del servidor RADIUS**. Si no lo hace, un punto de acceso falso puede capturar
+  sus credenciales (lo verás en la sala siguiente).
+- Las redes de invitados van **aisladas** de la red interna.
+- Los dispositivos que no admiten 802.1X (lectores, impresoras) van en su propia red con PSK larga y segmentada.
+
+Guía: [NIST SP 800-153, seguridad de redes inalámbricas](https://csrc.nist.gov/pubs/sp/800/153/final).
+
+</Task>
