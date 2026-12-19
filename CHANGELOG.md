@@ -8,6 +8,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- F-LAB: agente local de laboratorios (`apps/lab-agent`): solo escucha en 127.0.0.1, token de emparejamiento, lista de orígenes permitidos, validación de Host contra DNS rebinding, catálogo cerrado y autodestrucción por inactividad.
+- F-LAB: panel «Laboratorio en vivo» en las salas, con terminal xterm.js por WebSocket, emparejamiento e inicio y destrucción del laboratorio.
+- F-LAB: laboratorio `linux-basics` (Debian mínimo, sin privilegios ni red externa) y sala CP-LNX-101 «La terminal: primeros pasos» con bandera.
 - F4: Arsenal con 31 herramientas: uso profesional, instalación por sistema operativo en pestañas accesibles, documentación oficial verificada y la vista del Blue Team (cómo se detecta y se mitiga).
 - F4: buscador de texto completo con Pagefind (índice estático) y caja de búsqueda en la cabecera.
 - F4: glosario de 60 términos con índice alfabético, filtro y términos relacionados.
