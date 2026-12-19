@@ -8,5 +8,5 @@ objectives:
   - 'Ejecutar ataques comunes a AD en un laboratorio'
   - 'Detectar y mitigar estos ataques'
 estimatedHours: 22
-status: planificado
+status: disponible
 tags: [active-directory, kerberos]

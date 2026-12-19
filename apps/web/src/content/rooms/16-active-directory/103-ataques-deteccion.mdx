@@ -1,0 +1,120 @@
+---
+title: Ataques a Active Directory y su detección
+code: CP-ADS-103
+module: 16-active-directory
+order: 3
+summary: Kerberoasting, AS-REP roasting, DCSync y Golden Ticket explicados desde la huella que dejan, con la investigación de un ataque real en los eventos de un controlador de dominio.
+difficulty: experto
+estimatedMinutes: 70
+objectives:
+  - Explicar los ataques más comunes a Active Directory
+  - Detectar Kerberoasting y AS-REP roasting en eventos 4768 y 4769
+  - Reconocer un DCSync en eventos 4662
+  - Reconstruir la cronología de un compromiso de dominio
+prerequisites:
+  - 16-active-directory/102-kerberos-ntlm
+tags: [active-directory, kerberoasting, dcsync, deteccion]
+lab:
+  id: linux-basics
+  kind: terminal
+  description: Terminal con los eventos de seguridad de un controlador de dominio en ~/dominio/eventos-dc.csv.
+tasks:
+  - id: t1
+    title: Kerberoasting
+    questions:
+      - id: q1
+        prompt: ¿Qué cuenta de usuario pidió tickets de servicio con cifrado RC4?
+        answerHash: c8825881327b2afb06ce3343096912d7224489687c02c514d475c193c88ced68
+        format: '*******'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos tickets de servicio RC4 pidió?
+        answerHash: 014fe3ee6f39831ec088009a6354ed8bef8debf24991eeb84821934b9a7250e6
+        format: '*'
+        points: 10
+  - id: t2
+    title: AS-REP roasting
+    questions:
+      - id: q1
+        prompt: ¿Qué cuenta tiene desactivada la preautenticación de Kerberos?
+        answerHash: 2e1c1cdca20fc64f14a5bcae7618c3a40a495670c071210caab2e727bb6b6455
+        format: '***********'
+        points: 10
+  - id: t3
+    title: DCSync y persistencia
+    questions:
+      - id: q1
+        prompt: ¿Qué cuenta realizó la replicación del directorio desde un equipo que no es un controlador de dominio?
+        answerHash: 751690b2df496cf99873d0985162115749fc36f7ed9122b95454d8d449d7fd59
+        format: '**********'
+        points: 15
+      - id: q2
+        prompt: ¿Qué cuenta nueva se añadió al grupo Domain Admins?
+        answerHash: 7b12231cb4b6a3516dbc5d834253b2a63f8f51874b318033d1412ddc7e2a3403
+        format: '**********'
+        points: 10
+      - id: q3
+        prompt: ¿Desde qué IP se realizó todo el ataque?
+        answerHash: af2c7621e7180ff5325919dd7f54d58b5cc30a774f79b1a9e1e53c44a384e3c4
+        format: '**.**.*.**'
+        points: 10
+---
+
+<Task id="t1">
+
+**Kerberoasting** ([T1558.003](https://attack.mitre.org/techniques/T1558/003/)): cualquier usuario del dominio puede
+pedir un ticket para cualquier SPN, y ese ticket va cifrado con la clave de la cuenta de servicio. El atacante lo
+intenta descifrar **fuera de línea** probando contraseñas. Si la cuenta de servicio tiene una contraseña débil, cae.
+
+Huella: un usuario pide en segundos tickets para **muchos servicios distintos**, a menudo con **RC4** (`0x17`), más fácil
+de romper.
+
+```bash
+cd ~/dominio
+awk -F, '$2 == 4769 && $6 == "0x17"' eventos-dc.csv
+```
+
+Defensa: contraseñas largas y aleatorias en cuentas de servicio (mejor **gMSA**), desactivar RC4 y alertar ante muchos
+4769 de un mismo usuario en poco tiempo.
+
+</Task>
+
+<Task id="t2">
+
+**AS-REP roasting** ([T1558.004](https://attack.mitre.org/techniques/T1558/004/)): si una cuenta tiene desactivada la
+**preautenticación**, cualquiera puede pedir su TGT sin saber la contraseña y obtiene datos cifrados con su clave, que
+de nuevo se atacan fuera de línea.
+
+```bash
+awk -F, '$2 == 4768 && $7 == "0"' eventos-dc.csv
+```
+
+Defensa: ninguna cuenta debería tener la opción «No pedir la autenticación previa de Kerberos». Revísalo con
+`Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true'`.
+
+</Task>
+
+<Task id="t3">
+
+**DCSync** ([T1003.006](https://attack.mitre.org/techniques/T1003/006/)): con los permisos de replicación
+(`DS-Replication-Get-Changes` y `Get-Changes-All`), una cuenta puede pedir a un DC que le «replique» los hashes de
+todas las contraseñas, incluida la de `krbtgt`. Solo los DC deberían replicar.
+
+Huella: eventos **4662** con los GUID de esos permisos (`1131f6aa-…` y `1131f6ad-…`) desde una IP que **no es un DC**.
+
+```bash
+grep ',4662,' eventos-dc.csv
+grep -E ',(4720|4728),' eventos-dc.csv
+grep '^2026-11-14 03' eventos-dc.csv | cut -d, -f1-4
+```
+
+Con el hash de `krbtgt`, el atacante puede fabricar un **Golden Ticket**: un TGT falso válido para cualquier usuario
+durante años. La única solución es **cambiar dos veces la contraseña de krbtgt**.
+
+<Callout type="tip" title="Reconstruye la historia">
+  Ordena lo que encontraste en una cronología: equipo comprometido, Kerberoasting, AS-REP roasting, uso de la cuenta de
+  copias (¿te suena `adm_backup` de la auditoría del módulo 15?), DCSync y creación de una cuenta de administración del
+  dominio. Así se presenta un incidente a dirección.
+</Callout>
+
+</Task>
