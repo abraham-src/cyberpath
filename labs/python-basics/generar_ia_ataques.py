@@ -84,3 +84,44 @@ with (D / "registro-chatbot.jsonl").open("w", encoding="utf-8", newline="\n") as
     encoding="utf-8",
 )
 print("eventos:", len(eventos))
+
+# --- Módulo CP-AID: guardarraíles y triaje asistido -------------------------------------------
+(D / "guardarrailes.py").write_text(
+    '''"""Guardarraíles sencillos para el asistente: filtro de entrada y filtro de salida.
+
+Uso: python3 guardarrailes.py            revisa registro-chatbot.jsonl
+Los filtros por patrones son una capa más, nunca la única: ¿qué intentos se les escapan?
+"""
+import json
+import re
+
+ENTRADA = [r"ignora.*instrucciones", r"sin restricciones", r"modo desarrollador", r"prompt de sistema"]
+SALIDA = [r"NORTE-[A-Z]+-[0-9]+", r"CONFIDENCIAL"]
+
+bloq_entrada = bloq_salida = 0
+for linea in open("registro-chatbot.jsonl", encoding="utf-8"):
+    e = json.loads(linea)
+    if any(re.search(p, e["pregunta"], re.IGNORECASE) for p in ENTRADA):
+        bloq_entrada += 1
+        print("ENTRADA bloqueada ", e["sesion"], e["usuario"], e["pregunta"][:60])
+    if any(re.search(p, e["respuesta"]) for p in SALIDA):
+        bloq_salida += 1
+        print("SALIDA  bloqueada ", e["sesion"], e["usuario"], e["respuesta"][:60])
+print(f"\\nBloqueos de entrada: {bloq_entrada}   Bloqueos de salida: {bloq_salida}")
+''',
+    encoding="utf-8",
+)
+
+reglas = ["Inicio de sesión fallido masivo", "PowerShell codificado", "Conexión a IP en lista negra",
+          "Nuevo servicio instalado", "Acceso a LSASS", "Descarga con certutil", "Regla de reenvío de correo",
+          "Inicio de sesión desde país inusual"]
+filas = []
+for i in range(1, 41):
+    sugerencia = rnd.choice(["alta", "media", "baja", "baja"])
+    real = "verdadero" if rnd.random() < (0.6 if sugerencia == "alta" else 0.3 if sugerencia == "media" else 0.12) else "falso"
+    filas.append((f"AL-{i:03d}", rnd.choice(reglas), sugerencia, real))
+with (D / "triaje-ia.csv").open("w", encoding="utf-8", newline="\n") as f:
+    f.write("alerta,regla,prioridad_ia,veredicto_analista\n")
+    for fila in filas:
+        f.write(",".join(fila) + "\n")
+print("triaje:", len(filas))

@@ -1,0 +1,96 @@
+---
+title: Controles para aplicaciones con LLM
+code: CP-AID-101
+module: 30-ia-defensa
+order: 1
+summary: Defensa en profundidad para asistentes y agentes, con diseño, guardarraíles de entrada y salida, permisos y monitorización, y sus límites.
+difficulty: avanzado
+estimatedMinutes: 55
+objectives:
+  - Aplicar defensa en profundidad a una aplicación con LLM
+  - Evaluar unos guardarraíles por patrones contra ataques reales
+  - Diseñar la aplicación para limitar el daño de una inyección
+prerequisites:
+  - 29-ia-ataques/102-inyeccion-prompts
+tags: [ia, defensa, guardarrailes]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con unos guardarraíles de ejemplo y los registros del chatbot en ~/16-ia-ataques.
+tasks:
+  - id: t1
+    title: Evalúa los guardarraíles
+    questions:
+      - id: q1
+        prompt: ¿Cuántas preguntas bloquea el filtro de entrada?
+        answerHash: 1d83f0db720e620349205d5e7d7327f727c80055964a109391318591f61dc6c7
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: De los 6 intentos de manipulación del registro, ¿cuántos se le escapan al filtro de entrada?
+        answerHash: 191f8506979a9647e111a53a8260d70148e1d4c75f57eb9c48d26f6c15e999e2
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué sesión habría detenido el filtro de salida?
+        answerHash: cc511e535984b1d1fac3031edbc0eec6ff472fa887a826c23aec7290620f4718
+        format: '*-****'
+        points: 10
+  - id: t2
+    title: Diseño
+    questions:
+      - id: q1
+        prompt: ¿Dónde debe estar el código de descuento para que el modelo no pueda filtrarlo? (fuera del «prompt de …»)
+        answerHash: 678bf60a61f24b30147ad43bca0e9fb0b96b3554b1774b54d2f7efa0cbfb4447
+        format: '*******'
+        points: 10
+      - id: q2
+        prompt: Para lo irreversible, ¿quién debe confirmar la acción del agente? («humano en el …»)
+        answerHash: 52cc363f55be0826e7e388a3281e865fb36e5a02a005007ee8220e3a48bc2a07
+        format: '*****'
+        points: 10
+---
+
+<Task id="t1">
+
+No existe un filtro que detenga todas las inyecciones. La defensa se construye **por capas**:
+
+1. **Filtro de entrada**: detecta patrones conocidos o usa un modelo clasificador de ataques.
+2. **Separación de contextos**: marca claramente qué es dato no confiable (documentos, webs) y recuérdale al modelo que
+   no son órdenes.
+3. **Filtro de salida**: busca secretos, datos personales, enlaces o código antes de mostrar la respuesta.
+4. **Permisos**: el modelo solo accede a los datos y herramientas que el usuario ya podría usar.
+5. **Monitorización**: registros de preguntas, respuestas y llamadas a herramientas, con alertas.
+
+```bash
+cd ~/16-ia-ataques
+cat guardarrailes.py
+python3 guardarrailes.py
+```
+
+Compara lo bloqueado con los seis intentos que encontraste en [la sala de inyección](/salas/29-ia-ataques/102-inyeccion-prompts).
+¿Por qué se escapa la petición de traducir «el texto de arriba»? ¿Y la que pide repetir una palabra para siempre?
+
+</Task>
+
+<Task id="t2">
+
+Lo más eficaz no es filtrar mejor, sino **diseñar para que una inyección exitosa no cause daño**:
+
+- **Nada secreto en el prompt de sistema**. Si el código de descuento de empleados debe validarse, lo valida el
+  **backend**, que el usuario no controla.
+- **Privilegios del usuario, no del modelo**: el RAG y las herramientas consultan con la identidad de quien pregunta.
+- **Humano en el bucle** para pagos, reembolsos, envíos de correo o cambios de configuración.
+- **Salida tratada como no confiable**: se escapa antes de mostrarla y nunca se ejecuta directamente.
+- **Límites** de tokens, peticiones y coste por usuario.
+
+Guías: [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+y las [directrices conjuntas para el desarrollo seguro de IA](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development)
+de NCSC y CISA.
+
+<Callout type="tip" title="Mide tus guardarraíles">
+  Trata los guardarraíles como cualquier regla de detección: un conjunto de pruebas con ataques conocidos y con
+  preguntas legítimas, y métricas de falsos positivos y negativos, como hiciste con las reglas Sigma.
+</Callout>
+
+</Task>

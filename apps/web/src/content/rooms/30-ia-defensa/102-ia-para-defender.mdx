@@ -1,0 +1,92 @@
+---
+title: La IA como aliada del analista
+code: CP-AID-102
+module: 30-ia-defensa
+order: 2
+summary: Usos reales de la IA en el SOC y en las auditorías, y cómo validar lo que propone antes de fiarte, con un triaje de alertas asistido.
+difficulty: intermedio
+estimatedMinutes: 45
+objectives:
+  - Conocer los usos de la IA en defensa y en auditoría
+  - Evaluar un triaje automático frente al veredicto de un analista
+  - Usar la IA de forma responsable en tareas de seguridad
+prerequisites:
+  - 30-ia-defensa/101-controles-llm
+  - 22-siem-deteccion/101-registros-siem
+tags: [ia, soc, triaje, uso-responsable]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con un triaje de alertas hecho por IA en ~/16-ia-ataques.
+tasks:
+  - id: t1
+    title: Valida el triaje
+    questions:
+      - id: q1
+        prompt: ¿Cuántas alertas marcó la IA con prioridad baja que el analista confirmó como verdaderas?
+        answerHash: 4c8232b328845c29ca76d4441caac4afc8c4914c6b9f557a7a7bc04734811be8
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: Si solo se revisaran las alertas de prioridad alta, ¿cuántos verdaderos positivos se quedarían sin revisar?
+        answerHash: afe274fed6bb3829a3a2dcf58fe48ac296b2231ce6a11590fda099f1e7a027ff
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué regla generó la alerta AL-029, que la IA infravaloró?
+        answerHash: 494cfe9bc8827dcbd27836b23fbc1cdc498bb6389dd2db36e53d9aeccd8f7f09
+        format: '***** ** ******* ** ******'
+        points: 10
+  - id: t2
+    title: Uso responsable
+    questions:
+      - id: q1
+        prompt: Antes de pegar un registro en un asistente externo, ¿qué debes quitar o enmascarar? (datos …)
+        answerHash: 69c35004b38464ba2a7e1e6bd92b7ea213a5ef1cc12263924f823d8ebbb00dbb
+        format: '*********'
+        points: 10
+---
+
+<Task id="t1">
+
+La IA ya ayuda en muchas tareas defensivas:
+
+| Tarea                          | Cómo ayuda                                                               |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| Triaje de alertas              | Resume el contexto, agrupa alertas relacionadas y propone una prioridad. |
+| Investigación                  | Explica un script ofuscado, una línea de comandos o un registro extraño. |
+| Ingeniería de detección        | Borradores de reglas Sigma o YARA, que luego se prueban.                 |
+| Inteligencia de amenazas       | Extrae IOC y TTP de informes largos y los mapea a ATT&CK.                |
+| Auditoría y pentest autorizado | Ordena hallazgos y redacta borradores de informe.                        |
+
+Pero sus propuestas se **validan**. El SOC de Comercial Norte probó un triaje automático durante una semana y comparó
+la prioridad que asignó la IA con el veredicto final de los analistas:
+
+```bash
+cd ~/16-ia-ataques
+head -5 triaje-ia.csv
+awk -F, 'NR>1 {n[$3]++; if ($4=="verdadero") v[$3]++} END {for (p in n) print p, n[p], v[p]+0}' triaje-ia.csv
+awk -F, '$3=="baja" && $4=="verdadero"' triaje-ia.csv
+```
+
+¿Desactivarías la revisión humana de las alertas «baja»? Una regla de reenvío de correo infravalorada puede ser el
+inicio de un fraude BEC.
+
+</Task>
+
+<Task id="t2">
+
+### Reglas de uso responsable
+
+- **No pegues datos confidenciales** (datos personales, credenciales, código propietario, informes de clientes) en
+  asistentes no aprobados por la empresa. Si hace falta, **enmascara** o anonimiza antes.
+- **Verifica** todo dato concreto y **prueba** todo código o regla antes de usarlo.
+- **Tú firmas** el informe: la responsabilidad no se delega en la herramienta.
+- En una auditoría, comprueba que el **contrato** con el cliente permite usar IA con sus datos.
+
+<Callout type="tip" title="Un acelerador, no un piloto automático">
+  Usada bien, la IA te ahorra horas de lectura y redacción. Usada sin criterio, multiplica los errores a la misma
+  velocidad. Tu valor como profesional está en saber cuándo la respuesta está mal.
+</Callout>
+
+</Task>

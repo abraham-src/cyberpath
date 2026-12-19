@@ -1,0 +1,41 @@
+alerta,regla,prioridad_ia,veredicto_analista
+AL-001,Conexión a IP en lista negra,alta,verdadero
+AL-002,Acceso a LSASS,media,falso
+AL-003,PowerShell codificado,baja,falso
+AL-004,Inicio de sesión fallido masivo,baja,verdadero
+AL-005,Inicio de sesión fallido masivo,baja,falso
+AL-006,Inicio de sesión desde país inusual,media,verdadero
+AL-007,Regla de reenvío de correo,baja,falso
+AL-008,Descarga con certutil,alta,falso
+AL-009,Descarga con certutil,media,verdadero
+AL-010,PowerShell codificado,baja,falso
+AL-011,Nuevo servicio instalado,baja,falso
+AL-012,Descarga con certutil,alta,verdadero
+AL-013,Acceso a LSASS,media,verdadero
+AL-014,Inicio de sesión desde país inusual,media,falso
+AL-015,Acceso a LSASS,alta,falso
+AL-016,Inicio de sesión desde país inusual,alta,falso
+AL-017,Conexión a IP en lista negra,alta,verdadero
+AL-018,Acceso a LSASS,baja,falso
+AL-019,Nuevo servicio instalado,media,falso
+AL-020,Inicio de sesión desde país inusual,baja,verdadero
+AL-021,Conexión a IP en lista negra,media,verdadero
+AL-022,Inicio de sesión desde país inusual,baja,falso
+AL-023,Inicio de sesión desde país inusual,media,falso
+AL-024,Inicio de sesión desde país inusual,alta,falso
+AL-025,Inicio de sesión desde país inusual,media,falso
+AL-026,Inicio de sesión fallido masivo,baja,falso
+AL-027,Inicio de sesión fallido masivo,media,verdadero
+AL-028,Descarga con certutil,baja,falso
+AL-029,Regla de reenvío de correo,baja,verdadero
+AL-030,Regla de reenvío de correo,baja,falso
+AL-031,Regla de reenvío de correo,media,falso
+AL-032,Regla de reenvío de correo,media,falso
+AL-033,PowerShell codificado,baja,falso
+AL-034,Conexión a IP en lista negra,baja,falso
+AL-035,PowerShell codificado,baja,falso
+AL-036,Descarga con certutil,media,falso
+AL-037,Conexión a IP en lista negra,alta,verdadero
+AL-038,Descarga con certutil,media,falso
+AL-039,Conexión a IP en lista negra,alta,falso
+AL-040,Inicio de sesión desde país inusual,baja,verdadero
