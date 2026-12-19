@@ -1,5 +1,6 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
+import Dashboard from '../components/islands/Dashboard';
 import ProgressIO from '../components/islands/ProgressIO';
 import { urls } from '../lib/content';
 ---
@@ -11,13 +12,19 @@ import { urls } from '../lib/content';
 >
   <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">Mi panel</h1>
   <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
-    Tu progreso se guarda únicamente en este navegador. Expórtalo con regularidad para no perderlo y para llevarlo a
-    otro equipo.
+    Resumen de tu avance en el programa. Tu progreso se guarda únicamente en este navegador.
   </p>
 
-  <section class="mt-10 rounded-lg border border-slate-200 bg-white p-6 dark:border-brand-800 dark:bg-brand-900/40">
+  <div class="mt-8">
+    <Dashboard client:load />
+  </div>
+
+  <section class="mt-8 rounded-lg border border-slate-200 bg-white p-6 dark:border-brand-800 dark:bg-brand-900/40">
     <h2 class="text-lg font-semibold text-brand-900 dark:text-white">Copia de seguridad del progreso</h2>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Formato JSON, validado al importarlo.</p>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      Exporta tu progreso con regularidad para no perderlo y para llevarlo a otro equipo. El archivo se valida al
+      importarlo.
+    </p>
     <div class="mt-5">
       <ProgressIO client:load />
     </div>
