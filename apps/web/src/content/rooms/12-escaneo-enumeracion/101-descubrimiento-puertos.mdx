@@ -1,0 +1,117 @@
+---
+title: Descubrimiento y estados de puertos
+code: CP-ENU-101
+module: 12-escaneo-enumeracion
+order: 1
+summary: Cómo se descubren equipos y servicios en una red, qué significa cada estado de un puerto y cómo se detecta un escaneo desde el lado defensivo.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Explicar el descubrimiento de equipos y de puertos
+  - Interpretar los estados abierto, cerrado y filtrado
+  - Entender por qué el escaneo UDP es más lento y menos fiable
+  - Reconocer y limitar los escaneos en tu red
+prerequisites:
+  - 05-redes/103-tcp-udp-puertos
+  - 10-metodologia-pentest/103-alcance-reglas
+tags: [escaneo, nmap, puertos, deteccion]
+tasks:
+  - id: t1
+    title: Estados de un puerto
+    questions:
+      - id: q1
+        prompt: Si un puerto no responde nada porque un cortafuegos descarta los paquetes, ¿en qué estado lo clasifica Nmap? (en inglés)
+        answerHash: e6ce6a9d98ce1eb4e33ff83d58ce070b40875b3beae1822efb0220fa2c1e9d51
+        format: '********'
+        points: 5
+      - id: q2
+        prompt: ¿Con qué bandera TCP responde un puerto cerrado a un SYN?
+        answerHash: 0807dfd7a73309381681ebad6c28ae9729d9904480956911820065f9503a0ad1
+        format: '***'
+        points: 5
+  - id: t2
+    title: TCP y UDP
+    questions:
+      - id: q1
+        prompt: ¿Qué protocolo de gestión de dispositivos usa el puerto UDP 161?
+        answerHash: d576f36783062612d0e775477f8a4f1696cc5b868a83f42761ddda953e31ca0c
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos puertos TCP sondea Nmap por defecto si no se le indica otra cosa?
+        answerHash: e00da480397b44dabbd7b300469a73a0fd32f18960f685facf224a828d926c9b
+        format: '****'
+        points: 10
+  - id: t3
+    title: Detección
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el IDS de código abierto de la OISF que puede detectar escaneos con reglas?
+        answerHash: a643d702818e15770aa9329405c368a23f85ba0775cf15df03e7420c93868d2c
+        format: '********'
+        points: 10
+---
+
+<Task id="t1">
+
+Un escaneo de red tiene dos pasos:
+
+1. **Descubrimiento de equipos**: qué direcciones de un rango responden (por ARP en la red local, ICMP, o sondas TCP).
+2. **Escaneo de puertos**: qué servicios escucha cada equipo y en qué estado están.
+
+Recuerda el saludo de tres vías del módulo de redes. Al enviar un `SYN` a un puerto:
+
+| Respuesta                | Estado (Nmap) | Significado                             |
+| ------------------------ | ------------- | --------------------------------------- |
+| `SYN/ACK`                | `open`        | Hay un servicio escuchando              |
+| `RST`                    | `closed`      | El equipo existe pero nadie escucha ahí |
+| Nada, o ICMP «prohibido» | `filtered`    | Un cortafuegos bloquea o descarta       |
+
+<Callout type="warning" title="Solo en redes autorizadas">
+  Escanear redes ajenas sin permiso puede ser ilegal y siempre es detectable. En CyberPath analizas escaneos e informes
+  ya hechos en el laboratorio; cuando practiques con herramientas, hazlo en tu propia red de laboratorio o en Kali
+  contra máquinas virtuales tuyas.
+</Callout>
+
+La herramienta de referencia es **Nmap**. Su autor publica gratis el libro oficial
+[Nmap Network Scanning](https://nmap.org/book/toc.html) y el [manual de referencia](https://nmap.org/book/man.html),
+que explican cada técnica y opción. Por defecto Nmap sondea los **1000** puertos TCP más frecuentes.
+
+</Task>
+
+<Task id="t2">
+
+El escaneo **UDP** es más lento y ambiguo: UDP no tiene saludo, así que un puerto abierto a menudo **no responde**, igual
+que uno filtrado. Solo un ICMP «puerto inalcanzable» confirma que está cerrado, y los sistemas limitan cuántos ICMP
+envían por segundo.
+
+Aun así, en UDP viven servicios críticos:
+
+| Puerto UDP | Servicio | Por qué importa                                             |
+| ---------- | -------- | ----------------------------------------------------------- |
+| 53         | DNS      | Resolvers abiertos usados en ataques de amplificación       |
+| 123        | NTP      | Sincronización horaria (importante para los registros)      |
+| 161        | SNMP     | Gestión de dispositivos; v1/v2c con comunidades por defecto |
+| 500/4500   | IKE      | VPN IPsec                                                   |
+
+Además de los puertos, la **detección de versiones** compara las respuestas del servicio con una base de firmas para
+deducir producto y versión, el dato clave para buscar vulnerabilidades conocidas.
+
+</Task>
+
+<Task id="t3">
+
+Desde el lado defensivo, un escaneo deja huella: una IP que toca muchos puertos o muchos equipos en poco tiempo, muchas
+respuestas `RST`, conexiones a medio abrir.
+
+Cómo detectarlo y limitarlo:
+
+- **IDS/IPS de red** como [Suricata](https://docs.suricata.io/) (de la OISF) o [Zeek](https://docs.zeek.org/), con reglas
+  y scripts que detectan barridos de puertos.
+- **Registros del cortafuegos**: contar destinos distintos por origen (lo hiciste en Python en el módulo 07).
+- **Segmentación**: que desde la red de usuarios no se alcancen puertos de administración de servidores.
+- **Exponer lo mínimo**: cada puerto abierto es superficie de ataque.
+
+En la siguiente sala leerás el resultado de un escaneo autorizado de una red de oficina.
+
+</Task>

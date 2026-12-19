@@ -1,0 +1,131 @@
+---
+title: Leer un informe de escaneo
+code: CP-ENU-102
+module: 12-escaneo-enumeracion
+order: 2
+summary: Analiza el resultado de un escaneo autorizado de una red de oficina, compáralo con lo que debería existir y detecta los servicios peligrosos.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Interpretar un informe de escaneo en formato XML
+  - Extraer equipos, puertos y versiones con herramientas de línea de comandos
+  - Identificar servicios inseguros o innecesarios
+prerequisites:
+  - 12-escaneo-enumeracion/101-descubrimiento-puertos
+tags: [escaneo, nmap, xml, inventario]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Terminal con el informe ~/escaneos/inventario-red.xml y las utilidades xmllint, grep y awk.
+tasks:
+  - id: t1
+    title: Equipos
+    questions:
+      - id: q1
+        prompt: ¿Cuántos equipos estaban activos (up) durante el escaneo?
+        answerHash: 903ada0b0825bbefe71300c4172b8511e5e6a10036cde5822c4d6a29abfc5316
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Qué puerto de srv-web aparece como filtrado?
+        answerHash: 228f81bc055220c2cde8717379283198c3f96f0c946927f628afd01e0f9008eb
+        format: '****'
+        points: 5
+  - id: t2
+    title: Servicios
+    questions:
+      - id: q1
+        prompt: ¿Qué versión de MySQL ejecuta srv-bd?
+        answerHash: fef614404d865476bdf6d224e121592c364ee701832a6d1cce3b9e6d11ff4cdc
+        format: '*.*.**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos equipos tienen abierto el puerto 445 (SMB)?
+        answerHash: eb07477ad1e12805b44dac33440fd1d9d23ee24c127b2befd2b2b45171338189
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué equipo (nombre) ofrece escritorio remoto?
+        answerHash: f96994042933707ade9fe04cc4fe5a0dab894df50db8b0d064f7e76c1a85e790
+        format: '************'
+        points: 10
+  - id: t3
+    title: Servicios inseguros
+    questions:
+      - id: q1
+        prompt: ¿Qué IP ofrece administración remota por Telnet, sin cifrar?
+        answerHash: 0739bc4826160cecd063565d08182be6f3ad26bb820ec3853a7ff0d33867aabd
+        format: '**.**.*.**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué comunidad SNMP usa la impresora?
+        answerHash: 65e55534a55b1cdbc3be26d172c5e06d783c96633e8f83f852a040334923dd32
+        format: '******'
+        points: 10
+---
+
+<Task id="t1">
+
+El equipo de TI de una empresa ficticia, Comercial Norte, escaneó su red de oficina **con autorización** para comparar
+lo que hay con lo que creen tener. El resultado está en formato XML compatible con el de Nmap:
+
+```bash
+cd ~/escaneos
+less inventario-red.xml
+```
+
+Cada `<host>` tiene su estado, dirección, nombre y una lista de `<port>` con estado y servicio. Puedes contar con `grep`:
+
+```bash
+grep -c 'state="up"' inventario-red.xml
+grep 'state="filtered"' inventario-red.xml
+```
+
+O consultar con **XPath** mediante `xmllint`:
+
+```bash
+xmllint --xpath 'count(//host[status/@state="up"])' inventario-red.xml; echo
+xmllint --xpath '//host[address/@addr="10.10.0.10"]//port/@portid' inventario-red.xml; echo
+```
+
+</Task>
+
+<Task id="t2">
+
+Lista servicio y versión por equipo:
+
+```bash
+xmllint --xpath '//hostname/@name | //port/@portid | //service/@product | //service/@version' inventario-red.xml \
+  | tr ' ' '\n'
+grep 'portid="445"' inventario-red.xml | grep -c 'state="open"'
+```
+
+Formato de referencia: [salida XML de Nmap](https://nmap.org/book/output-formats-xml-output.html). En el trabajo real
+estos informes se importan a hojas de cálculo, scripts de Python o herramientas de gestión de vulnerabilidades.
+
+<Callout type="tip" title="Hazlo con Python">
+  Con lo aprendido en el módulo 07, `xml.etree.ElementTree` lee este archivo en pocas líneas. Escribe un script que
+  imprima una tabla `equipo, puerto, servicio, versión`.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+El valor del escaneo está en comparar con lo esperado y señalar lo que sobra o es inseguro:
+
+| Señal                                              | Por qué preocupa                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------------- |
+| **Telnet (23)**                                    | Credenciales en texto plano; debe sustituirse por SSH o desactivarse |
+| **SNMP v1/v2c con comunidad `public`**             | Cualquiera en la red lee la configuración del dispositivo            |
+| **Base de datos alcanzable desde toda la oficina** | Solo los servidores de aplicación deberían llegar a ella             |
+| **RDP en equipos de usuario**                      | Objetivo clásico de fuerza bruta y ransomware                        |
+| **Cámaras e IoT** en la misma red                  | Firmware poco actualizado; deben ir a una red separada               |
+| **Versiones antiguas**                             | Buscar CVE conocidos y fechas de fin de soporte                      |
+
+```bash
+grep -B2 -A1 'telnet' inventario-red.xml
+grep 'community' inventario-red.xml
+```
+
+</Task>

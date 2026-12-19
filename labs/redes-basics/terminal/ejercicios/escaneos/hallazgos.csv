@@ -1,0 +1,11 @@
+id,host,puerto,cvss,titulo,referencia,expuesto_internet
+H01,srv-web,443,5.3,Cabeceras de seguridad HTTP ausentes,CWE-693,si
+H02,srv-web,443,7.5,Versión de nginx con vulnerabilidad conocida en el resolver,CVE-2021-23017,si
+H03,srv-bd,3306,6.5,MySQL accesible desde toda la red de oficina,CWE-284,no
+H04,srv-bd,3306,9.8,Versión de MySQL sin soporte del fabricante,EOL,no
+H05,impresora-2p,23,9.1,Administración por Telnet sin cifrar y contraseña por defecto,CWE-1392,no
+H06,impresora-2p,161,7.5,SNMPv1 con comunidad por defecto public,CWE-1392,no
+H07,pc-recepcion,3389,8.1,Escritorio remoto sin autenticación a nivel de red (NLA),CWE-287,no
+H08,camara-almacen,80,9.8,Firmware de cámara con vulnerabilidad de ejecución remota explotada activamente,CISA-KEV,si
+H09,srv-archivos,445,4.3,Recurso compartido con permisos de lectura para todos,CWE-732,no
+H10,srv-web,80,3.7,Redirección de HTTP a HTTPS ausente,CWE-319,si

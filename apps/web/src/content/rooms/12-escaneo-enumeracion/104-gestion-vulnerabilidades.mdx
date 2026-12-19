@@ -1,0 +1,98 @@
+---
+title: Escáneres y gestión de vulnerabilidades
+code: CP-ENU-104
+module: 12-escaneo-enumeracion
+order: 4
+summary: Qué hace un escáner de vulnerabilidades, sus límites, y cómo convertir una lista de hallazgos en un plan de corrección priorizado.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Entender cómo funciona un escáner de vulnerabilidades
+  - Distinguir falsos positivos y escaneos autenticados
+  - Priorizar hallazgos con CVSS, exposición y explotación activa
+prerequisites:
+  - 12-escaneo-enumeracion/103-enumeracion-servicios
+  - 10-metodologia-pentest/104-estandares-cvss
+tags: [vulnerabilidades, openvas, priorizacion, cvss]
+lab:
+  id: redes-basics
+  kind: terminal
+  description: Terminal con la exportación de hallazgos ~/escaneos/hallazgos.csv.
+tasks:
+  - id: t1
+    title: Escáneres
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama un hallazgo que el escáner reporta pero que en realidad no existe? (dos palabras)
+        answerHash: 24d3e951edd3b3c51a25bf27f3cee0d490b0cd938e8c2c06e29af7cf718fe0b0
+        format: '***** ********'
+        points: 5
+      - id: q2
+        prompt: ¿Qué empresa desarrolla OpenVAS, el escáner de vulnerabilidades de código abierto?
+        answerHash: 1842f1a4da528f979d91e306f6322ac52691aabc57dd68e384126af493147ddb
+        format: '*********'
+        points: 5
+  - id: t2
+    title: Analiza los hallazgos
+    questions:
+      - id: q1
+        prompt: En hallazgos.csv, ¿cuántos hallazgos son de severidad crítica (CVSS 9.0 o más)?
+        answerHash: 16beaea30e5b45c4c1db2abea995f6ddcb73197d34c8b5dcaa1764046f250d20
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántos hallazgos afectan a servicios expuestos a Internet?
+        answerHash: e8483f4887073db5821f831fdd057d1e557e70fd9417d9ac765f25c3e6d15485
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: ¿Qué equipo tiene el hallazgo que debe corregirse primero (crítico, expuesto a Internet y explotado activamente)?
+        answerHash: 0e51eb8a413da38fa8ee789b9db031a40389f58ff7aba8c5a878c644a2cc54bc
+        format: '**************'
+        points: 15
+---
+
+<Task id="t1">
+
+Un **escáner de vulnerabilidades** identifica servicios y versiones y los compara con una base de datos de fallos
+conocidos; algunos además comprueban configuraciones. Ejemplos: [Greenbone OpenVAS](https://greenbone.github.io/docs/latest/)
+(código abierto), Nessus, Qualys, y para aplicaciones web [OWASP ZAP](https://www.zaproxy.org/docs/).
+
+Límites que debes conocer:
+
+- **Falsos positivos**: el escáner deduce por la versión anunciada, pero el fabricante pudo aplicar el parche sin
+  cambiarla (habitual en distribuciones Linux). Hay que **verificar**.
+- **Falsos negativos**: no ve lo que no conoce: fallos de lógica, configuraciones propias, vulnerabilidades nuevas.
+- **Escaneo autenticado**: con credenciales de solo lectura, el escáner revisa los paquetes instalados por dentro y es
+  mucho más preciso que desde fuera.
+
+Un escáner no es un pentest: encuentra candidatos; el análisis humano confirma y valora el impacto.
+
+</Task>
+
+<Task id="t2">
+
+El escaneo de Comercial Norte produjo esta exportación:
+
+```bash
+cd ~/escaneos
+column -s, -t < hallazgos.csv | less -S
+awk -F, 'NR>1 && $4>=9.0' hallazgos.csv
+awk -F, 'NR>1 && $7=="si"' hallazgos.csv | wc -l
+```
+
+Para **priorizar** no basta ordenar por CVSS. Combina:
+
+1. **Explotación activa**: si aparece en el catálogo [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog),
+   va primero. El sistema [EPSS](https://www.first.org/epss/) de FIRST estima además la probabilidad de explotación.
+2. **Exposición**: lo accesible desde Internet antes que lo interno.
+3. **Severidad** CVSS.
+4. **Valor del activo**: datos personales, sistemas de pago, controladores de dominio.
+
+<Callout type="tip" title="Un plan, no una lista">
+  El entregable final no es la lista del escáner sino un plan: qué se corrige esta semana, qué este mes, qué se acepta
+  como riesgo con su justificación, y quién es responsable de cada acción. Después, se vuelve a escanear para
+  verificarlo.
+</Callout>
+
+</Task>
