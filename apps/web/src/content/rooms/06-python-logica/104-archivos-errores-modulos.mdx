@@ -1,0 +1,180 @@
+---
+title: Archivos, errores y módulos
+code: CP-PRG-104
+module: 06-python-logica
+order: 4
+summary: Lee y escribe archivos de texto, CSV y JSON, maneja errores con try/except y aprovecha la biblioteca estándar y los entornos virtuales.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Leer y escribir archivos de forma segura con with
+  - Procesar CSV y JSON
+  - Manejar excepciones sin que el programa se detenga
+  - Importar módulos e instalar paquetes en un entorno virtual
+prerequisites:
+  - 06-python-logica/103-funciones-estructuras
+tags: [python, archivos, csv, json, excepciones]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con un inventario CSV y una configuración JSON en ~/04-archivos. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Leer y escribir archivos
+    questions:
+      - id: q1
+        prompt: ¿Qué instrucción de Python cierra el archivo automáticamente al terminar el bloque?
+        answerHash: 9048c24fdc252f3604aebedd54080d76c2a8396372b35cfa5994ad7896e10efe
+        format: '****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué modo de open() añade al final de un archivo sin borrar su contenido?
+        answerHash: 6c0ab5c8e105e788d9afa3624fd838f874ff58b434ec43ce27481290f04ddb71
+        format: '*'
+        points: 5
+  - id: t2
+    title: CSV y JSON
+    questions:
+      - id: q1
+        prompt: ¿Cuál es el valor total del inventario (suma de cantidad × precio_unitario)?
+        answerHash: fe04a68adb2ec3889c35bdc9609b453917ab82979f5c99aead288335413172fa
+        format: '******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué producto representa el mayor valor total?
+        answerHash: 3d386ce6065b2ab8c82797430ce6ce485e452b24940bc670a60b92fd0aa8555e
+        format: '******'
+        points: 10
+      - id: q3
+        prompt: En config.json, ¿en qué puerto escucha la base de datos?
+        answerHash: 7c11babac10d29c9673a57b79c0ba55aa27386d2692959b7347cc681eb266ea9
+        format: '****'
+        points: 5
+  - id: t3
+    title: Errores y módulos
+    questions:
+      - id: q1
+        prompt: ¿Qué excepción se produce al abrir un archivo que no existe?
+        answerHash: 855c91138d610d7c04cea618dc52d993a4ea20fd556f2e6e4e53c66659d898e2
+        format: '*****************'
+        points: 5
+      - id: q2
+        prompt: ¿Qué módulo de la biblioteca estándar crea entornos virtuales? (python3 -m …)
+        answerHash: 0ea3263d090c50925b1db586ff00c5e6aa1431bb8786578f8af206d8e61c6a70
+        format: '****'
+        points: 5
+---
+
+<Task id="t1">
+
+```python
+with open("notas.txt", "w", encoding="utf-8") as f:
+    f.write("Primera línea\n")
+
+with open("notas.txt", "a", encoding="utf-8") as f:
+    f.write("Línea añadida\n")
+
+with open("notas.txt", encoding="utf-8") as f:
+    contenido = f.read()          # todo el archivo
+    # o bien: for linea in f: …   # línea a línea, ideal para registros grandes
+```
+
+| Modo           | Significado                               |
+| -------------- | ----------------------------------------- |
+| `"r"`          | Leer (por defecto)                        |
+| `"w"`          | Escribir; **borra** el contenido anterior |
+| `"a"`          | Añadir al final                           |
+| `"rb"`, `"wb"` | Leer o escribir en binario (bytes)        |
+
+`with` garantiza que el archivo se cierra aunque ocurra un error. Indica siempre `encoding="utf-8"` con texto para
+evitar problemas con acentos.
+
+Para rutas, el módulo `pathlib` es más cómodo: `Path("datos") / "ips.txt"`, `Path("x.txt").read_text()`.
+
+</Task>
+
+<Task id="t2">
+
+### CSV
+
+```python
+import csv
+
+with open("inventario.csv", encoding="utf-8") as f:
+    for fila in csv.DictReader(f):           # cada fila es un diccionario
+        valor = int(fila["cantidad"]) * int(fila["precio_unitario"])
+        print(fila["producto"], valor)
+```
+
+Fíjate en `int(...)`: todo lo que se lee de un CSV es texto.
+
+### JSON
+
+JSON es el formato de intercambio de las APIs y de muchas configuraciones. Se convierte directamente en
+diccionarios y listas:
+
+```python
+import json
+
+with open("config.json", encoding="utf-8") as f:
+    config = json.load(f)
+
+print(config["base_de_datos"]["host"])
+print(json.dumps(config, indent=2, ensure_ascii=False))
+```
+
+</Task>
+
+<Task id="t3">
+
+### Excepciones
+
+Cuando algo falla, Python lanza una **excepción**. Si no la capturas, el programa se detiene:
+
+```python
+try:
+    with open("no_existe.txt") as f:
+        datos = f.read()
+except FileNotFoundError:
+    print("El archivo no existe")
+except PermissionError:
+    print("Sin permiso para leerlo")
+else:
+    print("Leído correctamente")
+finally:
+    print("Esto se ejecuta siempre")
+```
+
+Excepciones frecuentes: `ValueError` (`int("abc")`), `KeyError` (clave inexistente en un dict), `IndexError`,
+`TypeError`, `ZeroDivisionError`, `ConnectionRefusedError`.
+
+<Callout type="warning" title="Nunca silencies todos los errores">
+  `except: pass` oculta los fallos y hace imposible depurar. Captura solo las excepciones que esperas y registra las
+  demás.
+</Callout>
+
+### Módulos y paquetes
+
+```python
+import hashlib                  # módulo de la biblioteca estándar
+from pathlib import Path        # importar solo una parte
+```
+
+Python trae «pilas incluidas»: `os`, `sys`, `re`, `json`, `csv`, `hashlib`, `socket`, `subprocess`, `datetime`,
+`argparse`… Para paquetes externos (como `requests`) se usa `pip` dentro de un **entorno virtual**, para no mezclar
+dependencias entre proyectos:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate      # en Windows: .venv\Scripts\activate
+pip install requests
+```
+
+El laboratorio no tiene internet, así que ahí solo usarás la biblioteca estándar.
+
+<Callout type="danger" title="Cadena de suministro">
+  Instalar un paquete ejecuta código de terceros. Hay campañas que publican paquetes maliciosos con nombres parecidos a
+  los populares (_typosquatting_). Revisa el nombre exacto, el autor y la popularidad antes de instalar.
+</Callout>
+
+</Task>

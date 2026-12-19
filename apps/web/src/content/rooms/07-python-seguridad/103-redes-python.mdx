@@ -1,0 +1,149 @@
+---
+title: Programación de red con Python
+code: CP-PYS-103
+module: 07-python-seguridad
+order: 3
+summary: Sockets TCP, comprobación de puertos, lectura de banners y consumo de APIs HTTP con la biblioteca estándar, contra un servicio de laboratorio.
+difficulty: intermedio
+estimatedMinutes: 60
+objectives:
+  - Conectarse a un servicio TCP con socket
+  - Comprobar si un puerto está abierto y leer su banner
+  - Consumir una API JSON con urllib
+  - Entender cómo funcionan por dentro las herramientas de escaneo
+prerequisites:
+  - 07-python-seguridad/101-hashes-codificacion
+  - 05-redes/103-tcp-udp-puertos
+tags: [python, socket, redes, api, banner]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado y un servicio de práctica en el equipo «servicio» (172.30.60.20). Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Sockets
+    questions:
+      - id: q1
+        prompt: ¿Qué método de socket devuelve 0 si la conexión tiene éxito, en lugar de lanzar una excepción?
+        answerHash: 5ca4a85c125112fe539a0a146244098bdc3819929b677993cbc53152a6c8fbb3
+        format: '**********'
+        points: 5
+      - id: q2
+        kind: flag
+        prompt: Conéctate al puerto 9000 del equipo «servicio» y envía el comando HOLA. ¿Qué bandera devuelve?
+        answerHash: f64f2877cd8021da5e42250f194bd0e4fa03a6d1fbecf4288434b0f3fcc63573
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 15
+  - id: t2
+    title: Puertos y banners
+    questions:
+      - id: q1
+        prompt: ¿Cuántos puertos TCP abiertos tiene el equipo «servicio» entre el 1 y el 10000?
+        answerHash: 052f1fc8b5e085614ae9c3c1ce8cc2e94a3b645f5d5e5fb2b126a457c2e19a21
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: Según su banner, ¿qué software y versión dice ejecutar el puerto 2222? (tal como aparece, sin «SSH-2.0-»)
+        answerHash: a40c06643dd33be831c213c71b18e52e82a75270f82e6d524806c20b54531cd4
+        format: '*******_*.***'
+        points: 10
+  - id: t3
+    title: Consumir una API
+    questions:
+      - id: q1
+        prompt: ¿Qué versión informa la API en http://servicio:8000/api/estado?
+        answerHash: 1c40f1ff4d449052dd3cb026ae5ec60d22055eaa6a385298aad011ef50cd22e3
+        format: '*.*.*'
+        points: 5
+      - id: q2
+        prompt: Según /api/equipos, ¿cuántos equipos están sin parchear?
+        answerHash: 4f2537ccfc247e28ab555b882a4f65964ecad014b198b40a4ad7d950993d5f33
+        format: '*'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **socket** es el extremo de una conexión de red. Con el módulo `socket` puedes hablar cualquier protocolo:
+
+```python
+import socket
+
+with socket.create_connection(("servicio", 9000), timeout=3) as s:
+    print(s.recv(1024).decode())          # el servidor saluda primero
+    s.sendall(b"HOLA\n")
+    print(s.recv(1024).decode())
+```
+
+- Los datos viajan como **bytes**: codifica al enviar (`.encode()` o `b"..."`) y decodifica al recibir.
+- Pon siempre un `timeout`: sin él, tu programa puede quedarse esperando para siempre.
+- `nc servicio 9000` (netcat) hace lo mismo desde la terminal, útil para probar a mano.
+
+</Task>
+
+<Task id="t2">
+
+### ¿Está abierto un puerto?
+
+```python
+import socket
+
+def puerto_abierto(host: str, puerto: int, timeout: float = 0.5) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(timeout)
+        return s.connect_ex((host, puerto)) == 0
+
+abiertos = [p for p in range(1, 10001) if puerto_abierto("servicio", p)]
+print(abiertos)
+```
+
+`connect_ex` intenta el saludo de tres vías completo: si el servidor responde SYN-ACK, el puerto está abierto. Es
+exactamente lo que hace un escaneo «TCP connect». Las herramientas profesionales como Nmap añaden técnicas más
+rápidas, paralelismo, detección de servicios y mucho más; ahora entiendes la base sobre la que trabajan.
+
+### Banners
+
+Muchos servicios se presentan al conectar: SSH, FTP, SMTP. El banner revela software y versión, que luego se cruza
+con bases de datos de vulnerabilidades.
+
+```python
+with socket.create_connection(("servicio", 2222), timeout=3) as s:
+    print(s.recv(256))
+```
+
+<Callout type="legal" title="Escanear también requiere permiso">
+  Comprobar puertos de equipos ajenos sin autorización puede considerarse un intento de intrusión y suele violar los
+  términos de servicio de los proveedores. Hazlo solo en tus laboratorios o dentro del alcance acordado.
+</Callout>
+
+<Callout type="tip" title="Defensa: no regales información">
+  Ocultar los banners o hacerlos genéricos (`server_tokens off` en nginx, `ServerTokens Prod` en Apache) no arregla una
+  vulnerabilidad, pero dificulta el reconocimiento automatizado.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+La biblioteca estándar incluye `urllib` para HTTP (fuera del laboratorio se suele usar el paquete `requests`):
+
+```python
+import json
+from urllib.request import urlopen
+
+with urlopen("http://servicio:8000/api/estado", timeout=5) as r:
+    print(r.status, r.headers["Content-Type"])
+    estado = json.load(r)
+
+with urlopen("http://servicio:8000/api/equipos", timeout=5) as r:
+    equipos = json.load(r)
+
+pendientes = [e["hostname"] for e in equipos if not e["parcheado"]]
+print(f"{len(pendientes)} equipos sin parchear: {', '.join(pendientes)}")
+```
+
+Con unas pocas líneas tienes un informe de cumplimiento de parches: así se automatizan muchas tareas de un equipo de
+seguridad.
+
+</Task>

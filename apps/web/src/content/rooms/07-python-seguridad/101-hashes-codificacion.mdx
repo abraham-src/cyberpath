@@ -1,0 +1,166 @@
+---
+title: Hashes, codificación y aleatoriedad
+code: CP-PYS-101
+module: 07-python-seguridad
+order: 1
+summary: Usa hashlib, base64 y secrets para calcular huellas, codificar datos y generar secretos, y descubre por qué un hash rápido protege mal una contraseña.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Calcular hashes de textos y archivos con hashlib
+  - Codificar y decodificar con base64
+  - Generar tokens y contraseñas seguras con secrets
+  - Entender por qué las contraseñas necesitan funciones lentas y sal
+prerequisites:
+  - 06-python-logica/104-archivos-errores-modulos
+  - 01-computadoras/104-archivos-hashes
+tags: [python, hashlib, base64, secrets, contraseñas]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con un hash objetivo y un diccionario en ~/05-hashing. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: hashlib
+    questions:
+      - id: q1
+        prompt: ¿Qué método convierte el resultado de un hash en texto hexadecimal?
+        answerHash: c8d3972c63bed2db90277a29a9d9a4d9274e922cd0890b0e1587cbf4a5f92b70
+        format: '*********'
+        points: 5
+      - id: q2
+        prompt: ¿Cuántos caracteres hexadecimales tiene un hash SHA-256?
+        answerHash: 891cee2e36a921f5cc2fa1bcc1881c90d7db6918f321a5b2aa2a6b6aa59be117
+        format: '**'
+        points: 5
+  - id: t2
+    title: base64 y secrets
+    questions:
+      - id: q1
+        prompt: ¿Qué módulo de Python debes usar para generar tokens y contraseñas seguros?
+        answerHash: 4d43066afd657186bcb06ffb5edc5e6b5ef522619e44fcb7e15450106d1852d8
+        format: '*******'
+        points: 5
+      - id: q2
+        prompt: ¿Qué función del módulo base64 decodifica Base64 estándar?
+        answerHash: e2d8146355c33caee9ee875f6918f73dab0816de4e159ef27d54b39456839f3a
+        format: '*********'
+        points: 5
+  - id: t3
+    title: Ataque de diccionario contra un hash
+    questions:
+      - id: q1
+        prompt: ¿Qué contraseña del diccionario produce el hash de ~/05-hashing/objetivo.txt?
+        answerHash: f6feff9d9c7161916d85d87ca5bc1ba73980991bf31a02c3d693f4b915cca4d4
+        format: '*******'
+        points: 20
+        hints:
+          - text: Recorre diccionario.txt, calcula sha256 de cada palabra (codificada con .encode()) y compárala con el objetivo.
+            cost: 5
+      - id: q2
+        prompt: ¿Cómo se llama el valor aleatorio que se añade a cada contraseña antes de calcular su hash?
+        answerHash: 21273f0839f52643b0a44bd1a04f87340e1c4eb7a89c1e4fec28a0e127438046
+        format: '***'
+        points: 5
+---
+
+<Task id="t1">
+
+```python
+import hashlib
+
+h = hashlib.sha256(b"hola")          # trabaja con bytes
+print(h.hexdigest())                  # texto hexadecimal (64 caracteres)
+
+texto = "contraseña"
+print(hashlib.sha256(texto.encode("utf-8")).hexdigest())   # str → bytes con .encode()
+```
+
+Para archivos grandes, se lee por bloques y se actualiza el hash:
+
+```python
+def sha256_archivo(ruta: str) -> str:
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for bloque in iter(lambda: f.read(65536), b""):
+            h.update(bloque)
+    return h.hexdigest()
+```
+
+Desde Python 3.11 existe `hashlib.file_digest(f, "sha256")`, que hace lo mismo.
+
+| Algoritmo | Bits | Caracteres hex |
+| --------- | ---- | -------------- |
+| MD5       | 128  | 32             |
+| SHA-1     | 160  | 40             |
+| SHA-256   | 256  | 64             |
+| SHA-512   | 512  | 128            |
+
+</Task>
+
+<Task id="t2">
+
+### base64
+
+```python
+import base64
+
+codificado = base64.b64encode(b"usuario:clave")    # b'dXN1YXJpbzpjbGF2ZQ=='
+base64.b64decode(codificado)                        # b'usuario:clave'
+base64.urlsafe_b64encode(b"...")                    # variante para URL y JWT
+```
+
+La autenticación HTTP Basic envía exactamente esto: `usuario:clave` en Base64. Sin TLS, es texto plano.
+
+### Aleatoriedad segura
+
+El módulo `random` sirve para simulaciones, **no** para seguridad: sus resultados se pueden predecir. Para tokens,
+contraseñas y claves usa `secrets`:
+
+```python
+import secrets
+import string
+
+secrets.token_hex(16)               # 32 caracteres hexadecimales
+secrets.token_urlsafe(32)           # token para enlaces de recuperación
+alfabeto = string.ascii_letters + string.digits + "!@#$%&*"
+clave = "".join(secrets.choice(alfabeto) for _ in range(20))
+```
+
+</Task>
+
+<Task id="t3">
+
+Si una base de datos guarda las contraseñas con un hash **rápido y sin sal** (como SHA-256 directo), quien la robe
+puede probar millones de candidatas por segundo. Es lo que vas a comprobar con un hash de laboratorio.
+
+```bash
+cd ~/05-hashing
+cat LEEME.txt
+cat objetivo.txt
+wc -l diccionario.txt
+```
+
+Escribe un programa que recorra el diccionario, calcule el SHA-256 de cada palabra y lo compare con el objetivo.
+
+### Cómo se protegen de verdad las contraseñas
+
+| Técnica                   | Qué aporta                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Sal** única por usuario | Dos usuarios con la misma contraseña tienen hashes distintos; inutiliza las tablas precalculadas |
+| Funciones **lentas**      | bcrypt, scrypt o **Argon2id** cuestan miles de veces más por intento                             |
+| Pimienta (_pepper_)       | Un secreto adicional guardado fuera de la base de datos                                          |
+
+```python
+# Con la biblioteca estándar: scrypt (en producción, usa argon2-cffi o bcrypt)
+import hashlib, secrets
+sal = secrets.token_bytes(16)
+hash_seguro = hashlib.scrypt(b"Verano2026!", salt=sal, n=2**14, r=8, p=1)
+```
+
+<Callout type="legal" title="Solo en tus laboratorios">
+  Recuperar contraseñas a partir de hashes ajenos sin autorización es ilegal. Esta técnica se usa profesionalmente en
+  auditorías autorizadas para medir la robustez de las contraseñas de una organización.
+</Callout>
+
+</Task>

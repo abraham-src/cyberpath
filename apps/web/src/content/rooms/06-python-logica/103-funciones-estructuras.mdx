@@ -1,0 +1,146 @@
+---
+title: Funciones y estructuras de datos
+code: CP-PRG-103
+module: 06-python-logica
+order: 3
+summary: Organiza tu código en funciones y guarda datos en listas, diccionarios, tuplas y conjuntos; análisis de direcciones IP como caso práctico.
+difficulty: fundamental
+estimatedMinutes: 60
+objectives:
+  - Definir funciones con parámetros y valores de retorno
+  - Elegir la estructura de datos adecuada para cada problema
+  - Contar y agrupar datos con diccionarios, conjuntos y Counter
+  - Usar comprensiones de listas
+prerequisites:
+  - 06-python-logica/102-decisiones-bucles
+tags: [python, funciones, listas, diccionarios]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con 500 direcciones IP en ~/03-funciones/ips.txt. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: Funciones
+    questions:
+      - id: q1
+        prompt: ¿Qué palabra clave define una función?
+        answerHash: 1c5972314587a8259a9605cc41b57840379a4772e1511a4c98be0113d7f5e710
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué palabra clave devuelve un valor desde una función?
+        answerHash: 9c28f7dd089614c48bdb42b53ff40a16465b22e893a42cb7721ead2538903bae
+        format: '******'
+        points: 5
+  - id: t2
+    title: Estructuras de datos
+    questions:
+      - id: q1
+        prompt: ¿Qué estructura de Python guarda elementos sin duplicados? (nombre del tipo)
+        answerHash: cfd558e51d174607e58d6ece47b690007bf46180f1579f3011c4732a76de86ab
+        format: '***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué estructura guarda pares clave-valor? (nombre del tipo)
+        answerHash: 8e0f23d90ddf895d775b71cbecfbb20731bf0d61ef23fdb581b676ff767e8c89
+        format: '****'
+        points: 5
+  - id: t3
+    title: Analiza las IP
+    questions:
+      - id: q1
+        prompt: ¿Cuántas direcciones IP distintas hay en ips.txt?
+        answerHash: 54549500ad04ee176db3db2d2b46d982a4bb2088cf21bfbf2f5c178c5681096b
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué IP aparece más veces?
+        answerHash: 2612057c3f62718a074942eee227b8085bde841b94d026c9400ad7f709680ea4
+        format: '***.***.*.*'
+        points: 10
+      - id: q3
+        prompt: ¿Cuántas líneas corresponden a la red 192.168.0.x?
+        answerHash: 1bfabccbe2b7a7e29e706ca0cebb063db6dae1a0d4c7a193dc8c542801801c7a
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+Una **función** agrupa instrucciones bajo un nombre para reutilizarlas:
+
+```python
+def es_puerto_admin(puerto: int) -> bool:
+    """Devuelve True si el puerto suele usarse para administración remota."""
+    return puerto in (22, 23, 3389, 5900)
+
+print(es_puerto_admin(3389))   # True
+```
+
+- `def` define la función; `return` devuelve el resultado.
+- Los **parámetros** pueden tener valores por defecto: `def escanear(host, timeout=2):`.
+- Las anotaciones (`: int`, `-> bool`) documentan los tipos; Python no las obliga, pero ayudan a leer el código.
+- La cadena entre triples comillas es la **docstring**: explica qué hace la función.
+
+Una buena función hace **una sola cosa** y tiene un nombre que lo dice.
+
+</Task>
+
+<Task id="t2">
+
+| Estructura | Sintaxis                          | Ordenada       | Modificable | Duplicados | Uso típico                           |
+| ---------- | --------------------------------- | -------------- | ----------- | ---------- | ------------------------------------ |
+| `list`     | `[22, 80, 443]`                   | Sí             | Sí          | Sí         | Secuencias de elementos              |
+| `tuple`    | `("10.0.0.1", 22)`                | Sí             | No          | Sí         | Registros fijos, claves de dict      |
+| `dict`     | `{"usuario": "ana", "uid": 1000}` | Sí (inserción) | Sí          | Claves no  | Buscar por clave, contar             |
+| `set`      | `{"10.0.0.1", "10.0.0.2"}`        | No             | Sí          | No         | Elementos únicos, pertenencia rápida |
+
+```python
+puertos = [22, 80, 443]
+puertos.append(8080)
+puertos[0]            # 22
+puertos[-1]           # 8080 (el último)
+puertos[1:3]          # [80, 443] (rebanada)
+
+servicio = {"puerto": 22, "nombre": "ssh"}
+servicio["nombre"]    # "ssh"
+servicio.get("version", "desconocida")
+for clave, valor in servicio.items():
+    print(clave, valor)
+
+unicas = set(["a", "b", "a"])   # {"a", "b"}
+```
+
+### Comprensiones
+
+Crean listas en una línea:
+
+```python
+altos = [p for p in puertos if p > 1024]
+cuadrados = {n: n ** 2 for n in range(5)}
+```
+
+</Task>
+
+<Task id="t3">
+
+Contar apariciones es una tarea constante en seguridad: IP en un registro, usuarios con fallos, puertos más usados.
+El módulo `collections` trae `Counter`, que lo hace por ti:
+
+```python
+from collections import Counter
+
+with open("ips.txt") as f:
+    ips = [linea.strip() for linea in f]
+
+print(len(ips))                    # total de líneas
+print(len(set(ips)))               # IP distintas
+conteo = Counter(ips)
+print(conteo.most_common(3))       # las 3 más frecuentes
+print(sum(1 for ip in ips if ip.startswith("192.168.")))
+```
+
+Prueba también a escribir una función `contar_por_red(ips)` que devuelva un diccionario con el número de líneas de
+cada red (`10.10.1.`, `10.10.2.` y `192.168.0.`).
+
+</Task>

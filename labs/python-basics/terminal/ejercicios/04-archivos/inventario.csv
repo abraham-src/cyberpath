@@ -1,0 +1,9 @@
+producto,cantidad,precio_unitario,proveedor
+laptop,17,450,TecnoSur
+monitor,13,450,TecnoSur
+router,33,15000,Acme
+switch,2,22000,Acme
+firewall,7,22000,Acme
+licencia-edr,10,1200,TecnoSur
+disco-ssd,30,3800,TecnoSur
+camara-ip,6,22000,Norte

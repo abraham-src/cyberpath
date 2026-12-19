@@ -1,0 +1,181 @@
+---
+title: 'Python: primeros pasos'
+code: CP-PRG-101
+module: 06-python-logica
+order: 1
+summary: Tu primer contacto con la programación - el intérprete, variables, tipos de datos, operadores y cómo leer y mostrar información.
+difficulty: fundamental
+estimatedMinutes: 50
+objectives:
+  - Usar el intérprete interactivo y ejecutar scripts
+  - Crear variables y reconocer los tipos básicos
+  - Operar con números y cadenas de texto
+  - Mostrar información con print y f-strings
+prerequisites:
+  - 03-linux/101-la-terminal
+tags: [python, programacion, variables, tipos]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Python 3.13 aislado con ejercicios en ~/01-primeros-pasos. Inícialo desde el panel de abajo.
+tasks:
+  - id: t1
+    title: El intérprete y tu primer programa
+    questions:
+      - id: q1
+        prompt: ¿Qué función de Python muestra texto en pantalla?
+        answerHash: ac72945b9c99fa130ed9a365834ea291a648f7f9c40bad1b415f82f0efb5e83d
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Con qué símbolo empieza un comentario en Python?
+        answerHash: ea254aae2676fa081cc66f1cc225ba5f421c66b25759726cafd9556040ce1fe3
+        format: '*'
+        points: 5
+  - id: t2
+    title: Variables y tipos
+    questions:
+      - id: q1
+        prompt: ¿De qué tipo es el valor 3.14? (nombre del tipo en Python)
+        answerHash: ef85be7f57365476a3c5214859a19761a9d09bac3008cb01302d9e658145e5a9
+        format: '*****'
+        points: 5
+      - id: q2
+        prompt: ¿Qué tipo tiene el valor True?
+        answerHash: 5d549ce37f8334bd310ce82fc561581e7a997d54a70ffcad72c7b2903ad901c3
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué devuelve len("ciberseguridad")?
+        answerHash: bad045be349a652c29b5cdf1ee15c16fb1dbf1a405a496a6194af4e3d178adc9
+        format: '**'
+        points: 5
+  - id: t3
+    title: Operadores
+    questions:
+      - id: q1
+        prompt: ¿Cuánto vale 7 // 2?
+        answerHash: 21cd68fb1ad9796b9436cca57bcfa52512f8545b9314e3f5b46943c325bad642
+        format: '*'
+        points: 5
+      - id: q2
+        prompt: ¿Cuánto vale 2 ** 10?
+        answerHash: 3bf207ddf5a64d9554f754ed12a712a3bd3b119a327a0f6b1eb61c8da72259c9
+        format: '****'
+        points: 5
+      - id: q3
+        prompt: ¿Qué resultado da "10" + "5"?
+        answerHash: 141bfdc5916887bc033b88b87ac88b52451a9c54d0e63d63caa0196f7764a2dc
+        format: '***'
+        points: 5
+      - id: q4
+        prompt: Sin ejecutarlo primero, ¿qué imprime ~/01-primeros-pasos/misterio.py? Después compruébalo.
+        answerHash: 2ed8f5246f941c78c1637ac408753cccb7f2c31622d44cb740ba871c6e0c2dc2
+        format: '*'
+        points: 10
+---
+
+<Task id="t1">
+
+Programar es escribir instrucciones precisas para que la computadora las ejecute. En ciberseguridad lo necesitarás
+para automatizar tareas, analizar datos, entender exploits y malware, y crear tus propias herramientas.
+
+**Python** es el lenguaje más usado en seguridad: es fácil de leer, tiene bibliotecas para casi todo y muchas
+herramientas profesionales están escritas en él.
+
+### El intérprete interactivo
+
+Inicia el laboratorio y escribe `python3`. Aparece el indicador `>>>`: cada línea que escribas se ejecuta al momento.
+
+```python
+>>> print("Hola, mundo")
+Hola, mundo
+>>> 2 + 3
+5
+>>> exit()
+```
+
+### Scripts
+
+Un programa de verdad se guarda en un archivo `.py` y se ejecuta desde la terminal:
+
+```bash
+cd ~/01-primeros-pasos
+cat hola.py
+python3 hola.py
+nano mi_programa.py      # crea tu propio archivo; guarda con Ctrl+O y sal con Ctrl+X
+```
+
+Todo lo que va después de `#` es un **comentario**: Python lo ignora. Úsalo para explicar el porqué del código.
+
+</Task>
+
+<Task id="t2">
+
+Una **variable** es un nombre que apunta a un valor. En Python no hace falta declarar el tipo:
+
+```python
+usuario = "ana"          # str: texto
+intentos = 3             # int: número entero
+umbral = 0.75            # float: número decimal
+bloqueado = False        # bool: verdadero o falso
+nada = None              # ausencia de valor
+```
+
+| Tipo    | Ejemplos                | Para qué                                   |
+| ------- | ----------------------- | ------------------------------------------ |
+| `str`   | `"admin"`, `'10.0.0.1'` | Texto                                      |
+| `int`   | `22`, `-5`, `0xff`      | Enteros                                    |
+| `float` | `3.14`, `1e-3`          | Decimales                                  |
+| `bool`  | `True`, `False`         | Condiciones                                |
+| `bytes` | `b"\x7fELF"`            | Datos binarios: paquetes, archivos, hashes |
+
+```python
+type(3.14)          # <class 'float'>
+len("admin")        # 5
+int("22")           # convierte texto a número
+str(443)            # convierte número a texto
+```
+
+Los nombres de variables usan minúsculas y guiones bajos (`ip_origen`) y deben describir lo que guardan.
+
+</Task>
+
+<Task id="t3">
+
+### Operadores
+
+| Operador | Significado              | Ejemplo  | Resultado |
+| -------- | ------------------------ | -------- | --------- |
+| `+ - *`  | Suma, resta, producto    | `3 * 4`  | `12`      |
+| `/`      | División (siempre float) | `7 / 2`  | `3.5`     |
+| `//`     | División entera          | `7 // 2` | `3`       |
+| `%`      | Resto (módulo)           | `7 % 2`  | `1`       |
+| `**`     | Potencia                 | `2 ** 8` | `256`     |
+
+Con texto, `+` concatena y `*` repite: `"ab" * 3` → `"ababab"`. Por eso `"10" + "5"` no suma: une dos cadenas.
+
+### f-strings
+
+La forma moderna de mezclar texto y variables:
+
+```python
+ip = "10.0.0.5"
+puerto = 22
+print(f"Conexión a {ip}:{puerto}")
+print(f"{2 ** 16 = }")          # muestra la expresión y su resultado
+```
+
+### Leer datos del usuario
+
+```python
+nombre = input("¿Cómo te llamas? ")
+edad = int(input("¿Edad? "))     # input siempre devuelve str
+```
+
+<Callout type="tip" title="Orden de las operaciones">
+  Como en matemáticas: primero `**`, después `*`, `/`, `//` y `%` (de izquierda a derecha) y al final `+` y `-`. Ante la
+  duda, usa paréntesis.
+</Callout>
+
+</Task>
