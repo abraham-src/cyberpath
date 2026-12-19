@@ -1,0 +1,13 @@
+number: 2
+level: n0
+code: CP-LAB
+title: 'Monta tu laboratorio'
+summary: 'Virtualización, Kali Linux, Docker, el agente de laboratorios de CyberPath y redes aisladas para practicar sin riesgo.'
+objectives:
+  - 'Instalar VirtualBox y una VM de Kali Linux'
+  - 'Instalar Docker y ejecutar contenedores'
+  - 'Conectar el agente de laboratorios de CyberPath'
+  - 'Aislar el laboratorio de tu red doméstica'
+estimatedHours: 5
+status: en-desarrollo
+tags: [laboratorio, docker, kali]

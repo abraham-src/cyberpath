@@ -1,0 +1,12 @@
+number: 27
+level: n4
+code: CP-APT
+title: 'Ciberguerra y grupos APT'
+summary: 'La guerra silenciosa: operaciones patrocinadas por estados, ataques a infraestructura crítica, espionaje y ransomware a gran escala, analizados con fuentes públicas.'
+objectives:
+  - 'Analizar casos como Stuxnet, NotPetya y SolarWinds'
+  - 'Entender cómo operan los grupos APT'
+  - 'Relacionar el contexto geopolítico con el riesgo de una empresa'
+estimatedHours: 8
+status: planificado
+tags: [apt, ciberguerra]

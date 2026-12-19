@@ -1,0 +1,13 @@
+number: 0
+level: n0
+code: CP-ETH
+title: 'Ética, marco legal y mentalidad profesional'
+summary: 'Qué es el hacking ético, qué dice la ley en México y en el mundo, cómo se obtiene autorización y cómo piensa un profesional de la seguridad.'
+objectives:
+  - 'Distinguir hacking ético de actividad delictiva'
+  - 'Conocer los arts. 211 bis 1 a 7 del Código Penal Federal y la LFPDPPP'
+  - 'Redactar un alcance y una carta de autorización'
+  - 'Entender la tríada CIA y los roles de la industria'
+estimatedHours: 4
+status: en-desarrollo
+tags: [etica, legal, fundamentos]

@@ -1,0 +1,12 @@
+number: 12
+level: n2
+code: CP-ENU
+title: 'Escaneo y enumeración'
+summary: 'nmap a fondo, enumeración de servicios (SMB, FTP, SSH, HTTP, SNMP, bases de datos) y detección de vulnerabilidades.'
+objectives:
+  - 'Dominar nmap y sus scripts NSE'
+  - 'Enumerar los servicios más comunes'
+  - 'Priorizar hallazgos para la explotación'
+estimatedHours: 12
+status: planificado
+tags: [nmap, enumeracion]

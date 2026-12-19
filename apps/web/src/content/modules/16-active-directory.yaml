@@ -1,0 +1,12 @@
+number: 16
+level: n2
+code: CP-ADS
+title: 'Active Directory'
+summary: 'Arquitectura de AD, Kerberos, enumeración con BloodHound, ataques comunes y su detección.'
+objectives:
+  - 'Entender dominios, Kerberos y NTLM'
+  - 'Ejecutar ataques comunes a AD en un laboratorio'
+  - 'Detectar y mitigar estos ataques'
+estimatedHours: 22
+status: planificado
+tags: [active-directory, kerberos]

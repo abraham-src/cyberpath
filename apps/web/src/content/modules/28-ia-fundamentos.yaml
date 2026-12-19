@@ -1,0 +1,12 @@
+number: 28
+level: n4
+code: CP-AIF
+title: 'Cómo funciona la inteligencia artificial'
+summary: 'Machine learning, redes neuronales, modelos de lenguaje (LLMs), embeddings, RAG y agentes explicados desde cero.'
+objectives:
+  - 'Explicar cómo aprende un modelo'
+  - 'Entender cómo funciona un LLM por dentro'
+  - 'Describir arquitecturas RAG y de agentes'
+estimatedHours: 10
+status: planificado
+tags: [ia, llm, machine-learning]

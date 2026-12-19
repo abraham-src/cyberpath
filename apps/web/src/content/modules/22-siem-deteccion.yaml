@@ -1,0 +1,12 @@
+number: 22
+level: n3
+code: CP-DET
+title: 'Logs, SIEM y detección'
+summary: 'Fuentes de logs, Sysmon, Wazuh, Elastic, reglas Sigma, IDS (Suricata, Zeek) e ingeniería de detección.'
+objectives:
+  - 'Centralizar y analizar logs'
+  - 'Escribir reglas de detección Sigma'
+  - 'Investigar alertas en un SIEM'
+estimatedHours: 18
+status: planificado
+tags: [siem, wazuh, sigma]

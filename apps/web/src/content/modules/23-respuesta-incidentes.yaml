@@ -1,0 +1,12 @@
+number: 23
+level: n3
+code: CP-IRP
+title: 'Respuesta a incidentes'
+summary: 'Ciclo NIST de respuesta a incidentes, playbooks, contención, erradicación, recuperación y lecciones aprendidas.'
+objectives:
+  - 'Aplicar el ciclo de respuesta a incidentes'
+  - 'Redactar y ejecutar playbooks'
+  - 'Comunicar un incidente a la dirección'
+estimatedHours: 10
+status: planificado
+tags: [incidentes, dfir]

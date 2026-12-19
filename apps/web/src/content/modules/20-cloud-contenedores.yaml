@@ -1,0 +1,12 @@
+number: 20
+level: n2
+code: CP-CLD
+title: 'Cloud y contenedores'
+summary: 'Modelo de responsabilidad compartida, IAM, errores de configuración en AWS, Azure y GCP, Docker y Kubernetes.'
+objectives:
+  - 'Identificar errores de configuración en la nube'
+  - 'Auditar contenedores e imágenes'
+  - 'Aplicar buenas prácticas de IAM'
+estimatedHours: 14
+status: planificado
+tags: [cloud, docker, kubernetes]

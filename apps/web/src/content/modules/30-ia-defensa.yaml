@@ -1,0 +1,12 @@
+number: 30
+level: n4
+code: CP-AID
+title: 'Proteger la IA y usarla para defender'
+summary: 'Controles para aplicaciones con IA, gobierno del uso de IA y la IA como aliada del analista y del pentester.'
+objectives:
+  - 'Diseñar controles para aplicaciones con LLMs'
+  - 'Usar la IA de forma responsable en tareas de seguridad'
+  - 'Evaluar los riesgos de adoptar IA en una empresa'
+estimatedHours: 8
+status: planificado
+tags: [ia, defensa]

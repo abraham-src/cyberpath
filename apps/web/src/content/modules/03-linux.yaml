@@ -1,0 +1,13 @@
+number: 3
+level: n0
+code: CP-LNX
+title: 'Linux desde cero'
+summary: 'La terminal, el sistema de archivos, usuarios y permisos, procesos, paquetes, servicios y logs.'
+objectives:
+  - 'Moverte con soltura por la terminal'
+  - 'Gestionar archivos, usuarios, grupos y permisos'
+  - 'Administrar procesos, servicios y paquetes'
+  - 'Leer logs y buscar información con grep, find y awk'
+estimatedHours: 14
+status: en-desarrollo
+tags: [linux, bash, terminal]

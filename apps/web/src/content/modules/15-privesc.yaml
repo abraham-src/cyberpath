@@ -1,0 +1,12 @@
+number: 15
+level: n2
+code: CP-PRV
+title: 'Escalada de privilegios'
+summary: 'Vectores de escalada en Linux y Windows: permisos, SUID, sudo, servicios, tareas programadas, kernel y credenciales.'
+objectives:
+  - 'Enumerar vectores de escalada de forma sistemática'
+  - 'Escalar privilegios en Linux y Windows'
+  - 'Aplicar las mitigaciones correspondientes'
+estimatedHours: 16
+status: planificado
+tags: [privesc, linux, windows]

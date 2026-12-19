@@ -1,0 +1,13 @@
+number: 6
+level: n1
+code: CP-PRG
+title: 'Lógica de programación con Python'
+summary: 'Programar desde cero: variables, tipos, condiciones, bucles, funciones, estructuras de datos, archivos y errores.'
+objectives:
+  - 'Pensar un problema como algoritmo'
+  - 'Escribir programas en Python con funciones y estructuras de datos'
+  - 'Leer y escribir archivos'
+  - 'Depurar errores'
+estimatedHours: 18
+status: planificado
+tags: [python, programacion]

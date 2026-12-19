@@ -1,0 +1,12 @@
+number: 24
+level: n3
+code: CP-FOR
+title: 'Forense digital'
+summary: 'Adquisición de evidencias, cadena de custodia, forense de disco, memoria (Volatility) y línea de tiempo.'
+objectives:
+  - 'Adquirir evidencias preservando la integridad'
+  - 'Analizar memoria con Volatility'
+  - 'Construir una línea de tiempo del incidente'
+estimatedHours: 14
+status: planificado
+tags: [forense, volatility]

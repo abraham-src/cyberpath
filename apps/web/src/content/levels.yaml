@@ -1,0 +1,77 @@
+- id: n0
+  order: 0
+  code: N0
+  title: Fundamentos absolutos
+  subtitle: Desde cero, sin conocimientos previos
+  description: >-
+    Ética y marco legal, cómo funciona una computadora, cómo montar tu laboratorio, Linux, Windows y redes.
+    Es la base sobre la que se construye todo lo demás.
+  outcomes:
+    - Entiendes qué es legal y qué no en ciberseguridad
+    - Manejas Linux y Windows desde la terminal
+    - Comprendes cómo viaja la información por una red
+    - Tienes un laboratorio propio funcionando
+
+- id: n1
+  order: 1
+  code: N1
+  title: Programación desde cero
+  subtitle: Automatiza, entiende y construye herramientas
+  description: >-
+    Lógica de programación con Python, Python aplicado a seguridad, scripting en Bash y PowerShell, y cómo funciona
+    la web por dentro (HTML, JavaScript, HTTP, APIs y SQL).
+  outcomes:
+    - Escribes scripts para automatizar tareas de seguridad
+    - Lees y entiendes código de exploits y herramientas
+    - Comprendes cómo se construye una aplicación web
+
+- id: n2
+  order: 2
+  code: N2
+  title: Seguridad ofensiva
+  subtitle: Red Team y pruebas de penetración
+  description: >-
+    Metodología de pentesting, OSINT, enumeración, hacking web y de APIs, explotación, escalada de privilegios, Active
+    Directory, contraseñas, redes inalámbricas, ingeniería social y cloud.
+  outcomes:
+    - Ejecutas un pentest completo siguiendo una metodología profesional
+    - Dominas las herramientas ofensivas más usadas en la industria
+    - Explicas cada vulnerabilidad junto con su mitigación
+
+- id: n3
+  order: 3
+  code: N3
+  title: Seguridad defensiva
+  subtitle: Blue Team, detección y respuesta
+  description: >-
+    Hardening, monitoreo con SIEM, ingeniería de detección, respuesta a incidentes, forense digital y análisis de
+    malware introductorio.
+  outcomes:
+    - Detectas ataques en logs y en tráfico de red
+    - Respondes a un incidente siguiendo un plan formal
+    - Fortificas sistemas Linux, Windows y redes
+
+- id: n4
+  order: 4
+  code: N4
+  title: Amenazas actuales e inteligencia artificial
+  subtitle: El panorama real y la seguridad de la IA
+  description: >-
+    Inteligencia de amenazas, MITRE ATT&CK, ciberguerra y grupos APT, cómo funciona la inteligencia artificial, cómo se
+    ataca y cómo se protege.
+  outcomes:
+    - Analizas campañas reales y las mapeas a técnicas ATT&CK
+    - Entiendes cómo funcionan los modelos de lenguaje y sus riesgos
+    - Evalúas y proteges aplicaciones que usan IA
+
+- id: n5
+  order: 5
+  code: N5
+  title: Desarrollo profesional
+  subtitle: Del aprendizaje al empleo
+  description: >-
+    Gobierno, riesgo y cumplimiento, redacción de informes, certificaciones, portafolio, entrevistas y proyecto final.
+  outcomes:
+    - Redactas informes técnicos y ejecutivos de calidad profesional
+    - Conoces los marcos normativos que usan las empresas
+    - Tienes un portafolio y un plan de carrera

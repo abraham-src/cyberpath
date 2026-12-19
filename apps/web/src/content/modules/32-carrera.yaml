@@ -1,0 +1,12 @@
+number: 32
+level: n5
+code: CP-CAR
+title: 'Informes, certificaciones y carrera'
+summary: 'Redacción de informes, certificaciones (eJPT, Security+, CySA+, OSCP), portafolio, CV, entrevistas y proyecto final.'
+objectives:
+  - 'Redactar un informe técnico y uno ejecutivo'
+  - 'Elegir tu ruta de certificaciones'
+  - 'Preparar tu portafolio y tus entrevistas'
+estimatedHours: 12
+status: planificado
+tags: [carrera, certificaciones]
