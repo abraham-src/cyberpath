@@ -1,0 +1,7 @@
+root:!:20405:0:99999:7:::
+lmendez:$y$j9T$Hn0bq3W5lJ7cLx2v9sQeT1$8vYq0mJ3dR6kPz4tW1hN5cF2gB7sA9xE0uL3iO6pK.D:20398:0:99999:7:::
+atorres:$6$Qm7rT2vX9kLp4sWz$cqrP9C5prc4sySbzRBHEKuD3pTAtPALFy3BruYnFNwOvK.NmR137zOEi2JrEdywmqRaYADRuaBSf4q3zHgyTe/:20380:0:99999:7:::
+rsalinas:$1$8fKd2LqP$kfW/chDzc5OKv82HWAY.B0:19172:0:99999:7:::
+mgarza:$2b$12$Kp3x9VbN2qLm7sTz4WcE1uHq8YdR5fJ0gA6iO3nB2vC7xZ9wM1kLe:20401:0:99999:7:::
+invitado::20200:0:99999:7:::
+deploy:*:20100:0:99999:7:::

@@ -1,0 +1,100 @@
+---
+title: Cifrado y firmas con OpenSSL
+code: CP-CRY-102
+module: 17-password-cripto
+order: 2
+summary: Descifra un archivo protegido con contraseña, verifica la firma digital de un contrato y descubre cuál de dos versiones fue manipulada.
+difficulty: intermedio
+estimatedMinutes: 55
+objectives:
+  - Cifrar y descifrar archivos con AES y derivación de claves
+  - Calcular y comparar hashes de archivos
+  - Verificar firmas digitales con una clave pública
+prerequisites:
+  - 17-password-cripto/101-fundamentos-cripto
+tags: [criptografia, openssl, firmas, aes]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con OpenSSL y los archivos del ejercicio en ~/09-cripto.
+tasks:
+  - id: t1
+    title: Cifrado simétrico
+    questions:
+      - id: q1
+        kind: flag
+        prompt: Descifra secreto.enc (AES-256-CBC, PBKDF2 con 100000 iteraciones, contraseña LaboratorioCripto2026). ¿Qué bandera contiene?
+        answerHash: 9830161331b8a88e83686a0aa07683705612f4fd9b92cf1227a690e98bc9a186
+        format: 'CP{...}'
+        caseSensitive: true
+        points: 20
+      - id: q2
+        prompt: ¿Qué función de derivación convierte la contraseña en una clave de 256 bits? (siglas)
+        answerHash: e15e5f5d979dd513ecba4778d1ae9c43e50157374ce804289895cb4690265141
+        format: '******'
+        points: 5
+  - id: t2
+    title: Firmas digitales
+    questions:
+      - id: q1
+        prompt: ¿Qué contrato tiene una firma válida? (nombre del archivo)
+        answerHash: 3d4f0a7a561733c64728b16ad461c60886d11e962f1db20e5fe74b8768cc19ba
+        format: '********-*.***'
+        points: 15
+      - id: q2
+        prompt: ¿Qué importe aparece en el contrato manipulado? (solo el número, tal como aparece)
+        answerHash: aa46b3359d5dbe7fc0923b3114c86096945b60810c88fdc27f3f269e48c099a6
+        format: '*******'
+        points: 10
+      - id: q3
+        prompt: ¿Cuántos bits tiene la clave pública RSA del firmante?
+        answerHash: d7812ae5745bd19eb91c2fef8ef33d96efea26589dbb2cffa5047c8d3df33715
+        format: '****'
+        points: 5
+---
+
+<Task id="t1">
+
+[OpenSSL](https://docs.openssl.org/master/man1/) es la navaja suiza de la criptografía en línea de comandos.
+
+```bash
+cd ~/09-cripto
+ls -l
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -in secreto.enc -out secreto.txt
+cat secreto.txt
+```
+
+Te pedirá la contraseña. Qué hace cada opción:
+
+- `-d`: descifrar (sin ella, cifra).
+- `-aes-256-cbc`: algoritmo y modo.
+- `-pbkdf2 -iter 100000`: deriva la clave de la contraseña con **PBKDF2** y 100 000 iteraciones, para que probar
+  contraseñas sea lento. Sin `-pbkdf2`, OpenSSL usa un método antiguo y débil.
+
+El archivo empieza por `Salted__` seguido de la **sal** aleatoria: compruébalo con `xxd secreto.enc | head -1`.
+
+<Callout type="tip" title="Para cifrar tus archivos">
+  Para uso real, herramientas como [age](https://age-encryption.org/) o GnuPG gestionan claves y cifrado autenticado por
+  ti y son más difíciles de usar mal que `openssl enc`.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Una **firma digital** es el hash del documento cifrado con la clave **privada** del firmante. Para verificarla se usa la
+clave **pública**: si el documento cambia un solo carácter, la verificación falla.
+
+```bash
+cat contrato-a.txt contrato-b.txt
+sha256sum contrato-a.txt contrato-b.txt
+openssl pkey -pubin -in publica.pem -noout -text | head -1
+openssl dgst -sha256 -verify publica.pem -signature contrato.sig contrato-a.txt
+openssl dgst -sha256 -verify publica.pem -signature contrato.sig contrato-b.txt
+```
+
+La firma garantiza **integridad** (no se modificó), **autenticidad** (lo firmó quien tiene la clave privada) y **no
+repudio**. Pero no dice **quién** es el dueño de la clave pública: para eso existen los certificados, en la sala
+siguiente.
+
+</Task>

@@ -1,0 +1,109 @@
+---
+title: PKI y certificados
+code: CP-CRY-103
+module: 17-password-cripto
+order: 3
+summary: Cómo un certificado une una clave pública a una identidad, cómo se valida una cadena de confianza y qué revisar en un certificado.
+difficulty: intermedio
+estimatedMinutes: 50
+objectives:
+  - Leer los campos de un certificado X.509
+  - Validar una cadena de certificados contra una CA
+  - Conocer el ciclo de vida de un certificado y su revocación
+prerequisites:
+  - 17-password-cripto/102-cifrado-openssl
+  - 05-redes/105-http-tls
+tags: [criptografia, pki, x509, tls]
+lab:
+  id: python-basics
+  kind: terminal
+  description: Terminal con OpenSSL y los certificados del ejercicio en ~/09-cripto.
+tasks:
+  - id: t1
+    title: Leer un certificado
+    questions:
+      - id: q1
+        prompt: ¿Para qué nombre (CN) se emitió servidor.crt?
+        answerHash: ef4b67309f75ba0f2f9dcdd4b204bba4d6002c40339e7d1d548f91cb1f42e814
+        format: '******.*********.***'
+        points: 5
+      - id: q2
+        prompt: ¿Qué otro nombre DNS incluye en su extensión subjectAltName?
+        answerHash: 6893923ca601fd51eea6116f6d4186122f3a1120e82c406b2f6777f66afd9e96
+        format: '***.*********.***'
+        points: 10
+      - id: q3
+        prompt: ¿En qué año caduca?
+        answerHash: d06a20b6b5bfb2b2f93c8fffc7d2d0dd0c1e165d4ef68aaba5e2163f11b3b669
+        format: '****'
+        points: 5
+  - id: t2
+    title: Cadena de confianza
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama (CN) la autoridad que lo emitió?
+        answerHash: 5d97edddedd58ceba2dedfae349093c4e9c59a80b88a05229a0a4ad2b5a2c278
+        format: '********* ***** ** *******'
+        points: 10
+      - id: q2
+        prompt: ¿Qué protocolo permite consultar en línea si un certificado está revocado? (siglas)
+        answerHash: fc1ec95fd7412472b2344c7083fd00d73505a6c2c3d8b9f4afe4b30e3dcadb63
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+Un **certificado X.509** es un documento firmado por una **autoridad de certificación** (CA) que dice: «esta clave
+pública pertenece a este nombre, durante estas fechas».
+
+```bash
+cd ~/09-cripto
+openssl x509 -in servidor.crt -noout -subject -issuer -dates
+openssl x509 -in servidor.crt -noout -ext subjectAltName
+openssl x509 -in servidor.crt -noout -text | less
+```
+
+Campos que debes revisar:
+
+| Campo                    | Qué indica                                                               |
+| ------------------------ | ------------------------------------------------------------------------ |
+| Subject / CN             | A quién se emitió                                                        |
+| Subject Alternative Name | Los nombres DNS para los que es válido (los navegadores solo miran este) |
+| Issuer                   | Quién lo firmó                                                           |
+| Validity                 | Fechas de inicio y fin                                                   |
+| Public-Key               | Algoritmo y tamaño de la clave                                           |
+| Extended Key Usage       | Para qué sirve: servidor, cliente, firma de código…                      |
+
+</Task>
+
+<Task id="t2">
+
+El navegador confía en un certificado si puede construir una **cadena** hasta una CA raíz de su almacén de confianza:
+
+```text
+CA raíz (en el almacén del sistema) → CA intermedia → certificado del servidor
+```
+
+```bash
+openssl x509 -in ca.crt -noout -subject -issuer
+openssl verify -CAfile ca.crt servidor.crt
+```
+
+Una **CA interna** como la de Comercial Norte solo es válida en los equipos donde la empresa instaló su raíz. Fuera, el
+navegador mostrará un error.
+
+Ciclo de vida:
+
+- **Emisión** tras validar la identidad; para webs públicas, gratis y automatizada con
+  [Let's Encrypt](https://letsencrypt.org/docs/) y el protocolo ACME.
+- **Caducidad**: los certificados públicos duran cada vez menos (el CA/Browser Forum aprobó reducirlos por etapas hasta
+  47 días en 2029), lo que obliga a automatizar.
+- **Revocación** si la clave privada se compromete: listas **CRL** o consulta en línea con **OCSP**.
+
+<Callout type="warning" title="Lo que vigila un defensor">
+  Certificados caducados que rompen servicios, claves privadas sin protección en servidores o repositorios, CA internas
+  con claves débiles, y certificados emitidos para tus dominios que no reconoces (Certificate Transparency, módulo 11).
+</Callout>
+
+</Task>
