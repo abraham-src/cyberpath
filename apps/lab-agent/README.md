@@ -34,12 +34,12 @@ La consola muestra un **token de emparejamiento**. Abre una sala con laboratorio
 
 ## Configuración
 
-| Variable                | Por defecto      | Uso                                                                       |
-| ----------------------- | ---------------- | ------------------------------------------------------------------------- |
-| `CYBERPATH_AGENT_PORT`  | `7777`           | Puerto del agente                                                         |
-| `CYBERPATH_ORIGINS`     | orígenes locales | Orígenes extra permitidos, separados por comas (p. ej. la URL desplegada) |
-| `CYBERPATH_AGENT_TOKEN` | token aleatorio  | Token fijo (útil en pruebas)                                              |
-| `CYBERPATH_LABS_DIR`    | `../../labs`     | Carpeta del catálogo de laboratorios                                      |
+| Variable                | Por defecto      | Uso                                                                                                                                          |
+| ----------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CYBERPATH_AGENT_PORT`  | `7777`           | Puerto del agente                                                                                                                            |
+| `CYBERPATH_ORIGINS`     | orígenes locales | Orígenes extra permitidos, separados por comas (p. ej. la URL desplegada). También se leen del archivo `~/.cyberpath/origins`, uno por línea |
+| `CYBERPATH_AGENT_TOKEN` | token aleatorio  | Token fijo (útil en pruebas)                                                                                                                 |
+| `CYBERPATH_LABS_DIR`    | `../../labs`     | Carpeta del catálogo de laboratorios                                                                                                         |
 
 ## Crear un laboratorio
 

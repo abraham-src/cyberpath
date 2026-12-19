@@ -69,10 +69,10 @@ docs/            Arquitectura y temario
 - [x] **F3**: panel personal, puntos, insignias y racha
 - [x] **F4**: buscador, glosario, cheat sheets y Arsenal
 - [x] **F-LAB**: agente local + terminal web
-- [ ] **F5**: niveles N0 y N1 completos
-- [ ] **F6**: laboratorios web y escenarios de ataques a empresas
-- [ ] **F7**: estructura base de N2–N5 y sección de actualidad
-- [ ] **F8**: despliegue en Cloudflare Pages + Access
+- [x] **F5**: temario completo de N0 a N5 (32 módulos, 138 salas selladas)
+- [x] **F6**: DVWA, Juice Shop, WebGoat, auditoría de privilegios, 10 escenarios purple team y modo CTF
+- [x] **F7**: sección Actualidad (KEV, avisos de CISA y NVD) reconstruida a diario
+- [ ] **F8**: despliegue en Cloudflare Pages + Access (guía en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md); falta crear la cuenta)
 
 ## Uso ético
 
