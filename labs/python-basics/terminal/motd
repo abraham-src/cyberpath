@@ -4,4 +4,5 @@
   Python 3.13 sin internet. Ejercicios en tu carpeta personal.
   Servicio de práctica: servicio (172.30.60.20)
   Escribe "python3" para abrir el intérprete.
+  Herramientas: curl, jq, sqlite3, openssl, yara.
 

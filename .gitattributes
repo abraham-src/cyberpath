@@ -8,3 +8,4 @@ labs/linux-basics/ejercicios/binarios/** binary
 *.pcap binary
 labs/python-basics/terminal/ejercicios/09-cripto/** binary
 *.img binary
+labs/python-basics/terminal/ejercicios/12-malware/muestras/*.bin binary
