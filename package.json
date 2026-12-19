@@ -1,7 +1,7 @@
 {
   "name": "cyberpath",
   "private": true,
-  "description": "CyberPath Academy: plataforma gratuita para aprender ciberseguridad y hacking Ã©tico desde cero.",
+  "description": "CyberPath Academy: plataforma gratuita para aprender ciberseguridad y hacking ético desde cero.",
   "license": "MIT",
   "type": "module",
   "workspaces": [
@@ -14,12 +14,13 @@
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "preview": "npm run preview -w apps/web",
-    "check": "npm run check -w apps/web",
-    "test": "npm run test -w apps/web",
+    "check": "npm run check --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
     "hash": "npm run hash -w apps/web --",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "agent": "npm start -w apps/lab-agent"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
