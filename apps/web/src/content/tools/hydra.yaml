@@ -1,0 +1,24 @@
+name: 'THC Hydra'
+category: contrasenas
+tier: competencia
+summary: 'Herramienta para auditar la robustez de contraseñas en servicios de red con autenticación.'
+website: 'https://github.com/vanhauser-thc/thc-hydra'
+license: 'AGPL-3.0'
+useCases:
+  - 'Auditar credenciales débiles en servicios propios'
+  - 'Demostrar la necesidad de bloqueo de cuentas y MFA'
+install:
+  kali: 'sudo apt install hydra'
+  arch: 'sudo pacman -S hydra'
+  macos: 'brew install hydra'
+docs:
+  - label: 'Repositorio y documentación oficial'
+    url: 'https://github.com/vanhauser-thc/thc-hydra'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (hydra)'
+    url: 'https://www.kali.org/tools/hydra/'
+    kind: manual
+detection: 'Muchos inicios de sesión fallidos en poco tiempo: eventos 4625 en Windows y auth.log en Linux. Se mitiga con bloqueo de cuentas, fail2ban y MFA.'
+alternatives: ['Medusa', 'NetExec']
+modules: [17-password-cripto]
+tags: [fuerza-bruta]

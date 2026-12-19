@@ -1,0 +1,23 @@
+name: 'Ncat / Netcat'
+category: utilidades
+tier: dominio
+summary: 'La «navaja suiza» de TCP/UDP: abre conexiones, escucha en puertos y transfiere datos.'
+website: 'https://nmap.org/ncat/'
+license: 'Nmap Public Source License'
+useCases:
+  - 'Probar si un puerto acepta conexiones'
+  - 'Transferir archivos dentro de un laboratorio'
+  - 'Depurar servicios de red'
+install:
+  kali: 'sudo apt install ncat'
+  arch: 'sudo pacman -S nmap (incluye ncat)'
+  windows: 'Incluido en el instalador de Nmap'
+  macos: 'brew install nmap (incluye ncat)'
+docs:
+  - label: 'Guía oficial de Ncat'
+    url: 'https://nmap.org/ncat/guide/index.html'
+    kind: guia
+detection: 'Conexiones salientes inusuales desde servidores y procesos de shell con sockets abiertos (EDR, Sysmon evento 3).'
+alternatives: ['socat']
+modules: [05-redes, 14-explotacion]
+tags: [tcp, udp]

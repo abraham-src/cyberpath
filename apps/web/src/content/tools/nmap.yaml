@@ -1,0 +1,29 @@
+name: 'Nmap'
+category: reconocimiento
+tier: dominio
+summary: 'Escáner de redes estándar de la industria para descubrir equipos, puertos, servicios y versiones.'
+website: 'https://nmap.org'
+license: 'Nmap Public Source License'
+useCases:
+  - 'Inventario de activos y servicios expuestos'
+  - 'Verificar reglas de firewall'
+  - 'Fase de enumeración en un pentest autorizado'
+install:
+  kali: 'sudo apt install nmap'
+  arch: 'sudo pacman -S nmap'
+  windows: 'Instalador oficial en https://nmap.org/download'
+  macos: 'brew install nmap'
+docs:
+  - label: 'Manual de referencia oficial'
+    url: 'https://nmap.org/book/man.html'
+    kind: manual
+  - label: 'Libro «Nmap Network Scanning» (edición en línea)'
+    url: 'https://nmap.org/book/'
+    kind: guia
+  - label: 'Página oficial en Kali Tools (nmap)'
+    url: 'https://www.kali.org/tools/nmap/'
+    kind: manual
+detection: 'Genera patrones de conexión a muchos puertos en poco tiempo. Lo detectan IDS como Suricata o Zeek y los firewalls con registro de conexiones.'
+alternatives: ['Masscan', 'RustScan']
+modules: [05-redes, 12-escaneo-enumeracion]
+tags: [puertos, servicios]

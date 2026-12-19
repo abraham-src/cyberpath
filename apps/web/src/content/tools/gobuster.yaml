@@ -1,0 +1,23 @@
+name: 'Gobuster'
+category: web
+tier: competencia
+summary: 'Herramienta de fuerza bruta de directorios, DNS y virtual hosts escrita en Go.'
+website: 'https://github.com/OJ/gobuster'
+license: 'Apache-2.0'
+useCases:
+  - 'Enumeración de directorios en laboratorios'
+  - 'Descubrimiento de subdominios'
+install:
+  kali: 'sudo apt install gobuster'
+  multiplataforma: 'go install github.com/OJ/gobuster/v3@latest'
+docs:
+  - label: 'Repositorio y documentación oficial'
+    url: 'https://github.com/OJ/gobuster'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (gobuster)'
+    url: 'https://www.kali.org/tools/gobuster/'
+    kind: manual
+detection: 'Igual que ffuf: muchas peticiones fallidas consecutivas en los logs del servidor web.'
+alternatives: ['ffuf', 'feroxbuster']
+modules: [13-hacking-web]
+tags: [enumeracion]

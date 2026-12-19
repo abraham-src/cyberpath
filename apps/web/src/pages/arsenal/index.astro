@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { toolCategories } from '../../content.config';
+import { urls } from '../../lib/content';
+
+const tools = (await getCollection('tools')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'es'));
+const tierLabel = { dominio: 'Dominio', competencia: 'Competencia', catalogo: 'Catálogo' } as const;
+const tierVariant = { dominio: 'accent', competencia: 'brand', catalogo: 'neutral' } as const;
+const usedCategories = Object.entries(toolCategories).filter(([id]) => tools.some((t) => t.data.category === id));
+---
+
+<AppLayout
+  title="Arsenal"
+  description="Catálogo de herramientas profesionales de ciberseguridad."
+  breadcrumbs={[{ label: 'Inicio', href: urls.home() }, { label: 'Arsenal' }]}
+>
+  <header class="max-w-3xl">
+    <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">Arsenal</h1>
+    <p class="mt-3 text-slate-600 dark:text-slate-400">
+      Herramientas profesionales de ataque y defensa: para qué sirven, cómo instalarlas en cada sistema, cómo las
+      detecta el Blue Team y dónde está su documentación oficial.
+    </p>
+    <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+      <div>
+        <dt class="inline font-semibold">Dominio:</dt>
+        <dd class="inline">se practican a fondo en las salas.</dd>
+      </div>
+      <div>
+        <dt class="inline font-semibold">Competencia:</dt>
+        <dd class="inline">uso guiado.</dd>
+      </div>
+      <div>
+        <dt class="inline font-semibold">Catálogo:</dt>
+        <dd class="inline">referencia.</dd>
+      </div>
+    </dl>
+  </header>
+
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    <label class="sr-only" for="filtro-texto">
+      Filtrar herramientas
+    </label>
+    <input
+      id="filtro-texto"
+      type="search"
+      placeholder="Filtrar por nombre o descripción…"
+      class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-brand-700 dark:bg-brand-950"
+    />
+    <label class="sr-only" for="filtro-categoria">
+      Categoría
+    </label>
+    <select
+      id="filtro-categoria"
+      class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-brand-700 dark:bg-brand-950"
+    >
+      <option value="">Todas las categorías</option>
+      {usedCategories.map(([id, label]) => (
+        <option value={id}>{label}</option>
+      ))}
+    </select>
+  </div>
+  <p id="filtro-resultado" class="mt-3 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+    {tools.length} herramientas
+  </p>
+
+  <ul class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {tools.map((t) => (
+      <li
+        data-tool
+        data-category={t.data.category}
+        data-text={`${t.data.name} ${t.data.summary} ${t.data.tags.join(' ')}`.toLowerCase()}
+      >
+        <a
+          href={`/arsenal/${t.id}`}
+          class="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-md dark:border-brand-800 dark:bg-brand-900/40 dark:hover:border-brand-600"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span class="font-semibold text-brand-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-200">
+              {t.data.name}
+            </span>
+            <Badge variant={tierVariant[t.data.tier]}>{tierLabel[t.data.tier]}</Badge>
+          </div>
+          <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">{toolCategories[t.data.category]}</span>
+          <span class="mt-3 text-sm text-slate-600 dark:text-slate-300">{t.data.summary}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</AppLayout>
+
+<script>
+  const text = document.getElementById('filtro-texto') as HTMLInputElement;
+  const category = document.getElementById('filtro-categoria') as HTMLSelectElement;
+  const result = document.getElementById('filtro-resultado')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-tool]')];
+
+  function apply() {
+    const q = text.value.trim().toLowerCase();
+    let shown = 0;
+    for (const el of items) {
+      const ok = (!q || el.dataset.text!.includes(q)) && (!category.value || el.dataset.category === category.value);
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    result.textContent = `${shown} ${shown === 1 ? 'herramienta' : 'herramientas'}`;
+  }
+
+  text.addEventListener('input', apply);
+  category.addEventListener('change', apply);
+</script>

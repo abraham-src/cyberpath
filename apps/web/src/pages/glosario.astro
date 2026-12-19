@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import AppLayout from '../layouts/AppLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import { urls } from '../lib/content';
+
+const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.localeCompare(b.data.term, 'es'));
+const byId = new Map(terms.map((t) => [t.id, t]));
+const letter = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .charAt(0)
+    .toUpperCase();
+const groups = Map.groupBy(terms, (t) => letter(t.data.term));
+---
+
+<AppLayout
+  title="Glosario"
+  description="Glosario de términos de ciberseguridad."
+  breadcrumbs={[{ label: 'Inicio', href: urls.home() }, { label: 'Glosario' }]}
+>
+  <div data-pagefind-body>
+    <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">Glosario</h1>
+    <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
+      {terms.length} términos esenciales de ciberseguridad explicados en lenguaje claro.
+    </p>
+
+    <div class="mt-6 max-w-md" data-pagefind-ignore>
+      <label for="filtro-glosario" class="sr-only">
+        Filtrar términos
+      </label>
+      <input
+        id="filtro-glosario"
+        type="search"
+        placeholder="Filtrar términos…"
+        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-brand-700 dark:bg-brand-950"
+      />
+    </div>
+
+    <nav aria-label="Índice alfabético" class="mt-6 flex flex-wrap gap-1" data-pagefind-ignore>
+      {[...groups.keys()].map((l) => (
+        <a
+          href={`#letra-${l}`}
+          class="flex h-8 w-8 items-center justify-center rounded border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:border-brand-400 dark:border-brand-800 dark:bg-brand-900/40 dark:text-slate-200"
+        >
+          {l}
+        </a>
+      ))}
+    </nav>
+
+    <div class="mt-8 space-y-10">
+      {[...groups.entries()].map(([l, items]) => (
+        <section id={`letra-${l}`} class="scroll-mt-24" data-letter>
+          <h2 class="border-b border-slate-200 pb-2 font-mono text-xl font-semibold text-accent-600 dark:border-brand-800">
+            {l}
+          </h2>
+          <dl class="mt-4 space-y-5">
+            {items.map((t) => (
+              <div
+                id={t.id}
+                class="scroll-mt-24"
+                data-term
+                data-text={`${t.data.term} ${t.data.aliases.join(' ')} ${t.data.definition}`.toLowerCase()}
+              >
+                <dt class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-brand-900 dark:text-white">{t.data.term}</span>
+                  <Badge>{t.data.category}</Badge>
+                </dt>
+                <dd class="mt-1 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {t.data.definition}
+                  {t.data.aliases.length > 0 && (
+                    <span class="block text-xs text-slate-500">También: {t.data.aliases.join(', ')}</span>
+                  )}
+                  {t.data.related.length > 0 && (
+                    <span class="block text-xs text-slate-500">
+                      Relacionado:{' '}
+                      {t.data.related
+                        .filter((id) => byId.has(id))
+                        .map((id, i) => (
+                          <>
+                            {i > 0 && ', '}
+                            <a href={`#${id}`} class="text-brand-600 hover:underline dark:text-brand-300">
+                              {byId.get(id)!.data.term}
+                            </a>
+                          </>
+                        ))}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </div>
+</AppLayout>
+
+<script>
+  const input = document.getElementById('filtro-glosario') as HTMLInputElement;
+  const terms = [...document.querySelectorAll<HTMLElement>('[data-term]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-letter]')];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    for (const t of terms) t.hidden = Boolean(q) && !t.dataset.text!.includes(q);
+    for (const s of sections) s.hidden = [...s.querySelectorAll<HTMLElement>('[data-term]')].every((t) => t.hidden);
+  });
+</script>

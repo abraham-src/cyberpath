@@ -8,6 +8,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- F4: Arsenal con 31 herramientas: uso profesional, instalación por sistema operativo en pestañas accesibles, documentación oficial verificada y la vista del Blue Team (cómo se detecta y se mitiga).
+- F4: buscador de texto completo con Pagefind (índice estático) y caja de búsqueda en la cabecera.
+- F4: glosario de 60 términos con índice alfabético, filtro y términos relacionados.
+- F4: 6 cheat sheets: Linux, PowerShell, puertos y protocolos, filtros de Wireshark, seguridad web (enfoque defensivo, OWASP) y manuales oficiales de herramientas ofensivas.
+- F4: el botón "Copiar" funciona en todo el contenido.
 - F3: panel personal con puntos, salas completadas, racha actual y mejor racha, insignias y sugerencia de "continúa donde lo dejaste".
 - F3: progreso por nivel y mapa de actividad de las últimas 16 semanas.
 - F3: 17 insignias (bronce, plata y oro), incluida una por cada nivel completado, con aviso al obtenerlas.

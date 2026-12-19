@@ -1,0 +1,21 @@
+name: 'Responder'
+category: active-directory
+tier: competencia
+summary: 'Herramienta que demuestra los riesgos de los protocolos de resolución de nombres heredados (LLMNR, NBT-NS, mDNS).'
+website: 'https://github.com/lgandx/Responder'
+license: 'GPL-3.0'
+useCases:
+  - 'Demostrar en un laboratorio por qué se deben desactivar LLMNR y NBT-NS'
+install:
+  kali: 'sudo apt install responder'
+docs:
+  - label: 'Repositorio oficial'
+    url: 'https://github.com/lgandx/Responder'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (responder)'
+    url: 'https://www.kali.org/tools/responder/'
+    kind: manual
+detection: 'Respuestas LLMNR/NBT-NS desde un equipo que no es servidor. Mitigación: desactivar LLMNR y NBT-NS por directiva de grupo y exigir firma SMB.'
+alternatives: []
+modules: [16-active-directory]
+tags: [llmnr]

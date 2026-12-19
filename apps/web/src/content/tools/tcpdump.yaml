@@ -1,0 +1,25 @@
+name: 'tcpdump'
+category: redes
+tier: dominio
+summary: 'Capturador de tráfico de línea de comandos, ideal para servidores sin interfaz gráfica.'
+website: 'https://www.tcpdump.org'
+license: 'BSD'
+useCases:
+  - 'Capturar tráfico en servidores remotos'
+  - 'Generar archivos .pcap para analizarlos en Wireshark'
+install:
+  kali: 'sudo apt install tcpdump'
+  arch: 'sudo pacman -S tcpdump'
+  windows: 'No disponible de forma nativa: usa Wireshark (dumpcap) o WSL'
+  macos: 'Incluido en el sistema'
+docs:
+  - label: 'Página de manual oficial'
+    url: 'https://www.tcpdump.org/manpages/tcpdump.1.html'
+    kind: manual
+  - label: 'Sintaxis de filtros pcap'
+    url: 'https://www.tcpdump.org/manpages/pcap-filter.7.html'
+    kind: manual
+detection: 'Pasivo. En defensa interesa auditar su ejecución en servidores, porque requiere privilegios.'
+alternatives: ['Wireshark', 'TShark']
+modules: [05-redes]
+tags: [pcap, cli]

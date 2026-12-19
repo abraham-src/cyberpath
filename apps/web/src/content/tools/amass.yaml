@@ -1,0 +1,22 @@
+name: 'OWASP Amass'
+category: osint
+tier: competencia
+summary: 'Mapeo de la superficie de ataque externa y descubrimiento de activos mediante OSINT y DNS.'
+website: 'https://owasp.org/www-project-amass/'
+license: 'Apache-2.0'
+useCases:
+  - 'Inventario de subdominios y activos expuestos de tu organización'
+install:
+  kali: 'sudo apt install amass'
+  macos: 'brew install amass'
+docs:
+  - label: 'Repositorio y documentación oficial'
+    url: 'https://github.com/owasp-amass/amass'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (amass)'
+    url: 'https://www.kali.org/tools/amass/'
+    kind: manual
+detection: 'Principalmente pasivo; en modo activo hace consultas DNS masivas visibles en los servidores DNS.'
+alternatives: ['Subfinder', 'theHarvester']
+modules: [11-osint]
+tags: [dns, subdominios]

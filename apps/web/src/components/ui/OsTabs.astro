@@ -1,0 +1,82 @@
+---
+/**
+ * Pestañas accesibles por sistema operativo (patrón ARIA tabs).
+ * Uso: <OsTabs items={[{ id: 'kali', label: 'Kali', content: 'sudo apt install nmap' }]} />
+ */
+interface Item {
+  id: string;
+  label: string;
+  content: string;
+  /** Si es true se muestra como comando de terminal; si no, como texto. */
+  code?: boolean;
+}
+
+interface Props {
+  items: Item[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+const uid = `tabs-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class="not-prose" data-os-tabs>
+  <div role="tablist" aria-label={label} class="flex flex-wrap gap-1 border-b border-slate-200 dark:border-brand-800">
+    {items.map((item, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${uid}-tab-${item.id}`}
+        aria-controls={`${uid}-panel-${item.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        class="-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 aria-selected:border-accent-500 aria-selected:text-brand-900 dark:text-slate-400 dark:hover:text-white dark:aria-selected:text-white"
+      >
+        {item.label}
+      </button>
+    ))}
+  </div>
+  {items.map((item, i) => (
+    <div
+      role="tabpanel"
+      id={`${uid}-panel-${item.id}`}
+      aria-labelledby={`${uid}-tab-${item.id}`}
+      hidden={i !== 0}
+      class="pt-3"
+    >
+      {item.code ? (
+        <pre
+          class="overflow-x-auto rounded-md border border-brand-800 bg-brand-950 px-4 py-3 font-mono text-sm text-slate-100 dark:bg-black/40"
+          set:text={item.content}
+        />
+      ) : (
+        <p class="text-sm text-slate-700 dark:text-slate-300">{item.content}</p>
+      )}
+    </div>
+  ))}
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-os-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (tab: HTMLButtonElement) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!dir) return;
+        const next = tabs[(i + dir + tabs.length) % tabs.length]!;
+        select(next);
+        next.focus();
+      });
+    });
+  }
+</script>

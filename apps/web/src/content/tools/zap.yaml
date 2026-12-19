@@ -1,0 +1,23 @@
+name: 'OWASP ZAP'
+category: web
+tier: dominio
+summary: 'Proxy y escáner de seguridad web de código abierto, alternativa libre a Burp Suite.'
+website: 'https://www.zaproxy.org'
+license: 'Apache-2.0'
+useCases:
+  - 'Escaneo automatizado en pipelines de CI/CD'
+  - 'Pruebas manuales de aplicaciones web'
+install:
+  kali: 'sudo apt install zaproxy'
+  multiplataforma: 'Instaladores oficiales en https://www.zaproxy.org/download/'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://www.zaproxy.org/docs/'
+    kind: manual
+  - label: 'Guía de inicio'
+    url: 'https://www.zaproxy.org/getting-started/'
+    kind: guia
+detection: 'Igual que cualquier escáner web: volumen alto de peticiones y patrones de ataque conocidos en el WAF.'
+alternatives: ['Burp Suite']
+modules: [13-hacking-web]
+tags: [proxy, dast]

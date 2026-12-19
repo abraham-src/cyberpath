@@ -1,0 +1,24 @@
+name: 'Aircrack-ng'
+category: inalambricas
+tier: dominio
+summary: 'Suite para auditar la seguridad de redes Wi-Fi: captura, análisis y prueba de robustez de claves.'
+website: 'https://www.aircrack-ng.org'
+license: 'GPL-2.0'
+useCases:
+  - 'Auditar la seguridad de tu propia red Wi-Fi'
+  - 'Comprobar la fortaleza de tu clave WPA2'
+install:
+  kali: 'sudo apt install aircrack-ng'
+  arch: 'sudo pacman -S aircrack-ng'
+  macos: 'brew install aircrack-ng'
+docs:
+  - label: 'Repositorio oficial (código y documentación)'
+    url: 'https://github.com/aircrack-ng/aircrack-ng'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (aircrack-ng)'
+    url: 'https://www.kali.org/tools/aircrack-ng/'
+    kind: manual
+detection: 'Las tramas de desautenticación masivas son detectables por un WIDS. Mitigación: WPA3, claves largas y 802.11w (tramas de gestión protegidas).'
+alternatives: ['Kismet', 'hcxtools']
+modules: [18-wireless]
+tags: [wifi]

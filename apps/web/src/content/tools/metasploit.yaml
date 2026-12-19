@@ -1,0 +1,24 @@
+name: 'Metasploit Framework'
+category: explotacion
+tier: dominio
+summary: 'Framework modular para desarrollar, probar y ejecutar exploits en pruebas de penetración autorizadas.'
+website: 'https://www.metasploit.com'
+license: 'BSD-3-Clause'
+useCases:
+  - 'Validar vulnerabilidades en laboratorios como Metasploitable 2'
+  - 'Demostrar el impacto de un fallo en un pentest autorizado'
+install:
+  kali: 'sudo apt install metasploit-framework'
+  arch: 'sudo pacman -S metasploit'
+  multiplataforma: 'Instaladores oficiales en https://docs.metasploit.com/docs/using-metasploit/getting-started/nightly-installers.html'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://docs.metasploit.com/'
+    kind: manual
+  - label: 'Metasploit Unleashed (curso gratuito de OffSec)'
+    url: 'https://www.offsec.com/metasploit-unleashed/'
+    kind: curso
+detection: 'Muchos payloads por defecto tienen firmas conocidas por antivirus y EDR. El tráfico de Meterpreter también es detectable.'
+alternatives: ['Exploits públicos verificados']
+modules: [14-explotacion]
+tags: [exploits, framework]

@@ -1,0 +1,26 @@
+name: 'Wireshark'
+category: redes
+tier: dominio
+summary: 'Analizador de protocolos con interfaz gráfica para capturar e inspeccionar tráfico de red paquete a paquete.'
+website: 'https://www.wireshark.org'
+license: 'GPL-2.0'
+useCases:
+  - 'Aprender protocolos observando tráfico real'
+  - 'Diagnóstico de problemas de red'
+  - 'Análisis de tráfico en respuesta a incidentes'
+install:
+  kali: 'sudo apt install wireshark'
+  arch: 'sudo pacman -S wireshark-qt'
+  windows: 'Instalador oficial en https://www.wireshark.org/download.html'
+  macos: 'Instalador oficial en https://www.wireshark.org/download.html'
+docs:
+  - label: 'Guía de usuario oficial'
+    url: 'https://www.wireshark.org/docs/wsug_html_chunked/'
+    kind: manual
+  - label: 'Referencia de filtros de visualización'
+    url: 'https://www.wireshark.org/docs/dfref/'
+    kind: manual
+detection: 'Es pasivo: no genera tráfico. Lo relevante en defensa es controlar quién puede capturar (permisos, puertos espejo).'
+alternatives: ['tcpdump', 'TShark']
+modules: [05-redes, 24-forense]
+tags: [pcap, protocolos]

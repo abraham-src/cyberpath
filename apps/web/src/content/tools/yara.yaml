@@ -1,0 +1,21 @@
+name: 'YARA'
+category: forense
+tier: dominio
+summary: 'Lenguaje de reglas para identificar y clasificar malware a partir de patrones en archivos o memoria.'
+website: 'https://virustotal.github.io/yara/'
+license: 'BSD-3-Clause'
+useCases:
+  - 'Escribir reglas de detección de malware'
+  - 'Búsqueda de amenazas (threat hunting)'
+install:
+  kali: 'sudo apt install yara'
+  arch: 'sudo pacman -S yara'
+  macos: 'brew install yara'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://yara.readthedocs.io/'
+    kind: manual
+detection: 'Herramienta defensiva.'
+alternatives: ['Sigma (para logs)']
+modules: [25-malware, 22-siem-deteccion]
+tags: [malware, reglas]

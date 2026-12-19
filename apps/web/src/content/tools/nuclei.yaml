@@ -1,0 +1,23 @@
+name: 'Nuclei'
+category: reconocimiento
+tier: dominio
+summary: 'Escáner de vulnerabilidades basado en plantillas YAML mantenidas por la comunidad.'
+website: 'https://github.com/projectdiscovery/nuclei'
+license: 'MIT'
+useCases:
+  - 'Detección masiva de CVEs conocidas en activos propios'
+  - 'Gestión de vulnerabilidades continua'
+install:
+  kali: 'sudo apt install nuclei'
+  multiplataforma: 'go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://docs.projectdiscovery.io/opensource/nuclei/overview'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (nuclei)'
+    url: 'https://www.kali.org/tools/nuclei/'
+    kind: manual
+detection: 'Peticiones con patrones de plantillas conocidas; los WAF modernos lo identifican.'
+alternatives: ['Nikto', 'OpenVAS']
+modules: [12-escaneo-enumeracion, 26-threat-intel]
+tags: [cve, escaner]

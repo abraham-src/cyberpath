@@ -1,0 +1,21 @@
+name: 'Suricata'
+category: defensa
+tier: dominio
+summary: 'Motor de detección y prevención de intrusiones (IDS/IPS) y monitoreo de seguridad de red.'
+website: 'https://suricata.io'
+license: 'GPL-2.0'
+useCases:
+  - 'Detectar ataques en el tráfico de red'
+  - 'Generar alertas para un SIEM'
+install:
+  kali: 'sudo apt install suricata'
+  macos: 'brew install suricata'
+  multiplataforma: 'Paquetes oficiales en https://suricata.io/download/'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://docs.suricata.io/'
+    kind: manual
+detection: 'Herramienta defensiva.'
+alternatives: ['Snort', 'Zeek']
+modules: [22-siem-deteccion, 21-hardening]
+tags: [ids, ips]

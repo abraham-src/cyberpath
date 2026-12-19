@@ -1,0 +1,25 @@
+name: 'John the Ripper'
+category: contrasenas
+tier: dominio
+summary: 'Auditor de contraseñas que recupera contraseñas débiles a partir de sus hashes.'
+website: 'https://www.openwall.com/john/'
+license: 'GPL-2.0'
+useCases:
+  - 'Auditar la política de contraseñas de una organización'
+  - 'Recuperar contraseñas en ejercicios de laboratorio'
+install:
+  kali: 'sudo apt install john'
+  arch: 'sudo pacman -S john'
+  macos: 'brew install john-jumbo'
+  windows: 'Binarios oficiales en https://www.openwall.com/john/'
+docs:
+  - label: 'Documentación oficial'
+    url: 'https://www.openwall.com/john/doc/'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (john)'
+    url: 'https://www.kali.org/tools/john/'
+    kind: manual
+detection: 'Trabaja sin conexión; la defensa es impedir el robo de hashes y usar algoritmos lentos (bcrypt, Argon2) y contraseñas largas.'
+alternatives: ['Hashcat']
+modules: [17-password-cripto]
+tags: [hashes]

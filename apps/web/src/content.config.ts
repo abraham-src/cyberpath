@@ -105,4 +105,75 @@ const rooms = defineCollection({
     }),
 });
 
-export const collections = { levels, modules, rooms };
+export const toolCategories = {
+  osint: 'OSINT',
+  reconocimiento: 'Reconocimiento y escaneo',
+  web: 'Aplicaciones web',
+  explotacion: 'Explotación',
+  'post-explotacion': 'Post-explotación y privesc',
+  'active-directory': 'Active Directory',
+  contrasenas: 'Contraseñas y criptografía',
+  redes: 'Redes y tráfico',
+  inalambricas: 'Inalámbricas',
+  forense: 'Forense y malware',
+  defensa: 'Defensa y detección',
+  utilidades: 'Utilidades',
+} as const;
+
+export const toolTiers = ['dominio', 'competencia', 'catalogo'] as const;
+
+const tools = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/tools' }),
+  schema: z.strictObject({
+    name: z.string(),
+    category: z.enum(Object.keys(toolCategories) as [keyof typeof toolCategories]),
+    tier: z.enum(toolTiers),
+    summary: z.string(),
+    description: z.string().optional(),
+    website: z.url(),
+    license: z.string().optional(),
+    /** Instalación por plataforma: comandos o una indicación breve. */
+    install: z.strictObject({
+      kali: z.string().optional(),
+      arch: z.string().optional(),
+      windows: z.string().optional(),
+      macos: z.string().optional(),
+      multiplataforma: z.string().optional(),
+    }),
+    /** Para qué se usa en un trabajo profesional (descriptivo, sin comandos de ataque). */
+    useCases: z.array(z.string()).default([]),
+    /** Documentación oficial: manual, guía o PDF del proyecto. */
+    docs: z
+      .array(z.strictObject({ label: z.string(), url: z.url(), kind: z.enum(['manual', 'pdf', 'guia', 'curso']) }))
+      .min(1),
+    /** Cómo lo detecta o mitiga el Blue Team. */
+    detection: z.string().optional(),
+    alternatives: z.array(z.string()).default([]),
+    modules: z.array(reference('modules')).default([]),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+const glossary = defineCollection({
+  loader: file('src/content/glossary.yaml'),
+  schema: z.object({
+    term: z.string(),
+    definition: z.string(),
+    category: z.string(),
+    aliases: z.array(z.string()).default([]),
+    related: z.array(z.string()).default([]),
+  }),
+});
+
+const cheatsheets = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/cheatsheets' }),
+  schema: z.strictObject({
+    title: z.string(),
+    summary: z.string(),
+    order: z.number().int(),
+    tool: reference('tools').optional(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { levels, modules, rooms, tools, glossary, cheatsheets };

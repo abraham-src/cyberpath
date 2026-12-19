@@ -1,0 +1,24 @@
+name: 'ffuf'
+category: web
+tier: dominio
+summary: 'Fuzzer web muy rápido para descubrir rutas, parámetros y subdominios virtuales.'
+website: 'https://github.com/ffuf/ffuf'
+license: 'MIT'
+useCases:
+  - 'Descubrimiento de contenido oculto en aplicaciones autorizadas'
+  - 'Fuzzing de parámetros'
+install:
+  kali: 'sudo apt install ffuf'
+  macos: 'brew install ffuf'
+  multiplataforma: 'go install github.com/ffuf/ffuf/v2@latest'
+docs:
+  - label: 'Wiki oficial'
+    url: 'https://github.com/ffuf/ffuf/wiki'
+    kind: manual
+  - label: 'Página oficial en Kali Tools (ffuf)'
+    url: 'https://www.kali.org/tools/ffuf/'
+    kind: manual
+detection: 'Gran número de respuestas 404 en poco tiempo desde una misma IP. Se mitiga con limitación de tasa y WAF.'
+alternatives: ['Gobuster', 'feroxbuster']
+modules: [13-hacking-web]
+tags: [fuzzing]
