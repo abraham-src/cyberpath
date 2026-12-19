@@ -1,0 +1,52 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+type Kind = 'info' | 'tip' | 'warning' | 'danger' | 'legal';
+
+interface Props {
+  type?: Kind;
+  title?: string;
+}
+
+const { type = 'info', title } = Astro.props;
+
+const config: Record<Kind, { icon: IconName; label: string; classes: string }> = {
+  info: {
+    icon: 'info',
+    label: 'Información',
+    classes: 'border-brand-500 bg-brand-50 text-brand-900 dark:bg-brand-900/50 dark:text-brand-100',
+  },
+  tip: {
+    icon: 'lightbulb',
+    label: 'Consejo',
+    classes: 'border-accent-500 bg-teal-50 text-teal-950 dark:bg-teal-950/40 dark:text-teal-100',
+  },
+  warning: {
+    icon: 'alert',
+    label: 'Atención',
+    classes: 'border-amber-500 bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100',
+  },
+  danger: {
+    icon: 'alert',
+    label: 'Peligro',
+    classes: 'border-red-600 bg-red-50 text-red-950 dark:bg-red-950/40 dark:text-red-100',
+  },
+  legal: {
+    icon: 'scale',
+    label: 'Marco legal',
+    classes: 'border-slate-500 bg-slate-100 text-slate-900 dark:bg-slate-800/60 dark:text-slate-100',
+  },
+};
+
+const c = config[type];
+---
+
+<aside class:list={['not-prose my-6 rounded-r-md border-l-4 px-4 py-3 text-sm leading-relaxed', c.classes]}>
+  <p class="mb-1 flex items-center gap-2 font-semibold">
+    <Icon name={c.icon} class="h-4 w-4 shrink-0" />
+    {title ?? c.label}
+  </p>
+  <div class="[&_a]:underline [&_code]:font-mono [&_code]:text-[0.85em]">
+    <slot />
+  </div>
+</aside>
