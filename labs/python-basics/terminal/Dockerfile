@@ -1,5 +1,8 @@
 FROM python:3.13-slim-bookworm
 
+# Locale UTF-8: el contenido está en español (tildes y eñes).
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       bash-completion less nano vim-tiny procps curl jq sqlite3 openssl yara \

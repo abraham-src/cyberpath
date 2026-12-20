@@ -4,7 +4,7 @@ name: cyberpath-python-basics
 services:
   terminal:
     build: ./terminal
-    image: cyberpath/python-terminal:1
+    image: cyberpath/python-terminal:2
     hostname: python-lab
     init: true
     command: ['sleep', 'infinity']

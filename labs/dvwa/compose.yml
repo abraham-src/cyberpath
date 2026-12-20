@@ -4,7 +4,7 @@ name: cyberpath-dvwa
 
 services:
   dvwa:
-    image: ghcr.io/digininja/dvwa:latest
+    image: ghcr.io/digininja/dvwa:latest@sha256:563ed76f172b2199824bf02a091c22187f9b3771ad022a887979e0bf34ed9d1d
     environment:
       DB_SERVER: db
     depends_on: [db]
@@ -17,7 +17,7 @@ services:
     networks: [dvwa]
 
   db:
-    image: docker.io/library/mariadb:10
+    image: docker.io/library/mariadb:10.11
     # Valores por defecto del proyecto DVWA: solo sirven dentro de esta red aislada.
     environment:
       MYSQL_ROOT_PASSWORD: dvwa

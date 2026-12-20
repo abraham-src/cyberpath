@@ -5,7 +5,7 @@ name: cyberpath-linux-basics
 services:
   terminal:
     build: .
-    image: cyberpath/linux-basics:1
+    image: cyberpath/linux-basics:2
     hostname: cyberpath-lab
     init: true
     command: ['sleep', 'infinity']

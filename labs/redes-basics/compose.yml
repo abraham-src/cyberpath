@@ -14,7 +14,7 @@ services:
   terminal:
     <<: *endurecido
     build: ./terminal
-    image: cyberpath/redes-terminal:1
+    image: cyberpath/redes-terminal:2
     hostname: estacion
     init: true
     command: ['sleep', 'infinity']

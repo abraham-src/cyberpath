@@ -1,5 +1,8 @@
 FROM debian:bookworm-slim
 
+# Locale UTF-8: el contenido está en español (tildes y eñes).
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+
 # Herramientas para las salas de fundamentos (CP-SYS), Linux (CP-LNX) y scripting (CP-SCR)
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \

@@ -1,5 +1,8 @@
 FROM debian:bookworm-slim
 
+# Locale UTF-8: el contenido está en español (tildes y eñes).
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+
 # Máquina de auditoría con configuraciones inseguras DELIBERADAS.
 # El contenedor se ejecuta con no-new-privileges: los binarios SUID y las capacidades
 # no conceden privilegios, así que sirve para detectar y documentar, no para escalar.
@@ -27,6 +30,10 @@ RUN useradd --create-home --shell /bin/bash alumno \
  # 6. Notas del administrador con una credencial en claro
  && printf 'Pendiente: rotar la clave del usuario backup-admin.\nPista de inicio: CP{n0t4s_4dm1n_l3g1bl3s}\n' > /var/backups/notas-admin.txt \
  && chmod 0644 /var/backups/notas-admin.txt
+
+# getcap y lynis viven en /usr/sbin, que no está en el PATH de un usuario normal en Debian.
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+RUN echo 'export PATH="$PATH:/usr/sbin:/sbin"' > /etc/profile.d/sbin.sh
 
 COPY --chown=alumno:alumno ejercicios/ /home/alumno/
 COPY motd /etc/motd
