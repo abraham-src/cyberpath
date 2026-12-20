@@ -1,0 +1,255 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import Callout from '../components/ui/Callout.astro';
+import { urls } from '../lib/content';
+
+// Dónde practicar la explotación de forma práctica, legal y gratuita.
+// El curso explica el porqué, la detección y la defensa; estas plataformas y los
+// laboratorios vulnerables (con sus lecciones oficiales) son el campo de tiro.
+const practica = [
+  {
+    tema: 'Hacking web (OWASP Top 10)',
+    curso: 'Laboratorios DVWA y OWASP Juice Shop del curso',
+    plataforma: 'PortSwigger Web Security Academy',
+    url: 'https://portswigger.net/web-security',
+    gratis: 'Gratis',
+    nota: 'La mejor formación de hacking web del sector, gratuita y entera. SQLi, XSS, SSRF, deserialización y más, con laboratorios en vivo.',
+  },
+  {
+    tema: 'Hacking web guiado',
+    curso: 'OWASP Juice Shop (en el curso)',
+    plataforma: 'Pwning OWASP Juice Shop (libro oficial)',
+    url: 'https://pwning.owasp-juice.shop/',
+    gratis: 'Gratis',
+    nota: 'El libro oficial de Juice Shop explica cada reto paso a paso. Es la guía de explotación de ese laboratorio.',
+  },
+  {
+    tema: 'Vulnerabilidades web clásicas',
+    curso: 'DVWA y WebGoat (en el curso)',
+    plataforma: 'WebGoat — lecciones integradas',
+    url: 'https://owasp.org/www-project-webgoat/',
+    gratis: 'Gratis',
+    nota: 'WebGoat trae sus propias lecciones guiadas dentro de la aplicación: cada vulnerabilidad se explica y se practica.',
+  },
+  {
+    tema: 'Máquinas completas (recon → shell → escalada)',
+    curso: 'Metasploitable 2 en tu PC con Kali',
+    plataforma: 'TryHackMe — ruta Jr Penetration Tester',
+    url: 'https://tryhackme.com/',
+    gratis: 'Gratis / Premium',
+    nota: 'Rutas guiadas que te llevan de la mano por máquinas reales. El nivel gratuito cubre muchísimo.',
+  },
+  {
+    tema: 'Máquinas sin pistas (nivel examen)',
+    curso: '—',
+    plataforma: 'Hack The Box (+ HTB Academy)',
+    url: 'https://www.hackthebox.com/',
+    gratis: 'Gratis / Premium',
+    nota: 'Máquinas retadoras como en un examen real. HTB Academy tiene módulos guiados con comandos.',
+  },
+  {
+    tema: 'Active Directory (pentest corporativo)',
+    curso: 'Conceptos en el módulo 16 del curso',
+    plataforma: 'GOAD — Game of Active Directory',
+    url: 'https://github.com/Orange-Cyberdefense/GOAD',
+    gratis: 'Gratis',
+    nota: 'Laboratorio de AD vulnerable que montas en tu PC con Kali. Su documentación trae todos los ataques. Es lo que más piden los trabajos.',
+  },
+  {
+    tema: 'Máquinas para romper sin conexión',
+    curso: '—',
+    plataforma: 'VulnHub',
+    url: 'https://www.vulnhub.com/',
+    gratis: 'Gratis',
+    nota: 'Máquinas que descargas y explotas en tu laboratorio local, sin depender de internet.',
+  },
+  {
+    tema: 'Análisis forense y Blue Team',
+    curso: 'Laboratorio DFIR del curso (herramientas reales)',
+    plataforma: 'CyberDefenders · Blue Team Labs Online',
+    url: 'https://cyberdefenders.org/',
+    gratis: 'Gratis / Premium',
+    nota: 'Retos de forense, respuesta a incidentes y caza de amenazas con evidencias reales. Complementa el laboratorio DFIR del curso.',
+  },
+];
+
+const certs = [
+  {
+    nombre: 'eJPT',
+    autor: 'INE Security',
+    nivel: 'Inicial',
+    foco: 'Ofensiva',
+    url: 'https://security.ine.com/certifications/ejpt-certification/',
+    desc: 'Primer certificado práctico de pentesting. Ideal para empezar y demostrar que sabes comprometer máquinas.',
+    prepara: 'Módulos 10–17 del curso + TryHackMe/HTB.',
+  },
+  {
+    nombre: 'CompTIA Security+',
+    autor: 'CompTIA',
+    nivel: 'Inicial',
+    foco: 'General',
+    url: 'https://www.comptia.org/certifications/security',
+    desc: 'La certificación base más reconocida del sector. Abre muchas puertas de empleo junior.',
+    prepara: 'Módulos 0–9 y 21–31 del curso.',
+  },
+  {
+    nombre: 'BTL1',
+    autor: 'Security Blue Team',
+    nivel: 'Intermedio',
+    foco: 'Defensiva',
+    url: 'https://www.securityblue.team/certifications/blue-team-level-1',
+    desc: 'Certificado práctico de analista SOC/Blue Team: SIEM, forense, respuesta a incidentes.',
+    prepara: 'Módulos 22–25 + laboratorio DFIR y el SIEM del curso.',
+  },
+  {
+    nombre: 'CompTIA CySA+',
+    autor: 'CompTIA',
+    nivel: 'Intermedio',
+    foco: 'Defensiva',
+    url: 'https://www.comptia.org/certifications/cybersecurity-analyst',
+    desc: 'Análisis de seguridad, detección y respuesta. Un paso más allá de Security+ hacia el SOC.',
+    prepara: 'Módulos 22–26 del curso.',
+  },
+  {
+    nombre: 'PNPT',
+    autor: 'TCM Security',
+    nivel: 'Avanzado',
+    foco: 'Ofensiva',
+    url: 'https://certifications.tcm-sec.com/pnpt/',
+    desc: 'Examen de pentest realista de 5 días con informe profesional. Muy valorado y asequible.',
+    prepara: 'Módulos 10–20 + GOAD + práctica en HTB.',
+  },
+  {
+    nombre: 'OSCP',
+    autor: 'OffSec',
+    nivel: 'Avanzado',
+    foco: 'Ofensiva',
+    url: 'https://www.offsec.com/courses/pen-200/',
+    desc: 'El certificado ofensivo más conocido. Examen de 24 h comprometiendo máquinas y redactando el informe.',
+    prepara: 'Todo el bloque ofensivo + mucha práctica en HTB/VulnHub.',
+  },
+];
+
+const nivelColor: Record<string, string> = {
+  Inicial: 'bg-accent-100 text-accent-700 dark:bg-accent-700/30 dark:text-accent-100',
+  Intermedio: 'bg-brand-100 text-brand-700 dark:bg-brand-700/40 dark:text-brand-100',
+  Avanzado: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-100',
+};
+---
+
+<AppLayout
+  title="Ruta práctica y certificaciones"
+  description="Dónde practicar la explotación de forma legal y gratuita, y qué certificaciones perseguir."
+  breadcrumbs={[{ label: 'Inicio', href: urls.home() }, { label: 'Ruta práctica' }]}
+>
+  <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">
+    Ruta práctica y <span class="text-gradient">certificaciones</span>
+  </h1>
+  <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
+    CyberPath te enseña cómo funciona cada ataque, cómo se detecta y cómo se corrige. La práctica ofensiva intensiva la
+    haces en laboratorios vulnerables y plataformas diseñadas para ello, con permiso y de forma legal. Esta es la ruta,
+    en orden, con lo que es gratis.
+  </p>
+
+  <Callout type="info" title="Practica solo donde tienes permiso">
+    Explotar sistemas ajenos es delito. Todo lo de esta página son entornos pensados para atacar: tus laboratorios
+    locales, máquinas que descargas, o plataformas que te autorizan expresamente. Nunca uses estas técnicas fuera de un
+    laboratorio autorizado.
+  </Callout>
+
+  <section class="mt-10" aria-labelledby="practicar">
+    <h2 id="practicar" class="text-xl font-semibold text-brand-900 dark:text-white">
+      Dónde practicar la explotación
+    </h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      De lo más guiado a lo más autónomo. Empieza por arriba.
+    </p>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {practica.map((p, i) => (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal
+          style={`--reveal-delay:${i * 50}ms`}
+          class="lift group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 hover:border-accent-300 hover:shadow-lg dark:border-brand-800 dark:bg-brand-900/40 dark:hover:border-accent-600"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span class="font-semibold text-brand-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-200">
+              {p.tema}
+            </span>
+            <span class="shrink-0 rounded-full bg-accent-50 px-2 py-0.5 text-xs font-medium text-accent-700 dark:bg-accent-700/30 dark:text-accent-100">
+              {p.gratis}
+            </span>
+          </div>
+          <p class="mt-2 flex items-center gap-1.5 text-sm font-medium text-brand-700 dark:text-brand-200">
+            {p.plataforma}
+            <Icon name="external" class="h-3.5 w-3.5" />
+          </p>
+          <p class="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-300">{p.nota}</p>
+          {p.curso !== '—' && <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">En el curso: {p.curso}</p>}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-12" aria-labelledby="certs">
+    <h2 id="certs" class="text-xl font-semibold text-brand-900 dark:text-white">
+      Ruta de certificaciones
+    </h2>
+    <p class="mt-1 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+      Las certificaciones demuestran tu nivel ante las empresas. Los exámenes son de pago, pero el curso te prepara para
+      ellos. Un orden razonable: empieza por un certificado inicial y sube según tu rama (ofensiva o defensiva).
+    </p>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {certs.map((c, i) => (
+        <a
+          href={c.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal
+          style={`--reveal-delay:${i * 50}ms`}
+          class="lift group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 hover:border-accent-300 hover:shadow-lg dark:border-brand-800 dark:bg-brand-900/40 dark:hover:border-accent-600"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-base font-semibold text-brand-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-200">
+              {c.nombre}
+            </span>
+            <span class={`rounded px-2 py-0.5 text-xs font-medium ${nivelColor[c.nivel]}`}>{c.nivel}</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            {c.autor} · {c.foco}
+          </p>
+          <p class="mt-3 flex-1 text-sm text-slate-600 dark:text-slate-300">{c.desc}</p>
+          <p class="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-brand-800 dark:text-slate-400">
+            Te prepara: {c.prepara}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-12" aria-labelledby="como">
+    <h2 id="como" class="text-xl font-semibold text-brand-900 dark:text-white">
+      Cómo combinarlo con el curso
+    </h2>
+    <ol class="mt-4 max-w-3xl space-y-3">
+      {[
+        'Haz los módulos del curso: entiende la vulnerabilidad, cómo se detecta y cómo se corrige.',
+        'Practica la explotación en el laboratorio o plataforma que indica cada tema, en orden.',
+        'Consolida la defensa con los laboratorios azules del curso (DFIR y SIEM con herramientas reales).',
+        'Cuando domines un bloque, prepara su certificación y preséntate al examen.',
+      ].map((paso, i) => (
+        <li class="flex gap-3">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-800 text-xs font-semibold text-white">
+            {i + 1}
+          </span>
+          <span class="text-sm text-slate-700 dark:text-slate-300">{paso}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+</AppLayout>
