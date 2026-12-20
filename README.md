@@ -38,6 +38,21 @@ Consulta el [temario completo](docs/TEMARIO.md) y la [arquitectura](docs/ARQUITE
 
 Requisitos: Node.js 22.23 o superior (recomendado 24) y Docker para los laboratorios.
 
+### Como aplicación en Windows (lo más fácil)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File lanzador\instalar-accesos-directos.ps1
+```
+
+Crea en el escritorio y en el menú Inicio los accesos **CyberPath** y **Cerrar CyberPath**. El primero arranca Docker
+Desktop, el agente de laboratorios y la web, y abre la plataforma en su propia ventana; solo recompila si el proyecto
+cambió. El segundo apaga la web, el agente y los laboratorios en marcha. Los registros quedan en `~/.cyberpath/logs`.
+
+La web también es instalable (PWA): una vez publicada, el navegador ofrece «Instalar CyberPath» en la barra de
+direcciones, también en el móvil.
+
+### Para desarrollar
+
 ```bash
 git clone https://github.com/abraham-src/cyberpath.git
 cd cyberpath
