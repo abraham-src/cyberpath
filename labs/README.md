@@ -27,3 +27,9 @@ Los laboratorios se añaden por fases (ver el roadmap en el README principal).
 
 Los laboratorios con aplicaciones web declaran sus URL en `apps:` dentro de `lab.yml`; el agente solo acepta
 direcciones `http://127.0.0.1:PUERTO/` y el panel de la sala muestra el botón para abrirlas.
+
+## Prueba de humo
+
+`bash labs/probar.sh` levanta cada laboratorio, comprueba que la terminal responde como `alumno` y que sus aplicaciones
+web contestan, verifica que ningún puerto se publica fuera de `127.0.0.1` y lo destruye. Acepta nombres concretos:
+`bash labs/probar.sh webgoat dvwa`. La primera ejecución descarga las imágenes y tarda varios minutos.

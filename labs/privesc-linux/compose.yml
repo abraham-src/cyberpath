@@ -4,7 +4,7 @@ name: cyberpath-privesc-linux
 services:
   servidor:
     build: .
-    image: cyberpath/privesc-linux:1
+    image: cyberpath/privesc-linux:2
     hostname: srv-app-02
     init: true
     command: ['sleep', 'infinity']
