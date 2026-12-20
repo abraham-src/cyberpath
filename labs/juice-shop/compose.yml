@@ -4,7 +4,7 @@ name: cyberpath-juice-shop
 
 services:
   juice-shop:
-    image: docker.io/bkimminich/juice-shop:latest
+    image: docker.io/bkimminich/juice-shop:v20.5.0
     cap_drop: [ALL]
     security_opt: ['no-new-privileges:true']
     pids_limit: 128

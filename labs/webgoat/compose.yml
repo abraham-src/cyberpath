@@ -4,7 +4,7 @@ name: cyberpath-webgoat
 
 services:
   webgoat:
-    image: docker.io/webgoat/webgoat:latest
+    image: docker.io/webgoat/webgoat:v2026.5
     environment:
       TZ: Europe/Madrid
     cap_drop: [ALL]
