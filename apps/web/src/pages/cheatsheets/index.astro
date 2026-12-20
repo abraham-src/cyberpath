@@ -22,7 +22,7 @@ const sheets = (await getCollection('cheatsheets')).sort((a, b) => a.data.order 
       <li>
         <a
           href={`/cheatsheets/${s.id}`}
-          class="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-md dark:border-brand-800 dark:bg-brand-900/40 dark:hover:border-brand-600"
+          class="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 lift hover:border-accent-300 hover:shadow-lg dark:border-brand-800 dark:bg-brand-900/40 dark:hover:border-brand-600"
         >
           <span class="font-semibold text-brand-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-200">
             {s.data.title}
