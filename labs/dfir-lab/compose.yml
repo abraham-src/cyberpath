@@ -1,0 +1,21 @@
+# Laboratorio forense (DFIR): banco de trabajo aislado, sin red y sin privilegios.
+# Solo se analizan evidencias ya recogidas; no hay tráfico ni servicios en vivo.
+name: cyberpath-dfir-lab
+
+services:
+  taller:
+    build: .
+    image: cyberpath/dfir-lab:1
+    hostname: taller-forense
+    init: true
+    command: ['sleep', 'infinity']
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/alumno/trabajo
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0

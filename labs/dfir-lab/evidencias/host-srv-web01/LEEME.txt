@@ -1,0 +1,6 @@
+Triaje de srv-web01 (10.10.20.15), recogido el domingo por la mañana.
+El servidor se comportó de forma extraña durante el fin de semana.
+Tienes auth.log, el access.log de nginx, la lista de procesos (ps),
+las conexiones (ss), el crontab del usuario soporte, /etc/passwd y el
+contenido de /var/www/subidas. Reconstruye lo que pasó y responde las
+preguntas de la sala.

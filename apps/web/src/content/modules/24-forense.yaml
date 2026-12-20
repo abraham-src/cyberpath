@@ -7,6 +7,6 @@ objectives:
   - 'Adquirir evidencias preservando la integridad'
   - 'Analizar memoria con Volatility'
   - 'Construir una línea de tiempo del incidente'
-estimatedHours: 14
+estimatedHours: 16
 status: disponible
 tags: [forense, volatility]
