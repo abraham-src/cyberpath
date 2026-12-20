@@ -1,0 +1,17 @@
+
+  === CyberPath · Banco de trabajo forense (DFIR) ===
+
+  Eres analista forense. Investiga el incidente de srv-web01.
+
+  Evidencias en  ~/evidencias
+    red/captura-incidente.pcap   captura de red del incidente
+    host-srv-web01/              triaje del servidor (registros, procesos, disco)
+  Reglas YARA    ~/reglas
+
+  Herramientas:  tshark · mactime/fls/icat (sleuthkit) · yara · rg · jq
+
+  Ejemplos:
+    tshark -r evidencias/red/captura-incidente.pcap -q -z conv,tcp
+    tshark -r evidencias/red/captura-incidente.pcap -Y http.request -T fields -e http.request.full_uri
+    yara -r reglas/sospechoso.yar evidencias/host-srv-web01/
+

@@ -1,0 +1,236 @@
+---
+title: 'Caso real: investiga srv-web01 con herramientas reales'
+code: CP-FOR-105
+module: 24-forense
+order: 5
+summary: Investigación forense completa con herramientas reales (tshark, Sleuth Kit, YARA) sobre un servidor comprometido durante un fin de semana. De la captura de red al informe.
+difficulty: experto
+estimatedMinutes: 90
+objectives:
+  - Analizar una captura de red real con tshark para reconstruir una intrusión
+  - Detectar una webshell, exfiltración por DNS y beaconing a un C2
+  - Correlacionar la red con el triaje del host para probar la persistencia
+  - Escribir reglas YARA y recuperar un indicador exfiltrado
+prerequisites:
+  - 24-forense/104-linea-tiempo
+tags: [forense, dfir, tshark, yara, red, caso-real]
+lab:
+  id: dfir-lab
+  kind: terminal
+  description: Banco de trabajo forense aislado con tshark, Sleuth Kit, YARA, ripgrep y jq. Las evidencias están en ~/evidencias.
+tasks:
+  - id: t1
+    title: 'La intrusión: análisis de red'
+    questions:
+      - id: q1
+        prompt: ¿Cuántas conexiones SYN hacia el puerto 22 hay en la captura?
+        answerHash: d86476f63b87c6952fc944540a11fe030e001d9741d3d2f69436d10ffd0a6674
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Qué usuario consiguió finalmente entrar por SSH?
+        answerHash: d8e106917f1dba974a443c62680179b493d851984364c1d8c3f55b5b1684e1a9
+        format: '*******'
+        points: 10
+      - id: q3
+        prompt: ¿Desde qué dirección IP se conectó el atacante?
+        answerHash: 5176d1fed9e7cd72f0ac1db3281706b62e2fda48c96662565be5e66c2d11a6c8
+        format: '**.***.**.*'
+        points: 10
+  - id: t2
+    title: 'El acceso: la webshell'
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama el archivo PHP que subió el atacante?
+        answerHash: c2a2f1fee7c7a5051b43285f6089342bb1696bde2ea09364ba8a7567132ab70a
+        format: '*******.***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué función de PHP usa la webshell para ejecutar comandos del sistema?
+        answerHash: 78f2d3245217e969bace1430af060a72e00caaaee2f0dac27ed5cf7b2102c06e
+        format: '******'
+        points: 10
+      - id: q3
+        prompt: ¿Qué cadena imprime la webshell cuando se ejecuta con éxito?
+        answerHash: b6813c20f5d27fcc61208319ce87aca8a8592d4de7611ff32f0c9c665d175d52
+        format: '*****-**'
+        caseSensitive: true
+        points: 10
+  - id: t3
+    title: 'La fuga: exfiltración y C2'
+    questions:
+      - id: q1
+        prompt: ¿A qué dominio se exfiltraron datos mediante consultas DNS?
+        answerHash: c7a92f24a23c97b573c8d6d954e4b5ad69fadcd4c9e3048fa3371ade0e60c67c
+        format: '************-******.***'
+        points: 15
+      - id: q2
+        prompt: ¿Cada cuántos segundos se repite la conexión (beacon) hacia el C2?
+        answerHash: f76b9f1f5261f27f909c1a59dc35778e32a003abcd440cdfd8185ce99022f0e9
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: Reconstruye y decodifica el dato exfiltrado por DNS. ¿Cuál es la bandera escondida?
+        answerHash: 10858eb90f2e128957d8fe4d2c174f28b0aee2e23a49b232f3ddef2d27208093
+        format: 'CP{...}'
+        caseSensitive: true
+        kind: flag
+        points: 20
+  - id: t4
+    title: 'La permanencia: triaje del host'
+    questions:
+      - id: q1
+        prompt: ¿Qué cuenta puerta trasera con UID 0 se añadió a /etc/passwd?
+        answerHash: 780dcae79ea27027822d397471242fabc77ce6cf7c891bbc73500bf6947a74be
+        format: '*************'
+        points: 10
+      - id: q2
+        prompt: ¿Cada cuántos minutos se ejecuta la tarea de cron de persistencia?
+        answerHash: d94f714c0e2b25cad455c68ac365373b5243c6a4f0e7e56753deb347bf940ad2
+        format: '*'
+        points: 10
+---
+
+<Callout type="info" title="Eres el analista forense de guardia">
+  El lunes por la mañana, el equipo de sistemas avisa de que **srv-web01** (10.10.20.15), un servidor web interno, se
+  comportó de forma rara durante el fin de semana: picos de CPU, conexiones salientes y un archivo nuevo en el portal.
+  Te entregan dos evidencias ya recogidas: la **captura de red** del incidente y el **triaje del host**. Tu trabajo es
+  reconstruir qué pasó, con pruebas, y dejarlo documentado. Todo el análisis es **defensivo**: solo lees evidencias; no
+  hay servicios ni tráfico en vivo.
+</Callout>
+
+<Task id="t1">
+
+Abre el laboratorio y mira lo que tienes:
+
+```bash
+ls -R ~/evidencias
+cd ~/evidencias
+```
+
+La captura está en `red/captura-incidente.pcap`. Empieza por una vista de pájaro: ¿quién habla con quién?
+
+```bash
+tshark -r red/captura-incidente.pcap -q -z conv,ip
+tshark -r red/captura-incidente.pcap -q -z conv,tcp | head
+```
+
+Verás mucho tráfico de una IP externa hacia el puerto **22** (SSH). Un aluvión de intentos cortos de conexión es la
+firma del **ataque de fuerza bruta** ([MITRE ATT&CK T1110](https://attack.mitre.org/techniques/T1110/)). Cuéntalos:
+
+```bash
+tshark -r red/captura-incidente.pcap -Y 'tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport==22' | wc -l
+```
+
+El tráfico SSH va cifrado, así que la captura no te dice la contraseña, pero sí **quién** y **cuándo**. Para saber qué
+intento tuvo éxito, cruza la red con el registro de autenticación del host:
+
+```bash
+grep -E 'Failed|Accepted' ~/evidencias/host-srv-web01/auth.log | tail
+```
+
+<Callout type="warning" title="Correlaciona, no supongas">
+  La captura prueba el *ruido* del ataque; el `auth.log` prueba el *resultado*. Un informe forense sólido apoya cada
+  afirmación en al menos una evidencia. Anota la IP del atacante: la usarás para filtrar todo lo demás.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Tras entrar, el atacante dejó una **webshell**: un pequeño archivo en el servidor web que ejecuta los comandos que le
+llegan por la URL ([MITRE ATT&CK T1505.003](https://attack.mitre.org/techniques/T1505/003/)). A diferencia de SSH, el
+tráfico HTTP **no va cifrado**, así que aquí sí se ve todo. Reconstruye las peticiones:
+
+```bash
+tshark -r red/captura-incidente.pcap -Y http.request \
+  -T fields -e ip.src -e http.request.method -e http.request.full_uri
+```
+
+Fíjate en la primera petición `POST`: sube el archivo. Las siguientes `GET` lo usan para ejecutar comandos
+(`?c=whoami`, `?c=id`...). Para leer el contenido que viajó, sigue el flujo TCP de esa subida:
+
+```bash
+tshark -r red/captura-incidente.pcap -Y 'http.request.method=="POST"' \
+  -T fields -e http.file_data | head
+```
+
+Ahí está el código de la webshell. El mismo archivo quedó en el disco del servidor; búscalo en el triaje y pásale las
+reglas de detección:
+
+```bash
+cat ~/evidencias/host-srv-web01/var-www-subidas/*.php
+yara -r ~/reglas/sospechoso.yar ~/evidencias/host-srv-web01/
+```
+
+<Callout type="info" title="YARA es tuyo">
+  [YARA](https://yara.readthedocs.io/) describe patrones para cazar archivos maliciosos. Abre `~/reglas/sospechoso.yar`,
+  entiende por qué casa con la webshell y añade tú una regla nueva (por ejemplo, para el nombre del parámetro que
+  ejecuta los comandos). Escribir detecciones es media parte del trabajo de un analista.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Con el acceso afianzado, el servidor empezó a **sacar datos** y a **recibir órdenes**. Dos patrones delatan esto en la
+red.
+
+**1. Exfiltración por DNS** ([T1048](https://attack.mitre.org/techniques/T1048/)). Un goteo de consultas DNS a
+subdominios larguísimos y sin sentido es dato camuflado dentro de los nombres. Míralas:
+
+```bash
+tshark -r red/captura-incidente.pcap -Y 'dns.flags.response==0' \
+  -T fields -e dns.qry.name
+```
+
+Todas cuelgan del mismo dominio: ese es el canal. Los nombres están **codificados en base32**, troceados, y cada trozo
+lleva un **contador de 2 dígitos** al final para mantener el orden. Reconstruye el mensaje: toma las consultas en orden,
+quédate con el primer trozo de cada nombre, quítale los 2 dígitos, únelos y decodifica. Una vez entiendas el patrón,
+este es el camino:
+
+```bash
+tshark -r red/captura-incidente.pcap -Y 'dns.flags.response==0' -T fields -e dns.qry.name \
+  | head -6 | cut -d. -f1 | sed 's/..$//' | tr -d '\n' \
+  | python3 -c 'import sys,base64; s=sys.stdin.read().upper(); print(base64.b32decode(s+"="*((8-len(s)%8)%8)).decode())'
+```
+
+**2. Beaconing a un C2** ([T1071](https://attack.mitre.org/techniques/T1071/)). El servidor llama a una IP externa a
+intervalos **exactos y regulares**: ninguna persona navega así, es un programa. Mide el intervalo:
+
+```bash
+tshark -r red/captura-incidente.pcap -Y 'tcp.flags.syn==1 && tcp.flags.ack==0 && ip.dst==185.220.101.47' \
+  -T fields -e frame.time_relative
+```
+
+Resta dos tiempos consecutivos y tendrás el periodo del beacon.
+
+</Task>
+
+<Task id="t4">
+
+La red cuenta el _qué_; el host cuenta el _cómo se queda_. Revisa el triaje de `~/evidencias/host-srv-web01` buscando
+**persistencia** y **cuentas puerta trasera**.
+
+```bash
+cd ~/evidencias/host-srv-web01
+# ¿Qué cuentas tienen UID 0 (privilegios de root)?
+awk -F: '$3==0 {print $1}' etc-passwd.txt
+# ¿Qué deja programado el crontab del usuario que entró?
+cat crontab-soporte.txt
+# ¿Qué procesos y conexiones había en el momento del triaje?
+cat ps-aux.txt ss-tupan.txt
+```
+
+Una segunda cuenta con **UID 0** es una puerta trasera clásica: cualquiera que la use es root. El cron que llama al C2
+cada pocos minutos es la **persistencia** ([T1053.003](https://attack.mitre.org/techniques/T1053/003/)): aunque reinicies
+el servidor, el atacante vuelve.
+
+<Callout type="tip" title="Cierra el caso">
+  Ya tienes todo para el informe: entrada (fuerza bruta SSH → usuario `soporte`), ejecución (webshell), exfiltración
+  (DNS) y mando y control (beacon), más la persistencia (cuenta UID 0 y cron). Redáctalo con la estructura de la sala
+  anterior: resumen, línea de tiempo, hallazgos con su evidencia, y recomendaciones de contención (rotar credenciales,
+  borrar la webshell y la cuenta, cortar el C2, reconstruir el servidor desde una base limpia).
+</Callout>
+
+</Task>

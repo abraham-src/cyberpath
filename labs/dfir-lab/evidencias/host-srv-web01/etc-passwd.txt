@@ -1,0 +1,4 @@
+root:x:0:0:root:/root:/bin/bash
+soporte:x:1001:1001:Soporte:/home/soporte:/bin/bash
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+mantenimiento:x:0:0:backup:/root:/bin/bash

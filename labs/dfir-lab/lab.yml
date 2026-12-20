@@ -1,0 +1,10 @@
+id: dfir-lab
+title: Banco de trabajo forense (DFIR)
+description: >-
+  Estación de análisis forense aislada, sin red, con herramientas reales
+  (tshark, Sleuth Kit, YARA, ripgrep, jq). Investigas un servidor comprometido
+  durante un fin de semana a partir de la captura de red y el triaje del host.
+shellService: taller
+shell: ['/bin/bash', '-l']
+user: alumno
+ttlMinutes: 120

@@ -1,0 +1,2 @@
+Netid State  Local Address:Port   Peer Address:Port   Process
+tcp   ESTAB  10.10.20.15:49722       185.220.101.47:443          users:(("sh",pid=2901))
