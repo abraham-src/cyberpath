@@ -1,0 +1,18 @@
+title: Creación de cuenta y elevación a administrador
+id: cp-user-add
+level: high
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  crear:
+    EventID: 1
+    CommandLine|contains|all:
+      - 'net user'
+      - '/add'
+  admin:
+    EventID: 1
+    CommandLine|contains|all:
+      - 'localgroup administrators'
+      - '/add'
+  condition: 1 of them

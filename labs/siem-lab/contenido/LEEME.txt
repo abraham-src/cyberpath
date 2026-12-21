@@ -1,0 +1,9 @@
+Registros de seguridad de PC-VENTAS-07 (tipo Sysmon, un evento por línea).
+Total de eventos: 197 (la mayoría es actividad normal).
+
+Eres analista del SOC. Usa el mini-SIEM para ejecutar reglas Sigma y
+encontrar el ataque escondido entre el ruido:
+    siem registros/windows-sysmon.jsonl reglas-sigma/
+
+También puedes cazar a mano con jq, por ejemplo:
+    jq -r 'select(.EventID==1) | .CommandLine' registros/windows-sysmon.jsonl | sort | uniq -c

@@ -1,0 +1,11 @@
+title: Persistencia en clave Run del registro
+id: cp-run-key
+level: medium
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  seleccion:
+    EventID: 13
+    TargetObject|contains: \CurrentVersion\Run
+  condition: seleccion

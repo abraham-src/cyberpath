@@ -1,0 +1,10 @@
+id: siem-lab
+title: SOC · Mini-SIEM e ingeniería de detección
+description: >-
+  Estación de analista SOC. Ejecuta reglas Sigma reales sobre registros tipo
+  Sysmon para encontrar un ataque escondido entre el ruido, y escribe tus
+  propias detecciones. Incluye jq y ripgrep para caza manual.
+shellService: soc
+shell: ['/bin/bash', '-l']
+user: alumno
+ttlMinutes: 120

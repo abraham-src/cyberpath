@@ -1,0 +1,11 @@
+title: Conexión periódica a C2 conocido
+id: cp-c2-beacon
+level: high
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  seleccion:
+    EventID: 3
+    DestinationIp: 185.220.101.47
+  condition: seleccion

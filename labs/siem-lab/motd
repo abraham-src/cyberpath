@@ -1,0 +1,16 @@
+
+  === CyberPath · SOC / Mini-SIEM (ingeniería de detección) ===
+
+  Eres analista del SOC. Entre 197 eventos normales se esconde un ataque.
+  Ejecuta reglas Sigma reales para encontrarlo y escribe las tuyas.
+
+  Registros   ~/registros/windows-sysmon.jsonl   (tipo Sysmon, JSON por línea)
+  Reglas      ~/reglas-sigma/                     (Sigma; añade las tuyas)
+
+  Mini-SIEM:
+    siem registros/windows-sysmon.jsonl reglas-sigma/
+    siem registros/windows-sysmon.jsonl reglas-sigma/ --nombre 03-volcado-lsass.yml
+
+  Caza a mano con jq:
+    jq -r 'select(.EventID==1) | .CommandLine' registros/windows-sysmon.jsonl | sort | uniq -c
+
