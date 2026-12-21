@@ -1,0 +1,23 @@
+# Laboratorio: "El Taller" — máquina vulnerable encadenada (práctica ofensiva).
+name: cyberpath-maquina-taller
+
+services:
+  objetivo:
+    build: .
+    image: cyberpath/maquina-taller:1
+    hostname: taller
+    init: true
+    command: ['sleep', 'infinity']
+    # A diferencia de los laboratorios de auditoría, aquí la escalada SÍ debe
+    # funcionar, por eso NO se usa no-new-privileges ni se dropan todas las
+    # capacidades. El aislamiento lo da la ausencia de red y de montajes, más
+    # los límites de memoria y procesos: "root" aquí es root del contenedor,
+    # nunca del equipo anfitrión.
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    network_mode: none
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3

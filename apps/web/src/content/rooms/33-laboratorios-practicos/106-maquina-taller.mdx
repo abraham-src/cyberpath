@@ -1,0 +1,130 @@
+---
+title: 'La máquina: El Taller'
+code: CP-LAB-106
+module: 33-laboratorios-practicos
+order: 6
+summary: 'Tu primera máquina encadenada de principio a fin: entras con un apoyo mínimo, pivotas a un usuario y escalas hasta root capturando dos banderas.'
+difficulty: avanzado
+estimatedMinutes: 120
+objectives:
+  - Aplicar la metodología completa de un ataque en una máquina real y aislada
+  - Pivotar a un usuario a partir de una credencial filtrada
+  - Escalar privilegios hasta root a partir de una configuración insegura
+  - Documentar cada paso con su causa raíz y su corrección, como en un informe
+prerequisites:
+  - 12-escaneo-enumeracion/103-enumeracion-servicios
+  - 17-password-cripto/104-contrasenas
+  - 15-privesc/101-conceptos-privilegios
+  - 33-laboratorios-practicos/104-auditoria-privilegios
+tags: [laboratorios, ctf, maquina-vulnerable, privesc, post-explotacion]
+lab:
+  id: maquina-taller
+  kind: terminal
+  description: Máquina vulnerable encadenada «El Taller». Entras como www-data tras una intrusión en la web; aislada y sin red.
+tasks:
+  - id: t1
+    title: Reconocimiento y apoyo
+    questions:
+      - id: q1
+        prompt: En el webroot hay una copia de seguridad olvidada que filtra una credencial. ¿Cuál es su ruta completa?
+        answerHash: edc4291c143edc456ab8ca2c93098908d3a0ebe80b411c8b8fb089ce9a95f6c3
+        format: '/***/***/****/********/******.***.***'
+        points: 15
+      - id: q2
+        prompt: ¿A qué usuario del sistema pertenece esa credencial?
+        answerHash: de0ef76b936115d9f6934636d782bb313c4b793d68de44ff7888c9204c85c45c
+        format: '*****'
+        points: 10
+  - id: t2
+    title: Punto de apoyo
+    questions:
+      - id: q1
+        kind: flag
+        prompt: Pivota a ese usuario y captura la bandera de su carpeta personal (user.txt).
+        answerHash: 025f1686846bba8c2722d5570ba391ddd9d07b7c15206a68d236777c50b70372
+        format: 'CP{...}'
+        points: 25
+  - id: t3
+    title: Escalada de privilegios
+    questions:
+      - id: q1
+        prompt: Ese usuario puede ejecutar un programa como root sin contraseña. ¿Cuál es su ruta completa?
+        answerHash: b22013922d0ae845f0b7f638ab9fea37352f8b122735445614f5afabfc20e911
+        format: '/***/***/***'
+        points: 15
+      - id: q2
+        kind: flag
+        prompt: Escala hasta root y captura la bandera final (root.txt).
+        answerHash: 8462daff28db3cb8a84f583ad7d91cf2fb18b142739f45fc40d611ee6dc5c312
+        format: 'CP{...}'
+        points: 35
+---
+
+<Task id="t1">
+
+Esta es tu primera **máquina encadenada**: un objetivo completo, como los de Hack The Box o VulnHub, pero **dentro del
+curso, gratis y aislado**. Pulsa **Iniciar laboratorio**. Entras con una shell como **`www-data`**, el usuario del
+servidor web: es el apoyo típico que queda tras explotar una aplicación. No hay solución publicada; aplica la
+**metodología** que ya conoces.
+
+<Callout type="info" title="La metodología, paso a paso">
+  Reconocimiento → enumeración → **apoyo inicial** → escalada de privilegios → post-explotación y botín. En cada fase la
+  pregunta es siempre la misma: *¿qué puedo ver y hacer desde donde estoy ahora, que me acerque al siguiente nivel?*
+</Callout>
+
+Empieza por conocer el terreno: quién eres, qué hay en tu `$HOME`, y sobre todo **qué sirve el servidor web**. Las
+aplicaciones dejan archivos que nunca deberían estar ahí: copias de seguridad (`.bak`, `.old`, `~`), archivos de
+configuración, `robots.txt`, directorios de subida. Una credencial de mantenimiento olvidada en una de esas copias es
+una de las vías de entrada **más habituales en la vida real**.
+
+Cuando encuentres la credencial, úsala para **convertirte en ese usuario**. Repasa, si lo necesitas:
+
+- [Enumeración de servicios](/salas/12-escaneo-enumeracion/103-enumeracion-servicios)
+- [Contraseñas](/salas/17-password-cripto/104-contrasenas)
+
+Para practicar esta misma fase (reconocimiento y apoyo inicial) con máquinas guiadas y gratuitas, usa la
+[ruta práctica](/ruta-practica) del curso.
+
+</Task>
+
+<Task id="t2">
+
+Ya dentro como un usuario real, tu primera recompensa: la bandera **`user.txt`** en su carpeta personal. Ese archivo es
+la prueba de que controlas la cuenta.
+
+<Callout type="tip" title="Cuaderno de laboratorio">
+  Antes de seguir, anota **cómo** llegaste aquí: qué archivo filtró la credencial, qué usuario y por qué existía esa
+  copia. Esa nota es, literalmente, un hallazgo de tu futuro informe: «credenciales en claro en una copia de seguridad
+  accesible desde la web (CWE-522 / CWE-540)».
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Un usuario normal casi nunca es el final. La pregunta de la escalada es: **¿qué puedo hacer yo que solo root debería
+poder hacer?** Enumera tus privilegios: qué programas puedes ejecutar como otro usuario, qué permisos especiales
+(SUID, capacidades) hay en el sistema, qué tareas corren como root.
+
+Aquí la vía es un programa que tu usuario puede ejecutar **como root sin contraseña**. Muchos programas legítimos, si
+se ejecutan como root, permiten salir a una shell o leer cualquier archivo: el proyecto
+[GTFOBins](https://gtfobins.github.io/) documenta exactamente cuáles y por qué. Identifica el programa, consulta su
+ficha y conviértelo en tu camino a **root** y a la bandera final **`root.txt`**.
+
+Repasa, si lo necesitas, [conceptos de privilegios](/salas/15-privesc/101-conceptos-privilegios) y la
+[auditoría de privilegios en vivo](/salas/33-laboratorios-practicos/104-auditoria-privilegios).
+
+<Callout type="warning" title="El otro lado: cómo se detecta y se evita">
+  Lo que acabas de hacer deja rastro y tiene arreglo. **Detección:** una regla de `sudo` usada de forma anómala, un
+  `tar`/`find`/editor lanzado por root desde una cuenta de servicio, o un proceso hijo inesperado de `sudo` son señales
+  claras en los registros (`auth.log`, auditd, Sysmon for Linux). **Corrección:** reglas de `sudo` mínimas y específicas
+  —nunca binarios con escape a shell—, credenciales fuera del webroot y en un gestor de secretos, y revisión periódica
+  de SUID, capacidades y tareas programadas. Escribe estas tres correcciones en tu informe: son la diferencia entre un
+  pentester y alguien que solo «saca banderas».
+</Callout>
+
+¡Enhorabuena! Has comprometido tu primera máquina de principio a fin. Repite el proceso en los rangos externos de la
+[ruta práctica](/ruta-practica) hasta que la metodología te salga sola: ese es el camino real hacia el nivel de las
+certificaciones ofensivas.
+
+</Task>
