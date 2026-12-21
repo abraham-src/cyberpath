@@ -1,0 +1,76 @@
+---
+title: Informe profesional (pentest y forense)
+summary: Plantilla y rúbrica para redactar informes de pentesting y de respuesta a incidentes como en el trabajo real.
+order: 7
+tags: [informe, pentest, forense, grc]
+---
+
+El informe es el **producto final** de casi cualquier trabajo de ciberseguridad: lo que lee el cliente o la dirección y
+por lo que te pagan. Un hallazgo sin informe claro no sirve de nada. Usa estas plantillas como punto de partida.
+
+## Informe de pentest
+
+| Sección                | Qué incluir                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| **Resumen ejecutivo**  | 1 página, sin tecnicismos. Riesgo global, 3-5 hallazgos clave y recomendación de negocio.   |
+| **Alcance y reglas**   | Qué se probó (IP, dominios, apps), fechas, tipo (caja negra/gris/blanca) y qué quedó fuera. |
+| **Metodología**        | Marco seguido (OWASP WSTG, PTES, NIST), fases y herramientas con versiones.                 |
+| **Hallazgos**          | Uno por vulnerabilidad: descripción, riesgo, evidencia reproducible, impacto y remediación. |
+| **Resumen de riesgos** | Tabla con todos los hallazgos ordenados por severidad.                                      |
+| **Conclusiones**       | Postura general de seguridad y prioridades de corrección.                                   |
+| **Anexos**             | Capturas, listados completos, comandos, cadena de custodia de evidencias.                   |
+
+### Ficha de un hallazgo
+
+```text
+ID:            WEB-001
+Título:        Inyección SQL en el buscador de clientes
+Severidad:     Alta (CVSS 8.6 / AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N)
+Afectado:      https://portal.ejemplo.com/buscar  (parámetro q)
+Descripción:   El parámetro q se concatena a la consulta sin parametrizar, permitiendo...
+Evidencia:     [captura + petición/entrada usada, de forma reproducible]
+Impacto:       Lectura de la base de datos de clientes (datos personales).
+Remediación:   Usar consultas parametrizadas; validar entrada; mínimo privilegio en BD.
+Referencias:   CWE-89 · OWASP A03:2021 · documentación del framework
+```
+
+### Cómo clasificar el riesgo
+
+| Severidad   | Guía rápida                                                           |
+| ----------- | --------------------------------------------------------------------- |
+| **Crítica** | Compromiso total o datos masivos, sin apenas requisitos. Corregir ya. |
+| **Alta**    | Impacto serio (RCE limitado, fuga de datos sensibles).                |
+| **Media**   | Requiere condiciones o da acceso parcial.                             |
+| **Baja**    | Impacto menor o muy difícil de explotar.                              |
+| **Info**    | Buenas prácticas, sin impacto directo.                                |
+
+Usa [CVSS](https://www.first.org/cvss/calculator/3.1) para justificar la nota, pero ajústala al **contexto** del cliente
+(un dato público no vale lo mismo que uno regulado).
+
+## Informe de respuesta a incidentes / forense
+
+| Sección                       | Qué incluir                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| **Resumen ejecutivo**         | Qué pasó, cuándo se detectó, impacto y estado actual, en lenguaje de negocio.              |
+| **Línea de tiempo**           | Eventos en orden y en **UTC**, cada uno con su fuente de evidencia.                        |
+| **Alcance**                   | Sistemas y datos afectados; qué NO se vio comprometido.                                    |
+| **Análisis técnico**          | Vector de entrada, acciones del atacante, persistencia, exfiltración, con evidencias.      |
+| **Indicadores (IOC)**         | IP, dominios, hashes, nombres de archivo, cuentas, para bloquear y buscar en otros sitios. |
+| **Contención y recuperación** | Qué se hizo y qué falta.                                                                   |
+| **Lecciones**                 | Causa raíz y mejoras concretas (detección, bastionado, formación).                         |
+
+<Callout type="tip" title="Hechos, inferencias e hipótesis">
+  Separa siempre lo que **probaste** (hay un registro), lo que **infieres** (es lo más probable) y lo que es
+  **hipótesis** (posible, sin prueba). Mezclarlos es el error más común y el que más credibilidad te quita.
+</Callout>
+
+## Rúbrica: ¿está listo tu informe?
+
+- [ ] El resumen ejecutivo se entiende sin saber de informática.
+- [ ] Cada hallazgo tiene **evidencia reproducible** (otro analista llegaría a lo mismo).
+- [ ] La severidad está justificada y ajustada al contexto, no copiada del escáner.
+- [ ] Toda remediación es **accionable** (qué hacer, no solo «arreglarlo»).
+- [ ] Las marcas de tiempo están en UTC y las fuentes citadas.
+- [ ] No hay datos sensibles innecesarios (contraseñas en claro, PII de más).
+- [ ] Separa hechos, inferencias e hipótesis.
+- [ ] Sin erratas: un informe descuidado resta confianza a hallazgos buenos.
