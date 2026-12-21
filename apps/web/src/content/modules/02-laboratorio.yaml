@@ -1,6 +1,6 @@
 number: 2
 level: n0
-code: CP-LAB
+code: CP-SET
 title: 'Monta tu laboratorio'
 summary: 'Virtualización, Kali Linux, Docker, el agente de laboratorios de CyberPath y redes aisladas para practicar sin riesgo.'
 objectives:
