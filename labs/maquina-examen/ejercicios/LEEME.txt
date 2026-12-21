@@ -1,0 +1,8 @@
+EXAMEN PRACTICO — máquina "El Examen".
+
+Reglas de examen:
+  - Consigue las dos banderas: user.txt (usuario) y root.txt (root).
+  - Sin pistas ni solución. Aplica la metodología completa que has aprendido.
+  - Cronométrate (sugerido: 2 horas) y escribe un informe con cada hallazgo,
+    su causa raíz y su corrección: así se evalúa en el mundo real.
+  - La escalada aquí SÍ funciona; objetivo aislado y sin red.

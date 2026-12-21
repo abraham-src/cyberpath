@@ -9,6 +9,6 @@ objectives:
   - 'Auditar un servidor Linux real desde una cuenta sin privilegios'
   - 'Comprometer una máquina de principio a fin: reconocimiento, apoyo inicial y escalada a root'
   - 'Preparar un laboratorio aislado en VirtualBox para tu máquina con Kali'
-estimatedHours: 22
+estimatedHours: 25
 status: disponible
 tags: [laboratorios, dvwa, juice-shop, webgoat, ctf, metasploitable]

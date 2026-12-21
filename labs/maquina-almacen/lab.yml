@@ -1,0 +1,7 @@
+id: maquina-almacen
+title: 'La máquina: El Almacén'
+description: Máquina vulnerable encadenada. Entras como www-data, pivotas a un operario con una credencial filtrada en un .env de respaldo y escalas a root abusando de un binario SUID. Aislada, sin red.
+shellService: objetivo
+shell: ['/bin/bash', '-l']
+user: www-data
+ttlMinutes: 120

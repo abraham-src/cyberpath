@@ -1,0 +1,11 @@
+  CyberPath Academy · La máquina: "La Central" (host: central)
+  ──────────────────────────────────────────────────────────────
+  Shell como www-data. Sin internet.
+
+  Misión:
+    1. Reconoce el sistema y la configuración de los servicios.
+    2. Pivota a un usuario del sistema.   → user.txt  (bandera 1)
+    3. Escala privilegios hasta root.     → root.txt  (bandera 2)
+
+  Pista de método: los binarios no solo tienen SUID; también
+  "capabilities". Enumera las dos cosas. Sin walkthrough.

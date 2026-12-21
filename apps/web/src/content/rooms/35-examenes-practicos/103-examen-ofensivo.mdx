@@ -1,0 +1,63 @@
+---
+title: 'Examen práctico: intrusión de principio a fin'
+code: CP-EXA-103
+module: 35-examenes-practicos
+order: 3
+summary: 'Examen ofensivo sin pistas: compromete una máquina desde un apoyo mínimo hasta root y entrega las dos banderas y un informe.'
+difficulty: experto
+estimatedMinutes: 120
+objectives:
+  - Aplicar de forma autónoma la metodología completa de un ataque
+  - Conseguir un apoyo de usuario y escalar hasta root sin guía
+  - Entregar un informe profesional con causas raíz y correcciones
+prerequisites:
+  - 33-laboratorios-practicos/108-maquina-central
+  - 10-metodologia-pentest/105-informe
+tags: [examen, ofensivo, ctf, pentest]
+lab:
+  id: maquina-examen
+  kind: terminal
+  description: Máquina de examen «sin pistas». Entras como www-data; dos banderas (user.txt y root.txt). Aislada, sin red.
+tasks:
+  - id: t1
+    title: Compromiso
+    questions:
+      - id: q1
+        kind: flag
+        prompt: Consigue un apoyo de usuario y captura su bandera (user.txt).
+        answerHash: 65d8837af0bd77f2a6d4806c3aac76cbd06a2f875cc65b6c3158c374d5560482
+        format: 'CP{...}'
+        points: 50
+      - id: q2
+        kind: flag
+        prompt: Escala hasta root y captura la bandera final (root.txt).
+        answerHash: 648ced00143a48f4818850dad5d3b1d0dbff14b5f34b1aca149abc214ba213bb
+        format: 'CP{...}'
+        points: 50
+---
+
+<Task id="t1">
+
+Esto es un **examen**. No hay pistas, no hay solución y no hay ayuda paso a paso: esa es exactamente la situación de un
+examen de certificación ofensiva (eJPT, PNPT, OSCP) y de un encargo real. Has practicado con tres máquinas guiadas; esta
+la resuelves tú solo.
+
+Pulsa **Iniciar laboratorio**. Entras como **`www-data`**. Tu objetivo: conseguir las dos banderas, **`user.txt`** y
+**`root.txt`**.
+
+<Callout type="info" title="Reglas del examen">
+  - Date un **límite de tiempo** (sugerido: 2 horas), como en un examen real. - Aplica la **metodología completa**:
+  reconocimiento → enumeración → apoyo → escalada → post-explotación. - Lleva un **cuaderno** desde el primer minuto:
+  cada orden, su salida y lo que concluyes. - Si te atascas, **repasa** las salas y las máquinas guiadas; no busques la
+  solución.
+</Callout>
+
+Cuando termines, redacta un **informe** como el de la plantilla
+[informe profesional](/cheatsheets/informe-profesional): resumen ejecutivo, hallazgos con su causa raíz y severidad,
+y las correcciones recomendadas. Entregar las banderas demuestra que lo hiciste; el informe demuestra que **entendiste
+por qué** y que sabrías evitarlo. Eso es lo que te hace contratable.
+
+Cuando lo hayas logrado, estarás listo para dar el salto a los rangos de examen externos de la
+[ruta práctica](/ruta-practica) y a una certificación.
+
+</Task>

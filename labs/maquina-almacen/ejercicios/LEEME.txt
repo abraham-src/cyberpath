@@ -1,0 +1,14 @@
+Encargo: prueba de intrusión interna contra el servidor "El Almacén".
+
+Partes del campo de tiro:
+  - user.txt : bandera de la cuenta a la que pivotes.
+  - root.txt : bandera final, accesible solo como root.
+  - Entregable por paso: evidencia (orden y salida), causa raíz y corrección.
+
+Reglas:
+  - La escalada aquí SÍ funciona; es un objetivo de práctica aislado y sin red.
+  - No hay solución publicada. Metodología: reconocimiento → enumeración →
+    apoyo → escalada → post-explotación.
+  - Técnicas de esta máquina: secretos en archivos de respaldo y abuso de
+    permisos especiales de binarios. Repasa las salas de enumeración,
+    credenciales y escalada de privilegios, y practica en los rangos externos.

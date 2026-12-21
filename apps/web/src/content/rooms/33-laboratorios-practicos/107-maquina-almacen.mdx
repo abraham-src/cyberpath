@@ -1,0 +1,107 @@
+---
+title: 'La máquina: El Almacén'
+code: CP-LAB-107
+module: 33-laboratorios-practicos
+order: 7
+summary: 'Segunda máquina encadenada: apoyo por una credencial filtrada en un respaldo y escalada a root abusando de un binario con SUID.'
+difficulty: avanzado
+estimatedMinutes: 90
+objectives:
+  - Buscar secretos en archivos de respaldo y configuración
+  - Pivotar a un usuario del sistema con una credencial encontrada
+  - Enumerar binarios con SUID y escalar con uno de ellos
+  - Documentar causa raíz y corrección de cada paso
+prerequisites:
+  - 33-laboratorios-practicos/106-maquina-taller
+  - 15-privesc/102-auditoria-linux
+tags: [laboratorios, ctf, maquina-vulnerable, privesc, suid]
+lab:
+  id: maquina-almacen
+  kind: terminal
+  description: Máquina vulnerable encadenada «El Almacén». Entras como www-data; escalada por binario SUID. Aislada, sin red.
+tasks:
+  - id: t1
+    title: Reconocimiento y apoyo
+    questions:
+      - id: q1
+        prompt: La aplicación dejó un respaldo con una credencial. ¿Cuál es su ruta completa?
+        answerHash: 88ee841906150c9112c9dc4f14e672fb89e61e5d515a82a4888de8f825d970bc
+        format: '/***/***/***/.***.***'
+        points: 15
+      - id: q2
+        prompt: ¿A qué usuario del sistema pertenece esa credencial?
+        answerHash: febaefe89310b174a4296c86520b2f95a1999cb0791afa756b82860d60c05916
+        format: '******'
+        points: 10
+  - id: t2
+    title: Punto de apoyo
+    questions:
+      - id: q1
+        kind: flag
+        prompt: Pivota a ese usuario y captura su bandera (user.txt).
+        answerHash: adb1bd3dcf9bdf5cf6f6bedfd24fe292e5441d0956782c08ed4552de69fac6cd
+        format: 'CP{...}'
+        points: 25
+  - id: t3
+    title: Escalada de privilegios
+    questions:
+      - id: q1
+        prompt: Hay un binario con el bit SUID fuera de las rutas del sistema. ¿Cuál es su ruta completa?
+        answerHash: 5a6bc468fc2cd82289c2026a6cbab1ecef16f6b9efe6e54f8376f3ee7a755c24
+        format: '/***/*****/***/********-********'
+        points: 15
+      - id: q2
+        kind: flag
+        prompt: Úsalo para convertirte en root y captura la bandera final (root.txt).
+        answerHash: 739c852b0e37c6d01c07b96ed291a7efb2361b11586f5a894b891ef4fe0085a3
+        format: 'CP{...}'
+        points: 35
+---
+
+<Task id="t1">
+
+Tu segunda máquina. Pulsa **Iniciar laboratorio**: entras de nuevo como **`www-data`**. La metodología es la misma que
+en [El Taller](/salas/33-laboratorios-practicos/106-maquina-taller), pero el camino es distinto.
+
+En el mundo real, las credenciales rara vez están donde deberían. Aparecen en **copias de seguridad** (`.old`, `.bak`,
+`.save`), en archivos de configuración de la aplicación (`.env`), en el historial de órdenes o en registros. Enumera el
+directorio del servidor web y busca cualquier archivo que un despliegue apresurado haya dejado olvidado.
+
+Cuando encuentres la credencial, úsala para **convertirte en ese usuario**. Si lo necesitas, repasa
+[enumeración de servicios](/salas/12-escaneo-enumeracion/103-enumeracion-servicios) y
+[contraseñas](/salas/17-password-cripto/104-contrasenas).
+
+</Task>
+
+<Task id="t2">
+
+Ya como un usuario real, captura **`user.txt`** en su carpeta personal.
+
+<Callout type="tip" title="Documenta el hallazgo">
+  «Credencial en claro en una copia de seguridad accesible (CWE-522 / CWE-540)». Anótalo con la ruta exacta y la
+  corrección: eliminar el respaldo del servidor y mover los secretos a un gestor de secretos o a variables de entorno.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Ahora la escalada. Entre las técnicas clásicas de Linux está el abuso de binarios con el **bit SUID**: cuando un
+ejecutable tiene ese bit y pertenece a root, se ejecuta **con los privilegios de root** aunque lo lances como usuario
+normal. Si ese binario permite, de alguna forma, ejecutar otras órdenes, tienes un camino a root.
+
+Enumera los binarios con SUID del sistema y fíjate en el que está **fuera de las rutas habituales**: eso casi siempre es
+una señal. Consulta su ficha en [GTFOBins](https://gtfobins.github.io/) para saber cómo convertirlo en una shell de
+root y captura **`root.txt`**.
+
+<Callout type="warning" title="El otro lado: detección y corrección">
+  **Detección:** un inventario periódico de binarios SUID (`find / -perm -4000`) y alertas cuando aparece uno nuevo o
+  fuera de los directorios del sistema; en los registros, un proceso hijo de un binario SUID lanzando una shell.
+  **Corrección:** quitar el SUID de todo lo que no lo necesite, y nunca ponerlo en copias de binarios que permiten
+  ejecutar órdenes (editores, intérpretes, `find`, `tar`…). Añade estas dos medidas a tu informe.
+</Callout>
+
+Dos máquinas, dos caminos distintos. Repite el proceso en los rangos de la [ruta práctica](/ruta-practica): la variedad
+es lo que construye el instinto de un pentester.
+
+</Task>

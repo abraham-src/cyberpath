@@ -1,0 +1,20 @@
+# Laboratorio: "El Almacén" — máquina vulnerable encadenada (práctica ofensiva).
+name: cyberpath-maquina-almacen
+
+services:
+  objetivo:
+    build: .
+    image: cyberpath/maquina-almacen:1
+    hostname: almacen
+    init: true
+    command: ['sleep', 'infinity']
+    # La escalada SÍ funciona (no se usa no-new-privileges). El aislamiento lo
+    # dan la ausencia de red y de montajes y los límites de recursos.
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    network_mode: none
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3

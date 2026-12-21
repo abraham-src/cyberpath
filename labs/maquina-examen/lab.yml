@@ -1,0 +1,7 @@
+id: maquina-examen
+title: 'Examen: máquina sin pistas'
+description: Máquina de examen encadenada y cronometrada. Entras como www-data, decodificas una credencial y escalas a root por una configuración insegura. Aislada, sin red; pensada para resolverse sin guía.
+shellService: objetivo
+shell: ['/bin/bash', '-l']
+user: www-data
+ttlMinutes: 120
