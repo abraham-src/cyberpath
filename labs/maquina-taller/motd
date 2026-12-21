@@ -1,0 +1,15 @@
+  CyberPath Academy · La máquina: "El Taller" (host: taller)
+  ──────────────────────────────────────────────────────────────
+  Objetivo comprometido parcialmente. Tienes una shell como el
+  usuario del servidor web (www-data), el apoyo típico tras una
+  intrusión en una aplicación. Sin internet.
+
+  Misión (metodología completa):
+    1. Reconoce el sistema y el contenido del servidor web.
+    2. Encuentra un apoyo para convertirte en un usuario real.
+       → captura  user.txt   (bandera 1)
+    3. Escala privilegios hasta root.
+       → captura  root.txt   (bandera 2)
+
+  No hay solución publicada: aplica lo aprendido y las rutas de
+  práctica del curso. Documenta cada paso como en un informe real.

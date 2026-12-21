@@ -1,0 +1,19 @@
+Encargo: prueba de intrusión interna contra el servidor "El Taller".
+
+Situación: durante la fase de explotación de la aplicación web conseguiste una
+shell limitada como www-data. A partir de aquí, el objetivo del encargo es
+demostrar el impacto real: pivotar a un usuario del sistema y, desde él,
+alcanzar privilegios de administrador (root).
+
+Entregables (como en un informe profesional):
+  - user.txt : bandera de la cuenta de usuario a la que pivotes.
+  - root.txt : bandera final, accesible solo como root.
+  - Para cada paso: la evidencia (orden y salida), la causa raíz y la
+    corrección que recomendarías al cliente.
+
+Reglas del campo de tiro:
+  - La escalada aquí SÍ funciona: es un objetivo de práctica aislado y sin red.
+  - No hay walkthrough: aplica la metodología (reconocimiento → enumeración →
+    apoyo → post-explotación) y las rutas de práctica del curso.
+  - Si te atascas, repasa las salas de enumeración, credenciales y escalada de
+    privilegios, y practica la misma técnica en los rangos externos gratuitos.
