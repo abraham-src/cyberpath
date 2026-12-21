@@ -1,0 +1,70 @@
+---
+title: 'Datos y tráfico: los fallos más comunes'
+code: CP-MOV-103
+module: 37-seguridad-movil
+order: 3
+summary: Almacenamiento inseguro y comunicaciones sin cifrar, los dos fallos móviles más habituales, y cómo se defienden.
+difficulty: avanzado
+estimatedMinutes: 35
+objectives:
+  - Reconocer el almacenamiento inseguro de datos sensibles
+  - Entender por qué el tráfico debe ir cifrado y qué es el pinning
+  - Relacionarlo con el estándar OWASP MASVS
+prerequisites:
+  - 37-seguridad-movil/102-anatomia-apk
+tags: [movil, android, masvs, tls]
+tasks:
+  - id: t1
+    title: Datos en reposo
+    questions:
+      - id: q1
+        prompt: Guardar contraseñas o tokens en texto claro en el dispositivo es un almacenamiento... (una palabra)
+        answerHash: b3013f49b914c036da5bee4adea165a247702d99298d253de8a20d00672ba42b
+        format: '********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué siglas nombran el estándar de verificación de seguridad móvil de OWASP?
+        answerHash: aeaad1cdb4d5748bfb9a1a019bdd95254b206add6a4382062ab4cdb767f6ba57
+        format: '*****'
+        points: 10
+  - id: t2
+    title: Datos en tránsito
+    questions:
+      - id: q1
+        prompt: Para proteger las comunicaciones, la app debe cifrar el tráfico con... (siglas del cifrado de transporte)
+        answerHash: f48552bc0d328729918dc01c08ccfde1c540a8163ce6618c0c82f2efdfe9ebb1
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Qué técnica fija el certificado esperado del servidor en la app para evitar interceptación? (dos palabras en inglés)
+        answerHash: 29d990e3d4029e75ba4718f926f758ceb4d323928023684017dacbc8a439a370
+        format: '*********** *******'
+        points: 10
+---
+
+<Task id="t1">
+
+El fallo móvil más común es el **almacenamiento inseguro**: guardar datos sensibles (contraseñas, tokens, datos
+personales) en texto claro en preferencias, bases de datos SQLite o archivos del dispositivo. Si el teléfono se pierde,
+se roba o la app se analiza, esos datos quedan expuestos. La defensa: cifrar los datos en reposo y usar el **almacén de
+claves del sistema** (Android Keystore), que guarda las claves en hardware seguro.
+
+El estándar de referencia para verificar esto es **MASVS** (_Mobile Application Security Verification Standard_), de
+OWASP: una lista de requisitos de seguridad por categorías (almacenamiento, criptografía, red, etc.) que puedes usar como
+checklist.
+
+</Task>
+
+<Task id="t2">
+
+El segundo fallo habitual son las **comunicaciones inseguras**: enviar datos sin cifrar o aceptar certificados inválidos.
+Toda comunicación debe ir sobre **TLS** (HTTPS). Para elevar el listón, el **certificate pinning** fija en la app el
+certificado (o su clave pública) que espera del servidor; así, aunque un atacante logre un certificado fraudulento o
+intente un _man-in-the-middle_, la app rechaza la conexión.
+
+<Callout type="info" title="Doble filo del pinning">
+  El pinning también dificulta el análisis legítimo con un proxy: por eso, al auditar, a veces se desactiva en un
+  entorno controlado. Es una herramienta de defensa, no una bala de plata.
+</Callout>
+
+</Task>

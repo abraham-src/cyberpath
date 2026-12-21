@@ -1,0 +1,56 @@
+---
+title: 'El modelo de seguridad de Android'
+code: CP-MOV-101
+module: 37-seguridad-movil
+order: 1
+summary: Cómo aísla Android las aplicaciones, cómo funcionan los permisos y qué es una APK.
+difficulty: intermedio
+estimatedMinutes: 30
+objectives:
+  - Entender el aislamiento (sandbox) entre aplicaciones
+  - Comprender el modelo de permisos de Android
+  - Conocer qué es y qué extensión tiene una app Android
+prerequisites:
+  - 01-computadoras/103-sistema-operativo
+tags: [movil, android, sandbox, permisos]
+tasks:
+  - id: t1
+    title: Aislamiento y permisos
+    questions:
+      - id: q1
+        prompt: ¿Qué extensión (con el punto) tiene el paquete instalable de una app Android?
+        answerHash: ede9068ee09c48cd4991a697125ff16849e8fd90a3a5fa134859866d6d976424
+        format: '.***'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el mecanismo que aísla cada app del resto del sistema? (una palabra)
+        answerHash: 6f2707c39226391e12021e78b5584280980b3dea7b5bae4d83170e6acf50c8a0
+        format: '*******'
+        points: 10
+      - id: q3
+        prompt: ¿En qué archivo declara la app sus permisos y componentes? (nombre completo con extensión)
+        answerHash: 6905ae4bb9322f718518a0cb4a2021ce9445a4bffde3e4cddb8ad91a1bee2ed1
+        format: '***************.***'
+        points: 10
+---
+
+<Task id="t1">
+
+Android se construye sobre Linux y aplica un principio clave: cada aplicación se ejecuta **aislada** de las demás. A cada
+app se le asigna su propio identificador de usuario (UID) de Linux y su propio espacio de archivos; esto es el
+**sandbox**. Una app no puede leer los datos de otra salvo que el sistema lo permita explícitamente.
+
+Para acceder a recursos sensibles (cámara, contactos, ubicación), la app debe **declarar permisos**, y el usuario los
+concede (los peligrosos, en tiempo de ejecución). El principio de **mínimo privilegio** también aplica aquí: una app que
+pide más permisos de los que necesita es una señal de alarma.
+
+Una aplicación se distribuye como un **APK** (_Android Package_, extensión `.apk`; los paquetes modernos de Play usan
+además AAB). Dentro lleva el código, los recursos y el **`AndroidManifest.xml`**, el archivo que declara permisos,
+componentes (actividades, servicios) y la configuración de seguridad de la app.
+
+<Callout type="info" title="Marco de referencia">
+  El estándar abierto para seguridad móvil es [OWASP MASVS](https://mas.owasp.org/MASVS/) (requisitos) junto con el
+  MASTG (guía de pruebas). Lo usaremos como hilo conductor del módulo.
+</Callout>
+
+</Task>

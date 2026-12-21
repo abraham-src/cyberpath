@@ -1,0 +1,51 @@
+---
+title: 'Qué es la ingeniería inversa'
+code: CP-REV-101
+module: 38-reversing
+order: 1
+summary: Recuperar el funcionamiento de un programa a partir de su binario. Para qué sirve, su marco ético y los dos enfoques de análisis.
+difficulty: intermedio
+estimatedMinutes: 30
+objectives:
+  - Entender qué es la ingeniería inversa y para qué se usa
+  - Conocer el marco legal y ético
+  - Distinguir análisis estático y dinámico
+prerequisites:
+  - 25-malware/102-analisis-estatico
+tags: [reversing, ingenieria-inversa, etica]
+tasks:
+  - id: t1
+    title: Conceptos
+    questions:
+      - id: q1
+        prompt: Recuperar el diseño o funcionamiento de un programa desde su binario es "ingeniería..." (una palabra)
+        answerHash: b228857c2549fa007bda3ec2711b05b9404254fda09098820a51c499f75de847
+        format: '*******'
+        points: 10
+      - id: q2
+        prompt: Analizar un programa SIN ejecutarlo es análisis... (una palabra)
+        answerHash: 7d82e57606e2a86b1b68bfce47e346d7a5e6d233e8a3857f170f2ed67154cdc0
+        format: '********'
+        points: 10
+---
+
+<Task id="t1">
+
+La **ingeniería inversa** consiste en partir de un programa ya compilado (un binario, sin código fuente) y reconstruir
+cómo funciona. En seguridad se usa para **analizar malware** (entender qué hace una muestra), **investigar
+vulnerabilidades**, comprobar si un programa cumple lo que promete y auditar software cerrado.
+
+Hay dos enfoques complementarios:
+
+- **Análisis estático**: examinar el binario **sin ejecutarlo** (cadenas de texto, funciones, estructura, desensamblado).
+  Es seguro y da una visión global, pero el código ofuscado o cifrado lo dificulta.
+- **Análisis dinámico**: **ejecutar** el programa en un entorno controlado y observar su comportamiento (archivos, red,
+  memoria) con un depurador. Ve lo que realmente hace, pero hay que contenerlo bien.
+
+<Callout type="legal" title="Marco ético y legal">
+  Haz ingeniería inversa solo sobre software que tengas derecho a analizar (malware en tu laboratorio, tus propios
+  programas, retos de CTF, o con permiso). Muchas licencias (EULA) la prohíben, y hay excepciones legales para
+  investigación de seguridad e interoperabilidad que varían por país. En la duda, consulta.
+</Callout>
+
+</Task>

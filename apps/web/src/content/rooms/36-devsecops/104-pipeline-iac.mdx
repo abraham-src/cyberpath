@@ -1,0 +1,70 @@
+---
+title: 'Seguridad del pipeline CI/CD e infraestructura como código'
+code: CP-DSO-104
+module: 36-devsecops
+order: 4
+summary: El pipeline tiene acceso a todo, así que es un objetivo. Cómo asegurarlo y cómo escanear la infraestructura antes de desplegarla.
+difficulty: avanzado
+estimatedMinutes: 35
+objectives:
+  - Entender por qué el pipeline CI/CD es un objetivo crítico
+  - Aplicar privilegio mínimo y credenciales efímeras en CI/CD
+  - Escanear infraestructura como código antes de desplegar
+prerequisites:
+  - 36-devsecops/103-cadena-suministro-secretos
+tags: [devsecops, ci-cd, iac, pipeline]
+tasks:
+  - id: t1
+    title: El pipeline como objetivo
+    questions:
+      - id: q1
+        prompt: ¿Qué protocolo (siglas) permite al pipeline obtener credenciales temporales sin guardar claves de larga vida?
+        answerHash: 69380f5a38b7dcc892111bea591a2f589e53927f08c507c36ddebac2632618b3
+        format: '****'
+        points: 15
+      - id: q2
+        prompt: ¿Qué principio consiste en dar al pipeline solo los permisos estrictamente necesarios? (dos palabras)
+        answerHash: 44dfb6edfd2874ca2b4144debd106a1a699ac38a401430d92963175ace9a83f3
+        format: '********** ******'
+        points: 15
+  - id: t2
+    title: Infraestructura como código
+    questions:
+      - id: q1
+        prompt: ¿Qué siglas describen definir la infraestructura con archivos de código versionados?
+        answerHash: 7472bce8bdcd9364d247c094ef37ea1749d9ac5a8ebe8eb64b9359fd0ca9a020
+        format: '***'
+        points: 10
+---
+
+<Task id="t1">
+
+El pipeline de **CI/CD** (integración y despliegue continuos) construye y publica tu software, así que tiene acceso al
+código, a los secretos de despliegue y a producción. Comprometerlo equivale a comprometerlo todo; por eso es un objetivo
+de primer nivel (y el motivo de muchos ataques a la cadena de suministro).
+
+Defensas clave:
+
+- **Privilegio mínimo**: cada trabajo del pipeline recibe solo los permisos que necesita, y nada más. Un _runner_ que
+  compila no debería poder desplegar en producción.
+- **Credenciales efímeras con OIDC**: en lugar de guardar claves de nube de larga vida como secretos, el pipeline usa
+  **OIDC** (_OpenID Connect_) para obtener un token temporal justo cuando lo necesita. Si se filtra, caduca en minutos.
+- **Fijar las acciones/plugins** a una versión o _hash_ concretos, no a una etiqueta móvil como `latest`.
+- **Proteger las ramas**: revisión obligatoria y comprobaciones que deben pasar antes de fusionar (como en este propio proyecto).
+
+</Task>
+
+<Task id="t2">
+
+La **infraestructura como código** (**IaC**) define servidores, redes y permisos en archivos (Terraform, CloudFormation,
+Kubernetes). Como es código, se puede **escanear antes de desplegar** en busca de malas configuraciones: un bucket
+público, un grupo de seguridad abierto a todo internet, un contenedor que corre como root. Herramientas libres:
+[Checkov](https://www.checkov.io/), [tfsec](https://github.com/aquasecurity/tfsec) y [Trivy](https://trivy.dev/) (que
+además escanea imágenes de contenedor y dependencias).
+
+<Callout type="tip" title="Idea de la unidad">
+  Mover la seguridad a la izquierda, automatizarla en el pipeline y tratar la infraestructura como código revisable
+  convierte la seguridad en parte del desarrollo, no en un freno al final. Eso es DevSecOps.
+</Callout>
+
+</Task>

@@ -1,0 +1,50 @@
+---
+title: 'Análisis dinámico con depurador'
+code: CP-REV-103
+module: 38-reversing
+order: 3
+summary: Ejecutar el binario de forma controlada y seguirlo paso a paso con un depurador para ver qué hace de verdad.
+difficulty: avanzado
+estimatedMinutes: 35
+objectives:
+  - Entender el papel del depurador en el análisis dinámico
+  - Conocer los puntos de ruptura y la ejecución paso a paso
+  - Saber contener la ejecución de forma segura
+prerequisites:
+  - 38-reversing/102-binario-ensamblador
+tags: [reversing, depurador, analisis-dinamico]
+tasks:
+  - id: t1
+    title: El depurador
+    questions:
+      - id: q1
+        prompt: ¿Qué herramienta permite ejecutar un programa paso a paso y pausarlo para inspeccionarlo? (una palabra, en inglés)
+        answerHash: e3a5d7af7014280f2ff4054c0884212ecac5294ce150841e35f569c1e17f3e66
+        format: '********'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el punto donde se detiene la ejecución para inspeccionar el estado? (una palabra, en inglés)
+        answerHash: 6455c472b7101ad9591c804591a22e0ec4507e1268aba92e19a8c3ffa0dfbc36
+        format: '**********'
+        points: 10
+---
+
+<Task id="t1">
+
+El análisis estático te dice qué **puede** hacer un programa; el **análisis dinámico** te dice qué hace **de verdad** al
+ejecutarse. La herramienta central es el **depurador** (_debugger_): ejecuta el binario bajo control y te deja pausarlo,
+avanzar **paso a paso** (instrucción a instrucción) e inspeccionar registros, memoria y variables.
+
+El mecanismo clave es el **breakpoint** (punto de ruptura): marcas una instrucción y la ejecución se detiene justo ahí,
+para examinar el estado en ese momento (por ejemplo, justo antes de que el malware descifre su configuración o se conecte
+a su C2). Depuradores habituales: **gdb** (Linux), **x64dbg** (Windows, libre) y **WinDbg**.
+
+<Callout type="warning" title="Contención">
+  El análisis dinámico **ejecuta** la muestra: hazlo siempre en una máquina virtual aislada, sin acceso a tu red, con
+  instantáneas (_snapshots_) para revertir. Lo viste en el módulo de análisis de malware: aquí se aplica igual.
+</Callout>
+
+El flujo real combina ambos: estático para orientarte (strings, funciones, Ghidra) y dinámico para confirmar hipótesis y
+superar la ofuscación (muchos programas se descifran a sí mismos en memoria, y ahí el depurador los "pilla" ya legibles).
+
+</Task>

@@ -1,0 +1,52 @@
+---
+title: 'OWASP Mobile Top 10 y defensa'
+code: CP-MOV-104
+module: 37-seguridad-movil
+order: 4
+summary: Los riesgos móviles más importantes según OWASP y cómo se mitigan desde el desarrollo.
+difficulty: avanzado
+estimatedMinutes: 30
+objectives:
+  - Conocer los riesgos del OWASP Mobile Top 10
+  - Relacionar cada riesgo con su defensa
+  - Saber dónde practicar de forma legal
+prerequisites:
+  - 37-seguridad-movil/103-datos-y-trafico
+tags: [movil, android, owasp, defensa]
+tasks:
+  - id: t1
+    title: Riesgos y defensa
+    questions:
+      - id: q1
+        prompt: Pedir más permisos de los necesarios viola el principio de... (dos palabras)
+        answerHash: 17f49de76280175d44a7c2728ae3d2a362e4f6906fe9f546aa02cfe95e7b12c7
+        format: '****** **********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué app deliberadamente vulnerable de OWASP sirve para practicar seguridad Android de forma legal? (sigla de tres letras + Android, responde solo la sigla)
+        answerHash: a53deaacc7340af25d69f7c5a0d5cd9b6650c06b4153827b8656fea327744d15
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+El [OWASP Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) resume los riesgos más frecuentes: uso indebido de
+credenciales, cadena de suministro insegura, autenticación/autorización débil, validación de entrada deficiente,
+comunicación insegura, privacidad inadecuada, binarios sin protección, mala configuración, almacenamiento inseguro y
+criptografía deficiente. La mayoría se previene con las mismas ideas que ya conoces:
+
+- **Mínimo privilegio** en permisos: pide solo lo imprescindible.
+- Cifra **datos en reposo** (Keystore) y **en tránsito** (TLS + pinning).
+- No incrustes secretos en la app: el binario se puede analizar.
+- Valida la entrada también en el **servidor**: el cliente móvil no es de fiar.
+
+Para practicar de forma legal, OWASP mantiene apps deliberadamente vulnerables como **DIVA** (_Damn Insecure and
+Vulnerable App_) y las apps del propio MASTG, pensadas para analizarse en un emulador.
+
+<Callout type="tip" title="Idea del módulo">
+  La seguridad móvil es las mismas bases (aislamiento, mínimo privilegio, cifrado, no confiar en el cliente) aplicadas
+  al teléfono. El modelo de Android te protege, pero una app mal hecha deja la puerta abierta.
+</Callout>
+
+</Task>
