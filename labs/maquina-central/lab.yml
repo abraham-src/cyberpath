@@ -1,0 +1,7 @@
+id: maquina-central
+title: 'La máquina: La Central'
+description: Máquina vulnerable encadenada. Entras como www-data, pivotas con un secreto filtrado en la configuración de un servicio y escalas a root abusando de una capability (cap_setuid). Aislada, sin red.
+shellService: objetivo
+shell: ['/bin/bash', '-l']
+user: www-data
+ttlMinutes: 120

@@ -1,0 +1,100 @@
+---
+title: 'La máquina: La Central'
+code: CP-LAB-108
+module: 33-laboratorios-practicos
+order: 8
+summary: 'Tercera máquina encadenada: apoyo por un secreto en la configuración de un servicio y escalada a root abusando de una capability de Linux.'
+difficulty: avanzado
+estimatedMinutes: 90
+objectives:
+  - Buscar secretos en la configuración de servicios del sistema
+  - Pivotar a un usuario del sistema
+  - Enumerar capabilities de Linux y escalar con una de ellas
+  - Documentar causa raíz y corrección de cada paso
+prerequisites:
+  - 33-laboratorios-practicos/107-maquina-almacen
+  - 15-privesc/102-auditoria-linux
+tags: [laboratorios, ctf, maquina-vulnerable, privesc, capabilities]
+lab:
+  id: maquina-central
+  kind: terminal
+  description: Máquina vulnerable encadenada «La Central». Entras como www-data; escalada por capability cap_setuid. Aislada, sin red.
+tasks:
+  - id: t1
+    title: Reconocimiento y apoyo
+    questions:
+      - id: q1
+        prompt: Un servicio guarda su credencial en un archivo de configuración legible. ¿Cuál es su ruta completa?
+        answerHash: 732445ef1ba2692fc133f712a29020b99e2952490c6312c1ab55ce80740ae141
+        format: '/***/*******/*******-*****'
+        points: 15
+      - id: q2
+        prompt: ¿A qué usuario del sistema pertenece esa credencial?
+        answerHash: eba0006cc3e3bddee165ebfece82e0070a3cdd8e9958f7d1c125a62def1d2513
+        format: '********'
+        points: 10
+  - id: t2
+    title: Punto de apoyo
+    questions:
+      - id: q1
+        kind: flag
+        prompt: Pivota a ese usuario y captura su bandera (user.txt).
+        answerHash: d5da112e5034ed40b0152f526bd4ccae333d6ccd78e1b98756de5435cf0c629f
+        format: 'CP{...}'
+        points: 25
+  - id: t3
+    title: Escalada de privilegios
+    questions:
+      - id: q1
+        prompt: Un intérprete tiene una capability que permite cambiar de identidad. ¿Cuál es su ruta completa?
+        answerHash: 84ad8b65ef569fb62d6adda635f5efd07b50eab15af5f2e8fb75c587f79d96ad
+        format: '/***/*****/***/****-**********'
+        points: 15
+      - id: q2
+        kind: flag
+        prompt: Úsala para convertirte en root y captura la bandera final (root.txt).
+        answerHash: a75bc8ace273578d85c13a3afdb42cf3bb1ca1c1e5705cbdc81914b20f56b61e
+        format: 'CP{...}'
+        points: 35
+---
+
+<Task id="t1">
+
+Tercera máquina. Entras como **`www-data`**. El apoyo vuelve a ser una credencial, pero esta vez no está en el webroot:
+muchos **servicios del sistema** guardan sus credenciales en archivos de configuración (por ejemplo bajo `/etc`),
+pensados para que solo el servicio los lea… pero con permisos demasiado abiertos.
+
+Enumera la configuración de los servicios y busca el archivo que filtra una credencial. Luego **pivota** a ese usuario.
+
+</Task>
+
+<Task id="t2">
+
+Captura **`user.txt`** en la carpeta del usuario.
+
+<Callout type="tip" title="Documenta el hallazgo">
+  «Credencial en claro en la configuración de un servicio, legible por cualquier usuario (CWE-522 / CWE-732)».
+  Corrección: restringir los permisos del archivo (solo el usuario del servicio) y usar un gestor de secretos.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+La escalada de esta máquina usa una técnica menos conocida que el SUID: las **capabilities** de Linux. Son permisos
+finos que se conceden a un binario concreto (por ejemplo, abrir puertos bajos, o **cambiar de identidad de usuario**).
+Una capability mal concedida sobre un intérprete es tan peligrosa como un SUID.
+
+Enumera las capabilities del sistema (`getcap -r /`) y localiza el intérprete con **`cap_setuid`**. Su ficha en
+[GTFOBins](https://gtfobins.github.io/) explica cómo usar esa capability para convertirte en root. Captura **`root.txt`**.
+
+<Callout type="warning" title="El otro lado: detección y corrección">
+  **Detección:** inventariar capabilities (`getcap -r /`) igual que los SUID, y alertar de cualquier `cap_setuid`,
+  `cap_setgid` o `cap_dac_override` sobre intérpretes o binarios de usuario. **Corrección:** retirar la capability
+  (`setcap -r`) y conceder solo la mínima imprescindible al proceso que de verdad la necesita. A tu informe.
+</Callout>
+
+Tres máquinas, tres familias de escalada: `sudo`, SUID y capabilities. Ese es el mapa mental que separa a un analista
+de alguien que solo repite recetas.
+
+</Task>

@@ -1,0 +1,13 @@
+  CyberPath Academy · La máquina: "El Almacén" (host: almacen)
+  ──────────────────────────────────────────────────────────────
+  Shell como www-data tras una intrusión en la app de inventario.
+  Sin internet.
+
+  Misión:
+    1. Reconoce la aplicación y busca secretos olvidados.
+    2. Pivota a un usuario del sistema.   → user.txt  (bandera 1)
+    3. Escala privilegios hasta root.     → root.txt  (bandera 2)
+
+  Pista de método: no todo lo peligroso está en /etc. Las copias
+  de respaldo y los permisos especiales de los binarios cuentan.
+  Sin walkthrough: aplica la metodología y las rutas del curso.

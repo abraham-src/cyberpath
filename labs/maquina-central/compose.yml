@@ -1,0 +1,20 @@
+# Laboratorio: "La Central" — máquina vulnerable encadenada (práctica ofensiva).
+name: cyberpath-maquina-central
+
+services:
+  objetivo:
+    build: .
+    image: cyberpath/maquina-central:1
+    hostname: central
+    init: true
+    command: ['sleep', 'infinity']
+    # La escalada SÍ funciona (no se usa no-new-privileges). Aislamiento por
+    # ausencia de red y de montajes y límites de recursos.
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    network_mode: none
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3

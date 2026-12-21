@@ -1,0 +1,12 @@
+Encargo: prueba de intrusión interna contra el servidor "La Central".
+
+  - user.txt : bandera de la cuenta a la que pivotes.
+  - root.txt : bandera final, accesible solo como root.
+  - Entregable por paso: evidencia (orden y salida), causa raíz y corrección.
+
+Reglas:
+  - La escalada aquí SÍ funciona; objetivo aislado y sin red.
+  - No hay solución publicada. Metodología completa.
+  - Técnicas de esta máquina: secretos en configuración de servicios y abuso de
+    capabilities de Linux. Repasa enumeración, credenciales y escalada de
+    privilegios, y practica en los rangos externos del curso.

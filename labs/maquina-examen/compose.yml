@@ -1,0 +1,20 @@
+# Laboratorio: "El Examen" — máquina de examen (práctica ofensiva sin pistas).
+name: cyberpath-maquina-examen
+
+services:
+  objetivo:
+    build: .
+    image: cyberpath/maquina-examen:1
+    hostname: examen
+    init: true
+    command: ['sleep', 'infinity']
+    # La escalada SÍ funciona (no se usa no-new-privileges). Aislamiento por
+    # ausencia de red y de montajes y límites de recursos.
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    network_mode: none
+    healthcheck:
+      test: ['CMD', 'true']
+      interval: 5s
+      retries: 3
