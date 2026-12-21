@@ -1,0 +1,97 @@
+---
+title: 'Examen práctico: analista SOC'
+code: CP-EXA-102
+module: 35-examenes-practicos
+order: 2
+summary: Evaluación autónoma de detección. Usas el mini-SIEM y reglas Sigma para identificar y medir un ataque entre cientos de eventos, y entregas un informe de incidente.
+difficulty: experto
+estimatedMinutes: 45
+objectives:
+  - Detectar un ataque de forma autónoma con reglas Sigma
+  - Medir el alcance del incidente a partir de los registros
+  - Entregar un informe de respuesta a incidentes
+prerequisites:
+  - 22-siem-deteccion/105-soc-practico
+tags: [examen, siem, soc, deteccion]
+lab:
+  id: siem-lab
+  kind: terminal
+  description: Estación SOC con el comando `siem`, jq y ripgrep. Registros en ~/registros y reglas en ~/reglas-sigma.
+tasks:
+  - id: t1
+    title: Triaje y alcance
+    questions:
+      - id: q1
+        prompt: Con todas las reglas, ¿cuántas alertas genera el mini-SIEM?
+        answerHash: 5b5a5a2bfc11a7b05d1d66276e64fd4d36b2ef8763db94654663e4f0711d1dfe
+        format: '*'
+        points: 15
+      - id: q2
+        prompt: ¿Cuántos eventos tiene el registro en total?
+        answerHash: 7122f3d9bc219a2132d6000e9b209c2cd1d18806176183a3f9828d10ed79b018
+        format: '***'
+        points: 10
+      - id: q3
+        prompt: ¿Qué número de EventID corresponde a una conexión de red en Sysmon?
+        answerHash: dca3143b6afd1603e7418c31cbc9b4e39761db6f08ba01f4b46aa515bef9f6f5
+        format: '*'
+        points: 10
+  - id: t2
+    title: La cadena de ataque
+    questions:
+      - id: q1
+        prompt: ¿Cuántos comandos de descubrimiento (whoami, net user, systeminfo...) ejecutó el atacante?
+        answerHash: 86318f95947a983e767d1693a3d0a3e3a5fa8fe4e315a923fa2bb5158592a5d5
+        format: '*'
+        points: 15
+      - id: q2
+        prompt: ¿Cómo se llama el proceso del implante que hace beaconing y exfiltra? (ejecutable)
+        answerHash: 12e81d8ba85736a0eb036a128da155e09fa0483978c0ab78f687c2bd767afafe
+        format: '***.***'
+        points: 15
+      - id: q3
+        prompt: ¿Qué nombre recibe la tarea programada de persistencia que crea el atacante?
+        answerHash: b31bf021456a699f93bb651b73899d1db99aac82ef060a0c87a8d02945513d7a
+        format: '*************'
+        points: 15
+  - id: t3
+    title: Detección propia
+    questions:
+      - id: q1
+        prompt: Escribe una regla Sigma para la creación de tareas programadas (schtasks /create) y ejecútala. ¿Cuántos eventos coincide?
+        answerHash: 35a9ee01629365b11d006735a08c512d49e8410650a3b3f5980f47fa31ab53e2
+        format: '*'
+        points: 20
+---
+
+<Callout type="warning" title="Formato de examen">
+  Evaluación autónoma, sin comandos resueltos. Tiempo sugerido: **45 minutos**. Usa el mini-SIEM y `jq` sobre los
+  registros de <code>~/registros</code>. Aplica lo de la sala [CP-DET-105](/salas/22-siem-deteccion/105-soc-practico).
+</Callout>
+
+<Task id="t1">
+
+Haz el triaje inicial: ejecuta todas las reglas, mide el volumen de eventos y recuerda qué significa cada EventID de
+Sysmon. Distingue el ataque del ruido legítimo.
+
+</Task>
+
+<Task id="t2">
+
+Reconstruye la cadena de ataque: descubrimiento, el proceso del implante y la persistencia. Cada respuesta debe salir de
+los registros, no de suposiciones.
+
+</Task>
+
+<Task id="t3">
+
+Demuestra que sabes **crear detecciones**: escribe tu propia regla Sigma para `schtasks /create` (persistencia por tarea
+programada, [T1053.005](https://attack.mitre.org/techniques/T1053/005/)), guárdala en `~/reglas-sigma/` y ejecútala con el
+mini-SIEM. Indica cuántos eventos coincide.
+
+<Callout type="info" title="Entregable: informe de incidente">
+  Redacta un informe de respuesta a incidentes con la [plantilla profesional](/cheatsheets/informe-profesional): resumen
+  ejecutivo, línea de tiempo, análisis, IOC y lecciones aprendidas. Autoevalúate con la rúbrica.
+</Callout>
+
+</Task>

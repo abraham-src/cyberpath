@@ -1,0 +1,12 @@
+number: 35
+level: n5
+code: CP-EXA
+title: 'Exámenes prácticos'
+summary: 'Evaluaciones con tiempo sugerido que reúnen lo aprendido: investigas un incidente real en los laboratorios, respondes y entregas un informe con rúbrica, como en un examen profesional.'
+objectives:
+  - 'Aplicar las habilidades de forma autónoma, sin pistas paso a paso'
+  - 'Resolver un caso completo en los laboratorios reales'
+  - 'Entregar un informe profesional según una rúbrica'
+estimatedHours: 6
+status: disponible
+tags: [examen, evaluacion, capstone]

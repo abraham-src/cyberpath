@@ -1,0 +1,46 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import Certificate from '../components/islands/Certificate';
+import { urls } from '../lib/content';
+---
+
+<AppLayout
+  title="Certificado"
+  description="Tu certificado de finalización del programa."
+  breadcrumbs={[{ label: 'Inicio', href: urls.home() }, { label: 'Certificado' }]}
+>
+  <h1 class="text-3xl font-semibold tracking-tight text-brand-900 dark:text-white">
+    Certificado de <span class="text-gradient">finalización</span>
+  </h1>
+  <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
+    Al completar todas las salas del programa, desbloqueas tu certificado. Escribe tu nombre e imprímelo o guárdalo como
+    PDF. El certificado se genera en tu navegador a partir de tu progreso; es un reconocimiento del esfuerzo, no una
+    credencial oficial.
+  </p>
+
+  <div class="mt-8">
+    <Certificate client:load />
+  </div>
+</AppLayout>
+
+<style is:global>
+  /* Al imprimir, se oculta todo menos el certificado. */
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+    .cert-print,
+    .cert-print * {
+      visibility: visible !important;
+    }
+    .cert-print {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .cert-no-print {
+      display: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+title: 'Examen práctico: analista forense'
+code: CP-EXA-101
+module: 35-examenes-practicos
+order: 1
+summary: Evaluación autónoma, sin pistas. Investigas el incidente de srv-web01 en el laboratorio forense, respondes y entregas un informe según la rúbrica.
+difficulty: experto
+estimatedMinutes: 45
+objectives:
+  - Investigar un incidente de forma autónoma con herramientas reales
+  - Extraer los datos clave de la captura de red y del triaje del host
+  - Entregar un informe forense según la rúbrica
+prerequisites:
+  - 24-forense/105-investigacion-real
+tags: [examen, forense, dfir]
+lab:
+  id: dfir-lab
+  kind: terminal
+  description: Banco de trabajo forense con tshark, Sleuth Kit, YARA, jq y ripgrep. Evidencias en ~/evidencias.
+tasks:
+  - id: t1
+    title: Análisis de la intrusión
+    questions:
+      - id: q1
+        prompt: ¿Cuántos intentos de contraseña fallidos por SSH hubo antes del acceso correcto?
+        answerHash: 261b87344105d7cbb90109e8e14286f7f384f286493f2dae4010fa37ba78711c
+        format: '**'
+        points: 15
+      - id: q2
+        prompt: ¿Qué puerto de origen usó la sesión SSH que SÍ tuvo éxito?
+        answerHash: 66bd0ab0587e0ae313b95029f30999e97a17ffff2fb48c386218b0a231b1ca66
+        format: '*****'
+        points: 15
+      - id: q3
+        prompt: ¿A qué dirección IP (el C2) se conecta el equipo de forma periódica?
+        answerHash: b8ed2bc48ae363157e2662e71c7089ac4fc492a92d172c81a4d99c64faf4a8ad
+        format: '***.***.***.**'
+        points: 15
+  - id: t2
+    title: Permanencia y daño
+    questions:
+      - id: q1
+        prompt: ¿Qué cuenta con UID 0 (puerta trasera) se añadió al sistema?
+        answerHash: 1bb1a388b64115af8f1e4d5146446c718ad5e6205633f73326e54e8e9102f272
+        format: '*************'
+        points: 15
+      - id: q2
+        prompt: ¿Cada cuántos minutos se ejecuta la tarea de cron de persistencia?
+        answerHash: c7fc8a51b82d94b7b5ae697f478681b5432fd90fc293eb12f8b5de9b13c9b6c1
+        format: '*'
+        points: 10
+      - id: q3
+        prompt: Recupera la bandera exfiltrada por DNS.
+        answerHash: 662439167de75c901602fb69f6280dd51fa0686863f0ee8a4bcf0c64d5666b41
+        format: 'CP{...}'
+        caseSensitive: true
+        kind: flag
+        points: 30
+---
+
+<Callout type="warning" title="Formato de examen">
+  Esto es una **evaluación**, no una sala guiada: aquí no hay comandos resueltos. Tiempo sugerido: **45 minutos**.
+  Tienes las mismas evidencias del caso de srv-web01 en <code>~/evidencias</code>. Trabaja de forma autónoma, responde
+  las preguntas y, para aprobar de verdad, **redacta el informe**.
+</Callout>
+
+<Task id="t1">
+
+Abre el laboratorio y analiza la captura de red y el triaje del host. Recuerda las herramientas: `tshark` para la red,
+`jq`/`grep`/`ripgrep` para los registros, `yara` para los archivos. No se dan pistas: aplica el método que practicaste en
+la sala [CP-FOR-105](/salas/24-forense/105-investigacion-real).
+
+Responde con precisión: cada dato debe salir de una evidencia concreta que puedas citar en el informe.
+
+</Task>
+
+<Task id="t2">
+
+Documenta la permanencia del atacante (persistencia y cuentas) y recupera el dato exfiltrado.
+
+<Callout type="info" title="Entregable: informe forense">
+  Usa la [plantilla de informe profesional](/cheatsheets/informe-profesional). Tu informe debe incluir: resumen
+  ejecutivo, línea de tiempo en UTC, análisis técnico con evidencias, indicadores de compromiso (IOC) y recomendaciones
+  de contención. Autoevalúate con la rúbrica de esa cheat sheet: si cumples todos los puntos, has aprobado el examen.
+</Callout>
+
+</Task>
