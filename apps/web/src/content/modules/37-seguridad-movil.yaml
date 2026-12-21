@@ -1,0 +1,12 @@
+number: 37
+level: n2
+code: CP-MOV
+title: 'Seguridad de aplicaciones móviles (Android)'
+summary: 'Cómo funciona la seguridad de Android, cómo se estructura y analiza una APK, y los riesgos y defensas más comunes según OWASP MASVS/MASTG. Enfoque de análisis y defensa.'
+objectives:
+  - 'Entender el modelo de seguridad de Android (sandbox y permisos)'
+  - 'Analizar la estructura de una APK y su manifiesto'
+  - 'Conocer los riesgos del OWASP Mobile y cómo mitigarlos'
+estimatedHours: 8
+status: disponible
+tags: [movil, android, apk, owasp-masvs]

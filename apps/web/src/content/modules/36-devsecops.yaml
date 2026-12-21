@@ -1,0 +1,12 @@
+number: 36
+level: n3
+code: CP-DSO
+title: 'DevSecOps: seguridad en el ciclo de desarrollo'
+summary: 'Integrar la seguridad en todo el ciclo de vida del software: shift-left, SAST/DAST/SCA, cadena de suministro, secretos y seguridad del pipeline CI/CD e infraestructura como código.'
+objectives:
+  - 'Entender el enfoque shift-left y por qué abarata la seguridad'
+  - 'Distinguir SAST, DAST y SCA y cuándo usar cada uno'
+  - 'Proteger la cadena de suministro, los secretos y el pipeline'
+estimatedHours: 10
+status: disponible
+tags: [devsecops, ci-cd, sast, dast, cadena-suministro]

@@ -1,0 +1,64 @@
+---
+title: 'Del binario al ensamblador'
+code: CP-REV-102
+module: 38-reversing
+order: 2
+summary: Cómo se pasa del código fuente al binario y cómo se lee en sentido inverso con un desensamblador como Ghidra.
+difficulty: avanzado
+estimatedMinutes: 40
+objectives:
+  - Entender la cadena compilación → binario → ensamblador
+  - Conocer herramientas libres de análisis estático
+  - Saber qué información se extrae primero de un binario
+prerequisites:
+  - 38-reversing/101-que-es-reversing
+tags: [reversing, ensamblador, ghidra]
+tasks:
+  - id: t1
+    title: Niveles de código
+    questions:
+      - id: q1
+        prompt: ¿A qué lenguaje de bajo nivel se traduce un binario para poder leerlo? (una palabra)
+        answerHash: 9bb60672f2ca2687efa8227bd5300f2caf9afefb29d6f77467b6caa0c23b1f55
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué utilidad extrae el texto legible incrustado en un binario? (una palabra, en inglés)
+        answerHash: 766d0ac5f0e625817dcc0bc2183b3029533543461b42ecb0a88fdb96e1767bd1
+        format: '*******'
+        points: 10
+  - id: t2
+    title: Herramientas
+    questions:
+      - id: q1
+        prompt: ¿Qué herramienta libre de ingeniería inversa publicó la NSA?
+        answerHash: 18cd72b442302609c39e26c8b65079d4437b017d0fdd56a7a243cc0cc8352eaa
+        format: '******'
+        points: 10
+---
+
+<Task id="t1">
+
+Cuando compilas un programa, el **código fuente** (C, Go...) se traduce a **código máquina**: ceros y unos que entiende la
+CPU. En sentido inverso, un **desensamblador** traduce ese código máquina a **ensamblador** (_assembly_), un lenguaje de
+bajo nivel legible por humanos donde cada instrucción corresponde a una operación de la CPU (mover datos, sumar, saltar).
+No recuperas el código fuente original, pero sí la lógica.
+
+Antes de leer ensamblador, el primer vistazo rápido es buscar **cadenas de texto** con la utilidad **`strings`**: mensajes,
+URLs, rutas, nombres de funciones o incluso claves pueden aparecer en claro y dar muchísima información sin esfuerzo.
+
+</Task>
+
+<Task id="t2">
+
+El estándar libre para análisis estático es **Ghidra**, la suite de ingeniería inversa que publicó la **NSA** como código
+abierto. Desensambla, **descompila** a un pseudo-C legible, permite renombrar funciones y navegar por las llamadas. Otras
+opciones: [radare2/Cutter](https://cutter.re/) (libre) e IDA (comercial). Para empezar, Ghidra es gratis y muy completo:
+[ghidra-sre.org](https://ghidra-sre.org/).
+
+<Callout type="info" title="Formatos de binario">
+  En Linux los ejecutables son **ELF**; en Windows, **PE** (`.exe`, `.dll`). Reconocer el formato y su cabecera (con
+  `file`, o herramientas como PE-bear) es el punto de partida del análisis.
+</Callout>
+
+</Task>

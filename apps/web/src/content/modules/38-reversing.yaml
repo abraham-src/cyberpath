@@ -1,0 +1,12 @@
+number: 38
+level: n3
+code: CP-REV
+title: 'Ingeniería inversa y análisis de binarios'
+summary: 'Introducción a la ingeniería inversa: del binario al ensamblador, análisis estático con Ghidra y dinámico con depurador. Base para el análisis de malware y la investigación de vulnerabilidades.'
+objectives:
+  - 'Entender qué es la ingeniería inversa y su marco ético'
+  - 'Pasar del binario al ensamblador y leerlo con herramientas libres'
+  - 'Combinar análisis estático y dinámico'
+estimatedHours: 8
+status: disponible
+tags: [reversing, ingenieria-inversa, ghidra, ensamblador]

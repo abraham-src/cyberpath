@@ -1,0 +1,66 @@
+---
+title: 'Qué es DevSecOps y el enfoque shift-left'
+code: CP-DSO-101
+module: 36-devsecops
+order: 1
+summary: La seguridad deja de ser un control al final para integrarse en todo el ciclo de desarrollo. Por qué corregir pronto cuesta mucho menos.
+difficulty: intermedio
+estimatedMinutes: 30
+objectives:
+  - Entender qué es DevSecOps y el principio shift-left
+  - Relacionar el momento del fallo con su coste de corrección
+  - Conocer el ciclo de vida de desarrollo seguro (SSDLC)
+prerequisites:
+  - 21-hardening/101-principios-bastionado
+tags: [devsecops, shift-left, ssdlc]
+tasks:
+  - id: t1
+    title: La idea
+    questions:
+      - id: q1
+        prompt: ¿Cómo se llama (en inglés) el principio de llevar la seguridad lo más pronto posible en el ciclo?
+        answerHash: 908b27c0b753f525bb62f83c0fb3488e20ca935fbde3759f7dda4002c3a8b846
+        format: '*****-****'
+        points: 10
+      - id: q2
+        prompt: ¿Dónde es más caro corregir un fallo de seguridad, en el diseño o en producción? (una palabra)
+        answerHash: 20601fb8d93bd1343b9ae73d5cff595519f7de866f460dfc67971f35a1fa92b1
+        format: '**********'
+        points: 10
+  - id: t2
+    title: El marco
+    questions:
+      - id: q1
+        prompt: ¿Qué siglas (en inglés) nombran el marco del NIST para un desarrollo de software seguro?
+        answerHash: 49aeec2d9bcdd129a8847c87ff4cfca6e32e61d5f1733e9f09c2f75bc4b63cc5
+        format: '****'
+        points: 10
+---
+
+<Task id="t1">
+
+**DevSecOps** significa integrar la **seguridad** (Sec) dentro de **DevOps**: en lugar de una auditoría al final, la
+seguridad se automatiza en cada fase (diseño, código, construcción, despliegue y operación). La seguridad pasa a ser
+responsabilidad de todo el equipo, no solo de un departamento al que se le "pasa" el producto terminado.
+
+El principio central es **shift-left** ("desplazar a la izquierda"): mover las comprobaciones de seguridad hacia el
+principio del ciclo. La razón es económica y está muy medida: un fallo detectado en **diseño** se corrige cambiando una
+decisión; el mismo fallo en **producción** puede implicar un incidente, parches de urgencia, pérdida de datos y daño
+reputacional. Cuanto más tarde se detecta, más caro.
+
+<Callout type="info" title="No es solo herramientas">
+  DevSecOps es cultura antes que herramientas: modelado de amenazas al diseñar, revisión de código entre pares, pruebas
+  automáticas en cada cambio y aprendizaje tras cada incidente. Las herramientas (que verás en las siguientes salas)
+  solo sirven si el equipo actúa sobre lo que reportan.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+El **ciclo de vida de desarrollo seguro** (SSDLC) añade actividades de seguridad a cada etapa del desarrollo. El marco de
+referencia público es el [NIST SSDF (SP 800-218)](https://csrc.nist.gov/publications/detail/sp/800-218/final), que agrupa
+prácticas en cuatro grupos: preparar la organización, proteger el software, producir software bien asegurado y responder
+a vulnerabilidades. [OWASP SAMM](https://owaspsamm.org/) permite medir la madurez de tu programa.
+
+</Task>

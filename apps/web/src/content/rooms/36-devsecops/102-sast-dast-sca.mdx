@@ -1,0 +1,73 @@
+---
+title: 'SAST, DAST y SCA: las tres pruebas automáticas'
+code: CP-DSO-102
+module: 36-devsecops
+order: 2
+summary: Las tres familias de análisis automático de seguridad del software y cuándo usa cada una el pipeline.
+difficulty: intermedio
+estimatedMinutes: 35
+objectives:
+  - Distinguir análisis estático, dinámico y de composición
+  - Saber qué detecta y qué se le escapa a cada uno
+  - Colocar cada prueba en el momento adecuado del pipeline
+prerequisites:
+  - 36-devsecops/101-shift-left
+tags: [devsecops, sast, dast, sca]
+tasks:
+  - id: t1
+    title: Las tres familias
+    questions:
+      - id: q1
+        prompt: ¿Qué siglas nombran el análisis del código fuente SIN ejecutarlo?
+        answerHash: c2bc8fec81545cb85a9003760c1d5540344bb34c6b47de7dfcabe7baf6dcaff3
+        format: '****'
+        points: 10
+      - id: q2
+        prompt: ¿Qué siglas nombran el análisis que prueba la aplicación EN EJECUCIÓN desde fuera?
+        answerHash: be19b0f04fa38689a1f38017720745ccb110271aa6641d53438d741d2f94127c
+        format: '****'
+        points: 10
+      - id: q3
+        prompt: ¿Qué siglas nombran el análisis de las dependencias y librerías de terceros?
+        answerHash: 143d413db8ef1baafb74155e98828658edd2578be55cb8f76739530f8a084bd6
+        format: '***'
+        points: 10
+  - id: t2
+    title: En la práctica
+    questions:
+      - id: q1
+        prompt: Un hallazgo que la herramienta marca como vulnerabilidad pero no lo es, se llama falso... (una palabra)
+        answerHash: 993689e43b247b5048d628dfc3c018279dd9b3d38a9ec02ad8c96f86a0c7847f
+        format: '********'
+        points: 10
+---
+
+<Task id="t1">
+
+Tres familias de pruebas automáticas, complementarias:
+
+- **SAST** (_Static Application Security Testing_): analiza el **código fuente** sin ejecutarlo. Encuentra patrones
+  peligrosos (concatenar SQL, usar funciones inseguras) muy pronto, incluso en cada _commit_. No ve fallos que solo
+  aparecen en ejecución. Ejemplo libre: [Semgrep](https://semgrep.dev/).
+- **DAST** (_Dynamic Application Security Testing_): prueba la aplicación **en ejecución**, atacándola desde fuera como un
+  usuario malicioso. Encuentra fallos reales de comportamiento (inyecciones, configuración), pero necesita la app
+  desplegada y no te dice la línea exacta. Ejemplo libre: [OWASP ZAP](https://www.zaproxy.org/).
+- **SCA** (_Software Composition Analysis_): revisa las **dependencias de terceros** y avisa si usas una librería con
+  vulnerabilidades conocidas (CVE). Hoy la mayoría del código de un proyecto son dependencias, así que es imprescindible.
+
+<Callout type="info" title="Se complementan, no se sustituyen">
+  SAST ve el código pero no la ejecución; DAST ve la ejecución pero no el código; SCA ve lo que no escribiste tú. Un
+  pipeline maduro usa las tres, en el momento adecuado: SAST y SCA rápido en cada cambio, DAST sobre un entorno
+  desplegado.
+</Callout>
+
+</Task>
+
+<Task id="t2">
+
+Ninguna herramienta es perfecta. Un **falso positivo** es una alerta que no corresponde a un fallo real; un **falso
+negativo** es un fallo real que la herramienta no detecta. Demasiados falsos positivos hacen que el equipo ignore las
+alertas (fatiga de alertas), así que afinar las reglas es parte del trabajo. La métrica importante no es "cuántas alertas
+genera" sino "cuántos fallos reales evita que lleguen a producción".
+
+</Task>

@@ -1,0 +1,53 @@
+---
+title: 'Anatomía de una APK'
+code: CP-MOV-102
+module: 37-seguridad-movil
+order: 2
+summary: Qué hay dentro de una APK y cómo se analiza de forma estática y segura.
+difficulty: intermedio
+estimatedMinutes: 35
+objectives:
+  - Conocer la estructura interna de una APK
+  - Entender el análisis estático de una app sin ejecutarla
+  - Saber qué revisar primero en el manifiesto
+prerequisites:
+  - 37-seguridad-movil/101-modelo-seguridad-android
+tags: [movil, android, apk, analisis-estatico]
+tasks:
+  - id: t1
+    title: Dentro de la APK
+    questions:
+      - id: q1
+        prompt: Una APK es en realidad un archivo comprimido. ¿De qué tipo? (tres letras)
+        answerHash: 5f06d4f5aaee0e6f41f385f764c15571d2fa5142b1ffc438860d3975a4455890
+        format: '***'
+        points: 10
+      - id: q2
+        prompt: ¿Cómo se llama el archivo que contiene el bytecode de la aplicación? (nombre con extensión)
+        answerHash: 178f7402d6676058a9634e87612f41cc881242de225667d4d5c28c915940b650
+        format: '*******.***'
+        points: 10
+---
+
+<Task id="t1">
+
+Una APK no es más que un archivo **ZIP** con una estructura conocida. Si lo descomprimes encuentras:
+
+- **`AndroidManifest.xml`**: permisos, componentes y configuración de seguridad (por ejemplo, si permite tráfico sin
+  cifrar con `usesCleartextTraffic`).
+- **`classes.dex`**: el **bytecode** de la app (formato DEX, que ejecuta el runtime de Android).
+- **`resources.arsc`** y carpeta `res/`: recursos (textos, imágenes, layouts).
+- **`lib/`**: librerías nativas (código compilado para ARM/x86).
+- **`META-INF/`**: la firma del paquete.
+
+El **análisis estático** examina todo esto **sin ejecutar** la app. Herramientas libres como
+[jadx](https://github.com/skylot/jadx) y [apktool](https://apktool.org/) permiten recuperar un código Java/Smali legible
+y leer el manifiesto. Lo primero que revisa un analista: permisos excesivos, tráfico en claro permitido, claves o URLs
+incrustadas en el código y componentes exportados que no deberían serlo.
+
+<Callout type="warning" title="Analiza siempre en un entorno aislado">
+  Analiza apps desconocidas en una máquina o emulador aislado, nunca en tu teléfono personal. Y hazlo solo sobre apps
+  que tengas permiso de analizar.
+</Callout>
+
+</Task>
