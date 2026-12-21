@@ -7,6 +7,6 @@ objectives:
   - 'Centralizar y analizar logs'
   - 'Escribir reglas de detección Sigma'
   - 'Investigar alertas en un SIEM'
-estimatedHours: 18
+estimatedHours: 20
 status: disponible
 tags: [siem, wazuh, sigma]

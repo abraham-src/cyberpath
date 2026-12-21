@@ -1,0 +1,11 @@
+title: Exfiltración por DNS
+id: cp-dns-exfil
+level: high
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  seleccion:
+    EventID: 22
+    QueryName|endswith: estadisticas-meseta.com
+  condition: seleccion

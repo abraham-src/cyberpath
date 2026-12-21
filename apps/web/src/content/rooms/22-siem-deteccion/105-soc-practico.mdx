@@ -1,0 +1,165 @@
+---
+title: 'SOC en vivo: caza el ataque con un mini-SIEM y reglas Sigma'
+code: CP-DET-105
+module: 22-siem-deteccion
+order: 5
+summary: Turno de analista SOC. Ejecutas reglas Sigma reales sobre registros tipo Sysmon para encontrar un ataque escondido entre cientos de eventos normales, y escribes tus propias detecciones.
+difficulty: avanzado
+estimatedMinutes: 75
+objectives:
+  - Ejecutar reglas Sigma sobre registros reales con un motor de detección
+  - Distinguir la actividad maliciosa del ruido legítimo
+  - Entender la estructura de una regla Sigma y escribir las tuyas
+  - Reconstruir la cadena de ataque a partir de las alertas
+prerequisites:
+  - 22-siem-deteccion/103-reglas-sigma
+tags: [siem, soc, sigma, deteccion, blue-team]
+lab:
+  id: siem-lab
+  kind: terminal
+  description: Estación de analista SOC con el comando `siem` (motor de reglas Sigma), jq y ripgrep. Registros en ~/registros y reglas en ~/reglas-sigma.
+tasks:
+  - id: t1
+    title: Primer barrido
+    questions:
+      - id: q1
+        prompt: Ejecuta el mini-SIEM con todas las reglas. ¿Cuántas alertas genera en total?
+        answerHash: 0af26f167068a1dc35f77ba2194003cde8eca5ed434caa8312f6c4c5145eda58
+        format: '*'
+        points: 10
+      - id: q2
+        prompt: ¿Qué número de EventID corresponde a la creación de procesos en Sysmon?
+        answerHash: 24dcab26bd5044ad6896d1654578eb85ca16052d304637cba9091af832af88ee
+        format: '*'
+        points: 5
+      - id: q3
+        prompt: ¿Qué proceso (padre) lanza la shell inicial, señal de webshell? (nombre del ejecutable)
+        answerHash: ad2cde65e83a69e293f94cbe27aff64572248beaec70bbb5fef072d391879b90
+        format: '********'
+        points: 10
+  - id: t2
+    title: La cadena de ataque
+    questions:
+      - id: q1
+        prompt: ¿Qué DLL del sistema se usa para volcar la memoria de LSASS?
+        answerHash: c15290f05323913f266a8f70c99cf2b434b47555aee9085e3f46d827f3e19eae
+        format: '***********'
+        points: 10
+      - id: q2
+        prompt: ¿Qué cuenta puerta trasera creó el atacante y añadió a administradores?
+        answerHash: 94ad370abd063d0ebbf8b2b7141bf5a09fad90878c3ed6acea27984f246f1645
+        format: '*************'
+        points: 10
+      - id: q3
+        prompt: ¿A qué dirección IP hace beaconing el implante?
+        answerHash: 115a63f08a543ed5c7867033a385546e97d85e0453844b4acdcd2b4ea313216d
+        format: '***.***.***.**'
+        points: 10
+  - id: t3
+    title: Medir y cazar
+    questions:
+      - id: q1
+        prompt: ¿Cuántas conexiones hacia el C2 aparecen en los registros?
+        answerHash: c563485b1013a7e23a7d5d40a96191af8630c4492a98a66a89c7f234b9bdc7a4
+        format: '**'
+        points: 10
+      - id: q2
+        prompt: ¿Cuántas consultas DNS de exfiltración hay hacia el dominio del atacante?
+        answerHash: 43459a2345d0acbcf46934e26cb9fac39015815b0814147b595009fb59b6006f
+        format: '**'
+        points: 10
+      - id: q3
+        prompt: ¿A qué dominio se exfiltra la información por DNS?
+        answerHash: 9c2d6c619f95d638987335628cd391599355e56828606234ec290f6390f33155
+        format: '************-******.***'
+        points: 10
+---
+
+<Callout type="info" title="Tu turno en el SOC">
+  Llega un turno tranquilo... hasta que una regla salta. El equipo **PC-VENTAS-07** generó **197 eventos** de seguridad
+  (tipo Sysmon). La mayoría es actividad normal de oficina, pero escondido hay un ataque completo. Tu trabajo: ejecutar
+  las detecciones, confirmar el incidente y reconstruir qué pasó. Todo es **defensivo**: solo analizas registros.
+</Callout>
+
+<Task id="t1">
+
+Abre el laboratorio y lanza el **mini-SIEM** con todas las reglas. Es un motor que ejecuta reglas
+[Sigma](https://sigmahq.io/) reales (el formato estándar e independiente de fabricante para detecciones):
+
+```bash
+cd ~
+siem registros/windows-sysmon.jsonl reglas-sigma/
+```
+
+Cada línea es una **alerta**: su gravedad, el título de la regla y cuántos eventos la dispararon. Fíjate en el total al
+final. Una alerta **crítica** (volcado de credenciales) debería destacar sobre el resto.
+
+Antes de seguir, conviene conocer el terreno. En Sysmon, el **EventID** dice qué tipo de evento es: `1` creación de
+proceso, `3` conexión de red, `11` creación de archivo, `13` cambio en el registro, `22` consulta DNS. Cuenta los
+comandos ejecutados para hacerte una idea del ruido:
+
+```bash
+jq -r 'select(.EventID==1) | .CommandLine' registros/windows-sysmon.jsonl | sort | uniq -c | sort -rn | head
+```
+
+La webshell se delata por la **relación padre-hijo**: un proceso de servidor web (`w3wp.exe`) no debería ser el padre de
+una consola. Mira qué regla lo detecta y confirma el ejecutable padre.
+
+</Task>
+
+<Task id="t2">
+
+Ahora reconstruye la **cadena de ataque** siguiendo las alertas, de la más grave a la más leve.
+
+**Credenciales.** La alerta crítica apunta a un volcado de LSASS, la memoria donde Windows guarda credenciales. Mira el
+comando completo:
+
+```bash
+siem registros/windows-sysmon.jsonl reglas-sigma/ --nombre 03-volcado-lsass.yml
+jq -r 'select(.EventID==1) | .CommandLine' registros/windows-sysmon.jsonl | grep -i minidump
+```
+
+Se hace con una DLL legítima de Windows usada de forma maliciosa (técnica _living off the land_,
+[MITRE ATT&CK T1003.001](https://attack.mitre.org/techniques/T1003/001/)). Identifícala.
+
+**Cuenta puerta trasera.** El atacante creó un usuario y lo subió a administradores:
+
+```bash
+jq -r 'select(.EventID==1) | .CommandLine' registros/windows-sysmon.jsonl | grep -Ei 'net user|localgroup'
+```
+
+**Mando y control.** El implante llama a casa. Busca la IP a la que se conecta `upd.exe`:
+
+```bash
+jq -r 'select(.EventID==3) | "\(.Image) -> \(.DestinationIp)"' registros/windows-sysmon.jsonl | sort | uniq -c
+```
+
+<Callout type="warning" title="El ruido también importa">
+  Verás IPs legítimas con más conexiones que el C2. Un buen analista no se queda con «lo que más aparece», sino con «lo
+  que no encaja»: un proceso de `C:\ProgramData\upd.exe` hablando con una IP externa desconocida es sospechoso aunque
+  tenga menos conexiones que el navegador.
+</Callout>
+
+</Task>
+
+<Task id="t3">
+
+Para el informe hay que **medir**. Cuenta las conexiones al C2 y las consultas de exfiltración:
+
+```bash
+jq -r 'select(.EventID==3 and .DestinationIp=="185.220.101.47")' registros/windows-sysmon.jsonl | grep -c DestinationIp
+jq -r 'select(.EventID==22) | .QueryName' registros/windows-sysmon.jsonl | grep -c estadisticas
+jq -r 'select(.EventID==22) | .QueryName' registros/windows-sysmon.jsonl | tail -3
+```
+
+Las consultas DNS a subdominios largos y cambiantes de un mismo dominio son **exfiltración por DNS**
+([T1048](https://attack.mitre.org/techniques/T1048/)). Anota el dominio base.
+
+<Callout type="tip" title="Escribe tu propia detección">
+  Abre una regla de `~/reglas-sigma/` para ver su estructura (una `selection` con campos y una `condition`). Copia una,
+  cámbiala para detectar otra cosa (por ejemplo, `schtasks /create`, la tarea programada de persistencia) y vuelve a
+  ejecutar el mini-SIEM: tu nueva alerta debe aparecer. Escribir detecciones es el corazón del trabajo de un analista, y
+  estas mismas reglas Sigma se cargan tal cual en SIEM de producción como Wazuh, Elastic o Splunk.
+</Callout>
+
+</Task>

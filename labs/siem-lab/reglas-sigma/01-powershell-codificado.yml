@@ -1,0 +1,15 @@
+title: PowerShell con comando codificado
+id: cp-ps-encoded
+description: PowerShell ejecutado con -enc/-EncodedCommand, típico de cargas ofuscadas.
+level: high
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  seleccion:
+    EventID: 1
+    Image|endswith: powershell.exe
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+  condition: seleccion

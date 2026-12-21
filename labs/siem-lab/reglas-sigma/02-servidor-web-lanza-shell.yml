@@ -1,0 +1,15 @@
+title: El servidor web lanza una shell
+id: cp-w3wp-child
+description: w3wp.exe (IIS) como padre de cmd o powershell indica webshell.
+level: high
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  seleccion:
+    EventID: 1
+    ParentImage|endswith: w3wp.exe
+    Image|endswith:
+      - cmd.exe
+      - powershell.exe
+  condition: seleccion

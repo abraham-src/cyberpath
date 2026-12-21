@@ -1,0 +1,21 @@
+# Laboratorio SOC / mini-SIEM: contenedor aislado, sin red y sin privilegios.
+# Arranca en segundos; solo analiza registros ya recogidos.
+name: cyberpath-siem-lab
+
+services:
+  soc:
+    build: .
+    image: cyberpath/siem-lab:1
+    hostname: soc
+    init: true
+    command: ['sleep', 'infinity']
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/alumno/trabajo
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0

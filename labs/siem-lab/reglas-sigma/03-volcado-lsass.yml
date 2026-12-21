@@ -1,0 +1,14 @@
+title: Volcado de credenciales de LSASS
+id: cp-lsass-dump
+description: Uso de comsvcs.dll MiniDump para volcar la memoria de LSASS.
+level: critical
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  seleccion:
+    EventID: 1
+    CommandLine|contains|all:
+      - comsvcs.dll
+      - MiniDump
+  condition: seleccion
